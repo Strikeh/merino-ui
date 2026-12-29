@@ -1,0 +1,13 @@
+{
+  "contract": 1,
+  "interactive": true,
+  "checks": {
+    "contract": "popover.test.tsx",
+    "interaction": "popover.test.tsx",
+    "keyboard": "popover.test.tsx",
+    "axe": "popover.test.tsx",
+    "themeOverride": "popover.demo.tsx",
+    "keyboardPath": "popover.demo.tsx",
+    "visual": "popover.demo.tsx"
+  }
+}

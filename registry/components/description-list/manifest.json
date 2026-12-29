@@ -1,0 +1,132 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "description-list",
+  "title": "Description list",
+  "description": "Label and value pairs, such as the facts of an invoice, in one or two columns, as a dl.",
+  "tier": "free",
+  "kind": "component",
+  "category": "data-display",
+  "tags": ["details", "key-value", "facts", "summary"],
+  "keywords": [
+    "description list",
+    "key value list",
+    "details list",
+    "dl",
+    "property list",
+    "data list"
+  ],
+  "dependencies": ["@base-ui/react"],
+  "registryDependencies": ["merino-ui-foundation", "merino-ui-core"],
+  "files": [
+    {
+      "path": "description-list.tsx"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "The facts of one record, such as an invoice's client, amount and due date.",
+    "A read-only summary beside or above a form."
+  ],
+  "whenNotToUse": [
+    "Many records with the same fields; use a table.",
+    "Values a person edits in place; use fields or inline edit."
+  ],
+  "examples": [
+    {
+      "title": "Profile in two columns",
+      "note": "Stacked pairs with hairlines, two to a row from 768 px up.",
+      "demo": "profile.example.tsx"
+    },
+    {
+      "title": "Links and long values",
+      "note": "A value can hold a link or a paragraph; long words wrap.",
+      "demo": "rich-values.example.tsx"
+    },
+    {
+      "title": "In a card",
+      "note": "The facts of a subscription under a card title and its action.",
+      "demo": "card.example.tsx"
+    },
+    {
+      "title": "While loading",
+      "note": "Labels show at once and each value holds its place with a skeleton.",
+      "demo": "loading.example.tsx"
+    }
+  ],
+  "related": ["card", "table", "list"],
+  "props": [
+    {
+      "name": "layout",
+      "type": "\"inline\" | \"stacked\"",
+      "default": "\"inline\"",
+      "notes": "Inline puts each label beside its value from 640 px up; stacked puts it above."
+    },
+    {
+      "name": "columns",
+      "type": "1 | 2",
+      "default": "1",
+      "notes": "Two places the pairs in two columns from 768 px up."
+    },
+    {
+      "name": "dividers",
+      "type": "boolean",
+      "default": "false",
+      "notes": "Draws a hairline under each pair."
+    },
+    {
+      "name": "DescriptionItem label",
+      "type": "ReactNode",
+      "notes": "Required. The term, rendered as a dt."
+    },
+    {
+      "name": "DescriptionItem children",
+      "type": "ReactNode",
+      "notes": "Required. The value, rendered as a dd."
+    },
+    {
+      "name": "render",
+      "type": "ReactElement | ((props, state) => ReactElement)",
+      "notes": "Renders the root as another element, keeping its hooks."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "Merged last, so a Tailwind utility here overrides the default."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "notes": "Applied to the root dl."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLElement>",
+      "notes": "React 19 ref prop; points at the root dl."
+    }
+  ],
+  "keyboard": [],
+  "accessibility": [
+    "Renders a dl with a div per pair, a dt for the label and a dd for the value, so screen readers announce terms and definitions.",
+    "It adds no tab stops; links inside values keep their own."
+  ],
+  "motion": "None.",
+  "responsive": "Below 640 px every label sits above its value; inline layout puts them side by side from 640 px, and two columns start at 768 px.",
+  "notesForAI": [
+    "Fill it only with DescriptionItem, so every child of the dl is a pair.",
+    "Keep labels short nouns, such as Due or Amount, and put the unit or currency in the value."
+  ],
+  "settings": [
+    {
+      "prop": "layout",
+      "label": "Layout"
+    },
+    {
+      "prop": "columns",
+      "label": "Columns"
+    },
+    {
+      "prop": "dividers",
+      "label": "Dividers"
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "skeleton-reveal",
+  "title": "Skeleton reveal",
+  "description": "Placeholders fade out while the real content fades in over them, in the same space.",
+  "tier": "free",
+  "kind": "motion",
+  "category": "motion",
+  "tags": ["motion", "loading", "skeleton"],
+  "keywords": [
+    "loading to loaded",
+    "placeholder swap",
+    "content reveal",
+    "skeleton fade",
+    "data arrives"
+  ],
+  "dependencies": [],
+  "registryDependencies": ["merino-ui-foundation"],
+  "files": [
+    {
+      "path": "skeleton-reveal.css",
+      "target": "components/merino-ui/motion/skeleton-reveal.css"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "A card, profile or table that loads data after the page is shown.",
+    "Any region whose layout is known before its content is."
+  ],
+  "whenNotToUse": [
+    "A short action in progress; use busy-button.",
+    "Content with unknown layout; show a plain loading message."
+  ],
+  "examples": [
+    {
+      "title": "Card that loads",
+      "note": "A card shows two placeholder lines and reveals its text once the data is ready.",
+      "demo": "card.example.tsx"
+    },
+    {
+      "title": "Already loaded",
+      "note": "A region that is ready on first render shows its content with the placeholder hidden.",
+      "demo": "already-loaded.example.tsx"
+    }
+  ],
+  "related": ["skeleton", "rise-in", "busy-button"],
+  "props": [
+    {
+      "name": "data-merino-reveal",
+      "type": "attribute",
+      "notes": "Put it on the region. It stacks the placeholder and the content in one grid cell."
+    },
+    {
+      "name": "data-state",
+      "type": "\"loading\" | \"ready\"",
+      "notes": "\"ready\" reveals the content."
+    },
+    {
+      "name": "data-part",
+      "type": "\"placeholder\" | \"content\"",
+      "notes": "The two layers inside the region."
+    }
+  ],
+  "keyboard": [],
+  "accessibility": [
+    "Set aria-busy on the region while it is loading and remove it when ready; the placeholder layer is aria-hidden.",
+    "The content layer is inert while loading, so its controls cannot be focused before they are visible."
+  ],
+  "motion": "The placeholder fades and blurs out and the content fades, blurs and rises in over --merino-dur-slow with --merino-ease-standard. Nothing loops: the recipe never pulses on its own. With reduced motion (system setting or data-motion=\"reduced\") the layers only cross-fade.",
+  "timeline": [
+    {
+      "property": "opacity",
+      "token": "--merino-dur-slow",
+      "phase": "change"
+    },
+    {
+      "property": "transform",
+      "token": "--merino-dur-slow",
+      "phase": "change"
+    },
+    {
+      "property": "filter",
+      "token": "--merino-dur-slow",
+      "phase": "change"
+    }
+  ],
+  "motionGroup": "swap",
+  "responsive": "Both layers share one grid cell, so the region is as tall as the taller layer and does not jump when it reveals.",
+  "notesForAI": [
+    "Render both layers at once and switch data-state when data arrives. Use the skeleton item for the placeholder shapes.",
+    "Set aria-busy while loading and inert on the content layer."
+  ],
+  "postInstall": "Import components/merino-ui/motion/skeleton-reveal.css in your global stylesheet, after merino-ui.css."
+}

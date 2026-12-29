@@ -1,0 +1,185 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "search-field",
+  "title": "Search field",
+  "description": "A search input with a search icon, a clear button and an optional key hint that focuses it from anywhere on the page.",
+  "tier": "free",
+  "kind": "component",
+  "category": "forms",
+  "tags": ["input", "search", "filter", "form"],
+  "keywords": [
+    "search box",
+    "search input",
+    "filter field",
+    "clear button",
+    "slash to search",
+    "type to filter"
+  ],
+  "dependencies": ["@base-ui/react"],
+  "registryDependencies": ["merino-ui-foundation", "merino-ui-core", "kbd"],
+  "files": [
+    {
+      "path": "search-field.tsx"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "Filtering a list or table, or searching a page or a docs site.",
+    "A search box that people reach by pressing a key."
+  ],
+  "whenNotToUse": [
+    "Picking one value from suggestions; use the combobox.",
+    "A command launcher with actions; use the command menu."
+  ],
+  "examples": [
+    {
+      "title": "Sizes",
+      "note": "Small for dense rows and filters, large where the field is the main thing to do.",
+      "demo": "sizes.example.tsx"
+    },
+    {
+      "title": "Filter a list",
+      "note": "A controlled value narrows a list as the person types.",
+      "demo": "filter-list.example.tsx"
+    },
+    {
+      "title": "Slash to search",
+      "note": "The shortcut prop shows a key hint and focuses the field from anywhere on the page.",
+      "demo": "shortcut.example.tsx"
+    },
+    {
+      "title": "Search on submit",
+      "note": "Enter or the button sends the query; clearing forgets it.",
+      "demo": "on-submit.example.tsx"
+    },
+    {
+      "title": "While loading",
+      "note": "A spinner stands in while a pretend server answers.",
+      "demo": "loading.example.tsx"
+    },
+    {
+      "title": "Locked",
+      "note": "A disabled search says why in its placeholder.",
+      "demo": "locked.example.tsx"
+    }
+  ],
+  "related": ["text-field", "combobox", "command-menu"],
+  "props": [
+    {
+      "name": "label",
+      "type": "ReactNode",
+      "notes": "Required. Names the field; hidden from sight unless showLabel is set."
+    },
+    {
+      "name": "showLabel",
+      "type": "boolean",
+      "default": "false",
+      "notes": "Draws the label above the field."
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "notes": "Help text, linked with aria-describedby."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "\"md\"",
+      "notes": "Control height."
+    },
+    {
+      "name": "shortcut",
+      "type": "string",
+      "notes": "A key that focuses the field from anywhere on the page, such as \"/\"; shown as a key hint while the field is empty."
+    },
+    {
+      "name": "clearLabel",
+      "type": "string",
+      "default": "\"Clear search\"",
+      "notes": "Name of the clear button."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "notes": "Controlled value. Pair with onValueChange."
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "notes": "Initial value when uncontrolled.",
+      "default": "\"\""
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: string) => void",
+      "notes": "Called with the new text on every change, and with \"\" when cleared."
+    },
+    {
+      "name": "onClear",
+      "type": "() => void",
+      "notes": "Called after the clear button empties the field."
+    },
+    {
+      "name": "inputRef",
+      "type": "Ref<HTMLInputElement>",
+      "notes": "Ref to the input element."
+    },
+    {
+      "name": "render",
+      "type": "ReactElement | ((props, state) => ReactElement)",
+      "notes": "Renders the root as another element, keeping its hooks."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "Merged last onto the root element, so a Tailwind utility here overrides the default."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "notes": "Applied to the root element."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLDivElement>",
+      "notes": "React 19 ref prop; points at the root element."
+    }
+  ],
+  "settings": [
+    {
+      "prop": "size",
+      "label": "Size"
+    },
+    {
+      "prop": "showLabel",
+      "label": "Show label"
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "/ (or the shortcut key)",
+      "action": "Focuses the field from anywhere on the page, unless a person is typing in another field."
+    },
+    {
+      "keys": "Tab",
+      "action": "Moves to the input, then to the clear button when it is shown."
+    },
+    {
+      "keys": "Enter, Space",
+      "action": "On the clear button: empties the field and returns focus to it."
+    }
+  ],
+  "accessibility": [
+    "A search input, exposed as a search box and named by the label even when the label is hidden.",
+    "The search icon and the key hint are decorative and hidden from assistive technology; the shortcut is announced through aria-keyshortcuts.",
+    "The clear button is a named Base UI button that appears only when there is text.",
+    "Touch devices get a 44 px minimum hit area on the clear button."
+  ],
+  "motion": "Border and shadow change over the fast duration token. Nothing moves; with reduced motion the changes are short.",
+  "responsive": "Fills the width of its container.",
+  "notesForAI": [
+    "The shortcut prop binds the key itself; render one search field per page when you set it.",
+    "Wrap the field in a form with role search or a search landmark when it searches the whole page.",
+    "Filter in onValueChange; the field does not debounce."
+  ]
+}

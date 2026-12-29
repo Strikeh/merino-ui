@@ -1,0 +1,265 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "time-field",
+  "title": "Time field",
+  "description": "A time of day you can type or pick: 930 becomes 09:30, the list steps by 15 minutes unless you set step, and the clock is 12-hour or 24-hour by locale.",
+  "tier": "free",
+  "kind": "component",
+  "category": "forms",
+  "tags": ["time", "form", "input"],
+  "keywords": [
+    "time field",
+    "time picker",
+    "time input",
+    "hour minute",
+    "appointment time",
+    "start time",
+    "12-hour",
+    "24-hour"
+  ],
+  "dependencies": ["@base-ui/react"],
+  "registryDependencies": ["merino-ui-foundation", "merino-ui-core"],
+  "files": [
+    {
+      "path": "time-field.tsx"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "A time of day in a form: a start time, an appointment, a shift.",
+    "Times that mostly fall on a step, but may need any minute typed in.",
+    "Pages that must follow each person's 12-hour or 24-hour habit."
+  ],
+  "whenNotToUse": [
+    "A date; use Date picker.",
+    "A duration or a timer; use a number field.",
+    "A time zone; this holds a clock time only."
+  ],
+  "examples": [
+    {
+      "title": "Sizes",
+      "note": "Small for dense rows and filters, large where the field is the main thing to do.",
+      "demo": "sizes.example.tsx"
+    },
+    {
+      "title": "Controlled",
+      "note": "Holds the time in state as 24-hour HH:mm text; null means no choice.",
+      "demo": "controlled.example.tsx"
+    },
+    {
+      "title": "Half hours",
+      "note": "step 30 and a 12-hour clock; any typed minute is still accepted.",
+      "demo": "half-hours.example.tsx"
+    },
+    {
+      "title": "Form validation",
+      "note": "A name submits the HH:mm value, and error shows until a time is chosen.",
+      "demo": "form-validation.example.tsx"
+    },
+    {
+      "title": "Locked",
+      "note": "A disabled field keeps its time and opens no list.",
+      "demo": "locked.example.tsx"
+    }
+  ],
+  "related": ["date-picker", "combobox", "select"],
+  "props": [
+    {
+      "name": "label",
+      "type": "ReactNode",
+      "notes": "Required. Visible label that names the field."
+    },
+    {
+      "name": "value",
+      "type": "string | null",
+      "notes": "Controlled time as 24-hour HH:mm text. Pair with onValueChange. null means none."
+    },
+    {
+      "name": "defaultValue",
+      "type": "string | null",
+      "default": "null",
+      "notes": "Initial time when uncontrolled."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: string | null) => void",
+      "notes": "Called with HH:mm text, or null when the text is cleared or is not a time."
+    },
+    {
+      "name": "step",
+      "type": "number",
+      "default": "15",
+      "notes": "Minutes between the times in the list. Typed times need not sit on a step."
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "default": "the runtime's locale",
+      "notes": "BCP 47 tag that decides 12-hour or 24-hour writing and the digits."
+    },
+    {
+      "name": "hourCycle",
+      "type": "12 | 24",
+      "default": "the locale's clock",
+      "notes": "Forces a 12-hour or 24-hour clock instead of following the locale."
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "notes": "Controlled state of the list. Pair with onOpenChange."
+    },
+    {
+      "name": "defaultOpen",
+      "type": "boolean",
+      "default": "false",
+      "notes": "Initial state of the list when uncontrolled."
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "notes": "Called when the list opens or closes."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "notes": "Submits the HH:mm value."
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "notes": "Marks the field required."
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "notes": "Help text, linked with aria-describedby."
+    },
+    {
+      "name": "error",
+      "type": "ReactNode",
+      "notes": "Error message. Marks the field invalid and is linked with aria-describedby. Typed text that is not a time shows its own message when error is not set."
+    },
+    {
+      "name": "invalid",
+      "type": "boolean",
+      "notes": "Invalid state without a message."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "\"md\"",
+      "notes": "Defaults to md."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "notes": "Blocks the field and removes it from the tab order."
+    },
+    {
+      "name": "container",
+      "type": "HTMLElement | RefObject",
+      "notes": "Where the list mounts; pass an element inside a themed subtree."
+    },
+    {
+      "name": "inputRef",
+      "type": "Ref<HTMLInputElement>",
+      "notes": "Ref to the text input."
+    },
+    {
+      "name": "render",
+      "type": "ReactElement | (props, state) => ReactElement",
+      "notes": "Renders the root as another element."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "Merged last onto the root element."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "notes": "Applied to the root element."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLDivElement>",
+      "notes": "React 19 ref prop; points at the root element."
+    }
+  ],
+  "settings": [
+    {
+      "prop": "open",
+      "label": "Open",
+      "code": false
+    },
+    {
+      "prop": "size",
+      "label": "Size"
+    },
+    {
+      "prop": "hourCycle",
+      "label": "Clock",
+      "start": 24,
+      "names": {
+        "12": "12 h",
+        "24": "24 h"
+      }
+    },
+    {
+      "prop": "invalid",
+      "label": "Invalid"
+    },
+    {
+      "prop": "disabled",
+      "label": "Disabled"
+    }
+  ],
+  "phoneHeight": 320,
+  "keyboard": [
+    {
+      "keys": "Tab",
+      "action": "Moves focus into the input; a disabled field is skipped."
+    },
+    {
+      "keys": "Type",
+      "action": "Filters the list by the digits typed and opens it. 930 finds 09:30."
+    },
+    {
+      "keys": "Tab or Enter after typing",
+      "action": "Reads the text as a time and writes it in full, such as 09:30. Enter does not submit the form."
+    },
+    {
+      "keys": "Home / End",
+      "action": "Moves the caret to the start or the end of the text and scrolls it into view."
+    },
+    {
+      "keys": "Arrow Down / Arrow Up",
+      "action": "Open the list and move the highlight."
+    },
+    {
+      "keys": "Enter",
+      "action": "Chooses the highlighted time."
+    },
+    {
+      "keys": "Escape",
+      "action": "Closes the list."
+    }
+  ],
+  "accessibility": [
+    "Built on a Base UI combobox: the input has role=combobox with aria-expanded and aria-activedescendant; the list is a listbox.",
+    "Focus stays in the input while the highlight moves through the times.",
+    "The label, description and error are linked to the input through aria-describedby.",
+    "Text that is not a time marks the input aria-invalid and shows a message with an example.",
+    "The show-times button has an accessible name and is a 44 px target on coarse pointers."
+  ],
+  "motion": "The list fades and scales in with --merino-enter-fade and --merino-spring-enter. With reduced motion the list appears and disappears with no scale.",
+  "responsive": "The field fills its container; the list is as wide as the field and limited to the space available, then scrolls.",
+  "notesForAI": [
+    "The value is 24-hour HH:mm text whatever the clock shown, so it is safe to store and compare as text.",
+    "Always pass label. Use value with onValueChange for controlled use, defaultValue otherwise.",
+    "Typed text such as 930, 9.30, 9h30 or 9:30 pm is read on blur or Enter; times off the step are kept.",
+    "onValueChange gives null for emptied text and for text that is not a time.",
+    "Pass locale on non-English pages, or hourCycle to force a clock.",
+    "ref points at the root; use inputRef for the input."
+  ]
+}

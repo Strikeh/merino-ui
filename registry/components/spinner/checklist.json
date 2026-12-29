@@ -1,0 +1,13 @@
+{
+  "contract": 1,
+  "interactive": false,
+  "checks": {
+    "contract": "spinner.test.tsx",
+    "interaction": "spinner.test.tsx",
+    "keyboard": "spinner.test.tsx",
+    "axe": "spinner.test.tsx",
+    "themeOverride": "spinner.demo.tsx",
+    "keyboardPath": "spinner.demo.tsx",
+    "visual": "spinner.demo.tsx"
+  }
+}

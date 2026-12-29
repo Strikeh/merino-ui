@@ -1,0 +1,161 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "tag",
+  "title": "Tag",
+  "description": "A label for a topic, person or filter, with an optional colour dot and a remove button named for it.",
+  "tier": "free",
+  "kind": "component",
+  "category": "data-display",
+  "tags": ["label", "chip", "filter", "remove"],
+  "keywords": ["tag", "chip", "removable badge", "filter chip", "label", "pill"],
+  "dependencies": ["@base-ui/react"],
+  "registryDependencies": ["merino-ui-foundation", "merino-ui-core"],
+  "files": [
+    {
+      "path": "tag.tsx"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "Labels on a record, such as a project's topics or a contact's groups.",
+    "Active filters a person can remove one by one."
+  ],
+  "whenNotToUse": [
+    "A status that a person cannot remove; use a badge.",
+    "Typing new values into a field; use the multi-select's creatable option."
+  ],
+  "examples": [
+    {
+      "title": "Active filters",
+      "note": "Small tags that each remove one filter, in a labelled list.",
+      "demo": "filters.example.tsx"
+    },
+    {
+      "title": "Tones",
+      "note": "The dot carries the colour; the label always says the state.",
+      "demo": "tones.example.tsx"
+    },
+    {
+      "title": "Addresses in a field",
+      "note": "Enter adds a tag under the field; removing one returns focus to the input.",
+      "demo": "in-field.example.tsx"
+    },
+    {
+      "title": "Topics that link",
+      "note": "render turns each tag into a link to its topic.",
+      "demo": "links.example.tsx"
+    },
+    {
+      "title": "Small and disabled",
+      "note": "The small size, and a tag that cannot be removed now.",
+      "demo": "small-disabled.example.tsx"
+    }
+  ],
+  "related": ["badge", "multi-select", "status-dot"],
+  "props": [
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "notes": "The label. Plain text also names the remove button."
+    },
+    {
+      "name": "tone",
+      "type": "\"neutral\" | \"accent\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
+      "default": "\"neutral\"",
+      "notes": "Colour of the dot."
+    },
+    {
+      "name": "dot",
+      "type": "boolean",
+      "default": "false",
+      "notes": "Shows a dot in the tone's colour before the label."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\"",
+      "default": "\"md\"",
+      "notes": "24 px or 28 px tall."
+    },
+    {
+      "name": "onRemove",
+      "type": "() => void",
+      "notes": "Shows a remove button that calls this."
+    },
+    {
+      "name": "removeLabel",
+      "type": "string",
+      "notes": "Name of the remove button; by default \"Remove\" and the label, such as \"Remove Design\"."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "notes": "Turns off the remove button and dims the label."
+    },
+    {
+      "name": "render",
+      "type": "ReactElement | ((props, state) => ReactElement)",
+      "notes": "Renders the root as another element, keeping its hooks."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "Merged last, so a Tailwind utility here overrides the default."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "notes": "Applied to the root element."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLElement>",
+      "notes": "React 19 ref prop; points at the root element."
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "Tab",
+      "action": "Moves focus to the remove button; the tag itself is not a tab stop."
+    },
+    {
+      "keys": "Enter, Space",
+      "action": "Removes the tag."
+    }
+  ],
+  "accessibility": [
+    "The remove button is a Base UI button named for the tag, such as Remove Design.",
+    "The dot is hidden from assistive technology; the label carries the meaning.",
+    "On touch screens the remove button's target grows to 44 px without changing the tag's size."
+  ],
+  "motion": "Hover colours fade on the fast duration token. Adding and removing tags is the caller's list; the list-enter-leave recipe fits it. With reduced motion the colour change is instant where the tokens say so.",
+  "responsive": "Width follows the label; a long label truncates at the container's width.",
+  "notesForAI": [
+    "After a removal, move focus to the next tag's remove button, the previous one, or the field that adds tags; the tag cannot do it because it is gone.",
+    "Put tags in a ul with an aria-label when they belong together, such as Active filters.",
+    "Pass removeLabel when the label is not plain text."
+  ],
+  "settings": [
+    {
+      "prop": "tone",
+      "label": "Colour",
+      "names": {
+        "neutral": "Grey"
+      },
+      "start": "accent"
+    },
+    {
+      "prop": "size",
+      "label": "Size"
+    },
+    {
+      "prop": "dot",
+      "label": "Dot",
+      "start": true
+    },
+    {
+      "prop": "disabled",
+      "label": "Disabled"
+    }
+  ]
+}

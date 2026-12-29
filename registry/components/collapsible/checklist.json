@@ -1,0 +1,13 @@
+{
+  "contract": 1,
+  "interactive": true,
+  "checks": {
+    "contract": "collapsible.test.tsx",
+    "interaction": "collapsible.test.tsx",
+    "keyboard": "collapsible.test.tsx",
+    "axe": "collapsible.test.tsx",
+    "themeOverride": "collapsible.demo.tsx",
+    "keyboardPath": "collapsible.demo.tsx",
+    "visual": "collapsible.demo.tsx"
+  }
+}

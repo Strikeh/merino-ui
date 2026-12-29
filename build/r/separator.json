@@ -1,0 +1,44 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "separator",
+  "type": "registry:ui",
+  "title": "Separator",
+  "description": "A hairline that divides content, horizontal or vertical, with an optional label such as \"or continue with email\".",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "https://merino-ui.com/r/merino-ui-foundation.json",
+    "https://merino-ui.com/r/merino-ui-core.json"
+  ],
+  "files": [
+    {
+      "path": "separator/separator.tsx",
+      "type": "registry:ui",
+      "target": "components/merino-ui/separator.tsx",
+      "content": "\"use client\";\n\nimport type { CSSProperties, ReactNode, Ref } from \"react\";\nimport { Separator as BaseSeparator } from \"@base-ui/react/separator\";\nimport { cn } from \"./core\";\n\nexport interface SeparatorProps extends Omit<\n  BaseSeparator.Props,\n  \"className\" | \"style\" | \"ref\" | \"children\"\n> {\n  /** Text centred on the line, such as \"or continue with email\". Horizontal only. */\n  label?: ReactNode;\n  className?: string;\n  style?: CSSProperties;\n  ref?: Ref<HTMLDivElement>;\n}\n\nexport function Separator({\n  orientation = \"horizontal\",\n  label,\n  className,\n  ref,\n  \"aria-label\": ariaLabel,\n  ...props\n}: SeparatorProps) {\n  const vertical = orientation === \"vertical\";\n  const labelled = label !== undefined && label !== null && !vertical;\n  return (\n    <BaseSeparator\n      ref={ref}\n      data-slot=\"separator\"\n      data-labelled={labelled ? \"\" : undefined}\n      orientation={orientation}\n      {...(labelled && ariaLabel === undefined && typeof label === \"string\"\n        ? { \"aria-label\": label }\n        : { \"aria-label\": ariaLabel })}\n      className={cn(\n        \"shrink-0\",\n        vertical && \"self-stretch w-px bg-border\",\n        !vertical && !labelled && \"h-px w-full bg-border\",\n        labelled && \"flex w-full items-center gap-(--merino-gap-inline)\",\n        className,\n      )}\n      {...props}\n    >\n      {labelled ? (\n        <>\n          <span aria-hidden=\"true\" data-slot=\"separator-line\" className=\"h-px flex-1 bg-border\" />\n          <span\n            aria-hidden=\"true\"\n            data-slot=\"separator-label\"\n            className=\"text-ui-sm leading-ui-body text-fg-muted\"\n          >\n            {label}\n          </span>\n          <span aria-hidden=\"true\" data-slot=\"separator-line\" className=\"h-px flex-1 bg-border\" />\n        </>\n      ) : null}\n    </BaseSeparator>\n  );\n}\n"
+    }
+  ],
+  "categories": [
+    "layout"
+  ],
+  "meta": {
+    "tier": "free",
+    "kind": "component",
+    "tags": [
+      "separator",
+      "divider",
+      "hairline",
+      "layout"
+    ],
+    "keywords": [
+      "divider",
+      "hr",
+      "rule",
+      "line",
+      "or divider",
+      "vertical divider",
+      "label divider"
+    ]
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "check-draw",
+  "title": "Check draw",
+  "description": "A check mark draws itself in two strokes when something is confirmed.",
+  "tier": "free",
+  "kind": "motion",
+  "category": "motion",
+  "tags": ["motion", "success", "confirmation"],
+  "keywords": ["checkmark animation", "success tick", "confirmation", "draw check"],
+  "dependencies": [],
+  "registryDependencies": ["merino-ui-foundation"],
+  "files": [
+    {
+      "path": "check-draw.css",
+      "target": "components/merino-ui/motion/check-draw.css"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "A checkmark that confirms a finished action, beside text that says the same.",
+    "A completed step in a list."
+  ],
+  "whenNotToUse": [
+    "A form control's own checked state; Merino UI's checkbox and switch handle that.",
+    "A status that can flip often; the draw would repeat too much."
+  ],
+  "examples": [
+    {
+      "title": "Completed step",
+      "note": "A step in a checklist draws its check once it is done.",
+      "demo": "completed-step.example.tsx"
+    },
+    {
+      "title": "Toggle with text",
+      "note": "Pressing the button draws or clears the check beside the status text.",
+      "demo": "toggle.example.tsx"
+    }
+  ],
+  "related": ["icon-swap", "busy-button", "error-nudge"],
+  "props": [
+    {
+      "name": "data-merino-check",
+      "type": "attribute",
+      "notes": "Put it on the mark's wrapper. It takes the text colour."
+    },
+    {
+      "name": "data-state",
+      "type": "\"on\" | \"off\"",
+      "notes": "\"on\" draws the check; \"off\" hides it."
+    },
+    {
+      "name": "data-part",
+      "type": "\"short\" | \"long\"",
+      "notes": "The two strokes inside the wrapper, short first."
+    }
+  ],
+  "keyboard": [],
+  "accessibility": [
+    "The mark is decoration. Put aria-hidden on it and say the result in visible text, such as Saved.",
+    "Never rely on the mark's colour or motion alone."
+  ],
+  "motion": "The short stroke grows over --merino-dur-fast, then the long stroke grows over --merino-dur-base, both with --merino-ease-enter, using scale. With reduced motion (system setting or data-motion=\"reduced\") both strokes are drawn at once and only fade in.",
+  "timeline": [
+    {
+      "property": "scale",
+      "token": "--merino-dur-fast",
+      "phase": "change"
+    },
+    {
+      "property": "scale",
+      "token": "--merino-dur-base",
+      "phase": "change",
+      "delayToken": "--merino-dur-fast"
+    }
+  ],
+  "motionGroup": "feedback",
+  "responsive": "Sized in em, so it follows the text size around it.",
+  "notesForAI": [
+    "Markup: a span with data-merino-check and aria-hidden, holding two spans with data-part=\"short\" and data-part=\"long\".",
+    "Use it beside text such as Saved; do not use it as the only indicator."
+  ],
+  "postInstall": "Import components/merino-ui/motion/check-draw.css in your global stylesheet, after merino-ui.css.",
+  "usedBy": ["password-field", "file-dropzone", "onboarding-checklist", "agent-steps"]
+}

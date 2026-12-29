@@ -1,0 +1,122 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "list",
+  "title": "List",
+  "description": "Rows with a leading avatar or icon, a title, a description and trailing actions.",
+  "tier": "free",
+  "kind": "component",
+  "category": "data-display",
+  "tags": ["rows", "people", "files", "items"],
+  "keywords": ["list", "list group", "item list", "stacked list", "member list", "file list"],
+  "dependencies": ["@base-ui/react"],
+  "registryDependencies": ["merino-ui-foundation", "merino-ui-core"],
+  "files": [
+    {
+      "path": "list.tsx"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "A short set of people, files or tasks, each with a name, a second line and a few actions.",
+    "A list inside a card or a settings page."
+  ],
+  "whenNotToUse": [
+    "Records a person compares across many columns or sorts; use a table or data table.",
+    "Pairs of labels and values for one record; use a description list."
+  ],
+  "examples": [
+    {
+      "title": "Files with links",
+      "note": "Icons, a title link and a download action per row.",
+      "demo": "files.example.tsx"
+    },
+    {
+      "title": "Plain",
+      "note": "No card edge, only hairlines between rows, under a heading.",
+      "demo": "plain.example.tsx"
+    },
+    {
+      "title": "Settings menu",
+      "note": "Each row is one link to a settings page, with a chevron at the end.",
+      "demo": "settings-menu.example.tsx"
+    },
+    {
+      "title": "Loading and empty",
+      "note": "Placeholder rows while the list loads, and an empty state when there is nothing.",
+      "demo": "loading-and-empty.example.tsx"
+    },
+    {
+      "title": "People with actions",
+      "note": "A picture, a role and a menu on each row.",
+      "demo": "team.example.tsx"
+    }
+  ],
+  "related": ["table", "avatar", "description-list"],
+  "props": [
+    {
+      "name": "variant",
+      "type": "\"outline\" | \"plain\"",
+      "default": "\"outline\"",
+      "notes": "Outline draws a card edge around the rows; plain keeps only the hairlines between them."
+    },
+    {
+      "name": "ListItem title",
+      "type": "ReactNode",
+      "notes": "Required. The row's main text; a link here makes the row open something."
+    },
+    {
+      "name": "ListItem media",
+      "type": "ReactNode",
+      "notes": "Leading avatar or icon."
+    },
+    {
+      "name": "ListItem description",
+      "type": "ReactNode",
+      "notes": "Second line in muted text."
+    },
+    {
+      "name": "ListItem actions",
+      "type": "ReactNode",
+      "notes": "Trailing badges and buttons, at the row's end."
+    },
+    {
+      "name": "render",
+      "type": "ReactElement | ((props, state) => ReactElement)",
+      "notes": "Renders the root as another element, such as an ol, keeping its hooks."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "Merged last, so a Tailwind utility here overrides the default."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "notes": "Applied to the root ul."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLElement>",
+      "notes": "React 19 ref prop; points at the root ul."
+    }
+  ],
+  "keyboard": [],
+  "accessibility": [
+    "Renders a ul of li rows; name it with aria-label when the page has several lists.",
+    "It adds no tab stops; Tab moves through each row's links and buttons in order.",
+    "Name every row action for its row, such as Actions for Ana Verbeke, so the buttons differ."
+  ],
+  "motion": "None.",
+  "responsive": "Fills its container; the title and description truncate before the actions shrink.",
+  "notesForAI": [
+    "Use the list-enter-leave motion recipe on rows that are added or removed.",
+    "Do not make a whole row a button; put a link in the title and buttons in actions.",
+    "When a row has one destination, let the title's link cover it: put relative on the ListItem and after:absolute after:inset-0 on the link, and relative on each button in actions so it keeps its own press."
+  ],
+  "settings": [
+    {
+      "prop": "variant",
+      "label": "Look"
+    }
+  ]
+}

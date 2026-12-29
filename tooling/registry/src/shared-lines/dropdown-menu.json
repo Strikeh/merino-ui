@@ -1,0 +1,9 @@
+[
+  "</DropdownMenuCheckboxItem>",
+  "</DropdownMenuRadioGroup>",
+  "</DropdownMenuRadioItem>",
+  "<DropdownMenuCheckboxItem",
+  "DropdownMenuCheckboxItem,",
+  "{ press: \"Tab\", expectFocus: '[data-slot=\"dropdown-menu-trigger\"]' },",
+  "{ press: \"Enter\", expectVisible: '[data-slot=\"dropdown-menu\"]' },"
+]

@@ -1,0 +1,1 @@
+["window.localStorage.clear();", "expect(window.localStorage.length).toBe(0);"]

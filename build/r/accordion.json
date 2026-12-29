@@ -1,0 +1,43 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "accordion",
+  "type": "registry:ui",
+  "title": "Accordion",
+  "description": "A stack of headings that each reveal a panel, one at a time or several together, with a smooth height animation.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "https://merino-ui.com/r/merino-ui-foundation.json",
+    "https://merino-ui.com/r/merino-ui-core.json"
+  ],
+  "files": [
+    {
+      "path": "accordion/accordion.tsx",
+      "type": "registry:ui",
+      "target": "components/merino-ui/accordion.tsx",
+      "content": "\"use client\";\n\nimport type { CSSProperties, Ref } from \"react\";\nimport { createContext, useContext } from \"react\";\nimport { Accordion as BaseAccordion } from \"@base-ui/react/accordion\";\nimport { cn } from \"./core\";\n\nexport type AccordionVariant = \"divided\" | \"card\";\n\nconst VariantContext = createContext<AccordionVariant>(\"divided\");\n\nexport interface AccordionProps extends Omit<\n  BaseAccordion.Root.Props,\n  \"className\" | \"style\" | \"ref\" | \"multiple\"\n> {\n  /** `divided` separates items with hairlines; `card` gives each item its own bordered surface. */\n  variant?: AccordionVariant;\n  /** Allows several items open at once. Defaults to false: opening one closes the others. */\n  multiple?: boolean;\n  /** Controlled list of open item values. Pair with onValueChange. */\n  value?: string[];\n  /** Open item values when uncontrolled. */\n  defaultValue?: string[];\n  onValueChange?: (value: string[]) => void;\n  className?: string;\n  style?: CSSProperties;\n  ref?: Ref<HTMLDivElement>;\n}\n\nexport function Accordion({\n  variant = \"divided\",\n  multiple = false,\n  onValueChange,\n  className,\n  ref,\n  ...props\n}: AccordionProps) {\n  return (\n    <VariantContext.Provider value={variant}>\n      <BaseAccordion.Root\n        ref={ref}\n        data-slot=\"accordion\"\n        data-variant={variant}\n        multiple={multiple}\n        onValueChange={onValueChange ? (next) => onValueChange(next) : undefined}\n        className={cn(\n          \"flex w-full flex-col text-fg\",\n          variant === \"divided\" &&\n            \"overflow-hidden rounded-card border border-border bg-surface [&>[data-slot=accordion-item]+[data-slot=accordion-item]]:border-t [&>[data-slot=accordion-item]+[data-slot=accordion-item]]:border-border\",\n          variant === \"card\" && \"gap-(--merino-gap-inline)\",\n          className,\n        )}\n        {...props}\n      />\n    </VariantContext.Provider>\n  );\n}\n\nexport interface AccordionItemProps extends Omit<\n  BaseAccordion.Item.Props,\n  \"className\" | \"style\" | \"ref\"\n> {\n  /** Identifies the item in the accordion's value. Required to control it. */\n  value: string;\n  className?: string;\n  style?: CSSProperties;\n  ref?: Ref<HTMLDivElement>;\n}\n\nexport function AccordionItem({ className, ref, ...props }: AccordionItemProps) {\n  const variant = useContext(VariantContext);\n  return (\n    <BaseAccordion.Item\n      ref={ref}\n      data-slot=\"accordion-item\"\n      className={cn(\n        variant === \"card\" && \"overflow-hidden rounded-card border border-border bg-surface\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport interface AccordionTriggerProps extends Omit<\n  BaseAccordion.Trigger.Props,\n  \"className\" | \"style\" | \"ref\"\n> {\n  className?: string;\n  style?: CSSProperties;\n  ref?: Ref<HTMLButtonElement>;\n}\n\n/** The heading button. It renders inside an h3 by default; pass `headingLevel` on AccordionHeader to change it. */\nexport function AccordionTrigger({ className, children, ref, ...props }: AccordionTriggerProps) {\n  return (\n    <BaseAccordion.Header data-slot=\"accordion-header\" className=\"m-0 flex\">\n      <BaseAccordion.Trigger\n        ref={ref}\n        data-slot=\"accordion-trigger\"\n        className={cn(\n          \"group flex min-h-(--merino-control-h-lg) w-full cursor-pointer items-center justify-between gap-(--merino-gap-inline) bg-transparent px-(--merino-card-pad) py-2.5 text-start text-ui-base leading-ui-body font-(--merino-weight-medium) text-fg\",\n          \"transition-colors duration-(--merino-dur-fast) ease-(--merino-ease-standard) hover:bg-surface-hover active:bg-surface-active\",\n          \"data-disabled:cursor-not-allowed data-disabled:text-fg-disabled data-disabled:hover:bg-transparent\",\n          \"pointer-coarse:min-h-(--merino-hit-min)\",\n          // The list and each card clip at their rounded corners, which would cut an outer focus ring\n          // away, so the ring is drawn inside the edge and follows those corners.\n          \"focus-visible:rounded-card focus-visible:shadow-[inset_0_0_0_2px_var(--merino-ring)]!\",\n          className,\n        )}\n        {...props}\n      >\n        {children}\n        <svg\n          aria-hidden=\"true\"\n          viewBox=\"0 0 16 16\"\n          className=\"size-4 shrink-0 text-fg-muted [transition:rotate_var(--merino-spring-toggle)] group-data-panel-open:[rotate:180deg]\"\n          fill=\"none\"\n          stroke=\"currentColor\"\n          strokeWidth=\"1.5\"\n          strokeLinecap=\"round\"\n          strokeLinejoin=\"round\"\n        >\n          <path d=\"m4 6 4 4 4-4\" />\n        </svg>\n      </BaseAccordion.Trigger>\n    </BaseAccordion.Header>\n  );\n}\n\nexport interface AccordionPanelProps extends Omit<\n  BaseAccordion.Panel.Props,\n  \"className\" | \"style\" | \"ref\"\n> {\n  className?: string;\n  style?: CSSProperties;\n  ref?: Ref<HTMLDivElement>;\n}\n\nexport function AccordionPanel({ className, children, ref, ...props }: AccordionPanelProps) {\n  return (\n    <BaseAccordion.Panel\n      ref={ref}\n      data-slot=\"accordion-panel\"\n      className={cn(\n        \"h-(--accordion-panel-height) overflow-hidden text-ui-base leading-ui-body text-fg-muted\",\n        \"transition-[height] duration-(--merino-dur-base) ease-(--merino-ease-standard)\",\n        \"data-starting-style:h-0 data-ending-style:h-0\",\n        className,\n      )}\n      {...props}\n    >\n      <div data-slot=\"accordion-content\" className=\"px-(--merino-card-pad) pb-(--merino-card-pad)\">\n        {children}\n      </div>\n    </BaseAccordion.Panel>\n  );\n}\n"
+    }
+  ],
+  "categories": [
+    "disclosure"
+  ],
+  "meta": {
+    "tier": "free",
+    "kind": "component",
+    "tags": [
+      "accordion",
+      "disclosure",
+      "faq",
+      "collapsible"
+    ],
+    "keywords": [
+      "accordion",
+      "faq",
+      "expand",
+      "collapse",
+      "disclosure",
+      "collapsible sections"
+    ]
+  }
+}

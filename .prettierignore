@@ -1,0 +1,13 @@
+dist
+.turbo
+node_modules
+pnpm-lock.yaml
+registry/manifest.schema.json
+registry/foundation/*/*.css
+packages/tokens/theme.schema.json
+packages/tokens/test/__snapshots__
+packages/tokens/test/fixtures/spec-a.json
+apps/docs/.next
+apps/docs/.open-next
+apps/docs/src/generated
+build

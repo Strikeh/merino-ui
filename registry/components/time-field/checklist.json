@@ -1,0 +1,13 @@
+{
+  "contract": 1,
+  "interactive": true,
+  "checks": {
+    "contract": "time-field.test.tsx",
+    "interaction": "time-field.test.tsx",
+    "keyboard": "time-field.test.tsx",
+    "axe": "time-field.test.tsx",
+    "themeOverride": "time-field.demo.tsx",
+    "keyboardPath": "time-field.demo.tsx",
+    "visual": "time-field.demo.tsx"
+  }
+}

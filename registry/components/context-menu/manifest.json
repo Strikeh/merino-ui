@@ -1,0 +1,208 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "context-menu",
+  "title": "Context menu",
+  "description": "A menu of commands for one area, opened with a right click, a long press or the keyboard's context-menu key, with the same item parts as the dropdown menu.",
+  "tier": "free",
+  "kind": "component",
+  "category": "overlays",
+  "tags": ["context-menu", "menu", "right-click", "overlay"],
+  "keywords": [
+    "right click menu",
+    "shortcut menu",
+    "long press menu",
+    "file actions",
+    "row actions"
+  ],
+  "dependencies": ["@base-ui/react"],
+  "registryDependencies": ["merino-ui-foundation", "merino-ui-core", "dropdown-menu"],
+  "files": [
+    {
+      "path": "context-menu.tsx"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "Commands for one object, such as a file, a row or a canvas, as a shortcut beside the visible controls.",
+    "Power-user actions that already exist elsewhere on the page."
+  ],
+  "whenNotToUse": [
+    "The only way to reach an action: right click is hidden on touch and unknown to many people; add a visible button.",
+    "Commands from a button; use a dropdown menu."
+  ],
+  "examples": [
+    {
+      "title": "File list",
+      "note": "Each row has its own menu with a shortcut hint and a danger item.",
+      "demo": "file-list.example.tsx"
+    },
+    {
+      "title": "Text editing",
+      "note": "Cut, Copy, Paste and Select all with key hints; Paste stays disabled until something is cut or copied.",
+      "demo": "text-editing.example.tsx"
+    },
+    {
+      "title": "Move a card",
+      "note": "A Move to submenu holds a radio group for the card's column, beside a plain item and a danger item.",
+      "demo": "move-to.example.tsx"
+    },
+    {
+      "title": "Canvas options",
+      "note": "Checkbox and radio items with group labels toggle what the canvas shows.",
+      "demo": "canvas-options.example.tsx"
+    }
+  ],
+  "related": ["dropdown-menu", "command-menu", "popover"],
+  "settings": [
+    {
+      "prop": "open",
+      "label": "Open",
+      "code": false
+    },
+    {
+      "prop": "tone",
+      "label": "Delete colour",
+      "names": {
+        "default": "Grey",
+        "danger": "Red"
+      },
+      "part": "ContextMenuItem"
+    }
+  ],
+  "props": [
+    {
+      "name": "open",
+      "type": "boolean",
+      "notes": "ContextMenu: controlled state. Pair with onOpenChange."
+    },
+    {
+      "name": "defaultOpen",
+      "type": "boolean",
+      "notes": "ContextMenu: initial state when uncontrolled."
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "notes": "ContextMenu: called when it should open or close."
+    },
+    {
+      "name": "ContextMenuContent: side",
+      "type": "\"top\" | \"right\" | \"bottom\" | \"left\"",
+      "default": "\"bottom\"",
+      "notes": "Preferred side of the pointer. Flips when there is no room. Defaults to bottom."
+    },
+    {
+      "name": "ContextMenuSubContent: side",
+      "type": "\"top\" | \"right\" | \"bottom\" | \"left\"",
+      "default": "\"right\"",
+      "notes": "Preferred side of its trigger item. Defaults to right, and to left in right-to-left pages."
+    },
+    {
+      "name": "align",
+      "type": "\"start\" | \"center\" | \"end\"",
+      "default": "\"start\"",
+      "notes": "ContextMenuContent: alignment against the pointer."
+    },
+    {
+      "name": "sideOffset",
+      "type": "number",
+      "default": "2",
+      "notes": "ContextMenuContent: gap to the pointer in px."
+    },
+    {
+      "name": "container",
+      "type": "HTMLElement | ref",
+      "notes": "ContextMenuContent: mount point. Use it to inherit a themed subtree."
+    },
+    {
+      "name": "tone",
+      "type": "\"default\" | \"danger\"",
+      "default": "\"default\"",
+      "notes": "ContextMenuItem: use danger for a destructive command, such as Delete file."
+    },
+    {
+      "name": "icon",
+      "type": "ReactNode",
+      "notes": "ContextMenuItem and ContextMenuSubTrigger: icon before the label. Decorative: the label names the item."
+    },
+    {
+      "name": "shortcut",
+      "type": "string",
+      "notes": "ContextMenuItem: key hint shown at the end, such as \"Mod R\": ⌘R on a Mac and Ctrl R elsewhere. It documents a shortcut; it does not create one."
+    },
+    {
+      "name": "checked",
+      "type": "boolean",
+      "notes": "ContextMenuCheckboxItem: controlled state. Pair with onCheckedChange; defaultChecked starts it on."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "notes": "ContextMenuRadioGroup: controlled value, with defaultValue and onValueChange; ContextMenuRadioItem: its own value."
+    },
+    {
+      "name": "render",
+      "type": "ReactElement | (props, state) => ReactElement",
+      "notes": "ContextMenuTrigger and every item: render your own element."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "Every part: merged last, so a Tailwind utility overrides the default."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "notes": "Every part: applied to its element."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLElement>",
+      "notes": "React 19 ref prop on every part; ContextMenuContent's points at the menu element."
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "Context-menu key, Shift+F10",
+      "action": "Opens the menu from the focused trigger area."
+    },
+    {
+      "keys": "Tab",
+      "action": "Moves focus to the trigger area; it is in the tab order."
+    },
+    {
+      "keys": "ArrowDown, ArrowUp, Home, End",
+      "action": "Moves between items, skipping disabled ones."
+    },
+    {
+      "keys": "Letters",
+      "action": "Jumps to the next item starting with the letters typed."
+    },
+    {
+      "keys": "ArrowRight, ArrowLeft",
+      "action": "Opens a nested menu; closes it again. The two swap in right-to-left pages, where it opens to the left."
+    },
+    {
+      "keys": "Enter, Space",
+      "action": "Runs the focused item and closes the menu; checkbox and radio items stay open."
+    },
+    {
+      "keys": "Escape",
+      "action": "Closes the menu and returns focus to the trigger area."
+    }
+  ],
+  "accessibility": [
+    "Popup has role=menu; items are menuitem, menuitemcheckbox or menuitemradio, with aria-disabled when disabled.",
+    "The trigger area is focusable, so a keyboard user opens the menu with the context-menu key or Shift+F10. Give it an aria-label when it has no text.",
+    "Right click and long press are shortcuts: keep every command reachable from a visible control too.",
+    "Focus returns to the trigger area when the menu closes."
+  ],
+  "motion": "The popup scales from --merino-enter-scale and fades in over --merino-enter-fade with --merino-spring-enter, and leaves faster. With reduced motion there is no scale, only a short fade.",
+  "responsive": "The menu opens at the pointer and flips to stay inside the viewport with 8 px of padding; a long press opens it on touch screens. Items reach 44 px on coarse pointers.",
+  "notesForAI": [
+    "Compose ContextMenu, ContextMenuTrigger, ContextMenuContent and ContextMenuItem; the trigger is the area people right click.",
+    "Items are the dropdown menu's item parts under context names: icon, shortcut and tone=\"danger\" work the same way.",
+    "Never make a context menu the only route to a command; mirror it with a visible button or a dropdown menu.",
+    "Give a trigger area without text an aria-label."
+  ]
+}

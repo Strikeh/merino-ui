@@ -1,0 +1,18 @@
+[
+  "/** Renders the root as another element. */",
+  "<div className=\"max-w-md\">",
+  "<p className=\"text-ui-sm text-fg-muted\">",
+  "HTMLAttributes<HTMLDivElement>,",
+  "className=\"flex flex-wrap gap-1.5\"",
+  "props: mergeProps<\"div\">(",
+  "onChange: onValueChange,",
+  "\"notes\": \"React 19 ref prop; points at the root element.\"",
+  "\"type\": \"Ref<HTMLDivElement>\",",
+  "\"notes\": \"Merged last onto the root element.\"",
+  "\"registryDependencies\": [",
+  "\"notes\": \"Applied to the root element.\"",
+  "render?: useRender.RenderProp;",
+  "<span data-part=\"short\" />",
+  "<span data-part=\"long\" />",
+  "const marks: Record<`data-${string}`, string> = {"
+]

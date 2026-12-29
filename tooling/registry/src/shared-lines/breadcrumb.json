@@ -1,0 +1,11 @@
+[
+  "\"className\" | \"style\" | \"ref\" | \"children\"",
+  "<svg aria-hidden=\"true\" viewBox=\"0 0 16 16\" className=\"size-4\" fill=\"currentColor\">",
+  "await userEvent.keyboard(\"{ArrowDown}\");",
+  "props: mergeProps<\"nav\">(",
+  "await screen.findByRole(\"menu\");",
+  "expect(screen.queryByRole(\"menu\")).toBeNull();",
+  "<circle cx=\"3.5\" cy=\"8\" r=\"1.25\" />",
+  "<circle cx=\"8\" cy=\"8\" r=\"1.25\" />",
+  "<circle cx=\"12.5\" cy=\"8\" r=\"1.25\" />"
+]

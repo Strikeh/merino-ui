@@ -1,0 +1,7 @@
+[
+  "} from \"../../contract/motion\";",
+  "const restore = stubGetAnimations([exit.animation]);",
+  "return Promise.resolve();",
+  "className=\"pointer-coarse:size-(--merino-hit-min)\"",
+  "className=\"pointer-coarse:size-(--merino-hit-min)\""
+]

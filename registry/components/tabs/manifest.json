@@ -1,0 +1,208 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "tabs",
+  "title": "Tabs",
+  "description": "Switches between related panels of content with an underline or pill list, a sliding indicator, arrow key navigation, horizontal or vertical layout and an optional More menu that holds the tabs without room.",
+  "tier": "free",
+  "kind": "component",
+  "category": "navigation",
+  "tags": ["tabs", "navigation", "panels"],
+  "keywords": ["tab bar", "tabbed", "segmented panels", "switch view", "sections"],
+  "dependencies": ["@base-ui/react"],
+  "registryDependencies": ["merino-ui-foundation", "merino-ui-core", "dropdown-menu"],
+  "files": [
+    {
+      "path": "tabs.tsx"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "Switching between two to six views of the same page or object, one visible at a time.",
+    "Settings or detail pages split into sections that share a header."
+  ],
+  "whenNotToUse": [
+    "Moving between pages or routes; use links in a navigation list.",
+    "Content people need to compare side by side; show it together.",
+    "A step-by-step flow; use a stepper.",
+    "More than a handful of destinations that all matter; use a navigation menu."
+  ],
+  "examples": [
+    {
+      "title": "Controlled tabs",
+      "note": "The selected tab is state, so a button elsewhere can switch it.",
+      "demo": "controlled.example.tsx"
+    },
+    {
+      "title": "Keep a panel mounted",
+      "note": "keepMounted preserves what someone typed when they switch away and back.",
+      "demo": "keep-mounted.example.tsx"
+    },
+    {
+      "title": "More menu",
+      "note": "With more, the tabs that do not fit move into a More menu that shows how many are folded.",
+      "demo": "more-menu.example.tsx"
+    },
+    {
+      "title": "Looks",
+      "note": "An underline for the sections of a page, a filled pill for a short switch inside it. A disabled tab stays in the list.",
+      "demo": "looks.example.tsx"
+    },
+    {
+      "title": "Vertical",
+      "note": "The list stands beside its panel, and the arrow keys move up and down.",
+      "demo": "vertical.example.tsx"
+    }
+  ],
+  "related": ["accordion", "select"],
+  "props": [
+    {
+      "name": "value",
+      "type": "string",
+      "notes": "Tabs: controlled selected tab. Pair with onValueChange."
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "notes": "Tabs: initially selected tab when uncontrolled."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: string) => void",
+      "notes": "Tabs: called when another tab is selected."
+    },
+    {
+      "name": "variant",
+      "type": "\"line\" | \"pill\"",
+      "default": "\"line\"",
+      "notes": "Tabs: underline or filled pill list. Defaults to line."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "\"md\"",
+      "notes": "Tabs: height of every tab. Defaults to md."
+    },
+    {
+      "name": "orientation",
+      "type": "\"horizontal\" | \"vertical\"",
+      "default": "\"horizontal\"",
+      "notes": "Tabs: layout and arrow keys. Defaults to horizontal."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "notes": "TabsTab and TabsPanel: required; a panel shows when its value matches the selected tab."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "notes": "TabsTab: cannot be selected; focus can still reach it."
+    },
+    {
+      "name": "more",
+      "type": "boolean",
+      "default": "false",
+      "notes": "TabsList: move the tabs that do not fit into a More menu with their count. The selected tab always stays in the list; without room for it beside More, its text ends in an ellipsis. Horizontal only. Defaults to false."
+    },
+    {
+      "name": "moreLabel",
+      "type": "string",
+      "default": "\"More\"",
+      "notes": "TabsList: text of the More button, for another language. Defaults to More."
+    },
+    {
+      "name": "container",
+      "type": "HTMLElement | ref",
+      "notes": "TabsList: mount point of the More menu, to inherit a themed subtree."
+    },
+    {
+      "name": "keepMounted",
+      "type": "boolean",
+      "default": "false",
+      "notes": "TabsPanel: keep hidden panels in the DOM. Defaults to false."
+    },
+    {
+      "name": "render",
+      "type": "ReactElement | (props, state) => ReactElement",
+      "notes": "Every part: render your own element, keeping hooks."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "Every part: merged last, so a Tailwind utility overrides the default."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "notes": "Every part: applied to its element."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLElement>",
+      "notes": "React 19 ref prop on every part; Tabs points at the root element."
+    }
+  ],
+  "settings": [
+    {
+      "prop": "variant",
+      "label": "Look"
+    },
+    {
+      "prop": "size",
+      "label": "Size"
+    },
+    {
+      "prop": "orientation",
+      "label": "Direction"
+    },
+    {
+      "prop": "more",
+      "label": "More menu",
+      "part": "TabsList",
+      "when": [
+        {
+          "prop": "orientation",
+          "is": "horizontal"
+        }
+      ]
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "Tab",
+      "action": "Moves focus into the list on the selected tab, then to its panel."
+    },
+    {
+      "keys": "ArrowRight, ArrowLeft",
+      "action": "Moves focus to the tab on that side (horizontal), in right-to-left pages too; Enter or Space selects it."
+    },
+    {
+      "keys": "ArrowDown, ArrowUp",
+      "action": "Same as above when orientation is vertical."
+    },
+    {
+      "keys": "Home, End",
+      "action": "Moves to the first or last enabled tab."
+    },
+    {
+      "keys": "Tab, Enter, ArrowDown",
+      "action": "With more, Tab moves from the tabs to the More button; Enter opens the menu, arrows move through the folded tabs and Enter selects one."
+    }
+  ],
+  "accessibility": [
+    "TabsList has role=tablist, each tab role=tab with aria-selected and aria-controls, each panel role=tabpanel labelled by its tab.",
+    "Only the selected tab is in the tab order; arrow keys move between tabs.",
+    "Give TabsList an aria-label when no visible heading names it.",
+    "Disabled tabs stay visible with aria-disabled; focus can reach them but they never select.",
+    "With more, the More button sits beside the tablist, not inside it, and its text includes the count (More 2). Folded tabs are menu items; the selected tab is never folded, so its panel keeps its label, and a screen reader reads its whole name when the text is shortened."
+  ],
+  "motion": "The indicator slides to the selected tab with --merino-spring-layout; the pill also resizes to it, and the line look is a short thread under its middle. With reduced motion it jumps to the new tab with no movement.",
+  "responsive": "The list keeps its tabs on one line and never wraps. Set more to fold the tabs that do not fit into a More menu; without it, wrap TabsList in an overflow container, where the list stays as wide as its tabs and the tab that takes keyboard focus scrolls fully into view. Tabs reach 44 px tall on touch screens.",
+  "notesForAI": [
+    "Compose Tabs, TabsList, TabsTab and TabsPanel; every TabsTab needs a value that matches one TabsPanel.",
+    "Put TabsTab elements directly inside TabsList; the sliding indicator is added for you.",
+    "Set variant=\"pill\" for compact toolbars and the default line variant for page sections.",
+    "Control it with value and onValueChange, or use defaultValue and let it manage itself.",
+    "Set more on TabsList when the number of tabs or the container width varies; the menu shows only what does not fit and a selected tab is never folded. Do not use it with orientation=\"vertical\"."
+  ]
+}

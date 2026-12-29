@@ -1,0 +1,99 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "accentHue": {
+      "type": "number",
+      "minimum": 0,
+      "exclusiveMaximum": 360
+    },
+    "accent": {
+      "type": "string",
+      "enum": [
+        "neutral",
+        "azure",
+        "glacier",
+        "cobalt",
+        "iris",
+        "heather",
+        "rose",
+        "ember",
+        "meadow",
+        "jade"
+      ]
+    },
+    "accentColor": {
+      "type": "string",
+      "pattern": "^#(?:[\\da-fA-F]{3}){1,2}$"
+    },
+    "radius": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 24
+    },
+    "density": {
+      "type": "string",
+      "enum": [
+        "compact",
+        "standard",
+        "comfortable"
+      ]
+    },
+    "motionFeel": {
+      "type": "string",
+      "enum": [
+        "calm",
+        "crisp",
+        "lively"
+      ]
+    },
+    "fonts": {
+      "type": "object",
+      "properties": {
+        "sans": {
+          "type": "string",
+          "minLength": 1
+        },
+        "display": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mono": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "overrides": {
+      "type": "object",
+      "properties": {
+        "light": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "dark": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

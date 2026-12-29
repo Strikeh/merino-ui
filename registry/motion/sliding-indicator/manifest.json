@@ -1,0 +1,93 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "sliding-indicator",
+  "title": "Sliding indicator",
+  "description": "A bar under the active tab or link glides to the next one instead of jumping.",
+  "tier": "free",
+  "kind": "motion",
+  "category": "motion",
+  "tags": ["motion", "tabs", "indicator"],
+  "keywords": [
+    "tab underline",
+    "active indicator",
+    "sliding highlight",
+    "nav underline",
+    "segmented control"
+  ],
+  "dependencies": [],
+  "registryDependencies": ["merino-ui-foundation"],
+  "files": [
+    {
+      "path": "sliding-indicator.css",
+      "target": "components/merino-ui/motion/sliding-indicator.css"
+    },
+    {
+      "path": "sliding-indicator.ts",
+      "target": "components/merino-ui/motion/sliding-indicator.ts"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "A tab strip, navigation bar or segmented control with one active item and an underline or bar."
+  ],
+  "whenNotToUse": [
+    "A filled pill that must change width and shape; the bar only changes position and length.",
+    "Merino UI's tabs, which already include their indicator."
+  ],
+  "examples": [
+    {
+      "title": "Navigation links",
+      "note": "Links mark the current page with aria-current while the bar follows it.",
+      "demo": "navigation.example.tsx"
+    },
+    {
+      "title": "Segmented control",
+      "note": "Two options share one bar that moves between them.",
+      "demo": "segmented.example.tsx"
+    }
+  ],
+  "related": ["step-forward-back", "reorder-glide", "press"],
+  "usedBy": ["tabs", "on-this-page"],
+  "props": [
+    {
+      "name": "ref",
+      "type": "RefObject<HTMLElement | null>",
+      "notes": "useSlidingIndicator: the container that holds the items and the indicator."
+    },
+    {
+      "name": "active",
+      "type": "unknown",
+      "notes": "useSlidingIndicator: any value that changes when the active item changes."
+    },
+    {
+      "name": "data-active",
+      "type": "\"true\" | \"false\"",
+      "notes": "Put it on every item: \"true\" on the active one, \"false\" on the rest. The hook measures the active item and watches every marked item, so an inactive sibling that grows moves the bar."
+    },
+    {
+      "name": "--merino-indicator-x / --merino-indicator-w",
+      "type": "CSS variables",
+      "notes": "Set by the hook on the container, in unitless pixels: the left offset and the width."
+    }
+  ],
+  "keyboard": [],
+  "accessibility": [
+    "The indicator is decoration (aria-hidden). The active item must also be exposed with aria-selected, aria-current or aria-pressed.",
+    "Do not rely on the bar's colour alone to show which item is active."
+  ],
+  "motion": "The bar slides and stretches over --merino-dur-base with --merino-ease-standard, using transform. It does not animate on first paint. With reduced motion (system setting or data-motion=\"reduced\") the bar jumps to the new item.",
+  "timeline": [
+    {
+      "property": "transform",
+      "token": "--merino-dur-base",
+      "phase": "change"
+    }
+  ],
+  "motionGroup": "layout",
+  "responsive": "The hook measures again when the container resizes, without a slide, so wrapping or a width change never leaves the bar behind.",
+  "notesForAI": [
+    "Call useSlidingIndicator(ref, activeId) with a ref to the container, mark every item with data-active (\"true\" on the active item, \"false\" on the others, never omitted), expose the selected one with aria-pressed, give each button type=\"button\" and render a span with data-part=\"indicator\" and aria-hidden inside it.",
+    "Give the indicator a text colour class; it paints with currentColor."
+  ],
+  "postInstall": "Import components/merino-ui/motion/sliding-indicator.css in your global stylesheet, after merino-ui.css."
+}

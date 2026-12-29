@@ -1,0 +1,13 @@
+{
+  "contract": 1,
+  "interactive": false,
+  "checks": {
+    "contract": "split-button.test.tsx",
+    "interaction": "split-button.test.tsx",
+    "keyboard": "split-button.test.tsx",
+    "axe": "split-button.test.tsx",
+    "themeOverride": "split-button.demo.tsx",
+    "keyboardPath": "split-button.demo.tsx",
+    "visual": "split-button.demo.tsx"
+  }
+}

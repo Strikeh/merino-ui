@@ -1,0 +1,8 @@
+{
+  "contract": 1,
+  "checks": {
+    "behavior": "busy-button.test.tsx",
+    "reducedMotion": "busy-button.test.tsx",
+    "demo": "busy-button.demo.tsx"
+  }
+}

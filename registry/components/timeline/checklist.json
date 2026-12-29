@@ -1,0 +1,13 @@
+{
+  "contract": 1,
+  "interactive": false,
+  "checks": {
+    "contract": "timeline.test.tsx",
+    "interaction": "timeline.test.tsx",
+    "keyboard": "timeline.test.tsx",
+    "axe": "timeline.test.tsx",
+    "themeOverride": "timeline.demo.tsx",
+    "keyboardPath": "timeline.demo.tsx",
+    "visual": "timeline.demo.tsx"
+  }
+}

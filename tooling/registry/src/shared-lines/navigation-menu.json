@@ -1,0 +1,9 @@
+[
+  "{ press: \"Enter\", expectVisible: '[data-slot=\"navigation-menu-popup\"]' },",
+  "{ press: \"Escape\", expectHidden: '[data-slot=\"navigation-menu-popup\"]' },",
+  "{ press: \"Tab\", expectFocus: '[data-slot=\"navigation-menu-trigger\"]:focus' },",
+  "expect(screen.getByRole(\"link\", { name: \"Pricing\" }).getAttribute(\"aria-current\")).toBe(\"page\");",
+  "<span className=\"flex items-center gap-2\">",
+  "const [direction, directionRef] = useElementDirection(useDirection());",
+  "type NavigationMenuProps,"
+]

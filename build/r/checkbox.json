@@ -1,0 +1,43 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "checkbox",
+  "type": "registry:ui",
+  "title": "Checkbox",
+  "description": "A box that is checked, unchecked or mixed, with optional label and description, plus a group that collects a list of values.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "https://merino-ui.com/r/merino-ui-foundation.json",
+    "https://merino-ui.com/r/merino-ui-core.json"
+  ],
+  "files": [
+    {
+      "path": "checkbox/checkbox.tsx",
+      "type": "registry:ui",
+      "target": "components/merino-ui/checkbox.tsx",
+      "content": "\"use client\";\n\nimport { useId, type CSSProperties, type ReactNode, type Ref } from \"react\";\nimport { Checkbox as BaseCheckbox } from \"@base-ui/react/checkbox\";\nimport { CheckboxGroup as BaseCheckboxGroup } from \"@base-ui/react/checkbox-group\";\nimport { cn } from \"./core\";\n\nexport interface CheckboxProps extends Omit<\n  BaseCheckbox.Root.Props,\n  \"className\" | \"style\" | \"ref\" | \"onCheckedChange\" | \"children\"\n> {\n  /** Visible label. Without one, pass aria-label or aria-labelledby. */\n  label?: ReactNode;\n  /** Help text under the label, linked with aria-describedby. */\n  description?: ReactNode;\n  /** Controlled state. */\n  checked?: boolean;\n  /** Initial state of an uncontrolled checkbox. */\n  defaultChecked?: boolean;\n  /** Shows the mixed state, for a parent of partly selected children. */\n  indeterminate?: boolean;\n  /** Marks the checkbox invalid. */\n  invalid?: boolean;\n  onCheckedChange?: (checked: boolean) => void;\n  /** Applied to the checkbox control, not to the label wrapper. */\n  className?: string;\n  style?: CSSProperties;\n  ref?: Ref<HTMLElement>;\n}\n\nexport function Checkbox({\n  label,\n  description,\n  invalid,\n  onCheckedChange,\n  className,\n  style,\n  ref,\n  id,\n  \"aria-describedby\": describedBy,\n  ...props\n}: CheckboxProps) {\n  const generatedId = useId();\n  const controlId = id ?? generatedId;\n  const descriptionId = `${controlId}-description`;\n\n  const control = (\n    <BaseCheckbox.Root\n      ref={ref}\n      id={controlId}\n      data-slot=\"checkbox\"\n      data-state={invalid ? \"invalid\" : \"default\"}\n      aria-invalid={invalid || undefined}\n      style={style}\n      aria-describedby={\n        [describedBy, description ? descriptionId : null].filter(Boolean).join(\" \") || undefined\n      }\n      onCheckedChange={onCheckedChange ? (next) => onCheckedChange(next) : undefined}\n      className={cn(\n        \"relative inline-flex size-[18px] shrink-0 cursor-pointer items-center justify-center rounded-checkbox border border-border-control bg-(--merino-field-bg) text-accent-fg\",\n        \"transition-[background-color,border-color,box-shadow,scale] duration-(--merino-dur-fast) ease-(--merino-ease-standard)\",\n        \"hover:border-fg-subtle not-data-disabled:active:scale-(--merino-press-scale)\",\n        \"data-checked:border-accent data-checked:bg-accent data-checked:hover:bg-accent-hover data-indeterminate:border-accent data-indeterminate:bg-accent data-indeterminate:hover:bg-accent-hover\",\n        \"data-[state=invalid]:border-danger\",\n        \"pointer-coarse:before:absolute pointer-coarse:before:-inset-3 pointer-coarse:before:content-['']\",\n        \"data-disabled:cursor-not-allowed data-disabled:border-border data-disabled:bg-fill data-disabled:text-fg-disabled\",\n        \"data-disabled:data-checked:bg-surface-active data-disabled:data-indeterminate:bg-surface-active\",\n        className,\n      )}\n      {...props}\n    >\n      <BaseCheckbox.Indicator\n        keepMounted\n        data-slot=\"checkbox-indicator\"\n        className=\"flex items-center justify-center [transition:scale_var(--merino-spring-toggle),opacity_var(--merino-dur-fast)_var(--merino-ease-standard)] data-unchecked:scale-(--merino-enter-scale) data-unchecked:opacity-0\"\n      >\n        <svg\n          aria-hidden=\"true\"\n          viewBox=\"0 0 12 12\"\n          className=\"size-3\"\n          fill=\"none\"\n          stroke=\"currentColor\"\n          strokeWidth=\"1.75\"\n          strokeLinecap=\"round\"\n          strokeLinejoin=\"round\"\n        >\n          {props.indeterminate ? <path d=\"M2.5 6h7\" /> : <path d=\"m2.5 6.25 2.5 2.5 4.5-5\" />}\n        </svg>\n      </BaseCheckbox.Indicator>\n    </BaseCheckbox.Root>\n  );\n\n  if (label === undefined && description === undefined) return control;\n\n  return (\n    <div data-slot=\"checkbox-field\" className=\"inline-flex items-start gap-(--merino-gap-inline)\">\n      <span className=\"flex h-(--merino-switch-h) items-center\">{control}</span>\n      <span className=\"flex flex-col gap-0.5\">\n        {label ? (\n          <label\n            data-slot=\"checkbox-label\"\n            htmlFor={controlId}\n            className=\"cursor-pointer text-(length:--merino-label-size) leading-(--merino-switch-h) font-(--merino-label-weight) text-fg\"\n          >\n            {label}\n          </label>\n        ) : null}\n        {description ? (\n          <span\n            id={descriptionId}\n            data-slot=\"checkbox-description\"\n            className=\"text-ui-sm text-fg-muted\"\n          >\n            {description}\n          </span>\n        ) : null}\n      </span>\n    </div>\n  );\n}\n\nexport interface CheckboxGroupProps extends Omit<\n  BaseCheckboxGroup.Props,\n  \"className\" | \"style\" | \"ref\" | \"onValueChange\"\n> {\n  /** Names the group. Rendered as a visible legend. */\n  legend?: ReactNode;\n  /** Controlled list of checked values. */\n  value?: string[];\n  defaultValue?: string[];\n  onValueChange?: (value: string[]) => void;\n  className?: string;\n  style?: CSSProperties;\n  ref?: Ref<HTMLDivElement>;\n}\n\n/** Groups checkboxes that share one list of values. Each child Checkbox needs a `value`. */\nexport function CheckboxGroup({\n  legend,\n  onValueChange,\n  className,\n  children,\n  ref,\n  ...props\n}: CheckboxGroupProps) {\n  const legendId = useId();\n  return (\n    <BaseCheckboxGroup\n      ref={ref}\n      data-slot=\"checkbox-group\"\n      aria-labelledby={legend ? legendId : undefined}\n      onValueChange={onValueChange ? (next) => onValueChange(next) : undefined}\n      className={cn(\"flex flex-col gap-3\", className)}\n      {...props}\n    >\n      {legend ? (\n        <span\n          id={legendId}\n          data-slot=\"checkbox-group-legend\"\n          className=\"text-(length:--merino-label-size) font-(--merino-label-weight) text-fg\"\n        >\n          {legend}\n        </span>\n      ) : null}\n      {children}\n    </BaseCheckboxGroup>\n  );\n}\n"
+    }
+  ],
+  "categories": [
+    "forms"
+  ],
+  "meta": {
+    "tier": "free",
+    "kind": "component",
+    "tags": [
+      "checkbox",
+      "form",
+      "selection",
+      "group"
+    ],
+    "keywords": [
+      "check box",
+      "tick box",
+      "multi select",
+      "terms",
+      "select all",
+      "indeterminate"
+    ]
+  }
+}

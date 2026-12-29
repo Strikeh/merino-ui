@@ -1,0 +1,119 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "spinner",
+  "title": "Spinner",
+  "description": "A turning arc for work of unknown length, named for screen readers and still under reduced motion.",
+  "tier": "free",
+  "kind": "component",
+  "category": "feedback",
+  "tags": ["loading", "status", "feedback"],
+  "keywords": ["spinner", "loader", "loading indicator", "busy indicator", "activity indicator"],
+  "dependencies": [],
+  "registryDependencies": ["merino-ui-foundation", "merino-ui-core"],
+  "files": [
+    {
+      "path": "spinner.tsx"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "A short wait of unknown length inside a panel, list or button, such as loading invoices.",
+    "Beside a label that says what is loading."
+  ],
+  "whenNotToUse": [
+    "Content of a known shape is loading; use a skeleton.",
+    "The length of the work is known; use a progress bar or ring.",
+    "A button that runs one task; use the async button, which already shows this spinner."
+  ],
+  "examples": [
+    {
+      "title": "Named for screen readers",
+      "note": "A visible label beside the spinner, read once by a polite status region.",
+      "demo": "labelled.example.tsx"
+    },
+    {
+      "title": "Delayed for quick work",
+      "note": "delay keeps the spinner hidden for 300 ms, so a fast answer never flashes it.",
+      "demo": "delayed.example.tsx"
+    },
+    {
+      "title": "In place of an icon",
+      "note": "An icon button swaps its icon for the spinner in the same box, so nothing shifts.",
+      "demo": "in-place-of-icon.example.tsx"
+    },
+    {
+      "title": "Over a panel",
+      "note": "A cover with the spinner hides the old totals while new ones load, at the same height.",
+      "demo": "over-panel.example.tsx"
+    },
+    {
+      "title": "Sizes",
+      "note": "Three sizes, the largest for a whole panel.",
+      "demo": "sizes.example.tsx"
+    }
+  ],
+  "related": ["async-button", "progress", "skeleton"],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "notes": "What is loading. With it the spinner is a status region; without it, decoration hidden from assistive technology."
+    },
+    {
+      "name": "showLabel",
+      "type": "boolean",
+      "default": "false",
+      "notes": "Shows the label beside the arc instead of only to screen readers."
+    },
+    {
+      "name": "delay",
+      "type": "number",
+      "default": "0",
+      "notes": "Milliseconds before the arc and label appear. 300 suits most requests."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "\"md\"",
+      "notes": "Diameter: 12, 16 or 24 px."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "Merged last on the root. The arc takes the text colour, accent by default; text-current inherits it."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "notes": "Applied to the root."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLSpanElement>",
+      "notes": "React 19 ref prop; points at the root element."
+    }
+  ],
+  "keyboard": [],
+  "accessibility": [
+    "With a label the root has role=status, so the label is announced politely once it appears.",
+    "The status region is in the page from the first render, also while a delay runs, so screen readers pick up the label.",
+    "Without a label the spinner is aria-hidden; name the busy region yourself, for example with aria-busy on its container."
+  ],
+  "motion": "The arc turns on a loop timed by --merino-dur-slow, only while the spinner is shown. With reduced motion (system setting or data-motion=\"reduced\") the arc stands still.",
+  "responsive": "Inline and fixed in size; the label wraps with the text around it.",
+  "notesForAI": [
+    "Always pass label unless the spinner sits inside a control that already says it is busy, such as a button with aria-busy.",
+    "Unmount the spinner when the work ends and show the result; do not leave it turning.",
+    "Use delay={300} for requests that are often fast."
+  ],
+  "settings": [
+    {
+      "prop": "size",
+      "label": "Size"
+    },
+    {
+      "prop": "showLabel",
+      "label": "Show label"
+    }
+  ]
+}

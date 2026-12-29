@@ -1,0 +1,89 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "step-forward-back",
+  "title": "Step forward and back",
+  "description": "A multi-step flow slides the next step in from the right and the previous one in from the left.",
+  "tier": "free",
+  "kind": "motion",
+  "category": "motion",
+  "tags": ["motion", "wizard", "steps"],
+  "keywords": [
+    "wizard transition",
+    "stepper",
+    "onboarding steps",
+    "direction aware",
+    "carousel step"
+  ],
+  "dependencies": [],
+  "registryDependencies": ["merino-ui-foundation"],
+  "files": [
+    {
+      "path": "step-forward-back.css",
+      "target": "components/merino-ui/motion/step-forward-back.css"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "A checkout, onboarding or setup flow with Next and Back.",
+    "Any sequence where the direction of travel should be felt."
+  ],
+  "whenNotToUse": [
+    "Tabs or unordered sections; there is no forward or back.",
+    "A single panel that appears once; use rise-in."
+  ],
+  "examples": [
+    {
+      "title": "Two-step form",
+      "note": "Next slides the second step in from the right; Back returns from the left.",
+      "demo": "two-step.example.tsx"
+    },
+    {
+      "title": "First step on load",
+      "note": "With no direction set, the first step appears without moving.",
+      "demo": "first-step.example.tsx"
+    }
+  ],
+  "related": ["sliding-indicator", "rise-in", "text-swap"],
+  "props": [
+    {
+      "name": "data-merino-step",
+      "type": "attribute",
+      "notes": "Put it on the step's panel. Re-key it for each step so it mounts anew."
+    },
+    {
+      "name": "data-direction",
+      "type": "\"forward\" | \"back\"",
+      "notes": "Which way the person moved. Leave it off on first render so nothing animates on load."
+    }
+  ],
+  "keyboard": [],
+  "accessibility": [
+    "Move focus to the step's heading when a step changes, so keyboard and screen reader users arrive at the new content.",
+    "Only the current step is in the DOM; the outgoing step is removed at once, never faded in place."
+  ],
+  "motion": "The new step starts a few token distances to the side (right when going forward, left when going back, swapped on a right-to-left page), blurred and transparent, and settles over --merino-dur-base with --merino-ease-enter. With reduced motion (system setting or data-motion=\"reduced\") it only fades in.",
+  "timeline": [
+    {
+      "property": "opacity",
+      "token": "--merino-dur-base",
+      "phase": "enter"
+    },
+    {
+      "property": "transform",
+      "token": "--merino-dur-base",
+      "phase": "enter"
+    },
+    {
+      "property": "filter",
+      "token": "--merino-dur-base",
+      "phase": "enter"
+    }
+  ],
+  "motionGroup": "swap",
+  "responsive": "The shift is a few pixels, so the flow never overflows on narrow screens.",
+  "notesForAI": [
+    "Render one step at a time with key={step}, set data-direction from whether the index grew or shrank, and leave it off on first render.",
+    "Move focus to the new heading with a ref and tabIndex=-1."
+  ],
+  "postInstall": "Import components/merino-ui/motion/step-forward-back.css in your global stylesheet, after merino-ui.css."
+}

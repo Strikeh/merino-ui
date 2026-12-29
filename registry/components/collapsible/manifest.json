@@ -1,0 +1,149 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "collapsible",
+  "title": "Collapsible",
+  "description": "One trigger that folds a single region open and closed, using the fold-open motion recipe.",
+  "tier": "free",
+  "kind": "component",
+  "category": "disclosure",
+  "tags": ["collapsible", "disclosure", "expand", "fold"],
+  "keywords": [
+    "collapse",
+    "expand",
+    "show more",
+    "read more",
+    "truncate text",
+    "spoiler",
+    "toggle region",
+    "disclosure",
+    "fold open"
+  ],
+  "dependencies": ["@base-ui/react"],
+  "registryDependencies": ["merino-ui-foundation", "merino-ui-core"],
+  "files": [{ "path": "collapsible.tsx" }],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "One optional region, such as advanced options or extra filters, that most people can leave closed.",
+    "A section whose state the page needs to read or set, through open and onOpenChange.",
+    "A long description or review that starts at a few lines with Show more under it, through clampLines."
+  ],
+  "whenNotToUse": [
+    "Several related headings where one opens at a time; use accordion.",
+    "Peer views of the same thing; use tabs.",
+    "Content every person needs to read; show it in the page."
+  ],
+  "examples": [
+    {
+      "title": "Extra filters",
+      "note": "A trigger reveals two more checkboxes under a filter bar.",
+      "demo": "advanced-filters.example.tsx"
+    },
+    {
+      "title": "Show more text",
+      "note": "clampLines keeps three lines in view; a link-look Button unfolds the rest and folds it back.",
+      "demo": "show-more-text.example.tsx"
+    },
+    {
+      "title": "Controlled",
+      "note": "Keeps the open state in the page and reads it back.",
+      "demo": "controlled.example.tsx"
+    },
+    {
+      "title": "Found by page search",
+      "note": "hiddenUntilFound lets the browser's find-in-page open the closed panel.",
+      "demo": "find-in-page.example.tsx"
+    }
+  ],
+  "related": ["accordion", "tabs", "card"],
+  "settings": [
+    {
+      "prop": "open",
+      "label": "Open",
+      "code": false
+    },
+    {
+      "prop": "disabled",
+      "label": "Disabled"
+    }
+  ],
+  "props": [
+    {
+      "name": "open",
+      "type": "boolean",
+      "notes": "Collapsible: controlled open state. Pair with onOpenChange."
+    },
+    {
+      "name": "defaultOpen",
+      "type": "boolean",
+      "default": "false",
+      "notes": "Collapsible: open state when uncontrolled."
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "notes": "Collapsible: called with the new open state."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "notes": "Collapsible: ignores interaction."
+    },
+    {
+      "name": "hiddenUntilFound",
+      "type": "boolean",
+      "default": "false",
+      "notes": "CollapsiblePanel: let the browser's page search open a closed panel. Has no effect with clampLines, whose text is already in the page."
+    },
+    {
+      "name": "clampLines",
+      "type": "number",
+      "notes": "CollapsiblePanel: lines of text that stay in view while closed; the last one ends in an ellipsis. Without it a closed panel folds away whole."
+    },
+    {
+      "name": "render",
+      "type": "ReactElement | (props, state) => ReactElement",
+      "notes": "CollapsibleTrigger: your own control, such as <Button variant=\"link\" />. It brings its own look, so the chevron is left out."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "Every part: merged last, so a Tailwind utility overrides the default."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "notes": "Every part: applied to its element."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLElement>",
+      "notes": "React 19 ref prop on every part; Collapsible's points at the root element."
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "Enter, Space",
+      "action": "Opens or closes the region."
+    },
+    {
+      "keys": "Tab, Shift+Tab",
+      "action": "Moves to the trigger; a disabled trigger is skipped."
+    }
+  ],
+  "accessibility": [
+    "The trigger is a button with aria-expanded and aria-controls pointing at the panel.",
+    "A closed panel stays in the page but is inert, so its controls cannot be focused.",
+    "With clampLines only the picture is cut: a screen reader reads the whole text while the panel is closed.",
+    "Trigger text is the accessible name; keep it short and specific."
+  ],
+  "motion": "The panel follows the fold-open recipe: its height (a grid row from 0fr to 1fr) and opacity animate over --merino-dur-base, and the chevron turns with --merino-spring-toggle. With reduced motion (system setting or data-motion=\"reduced\") the height changes at once and only the opacity fades. With clampLines the height folds from the last visible line and nothing fades; reduced motion jumps.",
+  "responsive": "Fills the width of its container; the panel's height follows its content at any width.",
+  "notesForAI": [
+    "Compose Collapsible, CollapsibleTrigger and CollapsiblePanel; one panel per Collapsible.",
+    "Put padding inside the panel's child, not on CollapsiblePanel, so the folded panel collapses to zero height.",
+    "For Show more text, set clampLines on the panel, put the trigger after it and swap its label with the open state. Show it only for text longer than those lines.",
+    "Set the text size on CollapsiblePanel, not on its child: the lines are counted at the panel's own line height. Keep links and controls out of the text it cuts.",
+    "Use accordion when several headings share a list."
+  ]
+}

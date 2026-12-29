@@ -1,0 +1,13 @@
+{
+  "contract": 1,
+  "interactive": true,
+  "checks": {
+    "contract": "calendar.test.tsx",
+    "interaction": "calendar.test.tsx",
+    "keyboard": "calendar.test.tsx",
+    "axe": "calendar.test.tsx",
+    "themeOverride": "calendar.demo.tsx",
+    "keyboardPath": "calendar.demo.tsx",
+    "visual": "calendar.demo.tsx"
+  }
+}

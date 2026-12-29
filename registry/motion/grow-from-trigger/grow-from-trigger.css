@@ -1,0 +1,35 @@
+/* The surface stays mounted: a state change, not a mount, runs the transition both ways. */
+[data-merino-grow] {
+  transform-origin: var(--merino-grow-origin, top left);
+  transition-property: opacity, transform;
+  transition-duration: var(--merino-dur-base);
+  transition-timing-function: var(--merino-ease-enter);
+}
+
+[data-merino-grow][data-state="open"] {
+  opacity: 1;
+  transform: scale(1);
+}
+
+[data-merino-grow][data-state="closed"] {
+  opacity: 0;
+  transform: scale(calc(var(--merino-enter-scale) - var(--merino-grow-shrink, 0.08)));
+  transition-timing-function: var(--merino-ease-exit);
+  pointer-events: none;
+}
+
+/* Reduced motion is set the way the foundation sets its tokens, as custom properties, so the nearest
+   data-motion switch wins, on the element itself or above it. "initial" restores full motion. */
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion]) {
+    --merino-grow-shrink: 0;
+  }
+}
+
+[data-motion="reduced"] {
+  --merino-grow-shrink: 0;
+}
+
+[data-motion="full"] {
+  --merino-grow-shrink: initial;
+}

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "step-forward-back",
+  "type": "registry:ui",
+  "title": "Step forward and back",
+  "description": "A multi-step flow slides the next step in from the right and the previous one in from the left.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://merino-ui.com/r/merino-ui-foundation.json"
+  ],
+  "files": [
+    {
+      "path": "step-forward-back/step-forward-back.css",
+      "type": "registry:ui",
+      "target": "components/merino-ui/motion/step-forward-back.css",
+      "content": "/* One animation per direction; the panel is keyed per step, so mounting plays it. */\n@keyframes merino-step-forward {\n  from {\n    opacity: 0;\n    transform: translateX(calc(var(--merino-enter-y) * 4 * var(--merino-step-way, 1)));\n    filter: blur(calc(var(--merino-enter-y) / 2));\n  }\n}\n\n@keyframes merino-step-back {\n  from {\n    opacity: 0;\n    transform: translateX(calc(var(--merino-enter-y) * -4 * var(--merino-step-way, 1)));\n    filter: blur(calc(var(--merino-enter-y) / 2));\n  }\n}\n\n@keyframes merino-step-fade {\n  from {\n    opacity: 0;\n  }\n}\n\n[data-merino-step][data-direction] {\n  animation-duration: var(--merino-dur-base);\n  animation-timing-function: var(--merino-ease-enter);\n  animation-fill-mode: both;\n}\n\n[data-merino-step][data-direction=\"forward\"] {\n  animation-name: var(--merino-step-forward-name, merino-step-forward);\n}\n\n[data-merino-step][data-direction=\"back\"] {\n  animation-name: var(--merino-step-back-name, merino-step-back);\n}\n\n/* translateX counts from the left on every page. A custom property goes by the nearest dir, so a\n   left-to-right part of a right-to-left page keeps its own way. */\n[dir=\"rtl\"] {\n  --merino-step-way: -1;\n}\n\n[dir=\"ltr\"] {\n  --merino-step-way: 1;\n}\n\n/* Reduced motion is set the way the foundation sets its tokens, as custom properties, so the nearest\n   data-motion switch wins, on the element itself or above it. \"initial\" restores full motion. */\n@media (prefers-reduced-motion: reduce) {\n  :root:not([data-motion]) {\n    --merino-step-forward-name: merino-step-fade;\n    --merino-step-back-name: merino-step-fade;\n  }\n}\n\n[data-motion=\"reduced\"] {\n  --merino-step-forward-name: merino-step-fade;\n  --merino-step-back-name: merino-step-fade;\n}\n\n[data-motion=\"full\"] {\n  --merino-step-forward-name: initial;\n  --merino-step-back-name: initial;\n}\n"
+    }
+  ],
+  "categories": [
+    "motion"
+  ],
+  "docs": "Import components/merino-ui/motion/step-forward-back.css in your global stylesheet, after merino-ui.css.",
+  "meta": {
+    "tier": "free",
+    "kind": "motion",
+    "tags": [
+      "motion",
+      "wizard",
+      "steps"
+    ],
+    "keywords": [
+      "wizard transition",
+      "stepper",
+      "onboarding steps",
+      "direction aware",
+      "carousel step"
+    ]
+  }
+}

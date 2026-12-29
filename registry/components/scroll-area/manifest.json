@@ -1,0 +1,130 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "scroll-area",
+  "title": "Scroll area",
+  "description": "A region that scrolls natively, with a thin scrollbar that appears on use and faded edges where there is more to see.",
+  "tier": "free",
+  "kind": "component",
+  "category": "layout",
+  "tags": ["scroll", "scrollbar", "overflow", "layout"],
+  "keywords": [
+    "scrollable region",
+    "custom scrollbar",
+    "overflow",
+    "fade edges",
+    "scroll container"
+  ],
+  "dependencies": ["@base-ui/react"],
+  "registryDependencies": ["merino-ui-foundation", "merino-ui-core"],
+  "files": [
+    {
+      "path": "scroll-area.tsx"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "A panel, list or table with a fixed height whose content is longer than the room.",
+    "A row of chips or tabs wider than its container.",
+    "Content that should keep native scrolling, touch and keyboard, with a quieter scrollbar."
+  ],
+  "whenNotToUse": [
+    "The page itself; let the browser scroll it.",
+    "A long list that needs virtualisation; a scroll area does not recycle rows.",
+    "Content that fits; skip the wrapper."
+  ],
+  "examples": [
+    {
+      "title": "Long list",
+      "note": "A fixed-height list of orders that scrolls vertically.",
+      "demo": "long-list.example.tsx"
+    },
+    {
+      "title": "Both directions",
+      "note": "A wide table scrolls sideways and down inside a small box.",
+      "demo": "both-directions.example.tsx"
+    },
+    {
+      "title": "Without edge fade",
+      "note": "fade={false} keeps the text at full strength up to the edge.",
+      "demo": "no-fade.example.tsx"
+    },
+    {
+      "title": "Sideways",
+      "note": "A single row that scrolls left and right and fades at the edges.",
+      "demo": "sideways.example.tsx"
+    }
+  ],
+  "related": ["table", "tabs", "card"],
+  "props": [
+    {
+      "name": "orientation",
+      "type": "\"vertical\" | \"horizontal\" | \"both\"",
+      "default": "\"vertical\"",
+      "notes": "Which directions get a scrollbar."
+    },
+    {
+      "name": "fade",
+      "type": "boolean",
+      "default": "true",
+      "notes": "Fades the content at an edge that has more to scroll to."
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "notes": "Names the scrolling region. Pass it, or aria-labelledby, whenever the content scrolls."
+    },
+    {
+      "name": "viewportClassName",
+      "type": "string",
+      "notes": "Classes for the scrolling viewport, such as padding."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "Merged last on the root. Give the root a height or max-height, or nothing scrolls."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "notes": "Applied to the root."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLDivElement>",
+      "notes": "React 19 ref prop that points at the root element."
+    }
+  ],
+  "settings": [
+    {
+      "prop": "orientation",
+      "label": "Direction",
+      "names": { "vertical": "Down", "horizontal": "Across", "both": "Both" }
+    },
+    {
+      "prop": "fade",
+      "label": "Edge fade"
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "Tab, Shift+Tab",
+      "action": "Moves focus into the region when it scrolls, then through the controls inside it."
+    },
+    {
+      "keys": "Arrow keys, Page Up, Page Down, Home, End",
+      "action": "Scrolls the focused region natively."
+    }
+  ],
+  "accessibility": [
+    "The viewport is the browser's own scroll container, so wheel, touch, find in page and keyboard scrolling keep working.",
+    "A region that scrolls is focusable, so keyboard users can scroll it; name it with aria-label.",
+    "The scrollbar is presentational and hidden from assistive technology."
+  ],
+  "motion": "The scrollbar fades in over --merino-dur-fast when the pointer is over the area or it scrolls, and stays visible on touch screens. Content that fits has none. Its thumb thickens under the pointer, also over --merino-dur-fast. With reduced motion both are short cuts. The edge fade follows the scroll position without animation.",
+  "responsive": "Fills the width of its container and takes its height from the className you give it. On coarse pointers the scrollbar stays visible.",
+  "notesForAI": [
+    "Always give the root a height or max-height, such as className=\"h-64\".",
+    "Pass an aria-label that says what scrolls, such as \"Recent orders\".",
+    "Use viewportClassName for padding so the scrollbar stays at the edge of the box."
+  ]
+}

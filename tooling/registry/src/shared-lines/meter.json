@@ -1,0 +1,5 @@
+[
+  "\"type\": \"Intl.NumberFormatOptions\",",
+  "format={{ style: \"currency\", currency: \"EUR\", maximumFractionDigits: 0 }}",
+  "{label !== undefined ? ("
+]

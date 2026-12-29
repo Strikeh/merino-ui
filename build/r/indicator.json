@@ -1,0 +1,42 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "indicator",
+  "type": "registry:ui",
+  "title": "Indicator",
+  "description": "A count or dot pinned to a corner of an avatar, icon or button, with text for screen readers.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "https://merino-ui.com/r/merino-ui-foundation.json",
+    "https://merino-ui.com/r/merino-ui-core.json"
+  ],
+  "files": [
+    {
+      "path": "indicator/indicator.tsx",
+      "type": "registry:ui",
+      "target": "components/merino-ui/indicator.tsx",
+      "content": "\"use client\";\n\nimport {\n  cloneElement,\n  isValidElement,\n  useId,\n  type CSSProperties,\n  type HTMLAttributes,\n  type ReactNode,\n  type Ref,\n} from \"react\";\nimport { mergeProps } from \"@base-ui/react/merge-props\";\nimport { useRender } from \"@base-ui/react/use-render\";\nimport { cn } from \"./core\";\n\nexport type IndicatorTone = \"accent\" | \"danger\" | \"success\" | \"neutral\";\nexport type IndicatorPlacement = \"top-end\" | \"top-start\" | \"bottom-end\" | \"bottom-start\";\nexport type IndicatorOverlap = \"rectangle\" | \"circle\";\n\nexport interface IndicatorProps extends Omit<\n  useRender.ComponentProps<\"span\">,\n  \"className\" | \"style\" | \"ref\" | \"children\"\n> {\n  /** The avatar, icon or button the indicator sits on. */\n  children: ReactNode;\n  /** Number to show. Leave it out for a dot. */\n  count?: number;\n  /** Counts above this show as \"99+\". */\n  max?: number;\n  /** Shows a count of 0 instead of hiding the indicator. */\n  showZero?: boolean;\n  /** What the indicator means, for screen readers, such as \"3 unread\". */\n  label: string;\n  tone?: IndicatorTone;\n  placement?: IndicatorPlacement;\n  /** Circle pulls the indicator in to sit on a round avatar's edge. */\n  overlap?: IndicatorOverlap;\n  className?: string;\n  style?: CSSProperties;\n  ref?: Ref<HTMLElement>;\n}\n\nconst toneClass: Record<IndicatorTone, string> = {\n  accent: \"bg-accent text-accent-fg\",\n  danger: \"bg-danger text-danger-fg\",\n  success: \"bg-success text-success-fg\",\n  neutral: \"bg-fg text-fg-inverse\",\n};\n\n// A dot has no white number on it, so its accent is track-on: the contrast sweep holds that at 3:1 on a\n// dark surface, where the plain accent falls short by itself.\nconst dotToneClass: Record<IndicatorTone, string> = { ...toneClass, accent: \"bg-track-on\" };\n\n// The badge is centred on a zero-size anchor at the corner, so it straddles the corner at any width.\n// Logical sides keep the anchor on the reading end in right-to-left pages.\nconst anchorClass: Record<IndicatorOverlap, Record<IndicatorPlacement, string>> = {\n  rectangle: {\n    \"top-end\": \"top-0 end-0\",\n    \"top-start\": \"top-0 start-0\",\n    \"bottom-end\": \"bottom-0 end-0\",\n    \"bottom-start\": \"bottom-0 start-0\",\n  },\n  // On a circle the corner of the box is empty, so the anchor moves to the circle's edge at 45°,\n  // about 15% in from each side.\n  circle: {\n    \"top-end\": \"top-[15%] end-[15%]\",\n    \"top-start\": \"top-[15%] start-[15%]\",\n    \"bottom-end\": \"bottom-[15%] end-[15%]\",\n    \"bottom-start\": \"bottom-[15%] start-[15%]\",\n  },\n};\n\n/** A count or dot pinned to a corner of an avatar, icon or button, with text for screen readers. */\nexport function Indicator({\n  children,\n  count,\n  max = 99,\n  showZero = false,\n  label,\n  tone = \"accent\",\n  placement = \"top-end\",\n  overlap = \"rectangle\",\n  className,\n  style,\n  render,\n  ref,\n  ...props\n}: IndicatorProps) {\n  const labelTextId = useId();\n  const shown = count === undefined || count > 0 || showZero;\n  const text = count === undefined ? null : count > max ? `${max}+` : String(count);\n\n  // The label describes the element it sits on, so a focused button is heard as \"Inbox, 12 unread\".\n  const target =\n    shown && isValidElement<HTMLAttributes<HTMLElement>>(children)\n      ? cloneElement(children, {\n          \"aria-describedby\": [children.props[\"aria-describedby\"], labelTextId]\n            .filter(Boolean)\n            .join(\" \"),\n        })\n      : children;\n\n  const hooks: Record<`data-${string}`, string | undefined> = {\n    \"data-slot\": \"indicator\",\n    \"data-placement\": placement,\n    \"data-tone\": tone,\n  };\n  return useRender({\n    defaultTagName: \"span\",\n    render,\n    ref,\n    props: mergeProps<\"span\">(\n      {\n        ...hooks,\n        style,\n        className: cn(\"relative inline-flex w-fit shrink-0 align-middle\", className),\n        children: (\n          <>\n            {target}\n            {shown ? (\n              <>\n                <span\n                  aria-hidden=\"true\"\n                  className={cn(\n                    \"pointer-events-none absolute z-10 flex size-0 items-center justify-center\",\n                    anchorClass[overlap][placement],\n                  )}\n                >\n                  <span\n                    data-slot=\"indicator-badge\"\n                    data-kind={text === null ? \"dot\" : \"count\"}\n                    className={cn(\n                      \"inline-flex shrink-0 items-center justify-center rounded-full ring-2 ring-bg tabular-nums\",\n                      text === null\n                        ? cn(\"size-2.5\", dotToneClass[tone])\n                        : cn(\n                            \"h-5 min-w-5 px-1.5 text-ui-xs leading-none font-(--merino-weight-medium)\",\n                            toneClass[tone],\n                          ),\n                    )}\n                  >\n                    {text}\n                  </span>\n                </span>\n                <span id={labelTextId} data-slot=\"indicator-label\" className=\"sr-only\">\n                  {label}\n                </span>\n              </>\n            ) : null}\n          </>\n        ),\n      },\n      props,\n    ),\n  });\n}\n"
+    }
+  ],
+  "categories": [
+    "data-display"
+  ],
+  "meta": {
+    "tier": "free",
+    "kind": "component",
+    "tags": [
+      "count",
+      "badge",
+      "notification",
+      "unread"
+    ],
+    "keywords": [
+      "notification badge",
+      "unread count",
+      "badge on avatar",
+      "dot badge",
+      "counter"
+    ]
+  }
+}

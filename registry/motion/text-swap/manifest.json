@@ -1,0 +1,93 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "text-swap",
+  "title": "Text swap",
+  "description": "Changing text fades and blurs out while the new text fades in over it, in the same spot.",
+  "tier": "free",
+  "kind": "motion",
+  "category": "motion",
+  "tags": ["motion", "text", "label"],
+  "keywords": ["label change", "crossfade text", "status text", "text transition"],
+  "dependencies": [],
+  "registryDependencies": ["merino-ui-foundation"],
+  "files": [
+    {
+      "path": "text-swap.css",
+      "target": "components/merino-ui/motion/text-swap.css"
+    },
+    {
+      "path": "text-swap.tsx",
+      "target": "components/merino-ui/motion/text-swap.tsx"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "A status or label that changes with state, such as Save and Saved.",
+    "A short headline that updates in place."
+  ],
+  "whenNotToUse": [
+    "Long paragraphs; the overlap is only readable for a short line.",
+    "A number that changes; use number-tick."
+  ],
+  "examples": [
+    {
+      "title": "Status line",
+      "note": "A status line announces each change politely while the text swaps.",
+      "demo": "status-line.example.tsx"
+    },
+    {
+      "title": "Heading that follows a tab",
+      "note": "A heading swaps its words when another option is chosen.",
+      "demo": "heading.example.tsx"
+    }
+  ],
+  "related": ["icon-swap", "number-tick", "error-nudge"],
+  "props": [
+    {
+      "name": "text",
+      "type": "string",
+      "notes": "TextSwap: the text to show. When it changes, the old text leaves and the new one enters."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "TextSwap: merged onto the wrapper."
+    },
+    {
+      "name": "data-initial",
+      "type": "attribute",
+      "notes": "Set by TextSwap on the first text so nothing animates on load."
+    }
+  ],
+  "keyboard": [],
+  "accessibility": [
+    "Only the current text is exposed to assistive technology; the leaving copy is aria-hidden.",
+    "Add aria-live to a parent if the change should be announced."
+  ],
+  "motion": "The old text fades and blurs out and the new text fades and blurs in over --merino-dur-base with --merino-ease-standard, with a small lift from the enter distance. With reduced motion (system setting or data-motion=\"reduced\") the texts only cross-fade.",
+  "timeline": [
+    {
+      "property": "opacity",
+      "token": "--merino-dur-base",
+      "phase": "change"
+    },
+    {
+      "property": "transform",
+      "token": "--merino-dur-base",
+      "phase": "change"
+    },
+    {
+      "property": "filter",
+      "token": "--merino-dur-base",
+      "phase": "change"
+    }
+  ],
+  "motionGroup": "swap",
+  "responsive": "The wrapper is as wide as the wider of the two texts during the swap, so keep both short.",
+  "notesForAI": [
+    "Use TextSwap with a string; it keeps the leaving text until its animation ends.",
+    "Import text-swap.css: without it the outgoing text is removed straight away and nothing animates."
+  ],
+  "postInstall": "Import components/merino-ui/motion/text-swap.css in your global stylesheet, after merino-ui.css.",
+  "usedBy": ["async-button", "copy-button", "password-field"]
+}

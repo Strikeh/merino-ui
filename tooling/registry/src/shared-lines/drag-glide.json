@@ -1,0 +1,13 @@
+[
+  "const step = (now: number) => {",
+  "frame = requestAnimationFrame(step);",
+  "const ref = useRef<HTMLDivElement>(null);",
+  "cancelAnimationFrame(frame);",
+  "const ref = useRef<HTMLUListElement>(null);",
+  "ref: RefObject<HTMLElement | null>,",
+  "const element = ref.current;",
+  "const swallowClick = () => {",
+  "frame = requestAnimationFrame(step);",
+  "afterEach(() => vi.useRealTimers());",
+  "Math.min(max, Math.max(min, value));"
+]

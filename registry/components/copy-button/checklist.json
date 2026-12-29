@@ -1,0 +1,13 @@
+{
+  "contract": 1,
+  "interactive": false,
+  "checks": {
+    "contract": "copy-button.test.tsx",
+    "interaction": "copy-button.test.tsx",
+    "keyboard": "copy-button.test.tsx",
+    "axe": "copy-button.test.tsx",
+    "themeOverride": "copy-button.demo.tsx",
+    "keyboardPath": "copy-button.demo.tsx",
+    "visual": "copy-button.demo.tsx"
+  }
+}

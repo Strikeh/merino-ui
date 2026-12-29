@@ -1,0 +1,94 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "separator",
+  "title": "Separator",
+  "description": "A hairline that divides content, horizontal or vertical, with an optional label such as \"or continue with email\".",
+  "tier": "free",
+  "kind": "component",
+  "category": "layout",
+  "tags": ["separator", "divider", "hairline", "layout"],
+  "keywords": ["divider", "hr", "rule", "line", "or divider", "vertical divider", "label divider"],
+  "dependencies": ["@base-ui/react"],
+  "registryDependencies": ["merino-ui-foundation", "merino-ui-core"],
+  "files": [
+    {
+      "path": "separator.tsx"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "Dividing two groups of content that belong to the same surface.",
+    "Splitting inline groups, such as toolbar sections or a row of links, with a vertical line.",
+    "Offering an alternative route, such as sign in with a provider or with email, with a labelled line."
+  ],
+  "whenNotToUse": [
+    "Spacing alone can separate the groups; use a gap.",
+    "A list of rows that each need a line; give the rows a border or use a table.",
+    "Decoration with no meaning for assistive technology; use a border on the element."
+  ],
+  "examples": [
+    {
+      "title": "Sign-in divider",
+      "note": "A labelled line between a provider button and an email field.",
+      "demo": "sign-in-divider.example.tsx"
+    },
+    {
+      "title": "Toolbar groups",
+      "note": "A vertical line splits two groups of tools in one toolbar.",
+      "demo": "toolbar-groups.example.tsx"
+    },
+    {
+      "title": "Section break",
+      "note": "A plain horizontal line between two sections of one card.",
+      "demo": "section-break.example.tsx"
+    }
+  ],
+  "related": ["card", "accordion", "tabs"],
+  "props": [
+    {
+      "name": "orientation",
+      "type": "\"horizontal\" | \"vertical\"",
+      "default": "\"horizontal\"",
+      "notes": "Direction of the line. A vertical separator stretches to the height of its flex row."
+    },
+    {
+      "name": "label",
+      "type": "ReactNode",
+      "notes": "Text centred between two lines. Horizontal only; a text label also names the separator."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "Merged last, so a Tailwind utility overrides the default."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "notes": "Applied to the root."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLDivElement>",
+      "notes": "React 19 ref prop that points at the root element."
+    }
+  ],
+  "settings": [
+    {
+      "prop": "orientation",
+      "label": "Direction"
+    }
+  ],
+  "keyboard": [],
+  "accessibility": [
+    "Renders role=separator with aria-orientation set to horizontal or vertical.",
+    "The line and the label text are presentational; a text label becomes the aria-label unless you pass one.",
+    "It is never a tab stop."
+  ],
+  "motion": "None. A separator is static, so reduced motion changes nothing.",
+  "responsive": "A horizontal separator fills the width of its container; a vertical one fills the height of its flex row.",
+  "notesForAI": [
+    "A vertical separator needs a parent with a height, such as a flex row with items-center and a fixed height.",
+    "Pass label only on a horizontal separator; keep it to a few words in sentence case.",
+    "Use it for a real division in the content; do not stack it between every row."
+  ]
+}

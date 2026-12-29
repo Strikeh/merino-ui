@@ -1,0 +1,83 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "reorder-glide",
+  "title": "Reorder glide",
+  "description": "Items that change place glide to their new position instead of teleporting.",
+  "tier": "free",
+  "kind": "motion",
+  "category": "motion",
+  "tags": ["motion", "reorder", "list"],
+  "keywords": ["sort animation", "flip animation", "shuffle", "drag reorder", "list reorder"],
+  "dependencies": [],
+  "registryDependencies": ["merino-ui-foundation"],
+  "files": [
+    {
+      "path": "reorder-glide.css",
+      "target": "components/merino-ui/motion/reorder-glide.css"
+    },
+    {
+      "path": "reorder-glide.ts",
+      "target": "components/merino-ui/motion/reorder-glide.ts"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "A list that is sorted, filtered or reordered by a control or a drop.",
+    "A leaderboard or ranking whose order changes."
+  ],
+  "whenNotToUse": [
+    "Rows that are only added or removed; use list-enter-leave.",
+    "Lists with hundreds of rows; the hook measures every row."
+  ],
+  "examples": [
+    {
+      "title": "Sort by name",
+      "note": "A button sorts the rows and each row glides to its new place.",
+      "demo": "sort.example.tsx"
+    },
+    {
+      "title": "Wrapping tiles",
+      "note": "Tiles in a wrapping row glide in two directions when they are shuffled.",
+      "demo": "tiles.example.tsx"
+    }
+  ],
+  "related": ["list-enter-leave", "sliding-indicator", "fold-open"],
+  "props": [
+    {
+      "name": "ref",
+      "type": "RefObject<HTMLElement | null>",
+      "notes": "useReorderGlide: the container whose direct children glide."
+    },
+    {
+      "name": "order",
+      "type": "readonly string[]",
+      "notes": "useReorderGlide: the keys in their current order. The glide runs when it changes."
+    },
+    {
+      "name": "data-glide-key",
+      "type": "attribute",
+      "notes": "Put a stable key on each direct child of the container."
+    }
+  ],
+  "keyboard": [],
+  "accessibility": [
+    "Order is communicated by the DOM order, which changes at once; the glide is visual only.",
+    "Move focus with the item if the person reordered with the keyboard."
+  ],
+  "motion": "Each moved item starts where it stood just before the new order, also when the list itself has moved on the page, and glides to its new place over --merino-dur-slow with --merino-ease-standard, using transform. With reduced motion (system setting or data-motion=\"reduced\") items change place at once.",
+  "timeline": [
+    {
+      "property": "transform",
+      "token": "--merino-dur-slow",
+      "phase": "change"
+    }
+  ],
+  "motionGroup": "layout",
+  "responsive": "Positions are measured in both directions just before and just after each new order, so it works for a column, a row or a wrapping grid.",
+  "notesForAI": [
+    "Call useReorderGlide(ref, keys) with the container ref and the current key order; give each child data-glide-key and mark the container data-merino-glide.",
+    "Reorder the items in the DOM as usual; the hook only animates the difference."
+  ],
+  "postInstall": "Import components/merino-ui/motion/reorder-glide.css in your global stylesheet, after merino-ui.css.",
+  "usedBy": ["data-table", "sortable-list"]
+}

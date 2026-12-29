@@ -1,0 +1,8 @@
+{
+  "contract": 1,
+  "checks": {
+    "behavior": "grow-from-trigger.test.tsx",
+    "reducedMotion": "grow-from-trigger.test.tsx",
+    "demo": "grow-from-trigger.demo.tsx"
+  }
+}

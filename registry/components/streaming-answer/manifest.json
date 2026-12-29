@@ -1,0 +1,131 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "streaming-answer",
+  "title": "Streaming answer",
+  "description": "An answer that arrives piece by piece, with its status, a calm caret, and Copy and Try again.",
+  "tier": "free",
+  "kind": "component",
+  "category": "ai",
+  "tags": ["ai", "chat", "streaming", "feedback"],
+  "keywords": [
+    "ai response",
+    "streaming text",
+    "typing caret",
+    "chat answer",
+    "llm output",
+    "try again"
+  ],
+  "dependencies": ["@base-ui/react"],
+  "registryDependencies": ["merino-ui-foundation", "merino-ui-core", "button", "copy-button"],
+  "files": [
+    {
+      "path": "streaming-answer.tsx"
+    },
+    {
+      "path": "sentences.ts"
+    },
+    {
+      "path": "streaming-answer.css"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "Showing a model's reply while it is still being written.",
+    "An answer that can fail or be stopped and asked again."
+  ],
+  "whenNotToUse": [
+    "Text that is already complete and static; write it as plain content.",
+    "Progress with a known length; use a progress bar."
+  ],
+  "examples": [
+    {
+      "title": "Conversation",
+      "note": "Prompt field, Model picker and this answer joined with a stand-in stream you replace with your own.",
+      "demo": "conversation.example.tsx"
+    },
+    {
+      "title": "Your own Markdown",
+      "note": "renderText draws the text with the renderer you already use.",
+      "demo": "markdown.example.tsx"
+    },
+    {
+      "title": "With feedback",
+      "note": "Answer feedback sits under a finished answer.",
+      "demo": "feedback.example.tsx"
+    }
+  ],
+  "related": ["prompt-field", "answer-feedback", "copy-button"],
+  "props": [
+    {
+      "name": "status",
+      "type": "\"thinking\" | \"writing\" | \"done\" | \"stopped\" | \"failed\"",
+      "notes": "Required. Where the answer stands."
+    },
+    {
+      "name": "text",
+      "type": "string",
+      "notes": "Required. The answer so far."
+    },
+    {
+      "name": "renderText",
+      "type": "(text: string) => ReactNode",
+      "default": "plain paragraphs",
+      "notes": "Draws the text, such as with a Markdown renderer. Plain paragraphs by default."
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void",
+      "notes": "Shows Try again once the answer is done, stopped or failed."
+    },
+    {
+      "name": "actions",
+      "type": "ReactNode",
+      "notes": "More controls after Copy and Try again."
+    },
+    {
+      "name": "statusLabels",
+      "type": "Partial<Record<AnswerStatus, string>>",
+      "notes": "The words for each status, for another language."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "Merged last onto the root element."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "notes": "Applied to the root element."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLDivElement>",
+      "notes": "React 19 ref prop; points at the root element."
+    },
+    {
+      "name": "render",
+      "type": "ReactElement | (props) => ReactElement",
+      "notes": "Renders the root as another element."
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "Tab",
+      "action": "Moves to Copy, Try again and your actions."
+    }
+  ],
+  "accessibility": [
+    "A status region reads each finished sentence once, never each chunk, then Done, Stopped or Failed.",
+    "The visible status line is hidden from assistive technology, so the words are read once.",
+    "The text is marked aria-busy while it arrives.",
+    "Failed is said in words, not by colour alone."
+  ],
+  "motion": "A 2 px caret blinks while thinking or writing. With reduced motion it stands still.",
+  "responsive": "Fills its container; long words wrap and the actions wrap onto a second line.",
+  "notesForAI": [
+    "Append your stream's chunks to text and set status; the component holds no stream.",
+    "Pass renderText for Markdown; it ships none.",
+    "Set status to stopped when the person stops, and failed when the request errors.",
+    "It calls no model and needs no AI SDK."
+  ]
+}

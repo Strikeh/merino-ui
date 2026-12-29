@@ -1,0 +1,9 @@
+[
+  "<BaseDialog.Portal container={container}>",
+  "await waitFor(() => expect(screen.queryByRole(\"dialog\")).toBeNull());",
+  "container?: ComponentProps<typeof BaseDialog.Portal>[\"container\"];",
+  "expect(screen.getByRole(\"dialog\")).toBeTruthy();",
+  "expect(screen.queryByRole(\"dialog\")).toBeNull();",
+  "const [error, setError] = useState<string | undefined>();",
+  "<div className=\"grid justify-items-start gap-3\">"
+]

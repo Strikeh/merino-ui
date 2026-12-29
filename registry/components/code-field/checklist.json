@@ -1,0 +1,13 @@
+{
+  "contract": 1,
+  "interactive": true,
+  "checks": {
+    "contract": "code-field.test.tsx",
+    "interaction": "code-field.test.tsx",
+    "keyboard": "code-field.test.tsx",
+    "axe": "code-field.test.tsx",
+    "themeOverride": "code-field.demo.tsx",
+    "keyboardPath": "code-field.demo.tsx",
+    "visual": "code-field.demo.tsx"
+  }
+}

@@ -1,0 +1,7 @@
+[
+  "/** Where the menu mounts. Pass an element inside a themed subtree to inherit its theme. */",
+  "<span className=\"text-ui-sm text-fg-muted\">",
+  "className=\"z-50 outline-none\"",
+  "className={cn(popupClass, className)}",
+  "await waitFor(() => expect(screen.queryByRole(\"menu\")).toBeNull());"
+]

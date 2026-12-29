@@ -1,0 +1,66 @@
+/* Enter on the foundation's enter spring, exit faster on the exit tokens. The stagger is the index times a
+   token step. Add data-state="leaving" to play the exit; removing the element afterwards is the caller's. */
+@keyframes merino-rise-in-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes merino-rise-in-move {
+  from {
+    transform: translateY(calc(var(--merino-enter-y) * 2)) scale(var(--merino-enter-scale));
+  }
+}
+
+@keyframes merino-rise-out-fade {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes merino-rise-out-move {
+  to {
+    transform: translateY(var(--merino-exit-y)) scale(var(--merino-exit-scale));
+  }
+}
+
+[data-merino-rise-in] {
+  --merino-rise-delay: calc(
+    var(--merino-rise-index, 0) * var(--merino-dur-fast) * var(--merino-rise-in-stagger, 0.5)
+  );
+  animation:
+    merino-rise-in-fade var(--merino-enter-fade) var(--merino-ease-enter) var(--merino-rise-delay)
+      both,
+    var(--merino-rise-in-move-name, merino-rise-in-move) var(--merino-spring-enter)
+      var(--merino-rise-delay) both;
+}
+
+[data-merino-rise-in][data-state="leaving"] {
+  animation:
+    merino-rise-out-fade var(--merino-exit-fade) var(--merino-ease-exit) forwards,
+    var(--merino-rise-out-move-name, merino-rise-out-move) var(--merino-exit-fade)
+      var(--merino-ease-exit) forwards;
+  pointer-events: none;
+}
+
+/* Reduced motion is set the way the foundation sets its tokens, as custom properties, so the nearest
+   data-motion switch wins, on the element itself or above it. "initial" restores full motion. */
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion]) {
+    --merino-rise-in-stagger: 0;
+    --merino-rise-in-move-name: none;
+    --merino-rise-out-move-name: none;
+  }
+}
+
+[data-motion="reduced"] {
+  --merino-rise-in-stagger: 0;
+  --merino-rise-in-move-name: none;
+  --merino-rise-out-move-name: none;
+}
+
+[data-motion="full"] {
+  --merino-rise-in-stagger: initial;
+  --merino-rise-in-move-name: initial;
+  --merino-rise-out-move-name: initial;
+}

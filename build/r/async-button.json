@@ -1,0 +1,41 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "async-button",
+  "type": "registry:ui",
+  "title": "Async button",
+  "description": "Runs a task and shows working, done or failed on the button itself, at a fixed width.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://merino-ui.com/r/merino-ui-foundation.json",
+    "https://merino-ui.com/r/merino-ui-core.json",
+    "https://merino-ui.com/r/button.json",
+    "https://merino-ui.com/r/spinner.json"
+  ],
+  "files": [
+    {
+      "path": "async-button/async-button.tsx",
+      "type": "registry:ui",
+      "target": "components/merino-ui/async-button.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState, type ReactNode, type Ref } from \"react\";\nimport { cn } from \"./core\";\nimport { Button, type ButtonProps } from \"./button\";\nimport { Spinner } from \"./spinner\";\n\nexport type AsyncPhase = \"idle\" | \"pending\" | \"success\" | \"failed\";\n\nexport interface AsyncButtonProps extends Omit<\n  ButtonProps,\n  \"onClick\" | \"loading\" | \"children\" | \"count\" | \"shortcut\" | \"iconOnly\" | \"ref\"\n> {\n  /** Runs on a press. The button follows the promise it returns: resolved is success, rejected is failed. */\n  onAction: () => Promise<unknown>;\n  /** The label at rest. */\n  children: ReactNode;\n  /** Label while the task runs. Defaults to \"Working\". */\n  pendingLabel?: string;\n  /** Label after the task succeeds. Defaults to \"Done\". */\n  successLabel?: string;\n  /** Label after the task fails. Defaults to \"Try again\". */\n  failedLabel?: string;\n  ref?: Ref<HTMLElement>;\n}\n\n/** The spinner waits this long, so a quick task shows no flash of progress. */\nconst SPINNER_DELAY_MS = 300;\n/** A success stays on the button this long before it returns to its resting label. */\nconst RESET_MS = 2000;\n\n// The labels trade places with the text-swap recipe's motion. They share one cell, so the button\n// keeps the width of the longest label and the layout does not move.\nconst cellClass = cn(\n  \"col-start-1 row-start-1 inline-flex items-center justify-center gap-(--merino-gap-inline) transition-[opacity,translate,filter] duration-(--merino-dur-base) ease-(--merino-ease-standard)\",\n  \"data-[active=false]:translate-y-(--merino-enter-y) data-[active=false]:opacity-0 data-[active=false]:blur-[calc(var(--merino-enter-y)/2)]\",\n);\n\nfunction CheckIcon() {\n  return (\n    <svg\n      aria-hidden=\"true\"\n      viewBox=\"0 0 16 16\"\n      className=\"size-4\"\n      fill=\"none\"\n      stroke=\"currentColor\"\n      strokeWidth=\"1.75\"\n      strokeLinecap=\"round\"\n      strokeLinejoin=\"round\"\n    >\n      <path d=\"m3.5 8.5 3 3 6-7\" />\n    </svg>\n  );\n}\n\n/** A button that runs a task and shows working, done or failed on itself, without changing width. */\nexport function AsyncButton({\n  onAction,\n  children,\n  pendingLabel = \"Working\",\n  successLabel = \"Done\",\n  failedLabel = \"Try again\",\n  ...props\n}: AsyncButtonProps) {\n  const [phase, setPhase] = useState<AsyncPhase>(\"idle\");\n  const [spinning, setSpinning] = useState(false);\n  const timers = useRef<{\n    spinner?: ReturnType<typeof setTimeout>;\n    reset?: ReturnType<typeof setTimeout>;\n  }>({});\n  const alive = useRef(true);\n\n  useEffect(() => {\n    alive.current = true;\n    const pending = timers.current;\n    return () => {\n      alive.current = false;\n      clearTimeout(pending.spinner);\n      clearTimeout(pending.reset);\n    };\n  }, []);\n\n  async function run(): Promise<void> {\n    if (phase === \"pending\") return;\n    clearTimeout(timers.current.reset);\n    setPhase(\"pending\");\n    setSpinning(false);\n    timers.current.spinner = setTimeout(() => setSpinning(true), SPINNER_DELAY_MS);\n    let outcome: AsyncPhase = \"success\";\n    try {\n      await onAction();\n    } catch {\n      outcome = \"failed\";\n    }\n    clearTimeout(timers.current.spinner);\n    if (!alive.current) return;\n    setSpinning(false);\n    setPhase(outcome);\n    // A failure stays until the next press, so \"Try again\" is still there when someone looks back.\n    if (outcome === \"success\") timers.current.reset = setTimeout(() => setPhase(\"idle\"), RESET_MS);\n  }\n\n  const pending = phase === \"pending\";\n  // Until the spinner shows, a pending task keeps the resting label, so a quick task does not flash.\n  const shown: AsyncPhase = pending && !spinning ? \"idle\" : phase;\n  const announce =\n    phase === \"success\"\n      ? successLabel\n      : phase === \"failed\"\n        ? failedLabel\n        : spinning\n          ? pendingLabel\n          : \"\";\n\n  return (\n    <>\n      <Button\n        data-slot=\"async-button\"\n        data-state={phase}\n        aria-busy={pending || undefined}\n        aria-disabled={pending || undefined}\n        onClick={(event) => {\n          if (pending) event.preventDefault();\n          else void run();\n        }}\n        {...props}\n      >\n        <span className=\"inline-grid\">\n          <span\n            data-active={shown === \"idle\"}\n            aria-hidden={shown === \"idle\" ? undefined : true}\n            className={cellClass}\n          >\n            {children}\n          </span>\n          <span\n            data-active={shown === \"pending\"}\n            aria-hidden={shown === \"pending\" ? undefined : true}\n            className={cellClass}\n          >\n            {shown === \"pending\" ? (\n              <Spinner data-slot=\"async-button-spinner\" className=\"text-current\" />\n            ) : (\n              <span aria-hidden=\"true\" className=\"size-4\" />\n            )}\n            {pendingLabel}\n          </span>\n          <span\n            data-active={shown === \"success\"}\n            aria-hidden={shown === \"success\" ? undefined : true}\n            className={cellClass}\n          >\n            <CheckIcon />\n            {successLabel}\n          </span>\n          <span\n            data-active={shown === \"failed\"}\n            aria-hidden={shown === \"failed\" ? undefined : true}\n            className={cellClass}\n          >\n            {failedLabel}\n          </span>\n        </span>\n      </Button>\n      <span role=\"status\" aria-live=\"polite\" className=\"sr-only\">\n        {announce}\n      </span>\n    </>\n  );\n}\n"
+    }
+  ],
+  "categories": [
+    "actions"
+  ],
+  "meta": {
+    "tier": "free",
+    "kind": "component",
+    "tags": [
+      "async",
+      "loading",
+      "feedback"
+    ],
+    "keywords": [
+      "async button",
+      "action button",
+      "submit button",
+      "loading button",
+      "button with status"
+    ]
+  }
+}

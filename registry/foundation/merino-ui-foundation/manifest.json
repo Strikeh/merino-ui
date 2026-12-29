@@ -1,0 +1,91 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "merino-ui-foundation",
+  "title": "Merino UI foundation",
+  "description": "Design tokens every Merino UI item reads: OKLCH colour scales, light and dark semantic roles, accent presets, radius, density, type, depth and motion, with the Tailwind v4 mapping.",
+  "tier": "free",
+  "kind": "foundation",
+  "category": "foundation",
+  "tags": ["tokens", "theme", "tailwind", "dark-mode"],
+  "keywords": [
+    "design tokens",
+    "theme",
+    "css variables",
+    "oklch",
+    "dark mode",
+    "accent",
+    "density"
+  ],
+  "dependencies": ["@fontsource-variable/instrument-sans@^6.0.0"],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "merino-ui.css",
+      "type": "registry:file"
+    },
+    {
+      "path": "merino-ui-tailwind.css",
+      "type": "registry:file"
+    }
+  ],
+  "usage": "usage.css",
+  "whenToUse": [
+    "Once per project, before the first Merino UI item. Every item lists it as a registry dependency, so installing an item installs it when it is missing and never twice.",
+    "To retheme: change the accent, radius, density, fonts or any semantic token in a theme file instead of editing items."
+  ],
+  "whenNotToUse": [
+    "Do not copy token values into components; read the semantic tokens (bg-surface, text-fg-muted) or the --merino-* variables.",
+    "Do not edit the two generated files; put changes in a theme file turned into CSS with the theme command of the tokens package (see the token guide)."
+  ],
+  "examples": [],
+  "related": [],
+  "props": [
+    {
+      "name": "data-theme",
+      "type": "\"light\" | \"dark\"",
+      "notes": "On any element. Without it the theme follows prefers-color-scheme."
+    },
+    {
+      "name": "data-accent",
+      "type": "\"neutral\" | \"azure\" | \"glacier\" | \"cobalt\" | \"iris\" | \"heather\" | \"rose\" | \"ember\" | \"meadow\" | \"jade\"",
+      "notes": "On any element. Default is neutral, which needs no attribute."
+    },
+    {
+      "name": "data-radius",
+      "type": "\"0\" to \"24\"",
+      "notes": "Base corner radius in px. Default 10."
+    },
+    {
+      "name": "data-density",
+      "type": "\"compact\" | \"standard\" | \"comfortable\"",
+      "notes": "Control heights, padding and gaps. Default compact."
+    },
+    {
+      "name": "data-motion",
+      "type": "\"reduced\" | \"full\"",
+      "notes": "Forces reduced or full motion; without it prefers-reduced-motion decides."
+    },
+    {
+      "name": "data-scrollbars",
+      "type": "\"fine\"",
+      "notes": "On <html> or any element: all that scrolls inside takes the thin scrollbar the items have. Without it the app's own page and panes keep the browser's."
+    }
+  ],
+  "keyboard": [],
+  "accessibility": [
+    "Every text and indicator pair meets WCAG 2.2 AA in light and dark for the neutral default and for every accent hue; CI sweeps them.",
+    "The focus ring shows on :focus-visible for every element with a data-slot attribute.",
+    "Reduced motion removes scale, translate and overshoot; state changes stay visible at rest."
+  ],
+  "motion": "Durations, easings and spring easings are tokens; reduced motion swaps them for short fades.",
+  "responsive": "Control sizes follow data-density; --merino-hit-min (44px) is the minimum touch target.",
+  "notesForAI": [
+    "Import merino-ui.css once in the app's global stylesheet, and merino-ui-tailwind.css after Tailwind's own import.",
+    "merino-ui.css imports Instrument Sans from the package the item installs. A template's font (Geist, Inter, Arial, system-ui) makes way: point --font-sans at var(--merino-font-sans). A font the user, a brand file or existing screens call for stays: set --merino-font-sans and --merino-font-display to it.",
+    "Use utilities such as bg-surface, text-fg, text-fg-muted, border-border, rounded-card, shadow-ui-md; never raw palette colours.",
+    "To restyle one component, set its hook variable (for example --merino-button-primary-bg) on an ancestor.",
+    "merino-ui.css gives every enabled button, summary and menu row cursor: pointer, the app's own included, so do not add cursor-pointer to them. A cursor utility on an element wins.",
+    "merino-ui.css draws a thin scrollbar without arrows on every element with a data-slot. Do not add scrollbar classes: scrollbar-color or scrollbar-width: thin brings Chrome's arrows back."
+  ],
+  "postInstall": "Import the two installed CSS files in your global stylesheet, after Tailwind's own import: @import \"tailwindcss\"; @import \"<path to components/merino-ui>/merino-ui.css\"; @import \"<path to components/merino-ui>/merino-ui-tailwind.css\"; (for src/index.css in a project with a src folder, the path is ./components/merino-ui/...). The typeface, Instrument Sans, is installed with them. Where your app's font only came with its template (Geist, Inter, Arial, system-ui), remove it and add @theme inline { --font-sans: var(--merino-font-sans); }. Where you have a brand font, set --merino-font-sans and --merino-font-display to it."
+}

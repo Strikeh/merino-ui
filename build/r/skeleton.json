@@ -1,0 +1,39 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "skeleton",
+  "type": "registry:ui",
+  "title": "Skeleton",
+  "description": "A quiet placeholder block, text lines or circle that holds the shape of content while it loads.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://merino-ui.com/r/merino-ui-foundation.json",
+    "https://merino-ui.com/r/merino-ui-core.json"
+  ],
+  "files": [
+    {
+      "path": "skeleton/skeleton.tsx",
+      "type": "registry:ui",
+      "target": "components/merino-ui/skeleton.tsx",
+      "content": "\"use client\";\n\nimport type { ComponentProps, Ref } from \"react\";\nimport { cn } from \"./core\";\n\nexport type SkeletonShape = \"text\" | \"rect\" | \"circle\";\n\nexport interface SkeletonProps extends ComponentProps<\"div\"> {\n  /** `text` is one line of body text, `rect` a block, `circle` a round block such as an avatar. Defaults to rect. */\n  shape?: SkeletonShape;\n  /** Pulses while loading. Defaults to true; reduced motion always shows it static. */\n  animated?: boolean;\n  ref?: Ref<HTMLDivElement>;\n}\n\nconst shapeClass: Record<SkeletonShape, string> = {\n  text: \"h-[1em] w-full rounded-sm\",\n  rect: \"h-16 w-full rounded-card\",\n  circle: \"size-10 rounded-full\",\n};\n\n/**\n * The keyframes ship with the item so it stays self-contained. React 19 hoists a style with\n * `href` and `precedence` into the head once, however many skeletons render. The duration comes\n * from the motion tokens, whose reduced branch is static here: the animation is dropped instead.\n */\nfunction SkeletonStyles() {\n  return (\n    <style href=\"merino-skeleton\" precedence=\"default\">{`\n@keyframes merino-skeleton-pulse { 50% { opacity: 0.55; } }\n[data-slot=\"skeleton\"][data-animated=\"true\"] {\n  animation: merino-skeleton-pulse calc(var(--merino-dur-slow) * 8) var(--merino-ease-standard) infinite;\n}\n@media (prefers-reduced-motion: reduce) {\n  [data-slot=\"skeleton\"][data-animated=\"true\"] { animation: none; }\n}\n:root[data-motion=\"reduced\"] [data-slot=\"skeleton\"][data-animated=\"true\"] { animation: none; }\n`}</style>\n  );\n}\n\n/** A placeholder block. Mark the loading region `aria-busy=\"true\"`; the block itself is hidden from assistive technology. */\nexport function Skeleton({\n  shape = \"rect\",\n  animated = true,\n  className,\n  ref,\n  ...props\n}: SkeletonProps) {\n  return (\n    <>\n      <SkeletonStyles />\n      <div\n        ref={ref}\n        data-slot=\"skeleton\"\n        data-shape={shape}\n        data-animated={animated ? \"true\" : \"false\"}\n        aria-hidden=\"true\"\n        className={cn(\"block bg-surface-active\", shapeClass[shape], className)}\n        {...props}\n      />\n    </>\n  );\n}\n\nexport interface SkeletonTextProps extends ComponentProps<\"div\"> {\n  /** Number of lines. Defaults to 3. */\n  lines?: number;\n  animated?: boolean;\n  ref?: Ref<HTMLDivElement>;\n}\n\n/** Several text lines; the last is shorter, like the end of a paragraph. */\nexport function SkeletonText({\n  lines = 3,\n  animated = true,\n  className,\n  ref,\n  ...props\n}: SkeletonTextProps) {\n  const count = Math.max(1, Math.floor(lines));\n  return (\n    <div\n      ref={ref}\n      data-slot=\"skeleton-text\"\n      aria-hidden=\"true\"\n      className={cn(\"flex flex-col gap-2 text-ui-base\", className)}\n      {...props}\n    >\n      {Array.from({ length: count }, (_, index) => (\n        <Skeleton\n          key={index}\n          shape=\"text\"\n          animated={animated}\n          className={count > 1 && index === count - 1 ? \"w-3/5\" : undefined}\n        />\n      ))}\n    </div>\n  );\n}\n"
+    }
+  ],
+  "categories": [
+    "feedback"
+  ],
+  "meta": {
+    "tier": "free",
+    "kind": "component",
+    "tags": [
+      "skeleton",
+      "loading",
+      "placeholder"
+    ],
+    "keywords": [
+      "loading state",
+      "shimmer",
+      "placeholder",
+      "content loader",
+      "pulse"
+    ]
+  }
+}

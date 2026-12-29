@@ -1,0 +1,8 @@
+{
+  "contract": 1,
+  "checks": {
+    "behavior": "reorder-glide.test.tsx",
+    "reducedMotion": "reorder-glide.test.tsx",
+    "demo": "reorder-glide.demo.tsx"
+  }
+}

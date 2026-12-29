@@ -1,0 +1,11 @@
+node_modules
+dist
+.turbo
+*.tsbuildinfo
+coverage
+apps/playground/dist
+apps/playground/e2e/__results__
+playwright-report
+apps/mcp/src/generated
+.wrangler-shared
+apps/docs/e2e/__results__

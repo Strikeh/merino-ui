@@ -1,0 +1,192 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "split-button",
+  "title": "Split button",
+  "description": "A main action beside a menu of related actions, as two Tab stops, built on the dropdown menu.",
+  "tier": "free",
+  "kind": "component",
+  "category": "actions",
+  "tags": ["button", "menu", "split", "dropdown"],
+  "keywords": [
+    "split button",
+    "button with dropdown",
+    "primary action menu",
+    "publish menu",
+    "button with chevron"
+  ],
+  "dependencies": [],
+  "registryDependencies": ["merino-ui-foundation", "merino-ui-core", "button", "dropdown-menu"],
+  "files": [
+    {
+      "path": "split-button.tsx"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "One action is the usual choice and a few nearby alternatives sit one step away, such as Publish and Schedule.",
+    "When the alternatives are variations of the main action."
+  ],
+  "whenNotToUse": ["Unrelated commands; use a dropdown menu.", "Choosing a value; use a select."],
+  "examples": [
+    {
+      "title": "Publish",
+      "note": "A primary split button whose menu holds variations and a danger item.",
+      "demo": "publish.example.tsx"
+    },
+    {
+      "title": "Copy formats",
+      "note": "A secondary split button with a renamed menu trigger.",
+      "demo": "copy-formats.example.tsx"
+    },
+    {
+      "title": "Remembers the choice",
+      "note": "The menu picks how to merge, and the main button takes that name.",
+      "demo": "last-choice.example.tsx"
+    },
+    {
+      "title": "Full width on a phone",
+      "note": "The main action fills a narrow screen and the menu keeps its square.",
+      "demo": "full-width-phone.example.tsx"
+    }
+  ],
+  "related": ["button", "dropdown-menu", "button-group"],
+  "settings": [
+    {
+      "prop": "variant",
+      "label": "Look",
+      "start": "primary"
+    },
+    {
+      "prop": "size",
+      "label": "Size"
+    },
+    {
+      "prop": "menuOpen",
+      "label": "Menu open",
+      "code": false
+    },
+    {
+      "prop": "menuSide",
+      "label": "Menu side"
+    },
+    {
+      "prop": "disabled",
+      "label": "Disabled"
+    }
+  ],
+  "props": [
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "notes": "The main action's label."
+    },
+    {
+      "name": "menu",
+      "type": "ReactNode",
+      "notes": "The menu's items, such as DropdownMenuItem. Keep the main action out of it."
+    },
+    {
+      "name": "menuLabel",
+      "type": "string",
+      "default": "\"More options\"",
+      "notes": "Names the menu trigger for assistive technology."
+    },
+    {
+      "name": "variant",
+      "type": "\"primary\" | \"secondary\"",
+      "default": "\"secondary\"",
+      "notes": "Visual weight of both parts."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "\"md\"",
+      "notes": "Height from the control height tokens."
+    },
+    {
+      "name": "menuSide",
+      "type": "\"top\" | \"right\" | \"bottom\" | \"left\"",
+      "default": "\"bottom\"",
+      "notes": "Side of the trigger where the menu opens."
+    },
+    {
+      "name": "menuAlign",
+      "type": "\"start\" | \"center\" | \"end\"",
+      "default": "\"end\"",
+      "notes": "Alignment of the menu to the trigger."
+    },
+    {
+      "name": "menuOpen",
+      "type": "boolean",
+      "notes": "Controlled menu state. Pair with onMenuOpenChange."
+    },
+    {
+      "name": "defaultMenuOpen",
+      "type": "boolean",
+      "default": "false",
+      "notes": "Initial menu state when uncontrolled."
+    },
+    {
+      "name": "onMenuOpenChange",
+      "type": "(open: boolean) => void",
+      "notes": "Called when the menu opens or closes."
+    },
+    {
+      "name": "container",
+      "type": "HTMLElement | ref",
+      "notes": "Mount point of the menu, to inherit a themed subtree."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "notes": "Disables both parts."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "Merged last, so a Tailwind utility here overrides the default."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "notes": "Applied to the root element."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLDivElement>",
+      "notes": "React 19 ref prop; points at the root element."
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "Tab",
+      "action": "Moves focus to the main action, then to the menu trigger."
+    },
+    {
+      "keys": "Enter, Space, ArrowDown",
+      "action": "On the trigger: opens the menu."
+    },
+    {
+      "keys": "ArrowUp, ArrowDown",
+      "action": "Moves through the menu."
+    },
+    {
+      "keys": "Escape",
+      "action": "Closes the menu and returns focus to the trigger."
+    }
+  ],
+  "accessibility": [
+    "The main action and the trigger are two Tab stops, so each is reachable and named on its own.",
+    "The trigger is named by menuLabel and carries aria-haspopup and aria-expanded from the menu.",
+    "The divider is hidden from assistive technology."
+  ],
+  "motion": "A pressed part shrinks to --merino-button-press-scale inside a frame and divider that stay still. The chevron turns 180 degrees on the toggle spring while the menu is open; the menu uses the dropdown menu's enter and exit. With reduced motion the scale is 1 and the chevron jumps.",
+  "responsive": "As wide as the label plus one square; the menu aligns to the trigger's end and flips when there is no room.",
+  "notesForAI": [
+    "The menu must never repeat the main action.",
+    "Pass the menu's items through menu, built from DropdownMenuItem.",
+    "Use the primary look for the one main action of a view, secondary elsewhere.",
+    "Rename the trigger with menuLabel when More options is too vague."
+  ]
+}

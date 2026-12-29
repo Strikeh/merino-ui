@@ -1,0 +1,6 @@
+[
+  "const onClick = vi.fn();",
+  "const { Link } = useUiComponents();",
+  "expect(screen.queryByRole(\"region\")).toBeNull();",
+  "onOpenChange={onOpenChange}"
+]

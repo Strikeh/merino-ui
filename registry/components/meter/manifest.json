@@ -1,0 +1,161 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "meter",
+  "title": "Meter",
+  "description": "A level within a known range, such as storage used, with a label, value text and optional named segments.",
+  "tier": "free",
+  "kind": "component",
+  "category": "feedback",
+  "tags": ["meter", "usage", "status"],
+  "keywords": ["meter", "gauge", "usage bar", "storage bar", "quota", "capacity"],
+  "dependencies": ["@base-ui/react"],
+  "registryDependencies": ["merino-ui-foundation", "merino-ui-core"],
+  "files": [
+    {
+      "path": "meter.tsx"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "A level that sits within a range and is not task progress: storage used, seats taken, quota spent.",
+    "A total split into named parts, such as storage by type, with segments."
+  ],
+  "whenNotToUse": [
+    "Work that moves toward done, such as an upload; use a progress bar or ring.",
+    "Comparing many values over time; use a chart."
+  ],
+  "examples": [
+    {
+      "title": "Storage by type",
+      "note": "Segments split 7.2 of 10 GB into files, photos and backups, with a legend.",
+      "demo": "segments.example.tsx"
+    },
+    {
+      "title": "Tone from a level",
+      "note": "The caller turns the tone to warning as seats run out.",
+      "demo": "seats.example.tsx"
+    },
+    {
+      "title": "In a table cell",
+      "note": "One small meter per row, named for its team, turning to warning from 8 GB.",
+      "demo": "table-cell.example.tsx"
+    },
+    {
+      "title": "Money against a budget",
+      "note": "format writes the value as euros, and locale keeps it the same everywhere.",
+      "demo": "currency.example.tsx"
+    },
+    {
+      "title": "Sizes",
+      "note": "Small in dense rows, large where the level is the point.",
+      "demo": "sizes.example.tsx"
+    }
+  ],
+  "related": ["progress", "status-dot", "badge"],
+  "props": [
+    {
+      "name": "value",
+      "type": "number",
+      "notes": "The level between min and max. With segments it defaults to their sum."
+    },
+    {
+      "name": "min",
+      "type": "number",
+      "default": "0",
+      "notes": "Bottom of the range."
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "default": "100",
+      "notes": "Top of the range."
+    },
+    {
+      "name": "label",
+      "type": "ReactNode",
+      "notes": "Visible name above the bar; also the accessible name."
+    },
+    {
+      "name": "valueText",
+      "type": "string",
+      "notes": "Shown beside the label and used as aria-valuetext, such as \"7.2 of 10 GB\"."
+    },
+    {
+      "name": "showValue",
+      "type": "boolean",
+      "default": "false",
+      "notes": "Shows the formatted value (a percentage by default) when there is no valueText."
+    },
+    {
+      "name": "segments",
+      "type": "{ label: string; value: number; valueText?: string; tone?: MeterTone }[]",
+      "notes": "Splits the bar into named parts and adds a legend."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "\"md\"",
+      "notes": "Bar height."
+    },
+    {
+      "name": "tone",
+      "type": "\"accent\" | \"info\" | \"success\" | \"warning\" | \"danger\"",
+      "default": "\"accent\"",
+      "notes": "Colour of the bar without segments. Segments take accent, info, warning, success and danger in order unless they name one."
+    },
+    {
+      "name": "format",
+      "type": "Intl.NumberFormatOptions",
+      "notes": "How the value is formatted when there is no valueText."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "Merged last on the root, so a Tailwind utility overrides the default."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "notes": "Applied to the root."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLDivElement>",
+      "notes": "React 19 ref prop; points at the root element."
+    }
+  ],
+  "keyboard": [],
+  "accessibility": [
+    "The root has role=meter with aria-valuenow, aria-valuemin, aria-valuemax and, with valueText, that text as aria-valuetext.",
+    "It needs an accessible name: pass label, aria-label or aria-labelledby.",
+    "Segment colours are never the only signal: the legend names each part and its amount in text."
+  ],
+  "motion": "None: the meter shows a level and does not move. Reduced motion changes nothing.",
+  "responsive": "Fills the width of its container; the legend wraps onto more lines on narrow screens.",
+  "notesForAI": [
+    "Use a meter for a level and a progress bar for work that finishes.",
+    "Give valueText in the person's units, such as \"7.2 of 10 GB\", rather than a bare percentage.",
+    "Segment values share the unit of max; their sum is the meter's value unless value is passed."
+  ],
+  "settings": [
+    {
+      "prop": "value",
+      "label": "Value",
+      "start": 62,
+      "range": [0, 100]
+    },
+    {
+      "prop": "tone",
+      "label": "Colour"
+    },
+    {
+      "prop": "size",
+      "label": "Size"
+    },
+    {
+      "prop": "showValue",
+      "label": "Show value",
+      "start": true
+    }
+  ]
+}

@@ -1,0 +1,242 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "credit-card",
+  "title": "Credit card",
+  "description": "A payment card's face with the company, contactless waves, number, holder, expiry date and network mark. Six looks, two-tone bands, a masked number and one width that keeps the proportions.",
+  "tier": "free",
+  "kind": "component",
+  "category": "data-display",
+  "tags": ["payment", "card", "billing"],
+  "keywords": [
+    "bank card",
+    "debit card",
+    "payment method",
+    "virtual card",
+    "card number",
+    "masked number",
+    "glass"
+  ],
+  "dependencies": ["@base-ui/react"],
+  "registryDependencies": ["merino-ui-foundation", "merino-ui-core"],
+  "files": [
+    {
+      "path": "credit-card.tsx"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "Showing which payment card someone saved, was issued or is about to pay with.",
+    "A preview that fills in while someone types their card details."
+  ],
+  "whenNotToUse": [
+    "Asking for card details; use text fields, or the form of your payment provider.",
+    "A long list of payment methods; use a list item with the last four digits.",
+    "A box for other content; use a card."
+  ],
+  "examples": [
+    {
+      "title": "Looks",
+      "note": "Brand and soft take the accent, or the hue you give one card. Gradient mixes the accent with soft colours; light and dark stay neutral.",
+      "demo": "looks.example.tsx"
+    },
+    {
+      "title": "Two-tone",
+      "note": "A band in a second colour runs along the bottom or down the side.",
+      "demo": "two-tone.example.tsx"
+    },
+    {
+      "title": "Glass over colour",
+      "note": "The glass look blurs and calms what lies behind it, so the words stay readable on any picture.",
+      "demo": "glass.example.tsx"
+    },
+    {
+      "title": "Sizes",
+      "note": "Set only the width: the height and every word follow in proportion.",
+      "demo": "sizes.example.tsx"
+    },
+    {
+      "title": "Show and hide the number",
+      "note": "Masked shows dots for all but the last four digits and keeps the others out of the page.",
+      "demo": "show-number.example.tsx"
+    },
+    {
+      "title": "Fills in while you type",
+      "note": "The card repeats the fields beside it, so it is hidden from screen readers here.",
+      "demo": "live-preview.example.tsx"
+    }
+  ],
+  "related": ["card", "choice-cards", "description-list"],
+  "props": [
+    {
+      "name": "variant",
+      "type": "\"brand\" | \"soft\" | \"dark\" | \"light\" | \"gradient\" | \"glass\"",
+      "default": "\"brand\"",
+      "notes": "The face. Brand, soft and gradient take the accent; glass lets what lies behind it through and follows the theme."
+    },
+    {
+      "name": "band",
+      "type": "\"none\" | \"bottom\" | \"side\"",
+      "default": "\"none\"",
+      "notes": "A second tone over the lower part, or over the end side."
+    },
+    {
+      "name": "hue",
+      "type": "\"azure\" | \"glacier\" | \"cobalt\" | \"iris\" | \"heather\" | \"rose\" | \"ember\" | \"meadow\" | \"jade\"",
+      "notes": "A colour from the accent presets for this card alone. It sets data-accent; left out, the card takes the page's accent."
+    },
+    {
+      "name": "width",
+      "type": "number",
+      "default": "340",
+      "notes": "Width in px. The height follows, and a narrower column shrinks the card. For a width in other units pass a class such as w-full."
+    },
+    {
+      "name": "company",
+      "type": "ReactNode",
+      "notes": "Who issued the card: a name, or a logo. It names the card for screen readers."
+    },
+    {
+      "name": "number",
+      "type": "string",
+      "notes": "The card number, with or without spaces. Four digits or fewer are its last ones, and the rest shows as dots. A • stands for a digit you do not have."
+    },
+    {
+      "name": "masked",
+      "type": "boolean",
+      "default": "false",
+      "notes": "Shows dots for all but the last four digits, and keeps the others out of the page."
+    },
+    {
+      "name": "holder",
+      "type": "string",
+      "notes": "The name on the card. A name too long for the card ends in dots."
+    },
+    {
+      "name": "expires",
+      "type": "string",
+      "notes": "The expiry date as printed, such as 08/29."
+    },
+    {
+      "name": "contactless",
+      "type": "boolean",
+      "default": "true",
+      "notes": "Shows the contactless waves, and the rings that spread from them."
+    },
+    {
+      "name": "mark",
+      "type": "\"orbit\" | \"petals\" | \"hills\" | \"none\"",
+      "default": "\"orbit\"",
+      "notes": "A drawn stand-in for the network's logo. It belongs to no real network."
+    },
+    {
+      "name": "network",
+      "type": "ReactNode",
+      "notes": "The network's own logo, which takes the mark's place. Give it a text alternative."
+    },
+    {
+      "name": "labels",
+      "type": "Partial<CreditCardLabels>",
+      "notes": "Every word the card adds for screen readers: card, number, numberEndingIn, holder, expires and contactless."
+    },
+    {
+      "name": "render",
+      "type": "ReactElement | (props, state) => ReactElement",
+      "notes": "Draws the card as another element, such as a link. It then takes its name from its content."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "Merged last, so a bg-* class recolours the face and a w-* class sets the width."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "notes": "Applied to the root."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLElement>",
+      "notes": "React 19 ref prop, pointing at the root."
+    }
+  ],
+  "keyboard": [],
+  "accessibility": [
+    "The card is role=group, named by the company, or by labels.card without one.",
+    "The number is role=img and read digit by digit; masked, it reads as Card number ending in and the last four.",
+    "Holder and expiry date carry their label as text only screen readers get.",
+    "The drawn mark is decoration and hidden; a logo passed as network needs its own text alternative.",
+    "Words keep at least 4.5:1 on every look, band and accent, in light and dark, and on glass over any background.",
+    "Not focusable; draw it as a link or button with render when it is an action."
+  ],
+  "motion": "None.",
+  "responsive": "The width is in px up to the width of its column, and the height, words and spacing follow it. In a right-to-left page the card mirrors; the number and the date keep their order.",
+  "notesForAI": [
+    "Pass only the last four digits when that is all you have; the rest shows as dots.",
+    "Never put a full card number in a page that only needs to show which card it is; masked hides digits you already hold.",
+    "Use network for a real network's logo, under that network's own rules; mark is a stand-in.",
+    "Below about 240 px the words get too small to read; leave out the number and holder there.",
+    "For a preview beside its form, set aria-hidden on a wrapper and pad the number with •.",
+    "Set the width, never the height."
+  ],
+  "settings": [
+    {
+      "prop": "variant",
+      "label": "Look"
+    },
+    {
+      "prop": "hue",
+      "label": "Colour",
+      "start": "iris",
+      "when": [
+        {
+          "prop": "variant",
+          "not": "dark"
+        },
+        {
+          "prop": "variant",
+          "not": "light"
+        },
+        {
+          "prop": "variant",
+          "not": "glass"
+        }
+      ]
+    },
+    {
+      "prop": "band",
+      "label": "Band"
+    },
+    {
+      "prop": "width",
+      "label": "Width in px",
+      "madeOf": ["width"],
+      "start": "340",
+      "options": [
+        {
+          "value": "240",
+          "label": "240"
+        },
+        {
+          "value": "340",
+          "label": "340"
+        },
+        {
+          "value": "420",
+          "label": "420"
+        }
+      ]
+    },
+    {
+      "prop": "mark",
+      "label": "Mark"
+    },
+    {
+      "prop": "masked",
+      "label": "Masked number"
+    },
+    {
+      "prop": "contactless",
+      "label": "Contactless"
+    }
+  ]
+}

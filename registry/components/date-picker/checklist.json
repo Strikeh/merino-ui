@@ -1,0 +1,13 @@
+{
+  "contract": 1,
+  "interactive": true,
+  "checks": {
+    "contract": "date-picker.test.tsx",
+    "interaction": "date-picker.test.tsx",
+    "keyboard": "date-picker.test.tsx",
+    "axe": "date-picker.test.tsx",
+    "themeOverride": "date-picker.demo.tsx",
+    "keyboardPath": "date-picker.demo.tsx",
+    "visual": "date-picker.demo.tsx"
+  }
+}

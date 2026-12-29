@@ -1,0 +1,225 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "toggle",
+  "title": "Toggle",
+  "description": "A button that stays on until pressed again, alone or in a group where one or several stay on.",
+  "tier": "free",
+  "kind": "component",
+  "category": "actions",
+  "tags": ["toggle", "pressed", "group"],
+  "keywords": [
+    "toggle button",
+    "toggle group",
+    "segmented control",
+    "pressed button",
+    "bold italic toggle"
+  ],
+  "dependencies": ["@base-ui/react"],
+  "registryDependencies": ["merino-ui-foundation", "merino-ui-core"],
+  "files": [
+    {
+      "path": "toggle.tsx"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "A control that applies or removes something and shows that it is applied, such as Bold or Follow.",
+    "A small set of related options where one or several stay on, through ToggleGroup."
+  ],
+  "whenNotToUse": [
+    "A setting in a form; use the switch or a checkbox.",
+    "Choosing among many values; use a select or radio group."
+  ],
+  "examples": [
+    {
+      "title": "Follow",
+      "note": "A toggle that changes its label while pressed.",
+      "demo": "follow.example.tsx"
+    },
+    {
+      "title": "View",
+      "note": "A controlled group where one view stays on.",
+      "demo": "layout.example.tsx"
+    },
+    {
+      "title": "Text style",
+      "note": "A multiple group where several styles stay on.",
+      "demo": "text-style.example.tsx"
+    }
+  ],
+  "related": ["switch", "button-group", "toolbar"],
+  "settings": [
+    {
+      "prop": "size",
+      "label": "Size"
+    },
+    {
+      "prop": "pressed",
+      "label": "Pressed",
+      "when": [
+        {
+          "prop": "orientation",
+          "is": "single"
+        }
+      ]
+    },
+    {
+      "prop": "iconOnly",
+      "label": "Icon only"
+    },
+    {
+      "prop": "orientation",
+      "label": "Group",
+      "madeOf": ["orientation"],
+      "code": false,
+      "options": [
+        {
+          "value": "single",
+          "label": "One"
+        },
+        {
+          "value": "horizontal",
+          "label": "Row"
+        },
+        {
+          "value": "vertical",
+          "label": "Column"
+        }
+      ]
+    },
+    {
+      "prop": "multiple",
+      "label": "Several on",
+      "when": [
+        {
+          "prop": "orientation",
+          "not": "single"
+        }
+      ],
+      "code": false
+    },
+    {
+      "prop": "disabled",
+      "label": "Disabled"
+    }
+  ],
+  "props": [
+    {
+      "name": "pressed",
+      "type": "boolean",
+      "notes": "Controlled state of a Toggle. Pair with onPressedChange."
+    },
+    {
+      "name": "defaultPressed",
+      "type": "boolean",
+      "default": "false",
+      "notes": "Initial state of an uncontrolled Toggle."
+    },
+    {
+      "name": "onPressedChange",
+      "type": "(pressed: boolean) => void",
+      "notes": "Called when a Toggle changes."
+    },
+    {
+      "name": "pressedLabel",
+      "type": "ReactNode",
+      "notes": "Shown instead of the children while pressed."
+    },
+    {
+      "name": "iconOnly",
+      "type": "boolean",
+      "default": "false",
+      "notes": "Square control for an icon. Always pass aria-label."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "\"md\"",
+      "notes": "Height from the control height tokens. On a group it sets every item."
+    },
+    {
+      "name": "value",
+      "type": "string[]",
+      "notes": "ToggleGroup: controlled values of the pressed items. Pair with onValueChange."
+    },
+    {
+      "name": "defaultValue",
+      "type": "string[]",
+      "notes": "ToggleGroup: initial values when uncontrolled."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: string[]) => void",
+      "notes": "ToggleGroup: called when the pressed items change."
+    },
+    {
+      "name": "multiple",
+      "type": "boolean",
+      "default": "false",
+      "notes": "ToggleGroup: lets several items stay on."
+    },
+    {
+      "name": "orientation",
+      "type": "\"horizontal\" | \"vertical\"",
+      "default": "\"horizontal\"",
+      "notes": "ToggleGroup: direction of the items and of the arrow keys."
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "notes": "ToggleGroup: required. Names the group."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "notes": "Blocks presses and removes the control from the tab order."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "Merged last, so a Tailwind utility here overrides the default."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "notes": "Applied to the root element."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLButtonElement>",
+      "notes": "React 19 ref prop; points at the root element."
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "Enter, Space",
+      "action": "Presses the focused toggle."
+    },
+    {
+      "keys": "Tab",
+      "action": "Moves focus into the group, then out; a group is one Tab stop."
+    },
+    {
+      "keys": "ArrowRight, ArrowLeft",
+      "action": "In a group: moves focus to the item on that side, in right-to-left pages too, and loops at the ends."
+    },
+    {
+      "keys": "ArrowDown, ArrowUp",
+      "action": "In a vertical group: moves focus between items."
+    }
+  ],
+  "accessibility": [
+    "A Toggle is a button with aria-pressed; a group has role group and a required aria-label.",
+    "The on state does not rely on colour alone: it adds a border held to 3:1 against the surface.",
+    "If the label changes with the state, keep the same action in both, such as Mute and Muted, so aria-pressed is not contradicted."
+  ],
+  "motion": "Press scales to --merino-button-press-scale; in a group the pressed item shrinks inside a bar that stays still. Colours fade over --merino-dur-fast. With reduced motion the scale is 1.",
+  "responsive": "Width follows the content; height follows the size token and grows to the 44 px hit target on touch devices.",
+  "notesForAI": [
+    "Use Toggle for one on or off control and ToggleGroup for a set; pass multiple when several may be on.",
+    "ToggleGroup values are arrays, even in single mode.",
+    "Do not use a toggle where a form needs a submitted value; use the switch.",
+    "Pass aria-label on every ToggleGroup and on every iconOnly item."
+  ]
+}

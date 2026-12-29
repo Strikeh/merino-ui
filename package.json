@@ -1,0 +1,53 @@
+{
+  "name": "merino-ui-monorepo",
+  "version": "0.9.0",
+  "private": true,
+  "type": "module",
+  "description": "Free, MIT-licensed React components for AI-assisted development.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Strikeh/merino-ui.git"
+  },
+  "packageManager": "pnpm@10.15.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck --concurrency=${MERINO_CHECK_PROCESSORS:-4} --continue=dependencies-successful",
+    "lint": "turbo run build --concurrency=${MERINO_CHECK_PROCESSORS:-4} --filter=./packages/* && pnpm -r --workspace-concurrency=1 --if-present run generate && eslint .",
+    "test": "turbo run test --concurrency=1 --continue=dependencies-successful",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "registry:schema": "pnpm --filter @merino-ui/registry-tools exec tsx src/cli.ts schema",
+    "registry:build": "pnpm --filter @merino-ui/registry-tools exec tsx src/cli.ts build",
+    "registry:check": "pnpm --filter @merino-ui/registry-tools exec tsx src/cli.ts check",
+    "registry:check:online": "pnpm --filter @merino-ui/registry-tools exec tsx src/cli.ts check --online",
+    "registry:check:shipped": "pnpm --filter @merino-ui/registry-tools exec tsx src/cli.ts check-shipped",
+    "registry:install-test": "pnpm --filter @merino-ui/registry-tools exec tsx src/cli.ts install-test",
+    "verify": "pnpm --dir tooling/registry exec tsx src/verify-cli.ts typecheck lint format:check tokens:check tokens:contrast registry:build registry:check test",
+    "precheck": "pnpm --dir tooling/registry exec tsx src/verify-cli.ts format:check tokens:check tokens:contrast registry:build registry:check",
+    "tokens:build": "pnpm --filter @merino-ui/tokens exec tsx src/cli.ts build --out ../../registry/foundation/merino-ui-foundation && pnpm --filter @merino-ui/tokens exec tsx src/cli.ts schema --out theme.schema.json",
+    "tokens:check": "pnpm --filter @merino-ui/tokens exec tsx src/cli.ts build --out ../../registry/foundation/merino-ui-foundation --check && pnpm --filter @merino-ui/tokens exec tsx src/cli.ts schema --out theme.schema.json --check",
+    "tokens:contrast": "pnpm --filter @merino-ui/tokens exec tsx src/cli.ts contrast --report ../../dist/contrast-report.md",
+    "playground": "pnpm --filter @merino-ui/playground dev",
+    "e2e": "pnpm --dir tooling/registry exec tsx src/verify-cli.ts e2e:playground",
+    "e2e:playground": "pnpm --filter @merino-ui/playground e2e",
+    "e2e:update": "pnpm --filter @merino-ui/playground e2e:update"
+  },
+  "merino-ui": {
+    "registryUrl": "https://merino-ui.com"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.35.0",
+    "eslint": "^9.35.0",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-react-hooks": "^7.0.0",
+    "globals": "^17.0.0",
+    "prettier": "^3.6.0",
+    "turbo": "^2.5.0",
+    "typescript": "^5.9.0",
+    "typescript-eslint": "^8.40.0"
+  }
+}

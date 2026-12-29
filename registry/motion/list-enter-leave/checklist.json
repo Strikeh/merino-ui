@@ -1,0 +1,8 @@
+{
+  "contract": 1,
+  "checks": {
+    "behavior": "list-enter-leave.test.tsx",
+    "reducedMotion": "list-enter-leave.test.tsx",
+    "demo": "list-enter-leave.demo.tsx"
+  }
+}

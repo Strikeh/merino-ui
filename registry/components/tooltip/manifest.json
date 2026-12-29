@@ -1,0 +1,189 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "tooltip",
+  "title": "Tooltip",
+  "description": "A short label that appears when a control is hovered or focused, positioned beside it and never taking focus.",
+  "tier": "free",
+  "kind": "component",
+  "category": "overlays",
+  "tags": ["tooltip", "hint", "overlay", "label"],
+  "keywords": ["tooltip", "hint", "hover", "label", "shortcut", "popup text"],
+  "dependencies": ["@base-ui/react"],
+  "registryDependencies": ["merino-ui-foundation", "merino-ui-core", "kbd"],
+  "files": [
+    {
+      "path": "tooltip.tsx"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "Naming an icon-only button.",
+    "Adding a short hint or a keyboard shortcut to a control whose purpose is already clear."
+  ],
+  "whenNotToUse": [
+    "Anything a person must read to continue; put it in the page, a field description or an alert.",
+    "Interactive content such as links or buttons; use a popover.",
+    "Touch-only flows: tooltips do not open on touch, so never hide essential information in one."
+  ],
+  "examples": [
+    {
+      "title": "Icon buttons",
+      "note": "Tooltips name icon-only triggers; the trigger keeps its own aria-label.",
+      "demo": "icon-button.example.tsx"
+    },
+    {
+      "title": "Controlled open state",
+      "note": "open and onOpenChange let the parent read or drive the tooltip.",
+      "demo": "controlled.example.tsx"
+    },
+    {
+      "title": "Truncated names",
+      "note": "A cut file name shows in full on hover and focus.",
+      "demo": "truncated-name.example.tsx"
+    },
+    {
+      "title": "Why a button is disabled",
+      "note": "The disabled button stays focusable, so its tooltip can give the reason.",
+      "demo": "disabled-reason.example.tsx"
+    }
+  ],
+  "related": ["popover", "dropdown-menu"],
+  "settings": [
+    {
+      "prop": "open",
+      "label": "Open",
+      "code": false
+    },
+    {
+      "prop": "side",
+      "label": "Side",
+      "part": "TooltipContent"
+    },
+    {
+      "prop": "arrow",
+      "label": "Arrow",
+      "part": "TooltipContent"
+    }
+  ],
+  "props": [
+    {
+      "name": "open",
+      "type": "boolean",
+      "notes": "Tooltip: controlled state. Pair with onOpenChange."
+    },
+    {
+      "name": "defaultOpen",
+      "type": "boolean",
+      "default": "false",
+      "notes": "Tooltip: initial state when uncontrolled. Defaults to false."
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "notes": "Tooltip: called when it should open or close."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "notes": "Tooltip: never opens."
+    },
+    {
+      "name": "delay",
+      "type": "number",
+      "default": "400",
+      "notes": "TooltipProvider: milliseconds before the first hover opens a tooltip. Defaults to 400."
+    },
+    {
+      "name": "closeDelay",
+      "type": "number",
+      "default": "0",
+      "notes": "TooltipProvider: milliseconds before a tooltip closes. Defaults to 0."
+    },
+    {
+      "name": "timeout",
+      "type": "number",
+      "default": "400",
+      "notes": "TooltipProvider: window in which the next tooltip opens instantly. Defaults to 400."
+    },
+    {
+      "name": "side",
+      "type": "\"top\" | \"right\" | \"bottom\" | \"left\"",
+      "default": "\"top\"",
+      "notes": "TooltipContent: preferred side; flips when there is no room. Defaults to top."
+    },
+    {
+      "name": "align",
+      "type": "\"start\" | \"center\" | \"end\"",
+      "default": "\"center\"",
+      "notes": "TooltipContent: alignment along the trigger. Defaults to center."
+    },
+    {
+      "name": "sideOffset",
+      "type": "number",
+      "default": "8",
+      "notes": "TooltipContent: gap in px from the trigger. Defaults to 8."
+    },
+    {
+      "name": "arrow",
+      "type": "boolean",
+      "default": "false",
+      "notes": "TooltipContent: shows an arrow pointing at the trigger. Defaults to false."
+    },
+    {
+      "name": "container",
+      "type": "HTMLElement | ref",
+      "notes": "TooltipContent: mount point. Use it to inherit a themed subtree."
+    },
+    {
+      "name": "anchor",
+      "type": "Element | ref | null",
+      "notes": "TooltipContent: points at this element instead of a trigger, for one tooltip shared by many small elements, such as the squares of a chart. Control it with open; the pointer passes through it to what lies under it. Each element still needs its own accessible name."
+    },
+    {
+      "name": "render",
+      "type": "ReactElement | (props, state) => ReactElement",
+      "notes": "TooltipTrigger: render your own button or link."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "Every part: merged last, so a Tailwind utility overrides the default."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "notes": "TooltipContent and TooltipTrigger: applied to the element."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLElement>",
+      "notes": "React 19 ref prop on every part; TooltipContent's points at the tooltip element."
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "Tab",
+      "action": "Focusing the trigger opens the tooltip; moving focus away closes it."
+    },
+    {
+      "keys": "Escape",
+      "action": "Closes the open tooltip without moving focus."
+    }
+  ],
+  "accessibility": [
+    "The popup has role=tooltip and the trigger points to it with aria-describedby while it is open.",
+    "The tooltip never takes focus and is not a tab stop.",
+    "It opens on keyboard focus as well as hover, and Escape dismisses it.",
+    "A tooltip describes; it does not name. An icon-only trigger still needs its own aria-label.",
+    "Never put essential information only in a tooltip: touch devices do not show it."
+  ],
+  "motion": "Fades over --merino-enter-fade and scales from --merino-enter-scale with --merino-spring-enter, leaving faster. With reduced motion there is no scale, only a short fade.",
+  "responsive": "Width follows its text up to 16 rem and wraps beyond that. It flips to the opposite side when the chosen side has no room and stays inside the viewport.",
+  "notesForAI": [
+    "Wrap a region once in TooltipProvider so neighbouring tooltips share their delay, then compose Tooltip, TooltipTrigger and TooltipContent.",
+    "Use render={<Button />} on TooltipTrigger to reuse the button item; give icon-only triggers an aria-label.",
+    "Keep content to a few words. Use TooltipShortcut inside TooltipContent for a key hint.",
+    "Pass container when the tooltip must follow a themed subtree: portalled content is outside it otherwise."
+  ]
+}

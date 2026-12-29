@@ -1,0 +1,154 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "resizable-panels",
+  "title": "Resizable panels",
+  "description": "Two or more panels side by side or stacked, with handles you drag or move with the arrow keys. The caller can keep the sizes.",
+  "tier": "free",
+  "kind": "component",
+  "category": "layout",
+  "tags": ["resizable", "panels", "split", "layout", "slider"],
+  "keywords": ["split pane", "resize", "splitter", "drag handle", "panel layout", "master detail"],
+  "dependencies": ["@base-ui/react"],
+  "registryDependencies": ["merino-ui-foundation", "merino-ui-core"],
+  "files": [
+    {
+      "path": "resizable-panels.tsx"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "Workspaces where people choose how much room each area gets, such as a file list beside an editor.",
+    "Split views that stack, such as an editor above a console.",
+    "A layout whose sizes should be remembered, through onSizesCommit."
+  ],
+  "whenNotToUse": [
+    "A fixed layout; use a grid with fixed columns.",
+    "Content that collapses on small screens; use a drawer or tabs there.",
+    "A single sidebar that opens and closes; use app-sidebar."
+  ],
+  "examples": [
+    {
+      "title": "Remember the sizes",
+      "note": "Saves the sizes when a drag or key press ends and starts from them next time.",
+      "demo": "saved-sizes.example.tsx"
+    },
+    {
+      "title": "Controlled sizes",
+      "note": "Keeps the sizes in state, reads them back and resets them with a button.",
+      "demo": "controlled.example.tsx"
+    },
+    {
+      "title": "Stacked panels",
+      "note": "Three panels from top to bottom; the Up and Down arrows move a handle.",
+      "demo": "stacked.example.tsx"
+    },
+    {
+      "title": "Three panes",
+      "note": "Two handles, each with the least width its panels keep.",
+      "demo": "three-panes.example.tsx"
+    }
+  ],
+  "related": ["slider", "app-sidebar", "tabs"],
+  "props": [
+    {
+      "name": "orientation",
+      "type": "\"horizontal\" | \"vertical\"",
+      "default": "\"horizontal\"",
+      "notes": "ResizablePanels: panels side by side or stacked."
+    },
+    {
+      "name": "sizes",
+      "type": "number[]",
+      "notes": "ResizablePanels: controlled sizes in percent, one per panel, adding up to 100. Pair with onSizesChange."
+    },
+    {
+      "name": "defaultSizes",
+      "type": "number[]",
+      "notes": "ResizablePanels: sizes in percent when uncontrolled. Equal sizes when omitted."
+    },
+    {
+      "name": "onSizesChange",
+      "type": "(sizes: number[]) => void",
+      "notes": "ResizablePanels: called on every step of a drag or key press."
+    },
+    {
+      "name": "onSizesCommit",
+      "type": "(sizes: number[]) => void",
+      "notes": "ResizablePanels: called once when a drag or key press ends. Save the sizes here."
+    },
+    {
+      "name": "step",
+      "type": "number",
+      "default": "1",
+      "notes": "ResizablePanels: percent moved by an arrow key. Page Up and Page Down move ten times as much."
+    },
+    {
+      "name": "minSize",
+      "type": "number",
+      "default": "10",
+      "notes": "ResizablePanel: smallest size in percent the panel can be dragged to."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "notes": "ResizablePanel: names the panel and its handles, as in \"Resize Files and Editor\"."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "Every part: merged last, so a Tailwind utility overrides the default."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "notes": "Every part: applied to its element."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLDivElement>",
+      "notes": "React 19 ref prop on both parts; ResizablePanels' points at the root element."
+    }
+  ],
+  "settings": [
+    {
+      "prop": "orientation",
+      "label": "Direction"
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "Tab, Shift+Tab",
+      "action": "Moves between handles."
+    },
+    {
+      "keys": "Arrow Left, Arrow Right",
+      "action": "Moves a side-by-side handle by one step in the direction of the arrow, in right-to-left pages too."
+    },
+    {
+      "keys": "Arrow Up, Arrow Down",
+      "action": "Moves a stacked handle by one step; Up moves it up."
+    },
+    {
+      "keys": "Page Up, Page Down",
+      "action": "Moves the handle by ten steps."
+    },
+    {
+      "keys": "Home, End",
+      "action": "Moves the handle as far as the minimum sizes of its two panels allow."
+    }
+  ],
+  "accessibility": [
+    "Each handle is a Base UI slider with a name such as \"Resize Files and Editor\" and a value in percent.",
+    "A panel is a group named by its label, so name every panel.",
+    "A handle never squeezes a panel below its minSize, so no content is hidden by a drag.",
+    "The handle's hit area stays 12 px wide, and grows on coarse pointers."
+  ],
+  "motion": "The handle line fades to the accent colour over --merino-dur-fast on hover, drag and focus. Panels follow the pointer without animation. With reduced motion the line changes colour at once.",
+  "responsive": "Fills the box it is placed in, so give that box a height. Sizes are percentages and follow the width at any breakpoint.",
+  "notesForAI": [
+    "Wrap ResizablePanels in an element with a height; the group fills it.",
+    "Give every ResizablePanel a label and a minSize, and make sizes add up to 100.",
+    "Persist sizes in onSizesCommit, not onSizesChange, to avoid writing on every step.",
+    "Right-to-left needs only dir=\"rtl\" on the page or on an element around the panels, which puts the first panel on the right; Base UI's DirectionProvider is not needed for it."
+  ]
+}

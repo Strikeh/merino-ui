@@ -1,0 +1,39 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "skeleton-reveal",
+  "type": "registry:ui",
+  "title": "Skeleton reveal",
+  "description": "Placeholders fade out while the real content fades in over them, in the same space.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://merino-ui.com/r/merino-ui-foundation.json"
+  ],
+  "files": [
+    {
+      "path": "skeleton-reveal/skeleton-reveal.css",
+      "type": "registry:ui",
+      "target": "components/merino-ui/motion/skeleton-reveal.css",
+      "content": "/* Both layers stay mounted in one cell, so the reveal cannot shift the layout around it. */\n[data-merino-reveal] {\n  display: grid;\n}\n\n[data-merino-reveal] > [data-part] {\n  grid-area: 1 / 1;\n  transition-property: var(--merino-reveal-props, opacity, transform, filter);\n  transition-duration: var(--merino-dur-slow);\n  transition-timing-function: var(--merino-ease-standard);\n}\n\n[data-merino-reveal][data-state=\"loading\"] > [data-part=\"content\"] {\n  opacity: 0;\n  transform: translateY(var(--merino-enter-y));\n  filter: blur(calc(var(--merino-enter-y) / 2));\n}\n\n[data-merino-reveal][data-state=\"ready\"] > [data-part=\"placeholder\"] {\n  opacity: 0;\n  filter: blur(calc(var(--merino-enter-y) / 2));\n  pointer-events: none;\n}\n\n/* Reduced motion is set the way the foundation sets its tokens, as custom properties, so the nearest\n   data-motion switch wins, on the element itself or above it. \"initial\" restores full motion. */\n@media (prefers-reduced-motion: reduce) {\n  :root:not([data-motion]) {\n    --merino-reveal-props: opacity;\n  }\n}\n\n[data-motion=\"reduced\"] {\n  --merino-reveal-props: opacity;\n}\n\n[data-motion=\"full\"] {\n  --merino-reveal-props: initial;\n}\n"
+    }
+  ],
+  "categories": [
+    "motion"
+  ],
+  "docs": "Import components/merino-ui/motion/skeleton-reveal.css in your global stylesheet, after merino-ui.css.",
+  "meta": {
+    "tier": "free",
+    "kind": "motion",
+    "tags": [
+      "motion",
+      "loading",
+      "skeleton"
+    ],
+    "keywords": [
+      "loading to loaded",
+      "placeholder swap",
+      "content reveal",
+      "skeleton fade",
+      "data arrives"
+    ]
+  }
+}

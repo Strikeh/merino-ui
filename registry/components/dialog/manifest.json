@@ -1,0 +1,159 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "dialog",
+  "title": "Dialog",
+  "description": "A modal dialog with focus trap, scroll lock, Escape to close and focus return, built from small parts you compose.",
+  "tier": "free",
+  "kind": "component",
+  "category": "overlays",
+  "tags": ["dialog", "modal", "overlay", "focus-trap"],
+  "keywords": ["modal", "dialog", "popup", "confirm", "overlay", "lightbox"],
+  "dependencies": ["@base-ui/react"],
+  "registryDependencies": ["merino-ui-foundation", "merino-ui-core"],
+  "files": [
+    {
+      "path": "dialog.tsx"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "A task or decision that needs the person's full attention before they continue.",
+    "Confirming a destructive action."
+  ],
+  "whenNotToUse": [
+    "A short message that does not need a response; use a toast.",
+    "Content that should stay visible next to the page; use a panel or popover."
+  ],
+  "examples": [
+    {
+      "title": "Controlled",
+      "note": "Open state lives in your component, so any element can open or close the dialog.",
+      "demo": "controlled.example.tsx"
+    },
+    {
+      "title": "Form in a dialog",
+      "note": "A large dialog with a labelled input and a submit button tied to the form by id.",
+      "demo": "form.example.tsx"
+    },
+    {
+      "title": "No corner close button",
+      "note": "showClose false hides the corner button, so the footer actions are the visible way out; Escape still closes.",
+      "demo": "no-close-button.example.tsx"
+    }
+  ],
+  "related": ["drawer", "popover", "alert"],
+  "props": [
+    {
+      "name": "open",
+      "type": "boolean",
+      "notes": "Dialog: controlled state. Pair with onOpenChange."
+    },
+    {
+      "name": "defaultOpen",
+      "type": "boolean",
+      "notes": "Dialog: initial state when uncontrolled."
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "notes": "Dialog: called when it should open or close."
+    },
+    {
+      "name": "modal",
+      "type": "boolean",
+      "default": "true",
+      "notes": "Dialog: defaults to true. False leaves the page interactive."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "\"md\"",
+      "notes": "DialogContent: maximum width. Defaults to md."
+    },
+    {
+      "name": "showClose",
+      "type": "boolean",
+      "default": "true",
+      "notes": "DialogContent: corner close button. Defaults to true."
+    },
+    {
+      "name": "container",
+      "type": "HTMLElement | ref",
+      "notes": "DialogContent: mount point. Use it to inherit a themed subtree."
+    },
+    {
+      "name": "initialFocus",
+      "type": "boolean | ref | function",
+      "notes": "DialogContent: element to focus on open."
+    },
+    {
+      "name": "render",
+      "type": "ReactElement | (props, state) => ReactElement",
+      "notes": "DialogTrigger and DialogClose: render your own button or link."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "Every part: merged last, so a Tailwind utility overrides the default."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "notes": "Every part: applied to its element."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLElement>",
+      "notes": "React 19 ref prop on every part; DialogContent's points at the dialog element."
+    }
+  ],
+  "settings": [
+    {
+      "prop": "open",
+      "label": "Open",
+      "code": false
+    },
+    {
+      "prop": "size",
+      "label": "Size",
+      "part": "DialogContent"
+    },
+    {
+      "prop": "showClose",
+      "label": "Close button",
+      "part": "DialogContent"
+    },
+    {
+      "prop": "modal",
+      "label": "Blocks the page"
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "Escape",
+      "action": "Closes the dialog and returns focus to the trigger."
+    },
+    {
+      "keys": "Tab, Shift+Tab",
+      "action": "Cycles focus inside the dialog; it never leaves while modal."
+    },
+    {
+      "keys": "Enter, Space",
+      "action": "Opens from the trigger; presses the focused button."
+    }
+  ],
+  "accessibility": [
+    "Popup has role=dialog and aria-modal, named by DialogTitle and described by DialogDescription.",
+    "Focus moves into the dialog on open and returns to the trigger on close.",
+    "The page behind is inert while the dialog is modal.",
+    "Always include a DialogTitle."
+  ],
+  "motion": "Scrim fades over --merino-enter-fade; the popup rises by --merino-enter-y and scales from --merino-enter-scale with --merino-spring-enter, and leaves faster. With reduced motion there is no scale or movement, only a short fade.",
+  "responsive": "Full width up to its size cap with 1 rem of page margin; tall content scrolls inside the viewport. Footer buttons stack on narrow screens.",
+  "notesForAI": [
+    "Compose Dialog, DialogTrigger, DialogContent, DialogTitle, DialogDescription and DialogFooter; the title is required for accessibility.",
+    "Use render={<Button />} on DialogTrigger and DialogClose to reuse the button item.",
+    "Pass container when the dialog must follow a themed subtree: portalled content is outside it otherwise.",
+    "Control it with open and onOpenChange, or leave both off and let the trigger drive it."
+  ]
+}

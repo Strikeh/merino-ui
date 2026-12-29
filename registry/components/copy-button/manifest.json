@@ -1,0 +1,183 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "copy-button",
+  "title": "Copy button",
+  "description": "Copies a value, says Copied for 2 seconds, and says plainly when the clipboard refuses.",
+  "tier": "free",
+  "kind": "component",
+  "category": "actions",
+  "tags": ["button", "copy", "clipboard", "feedback"],
+  "keywords": ["copy button", "copy to clipboard", "copy link", "copy code", "clipboard"],
+  "dependencies": [],
+  "registryDependencies": ["merino-ui-foundation", "merino-ui-core", "button", "icon-button"],
+  "files": [
+    {
+      "path": "copy-button.tsx"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "Copying a link, a code snippet, a token or an id.",
+    "Beside text a person would otherwise select by hand."
+  ],
+  "whenNotToUse": [
+    "Anything that is not text; the clipboard write is text only.",
+    "A secret that should not be shown on screen at all."
+  ],
+  "examples": [
+    {
+      "title": "Invite link",
+      "note": "A labelled copy button beside the link it copies.",
+      "demo": "invite-link.example.tsx"
+    },
+    {
+      "title": "Icon only",
+      "note": "The same button as an icon with a tooltip inside a code block.",
+      "demo": "icon-only.example.tsx"
+    },
+    {
+      "title": "Computed value",
+      "note": "A function that returns the text at the moment of the press.",
+      "demo": "lazy-value.example.tsx"
+    },
+    {
+      "title": "Nothing to copy",
+      "note": "Disabled while there is no text to copy yet.",
+      "demo": "empty.example.tsx"
+    }
+  ],
+  "related": ["icon-button", "button", "async-button"],
+  "settings": [
+    {
+      "prop": "variant",
+      "label": "Look",
+      "madeOf": ["variant"],
+      "options": [
+        {
+          "value": "primary",
+          "label": "Primary"
+        },
+        {
+          "value": "secondary",
+          "label": "Secondary"
+        },
+        {
+          "value": "ghost",
+          "label": "Ghost"
+        },
+        {
+          "value": "destructive",
+          "label": "Destructive"
+        },
+        {
+          "value": "soft",
+          "label": "Soft"
+        },
+        {
+          "value": "link",
+          "label": "Link"
+        }
+      ],
+      "start": "secondary"
+    },
+    {
+      "prop": "size",
+      "label": "Size"
+    },
+    {
+      "prop": "iconOnly",
+      "label": "Icon only"
+    }
+  ],
+  "props": [
+    {
+      "name": "value",
+      "type": "string | (() => string)",
+      "notes": "The text to copy, or a function that returns it at the press."
+    },
+    {
+      "name": "copyLabel",
+      "type": "string",
+      "default": "\"Copy\"",
+      "notes": "Label before copying."
+    },
+    {
+      "name": "copiedLabel",
+      "type": "string",
+      "default": "\"Copied\"",
+      "notes": "Label after a successful copy, for 2000 ms."
+    },
+    {
+      "name": "failedLabel",
+      "type": "string",
+      "default": "\"Could not copy\"",
+      "notes": "Label when the clipboard refuses the write."
+    },
+    {
+      "name": "iconOnly",
+      "type": "boolean",
+      "default": "false",
+      "notes": "Shows only the icon, through the icon button; the current label is its name."
+    },
+    {
+      "name": "onCopyResult",
+      "type": "(copied: boolean) => void",
+      "notes": "Called after each attempt with whether the clipboard accepted it."
+    },
+    {
+      "name": "variant",
+      "type": "\"primary\" | \"secondary\" | \"ghost\" | \"destructive\" | \"soft\" | \"link\"",
+      "default": "\"secondary\"",
+      "notes": "Same looks as the button."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "\"md\"",
+      "notes": "Same sizes as the button."
+    },
+    {
+      "name": "container",
+      "type": "HTMLElement | ref",
+      "notes": "Icon only: mount point of the tooltip, to inherit a themed subtree."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "Merged last, so a Tailwind utility here overrides the default."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "notes": "Applied to the root element."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLElement>",
+      "notes": "React 19 ref prop; points at the root element."
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "Enter, Space",
+      "action": "Copies the value."
+    },
+    {
+      "keys": "Tab",
+      "action": "Moves focus to the button."
+    }
+  ],
+  "accessibility": [
+    "The visible label is the name, and the three labels share one width, so the button does not move.",
+    "A polite live region announces Copied or Could not copy.",
+    "The icon is decorative; the failed state also changes its text, never colour alone."
+  ],
+  "motion": "The icon trades places with the check or the cross using the icon-swap recipe's scale, blur and fade, and the label with the text-swap recipe's rise and fade, from motion tokens. With reduced motion only the fades remain.",
+  "responsive": "Width follows the longest of the three labels; the icon-only look is a square.",
+  "notesForAI": [
+    "The clipboard needs a secure context (https or localhost) and a user press.",
+    "Pass a function as value when the text is computed or large.",
+    "Replace the labels for other languages.",
+    "onCopyResult is the place to track success; failure is already shown."
+  ]
+}

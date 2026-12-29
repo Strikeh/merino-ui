@@ -1,0 +1,214 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "choice-cards",
+  "title": "Choice cards",
+  "description": "A radio or checkbox group drawn as cards, each with a title, a hint and an optional price.",
+  "tier": "free",
+  "kind": "component",
+  "category": "forms",
+  "tags": ["radio", "checkbox", "cards", "selection", "form"],
+  "keywords": [
+    "selectable cards",
+    "radio cards",
+    "option cards",
+    "checkbox cards",
+    "selectable option cards"
+  ],
+  "dependencies": ["@base-ui/react"],
+  "registryDependencies": ["merino-ui-foundation", "merino-ui-core"],
+  "files": [
+    {
+      "path": "choice-cards.tsx"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "Choosing one plan, delivery method or setup from a few options that each need a line of explanation.",
+    "Picking add-ons where each has a price."
+  ],
+  "whenNotToUse": [
+    "A long list of plain options; use the radio group or checkbox group.",
+    "Switching a setting on or off; use a switch."
+  ],
+  "examples": [
+    {
+      "title": "Plan picker",
+      "note": "Radio cards with a hint and price, controlled by the parent.",
+      "demo": "plans.example.tsx"
+    },
+    {
+      "title": "Add-ons",
+      "note": "Checkbox cards; an empty selection shows the error.",
+      "demo": "add-ons.example.tsx"
+    },
+    {
+      "title": "Required in a form",
+      "note": "name submits the choice; sending with none shows the error.",
+      "demo": "required-in-form.example.tsx"
+    },
+    {
+      "title": "Saves on choice",
+      "note": "The choice shows at once while a pretend server saves it.",
+      "demo": "saves-on-choice.example.tsx"
+    },
+    {
+      "title": "Three in a row",
+      "note": "Three columns from the sm breakpoint, with one option that is no longer sold.",
+      "demo": "three-columns.example.tsx"
+    }
+  ],
+  "related": ["radio-group", "checkbox", "field"],
+  "props": [
+    {
+      "name": "type",
+      "type": "\"radio\" | \"checkbox\"",
+      "default": "\"radio\"",
+      "notes": "One card chosen, or any number."
+    },
+    {
+      "name": "legend",
+      "type": "ReactNode",
+      "notes": "Visible name of the group. Without one, pass aria-label."
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "notes": "Help text under the legend, linked with aria-describedby."
+    },
+    {
+      "name": "error",
+      "type": "ReactNode",
+      "notes": "Error message such as \"Pick at least one.\". Marks the group invalid and links the message."
+    },
+    {
+      "name": "invalid",
+      "type": "boolean",
+      "notes": "Invalid state without a message."
+    },
+    {
+      "name": "columns",
+      "type": "1 | 2 | 3",
+      "default": "1",
+      "notes": "Cards per row from the sm breakpoint up; one column below."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "notes": "Disables every card."
+    },
+    {
+      "name": "value",
+      "type": "string | string[]",
+      "notes": "Controlled value: a string for radio cards, a list for checkbox cards."
+    },
+    {
+      "name": "defaultValue",
+      "type": "string | string[]",
+      "notes": "Initial value when uncontrolled."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: string | string[]) => void",
+      "notes": "Called with the chosen value, or the list of values for checkbox cards."
+    },
+    {
+      "name": "ChoiceCard value",
+      "type": "string",
+      "notes": "Required. The value the card submits and selects."
+    },
+    {
+      "name": "ChoiceCard title",
+      "type": "ReactNode",
+      "notes": "Required. Names the card for assistive technology."
+    },
+    {
+      "name": "ChoiceCard hint",
+      "type": "ReactNode",
+      "notes": "A line that says what the option means."
+    },
+    {
+      "name": "ChoiceCard price",
+      "type": "ReactNode",
+      "notes": "An amount at the end of the title row, such as \"€29 / month\"."
+    },
+    {
+      "name": "ChoiceCard disabled",
+      "type": "boolean",
+      "default": "false",
+      "notes": "Turns the card off."
+    },
+    {
+      "name": "render",
+      "type": "ReactElement | ((props, state) => ReactElement)",
+      "notes": "Renders the root as another element, keeping its hooks."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "Merged last onto the root element, so a Tailwind utility here overrides the default."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "notes": "Applied to the root element."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLDivElement>",
+      "notes": "React 19 ref prop; points at the root element."
+    }
+  ],
+  "settings": [
+    {
+      "prop": "type",
+      "label": "Choose",
+      "names": {
+        "radio": "One",
+        "checkbox": "Several"
+      }
+    },
+    {
+      "prop": "columns",
+      "label": "Columns"
+    },
+    {
+      "prop": "invalid",
+      "label": "Invalid"
+    },
+    {
+      "prop": "disabled",
+      "label": "Disabled"
+    }
+  ],
+  "phoneHeight": 320,
+  "keyboard": [
+    {
+      "keys": "Tab",
+      "action": "Radio cards are one tab stop, on the chosen card or the first; checkbox cards each take a tab stop."
+    },
+    {
+      "keys": "ArrowUp, ArrowDown, ArrowLeft, ArrowRight",
+      "action": "Radio cards: moves the choice to the neighbour."
+    },
+    {
+      "keys": "Space",
+      "action": "Checkbox cards: toggles the focused card."
+    }
+  ],
+  "accessibility": [
+    "Radio cards are a radio group and checkbox cards a group of checkboxes, each named by its legend.",
+    "The title names a card; the hint and the price describe it.",
+    "The mark inside the card is decorative; the state is on the card itself.",
+    "The error is linked to the group with aria-describedby.",
+    "Touch devices get a 44 px minimum height."
+  ],
+  "motion": "Border and fill change over the fast duration token and the mark fades in. Cards press down by the press scale. With reduced motion the changes are short and nothing scales.",
+  "responsive": "One column on a phone; columns applies from the sm breakpoint up.",
+  "notesForAI": [
+    "Put ChoiceCard directly in ChoiceCards.",
+    "Use type=\"checkbox\" with a string[] value for several choices.",
+    "Keep titles short; put the explanation in hint and the cost in price.",
+    "For plain options without explanation, use the radio group."
+  ]
+}

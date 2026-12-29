@@ -1,0 +1,157 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "toolbar",
+  "title": "Toolbar",
+  "description": "A row of buttons, toggles, groups and links that is one Tab stop with arrow keys, inline or floating.",
+  "tier": "free",
+  "kind": "component",
+  "category": "actions",
+  "tags": ["toolbar", "button", "toggle", "group"],
+  "keywords": ["toolbar", "formatting toolbar", "floating toolbar", "action bar", "editor toolbar"],
+  "dependencies": ["@base-ui/react"],
+  "registryDependencies": ["merino-ui-foundation", "merino-ui-core", "button", "toggle"],
+  "files": [
+    {
+      "path": "toolbar.tsx"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "Many controls that act on one object, such as text formatting, in a single row.",
+    "A set of actions over a selection, in the floating look."
+  ],
+  "whenNotToUse": [
+    "Two or three buttons; use a button group or plain buttons.",
+    "Navigation between pages; use tabs or the sidebar."
+  ],
+  "examples": [
+    {
+      "title": "Formatting",
+      "note": "Buttons, a separator and a group of toggles.",
+      "demo": "formatting.example.tsx"
+    },
+    {
+      "title": "Over a selection",
+      "note": "The floating look placed by the caller over selected text.",
+      "demo": "over-selection.example.tsx"
+    },
+    {
+      "title": "Vertical tools",
+      "note": "orientation=\"vertical\" stacks the tools and moves with Up and Down.",
+      "demo": "vertical.example.tsx"
+    },
+    {
+      "title": "Beside a search field",
+      "note": "A search and a toolbar narrow one list from the same row.",
+      "demo": "with-search.example.tsx"
+    }
+  ],
+  "related": ["button-group", "toggle", "icon-button"],
+  "settings": [
+    {
+      "prop": "look",
+      "label": "Look"
+    },
+    {
+      "prop": "size",
+      "label": "Size"
+    },
+    {
+      "prop": "orientation",
+      "label": "Direction"
+    },
+    {
+      "prop": "disabled",
+      "label": "Disabled"
+    }
+  ],
+  "props": [
+    {
+      "name": "aria-label",
+      "type": "string",
+      "notes": "Required. Names the toolbar."
+    },
+    {
+      "name": "look",
+      "type": "\"inline\" | \"floating\"",
+      "default": "\"inline\"",
+      "notes": "Inline sits in the page with a hairline; floating carries the raised shadow."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "\"sm\"",
+      "notes": "Size of the items inside."
+    },
+    {
+      "name": "ToolbarButton: variant",
+      "type": "ButtonVariant",
+      "default": "\"ghost\"",
+      "notes": "Look of the command button. Ghost keeps a toolbar quiet; the other looks come from Button."
+    },
+    {
+      "name": "orientation",
+      "type": "\"horizontal\" | \"vertical\"",
+      "default": "\"horizontal\"",
+      "notes": "Direction of the items and of the arrow keys."
+    },
+    {
+      "name": "loopFocus",
+      "type": "boolean",
+      "default": "true",
+      "notes": "Wraps focus from the last item to the first."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "notes": "Disables every item."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "notes": "ToolbarButton, ToolbarToggle, ToolbarGroup, ToolbarSeparator and ToolbarLink."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "Merged last, so a Tailwind utility here overrides the default."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "notes": "Applied to the root element."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLDivElement>",
+      "notes": "React 19 ref prop; points at the root element."
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "Tab",
+      "action": "Moves focus into the toolbar, then out; the toolbar is one Tab stop."
+    },
+    {
+      "keys": "ArrowRight, ArrowLeft",
+      "action": "Moves focus to the item on that side, in right-to-left pages too, and loops at the ends."
+    },
+    {
+      "keys": "Enter, Space",
+      "action": "Presses the focused item."
+    }
+  ],
+  "accessibility": [
+    "role toolbar with a required aria-label, and one Tab stop with a roving focus.",
+    "Separators are announced with the orientation opposite to the toolbar's.",
+    "Disabled items stay reachable by arrow keys so they can be found and read."
+  ],
+  "motion": "Each item shrinks to --merino-button-press-scale inside the toolbar's frame, which stays still; colours fade over --merino-dur-fast. The toolbar does not move on its own. With reduced motion the scale is 1.",
+  "responsive": "As wide as its items. On a narrow screen wrap it in a scroll container, where the item that takes keyboard focus scrolls fully into view, or split it into two toolbars.",
+  "notesForAI": [
+    "Placing a floating toolbar over a selection is the caller's job; the example shows one way.",
+    "Group related items in ToolbarGroup and separate groups with ToolbarSeparator.",
+    "Use ToolbarToggle for state and ToolbarButton for commands.",
+    "Pass aria-label on the toolbar."
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "contract": 1,
+  "checks": {
+    "behavior": "fold-open.test.tsx",
+    "reducedMotion": "fold-open.test.tsx",
+    "demo": "fold-open.demo.tsx"
+  }
+}

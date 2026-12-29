@@ -1,0 +1,15 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["vite/client", "node"],
+    "paths": { "@merino-ui/core": ["../../packages/core/src/index.ts"] }
+  },
+  "include": [
+    "src",
+    "e2e",
+    "*.ts",
+    "../../registry/components/*/*.demo.tsx",
+    "../../registry/blocks/*/*.demo.tsx",
+    "../../registry/screens/*/*.demo.tsx"
+  ]
+}

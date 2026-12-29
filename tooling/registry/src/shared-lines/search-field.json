@@ -1,0 +1,8 @@
+[
+  "if (value === undefined) setInner(next);",
+  "<button type=\"button\">Elsewhere</button>",
+  "await userEvent.click(screen.getByRole(\"button\", { name: \"Elsewhere\" }));",
+  "expect(document.activeElement).toBe(screen.getByRole(\"button\", { name: \"Elsewhere\" }));",
+  "const onClear = vi.fn();",
+  "expect(onClear).toHaveBeenCalledTimes(1);"
+]

@@ -1,0 +1,6 @@
+[
+  "const [saving, setSaving] = useState(false);",
+  "<div className=\"flex gap-2\">",
+  "<Button variant=\"primary\" size=\"sm\">",
+  "<Button variant=\"destructive\" disabled>"
+]

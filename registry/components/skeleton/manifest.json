@@ -1,0 +1,133 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "skeleton",
+  "title": "Skeleton",
+  "description": "A quiet placeholder block, text lines or circle that holds the shape of content while it loads.",
+  "tier": "free",
+  "kind": "component",
+  "category": "feedback",
+  "tags": ["skeleton", "loading", "placeholder"],
+  "keywords": ["loading state", "shimmer", "placeholder", "content loader", "pulse"],
+  "dependencies": [],
+  "registryDependencies": ["merino-ui-foundation", "merino-ui-core"],
+  "files": [
+    {
+      "path": "skeleton.tsx"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "Content that takes a moment to load and whose layout you already know, so the page does not jump.",
+    "A list, card or profile that fills in once data arrives."
+  ],
+  "whenNotToUse": [
+    "A short action in progress, such as saving; use a loading button or progress.",
+    "Content whose layout is unknown; show a plain loading message instead."
+  ],
+  "examples": [
+    {
+      "title": "Swap on load",
+      "note": "A busy status region shows placeholders, then the real profile once loading ends.",
+      "demo": "swap-on-load.example.tsx"
+    },
+    {
+      "title": "Table rows",
+      "note": "Text-shaped skeletons of different widths stand in for the cells of a list.",
+      "demo": "table-rows.example.tsx"
+    },
+    {
+      "title": "Static card",
+      "note": "animated={false} keeps the placeholders still, for pages with many blocks.",
+      "demo": "static-card.example.tsx"
+    },
+    {
+      "title": "A loading card",
+      "note": "A circle, a box and lines of text stand where the content will be.",
+      "demo": "loading-card.example.tsx"
+    }
+  ],
+  "related": ["progress", "empty-state", "card"],
+  "props": [
+    {
+      "name": "shape",
+      "type": "\"text\" | \"rect\" | \"circle\"",
+      "default": "\"rect\"",
+      "notes": "Skeleton: line of text, block or round block. Defaults to rect."
+    },
+    {
+      "name": "animated",
+      "type": "boolean",
+      "default": "true",
+      "notes": "Skeleton, SkeletonText: pulses while true. Defaults to true; reduced motion shows it static."
+    },
+    {
+      "name": "lines",
+      "type": "number",
+      "default": "3",
+      "notes": "SkeletonText: number of lines. The last is shorter. Defaults to 3."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "Merged last, so a Tailwind utility such as h-32 or w-1/2 overrides the default size."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "notes": "Applied to the root element."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLDivElement>",
+      "notes": "React 19 ref prop; points at the root element."
+    }
+  ],
+  "keyboard": [],
+  "accessibility": [
+    "The placeholder is aria-hidden: it carries no information.",
+    "Mark the loading region role=\"status\" and aria-busy=\"true\" and give it an aria-label such as \"Loading profile\"; remove aria-busy once the content has rendered."
+  ],
+  "motion": "A slow opacity pulse whose period comes from --merino-dur-slow. With reduced motion, or data-motion=\"reduced\" on the root element, the pulse is removed and the block stays static.",
+  "responsive": "Blocks and text lines fill the width of their container; give a fixed size with className.",
+  "notesForAI": [
+    "Match the skeleton's layout to the real content so nothing shifts when it loads.",
+    "Put aria-busy on the container, not on each Skeleton.",
+    "Use SkeletonText for paragraphs and Skeleton shape=\"circle\" for avatars."
+  ],
+  "settings": [
+    {
+      "prop": "shape",
+      "label": "Shape",
+      "madeOf": ["shape"],
+      "options": [
+        {
+          "value": "text",
+          "label": "Text"
+        },
+        {
+          "value": "rect",
+          "label": "Box"
+        },
+        {
+          "value": "circle",
+          "label": "Circle"
+        }
+      ]
+    },
+    {
+      "prop": "animated",
+      "label": "Animated"
+    },
+    {
+      "prop": "lines",
+      "label": "Lines",
+      "range": [1, 6],
+      "when": [
+        {
+          "prop": "shape",
+          "is": "text"
+        }
+      ]
+    }
+  ]
+}

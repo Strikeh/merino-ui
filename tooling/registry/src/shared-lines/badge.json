@@ -1,0 +1,5 @@
+[
+  "\"transition-colors duration-(--merino-dur-fast) ease-(--merino-ease-standard)\",",
+  "hook: \"--merino-success-text\",",
+  "expect((await axeViolations(container)).join()).toContain(\"link-name\");"
+]

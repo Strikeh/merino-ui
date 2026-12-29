@@ -1,0 +1,13 @@
+{
+  "contract": 1,
+  "interactive": false,
+  "checks": {
+    "contract": "credit-card.test.tsx",
+    "interaction": "credit-card.test.tsx",
+    "keyboard": "credit-card.test.tsx",
+    "axe": "credit-card.test.tsx",
+    "themeOverride": "credit-card.demo.tsx",
+    "keyboardPath": "credit-card.demo.tsx",
+    "visual": "credit-card.demo.tsx"
+  }
+}

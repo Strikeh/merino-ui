@@ -1,0 +1,71 @@
+/* The old and the new text share one grid cell. TextSwap removes the leaving copy when its exit ends,
+   is cancelled or never starts. */
+@keyframes merino-text-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--merino-enter-y));
+    filter: blur(calc(var(--merino-enter-y) / 2));
+  }
+}
+
+@keyframes merino-text-out {
+  to {
+    opacity: 0;
+    transform: translateY(calc(var(--merino-enter-y) * -1));
+    filter: blur(calc(var(--merino-enter-y) / 2));
+  }
+}
+
+@keyframes merino-text-in-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes merino-text-out-fade {
+  to {
+    opacity: 0;
+  }
+}
+
+[data-merino-text-swap] {
+  display: inline-grid;
+}
+
+[data-merino-text-swap] > [data-state] {
+  grid-area: 1 / 1;
+  animation-duration: var(--merino-dur-base);
+  animation-timing-function: var(--merino-ease-standard);
+  animation-fill-mode: both;
+}
+
+[data-merino-text-swap] > [data-state="in"] {
+  animation-name: var(--merino-text-in-name, merino-text-in);
+}
+
+[data-merino-text-swap] > [data-state="in"][data-initial] {
+  animation-name: none;
+}
+
+[data-merino-text-swap] > [data-state="out"] {
+  animation-name: var(--merino-text-out-name, merino-text-out);
+}
+
+/* Reduced motion is set the way the foundation sets its tokens, as custom properties, so the nearest
+   data-motion switch wins, on the element itself or above it. "initial" restores full motion. */
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion]) {
+    --merino-text-in-name: merino-text-in-fade;
+    --merino-text-out-name: merino-text-out-fade;
+  }
+}
+
+[data-motion="reduced"] {
+  --merino-text-in-name: merino-text-in-fade;
+  --merino-text-out-name: merino-text-out-fade;
+}
+
+[data-motion="full"] {
+  --merino-text-in-name: initial;
+  --merino-text-out-name: initial;
+}

@@ -1,0 +1,28 @@
+/* The downstroke uses the Button press tokens (scale, time and ease-out); the release springs back faster. */
+[data-merino-press] {
+  transition-property: var(--merino-press-props, transform);
+  transition-duration: var(--merino-dur-fast);
+  transition-timing-function: var(--merino-ease-standard);
+}
+
+[data-merino-press]:active:not(:disabled, [aria-disabled="true"]) {
+  transform: scale(var(--merino-button-press-scale));
+  transition-duration: var(--merino-button-press-in);
+  transition-timing-function: var(--merino-button-press-ease);
+}
+
+/* Reduced motion is set the way the foundation sets its tokens, as custom properties, so the nearest
+   data-motion switch wins, on the element itself or above it. "initial" restores full motion. */
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion]) {
+    --merino-press-props: none;
+  }
+}
+
+[data-motion="reduced"] {
+  --merino-press-props: none;
+}
+
+[data-motion="full"] {
+  --merino-press-props: initial;
+}

@@ -1,0 +1,157 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "async-button",
+  "title": "Async button",
+  "description": "Runs a task and shows working, done or failed on the button itself, at a fixed width.",
+  "tier": "free",
+  "kind": "component",
+  "category": "actions",
+  "tags": ["async", "loading", "feedback"],
+  "keywords": [
+    "async button",
+    "action button",
+    "submit button",
+    "loading button",
+    "button with status"
+  ],
+  "dependencies": [],
+  "registryDependencies": ["merino-ui-foundation", "merino-ui-core", "button", "spinner"],
+  "files": [
+    {
+      "path": "async-button.tsx"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "A button that starts one task, such as Save, Send invite or Sync, and the outcome belongs on the button.",
+    "When the layout must not move while the task runs."
+  ],
+  "whenNotToUse": [
+    "Navigation; use a link.",
+    "A task with progress or several steps; show a progress bar."
+  ],
+  "examples": [
+    {
+      "title": "Save",
+      "note": "A primary button with its own pending and done labels.",
+      "demo": "save.example.tsx"
+    },
+    {
+      "title": "Retry",
+      "note": "A failed task shows Try again and keeps focus on the button.",
+      "demo": "retry.example.tsx"
+    },
+    {
+      "title": "In a form",
+      "note": "Enter or the button saves a name; an empty one fails and the field says why.",
+      "demo": "in-a-form.example.tsx"
+    },
+    {
+      "title": "Progress in the label",
+      "note": "pendingLabel follows the upload, so the button says how far it is.",
+      "demo": "progress.example.tsx"
+    }
+  ],
+  "related": ["button", "copy-button", "toast"],
+  "settings": [
+    {
+      "prop": "variant",
+      "label": "Look",
+      "start": "primary"
+    },
+    {
+      "prop": "size",
+      "label": "Size"
+    },
+    {
+      "prop": "disabled",
+      "label": "Disabled"
+    }
+  ],
+  "props": [
+    {
+      "name": "onAction",
+      "type": "() => Promise<unknown>",
+      "notes": "Runs on a press. Resolved is success, rejected is failed."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "notes": "The label at rest."
+    },
+    {
+      "name": "pendingLabel",
+      "type": "string",
+      "default": "\"Working\"",
+      "notes": "Label while the task runs."
+    },
+    {
+      "name": "successLabel",
+      "type": "string",
+      "default": "\"Done\"",
+      "notes": "Label for 2000 ms after the task succeeds."
+    },
+    {
+      "name": "failedLabel",
+      "type": "string",
+      "default": "\"Try again\"",
+      "notes": "Label after the task fails, until the next press."
+    },
+    {
+      "name": "variant",
+      "type": "\"primary\" | \"secondary\" | \"ghost\" | \"destructive\" | \"soft\" | \"link\"",
+      "default": "\"secondary\"",
+      "notes": "Same looks as the button."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "\"md\"",
+      "notes": "Same sizes as the button."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "notes": "Blocks presses and removes the button from the tab order."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "Merged last, so a Tailwind utility here overrides the default."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "notes": "Applied to the root element."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLElement>",
+      "notes": "React 19 ref prop; points at the root element."
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "Enter, Space",
+      "action": "Runs the task; ignored while it runs."
+    },
+    {
+      "keys": "Tab",
+      "action": "Moves focus to the button; focus stays on it through every state."
+    }
+  ],
+  "accessibility": [
+    "aria-busy and aria-disabled are set while the task runs, and focus stays on the button.",
+    "A polite live region announces the working, done and failed labels.",
+    "The spinner appears only after 300 ms, so a quick task shows no flash."
+  ],
+  "motion": "The labels trade places with the text-swap recipe's rise and fade, and the spinner turns on the busy state as in the busy button, all from motion tokens. The width is fixed to the longest label. With reduced motion only fades remain and the spinner stops.",
+  "responsive": "Width is the longest of the four labels, so it never changes.",
+  "notesForAI": [
+    "onAction must return a promise; wrap a callback in Promise.resolve if needed.",
+    "A success returns to the resting label after 2000 ms; a failure stays until the next press.",
+    "Do not also set disabled while it runs; the button ignores presses itself.",
+    "Keep the four labels short; the button is as wide as the longest."
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tooltip",
+  "type": "registry:ui",
+  "title": "Tooltip",
+  "description": "A short label that appears when a control is hovered or focused, positioned beside it and never taking focus.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "https://merino-ui.com/r/merino-ui-foundation.json",
+    "https://merino-ui.com/r/merino-ui-core.json",
+    "https://merino-ui.com/r/kbd.json"
+  ],
+  "files": [
+    {
+      "path": "tooltip/tooltip.tsx",
+      "type": "registry:ui",
+      "target": "components/merino-ui/tooltip.tsx",
+      "content": "\"use client\";\n\nimport {\n  createContext,\n  useContext,\n  useId,\n  useState,\n  type ComponentProps,\n  type CSSProperties,\n  type ReactNode,\n  type Ref,\n} from \"react\";\nimport { Tooltip as BaseTooltip } from \"@base-ui/react/tooltip\";\nimport { cn } from \"./core\";\nimport { Kbd, type KbdProps } from \"./kbd\";\n\nexport type TooltipSide = \"top\" | \"right\" | \"bottom\" | \"left\";\nexport type TooltipAlign = \"start\" | \"center\" | \"end\";\n\nexport interface TooltipProviderProps {\n  /** Milliseconds before the first tooltip opens on hover. Defaults to 400. */\n  delay?: number;\n  /** Milliseconds before a tooltip closes after the pointer leaves. Defaults to 0. */\n  closeDelay?: number;\n  /** While a tooltip was open this recently, the next opens with no delay. Defaults to 400. */\n  timeout?: number;\n  children?: ReactNode;\n}\n\n/** Shares one delay between the tooltips below it, so moving along a toolbar feels continuous. */\nexport function TooltipProvider({\n  delay = 400,\n  closeDelay = 0,\n  timeout = 400,\n  children,\n}: TooltipProviderProps) {\n  return (\n    <BaseTooltip.Provider delay={delay} closeDelay={closeDelay} timeout={timeout}>\n      {children}\n    </BaseTooltip.Provider>\n  );\n}\n\nexport interface TooltipProps {\n  /** Controlled state. Pair with onOpenChange. */\n  open?: boolean;\n  /** Initial state when uncontrolled. */\n  defaultOpen?: boolean;\n  onOpenChange?: (open: boolean) => void;\n  /** Stops the tooltip from opening. */\n  disabled?: boolean;\n  children?: ReactNode;\n}\n\n/** Base UI sets neither role nor aria-describedby, so the parts share the open state and an id here. */\nconst TooltipContext = createContext<{ id: string; open: boolean } | null>(null);\n\n/** State holder for one tooltip; it renders no element. */\nexport function Tooltip({ open, defaultOpen, onOpenChange, disabled, children }: TooltipProps) {\n  const id = useId();\n  const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen ?? false);\n  return (\n    <TooltipContext value={{ id, open: open ?? uncontrolledOpen }}>\n      <BaseTooltip.Root\n        open={open}\n        defaultOpen={defaultOpen}\n        disabled={disabled}\n        onOpenChange={(next) => {\n          setUncontrolledOpen(next);\n          onOpenChange?.(next);\n        }}\n      >\n        {children}\n      </BaseTooltip.Root>\n    </TooltipContext>\n  );\n}\n\nexport interface TooltipTriggerProps extends Omit<\n  BaseTooltip.Trigger.Props,\n  \"className\" | \"style\" | \"ref\"\n> {\n  className?: string;\n  style?: CSSProperties;\n  ref?: Ref<HTMLButtonElement>;\n}\n\n/** The element that owns the tooltip. Pass render={<Button />} to use your own control. */\nexport function TooltipTrigger({ className, ref, ...props }: TooltipTriggerProps) {\n  const tooltip = useContext(TooltipContext);\n  return (\n    <BaseTooltip.Trigger\n      ref={ref}\n      data-slot=\"tooltip-trigger\"\n      aria-describedby={tooltip?.open ? tooltip.id : undefined}\n      className={className}\n      {...props}\n    />\n  );\n}\n\nexport interface TooltipContentProps extends Omit<\n  BaseTooltip.Popup.Props,\n  \"className\" | \"style\" | \"ref\" | \"render\"\n> {\n  side?: TooltipSide;\n  align?: TooltipAlign;\n  /** Gap in px between trigger and tooltip. Defaults to 8. */\n  sideOffset?: number;\n  /** Shows a small arrow pointing at the trigger. Defaults to false. */\n  arrow?: boolean;\n  /** Where the tooltip mounts. Pass an element inside a themed subtree to inherit its theme. */\n  container?: ComponentProps<typeof BaseTooltip.Portal>[\"container\"];\n  /** Points at this element instead of a trigger, such as the square of a chart under the pointer. */\n  anchor?: ComponentProps<typeof BaseTooltip.Positioner>[\"anchor\"];\n  className?: string;\n  style?: CSSProperties;\n  ref?: Ref<HTMLDivElement>;\n}\n\nexport function TooltipContent({\n  side = \"top\",\n  align = \"center\",\n  sideOffset = 8,\n  arrow = false,\n  container,\n  anchor,\n  className,\n  children,\n  ref,\n  ...props\n}: TooltipContentProps) {\n  const tooltip = useContext(TooltipContext);\n  return (\n    <BaseTooltip.Portal container={container}>\n      <BaseTooltip.Positioner\n        data-slot=\"tooltip-positioner\"\n        side={side}\n        align={align}\n        sideOffset={sideOffset}\n        anchor={anchor}\n        // One tooltip for many small elements lies over their neighbours, so it lets the pointer reach them.\n        className={cn(\"z-50\", anchor && \"pointer-events-none\")}\n      >\n        <BaseTooltip.Popup\n          ref={ref}\n          data-slot=\"tooltip\"\n          role=\"tooltip\"\n          id={tooltip?.id}\n          className={cn(\n            \"flex max-w-64 items-center gap-2 rounded-control bg-fg px-2.5 py-1.5 text-ui-sm leading-ui-body font-(--merino-weight-medium) text-fg-inverse shadow-ui-md\",\n            \"origin-(--transform-origin) [transition:opacity_var(--merino-enter-fade)_var(--merino-ease-enter),scale_var(--merino-spring-enter)]\",\n            \"data-starting-style:scale-(--merino-enter-scale) data-starting-style:opacity-0\",\n            \"data-ending-style:scale-(--merino-exit-scale) data-ending-style:opacity-0\",\n            \"data-ending-style:[transition:opacity_var(--merino-exit-fade)_var(--merino-ease-exit),scale_var(--merino-exit-fade)_var(--merino-ease-exit)]\",\n            className,\n          )}\n          {...props}\n        >\n          {children}\n          {arrow ? (\n            <BaseTooltip.Arrow\n              data-slot=\"tooltip-arrow\"\n              className={cn(\n                \"flex size-2 items-center justify-center\",\n                \"data-[side=top]:-bottom-1 data-[side=bottom]:-top-1 data-[side=left]:-right-1 data-[side=right]:-left-1\",\n              )}\n            >\n              <span\n                aria-hidden=\"true\"\n                className=\"block size-2 [rotate:45deg] rounded-[1px] bg-fg\"\n              />\n            </BaseTooltip.Arrow>\n          ) : null}\n        </BaseTooltip.Popup>\n      </BaseTooltip.Positioner>\n    </BaseTooltip.Portal>\n  );\n}\n\nexport type TooltipShortcutProps = Omit<KbdProps, \"variant\">;\n\n/** A key hint inside the tooltip: keys=\"Mod K\" is ⌘K on a Mac and Ctrl K elsewhere. */\nexport function TooltipShortcut({ className, ...props }: TooltipShortcutProps) {\n  return (\n    <Kbd\n      variant=\"plain\"\n      data-slot=\"tooltip-shortcut\"\n      className={cn(\n        \"rounded-xs border border-fg-inverse/30 px-1 leading-ui-body text-fg-inverse/80\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n"
+    }
+  ],
+  "categories": [
+    "overlays"
+  ],
+  "meta": {
+    "tier": "free",
+    "kind": "component",
+    "tags": [
+      "tooltip",
+      "hint",
+      "overlay",
+      "label"
+    ],
+    "keywords": [
+      "tooltip",
+      "hint",
+      "hover",
+      "label",
+      "shortcut",
+      "popup text"
+    ]
+  }
+}

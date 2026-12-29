@@ -1,0 +1,44 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "text-swap",
+  "type": "registry:ui",
+  "title": "Text swap",
+  "description": "Changing text fades and blurs out while the new text fades in over it, in the same spot.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://merino-ui.com/r/merino-ui-foundation.json"
+  ],
+  "files": [
+    {
+      "path": "text-swap/text-swap.css",
+      "type": "registry:ui",
+      "target": "components/merino-ui/motion/text-swap.css",
+      "content": "/* The old and the new text share one grid cell. TextSwap removes the leaving copy when its exit ends,\n   is cancelled or never starts. */\n@keyframes merino-text-in {\n  from {\n    opacity: 0;\n    transform: translateY(var(--merino-enter-y));\n    filter: blur(calc(var(--merino-enter-y) / 2));\n  }\n}\n\n@keyframes merino-text-out {\n  to {\n    opacity: 0;\n    transform: translateY(calc(var(--merino-enter-y) * -1));\n    filter: blur(calc(var(--merino-enter-y) / 2));\n  }\n}\n\n@keyframes merino-text-in-fade {\n  from {\n    opacity: 0;\n  }\n}\n\n@keyframes merino-text-out-fade {\n  to {\n    opacity: 0;\n  }\n}\n\n[data-merino-text-swap] {\n  display: inline-grid;\n}\n\n[data-merino-text-swap] > [data-state] {\n  grid-area: 1 / 1;\n  animation-duration: var(--merino-dur-base);\n  animation-timing-function: var(--merino-ease-standard);\n  animation-fill-mode: both;\n}\n\n[data-merino-text-swap] > [data-state=\"in\"] {\n  animation-name: var(--merino-text-in-name, merino-text-in);\n}\n\n[data-merino-text-swap] > [data-state=\"in\"][data-initial] {\n  animation-name: none;\n}\n\n[data-merino-text-swap] > [data-state=\"out\"] {\n  animation-name: var(--merino-text-out-name, merino-text-out);\n}\n\n/* Reduced motion is set the way the foundation sets its tokens, as custom properties, so the nearest\n   data-motion switch wins, on the element itself or above it. \"initial\" restores full motion. */\n@media (prefers-reduced-motion: reduce) {\n  :root:not([data-motion]) {\n    --merino-text-in-name: merino-text-in-fade;\n    --merino-text-out-name: merino-text-out-fade;\n  }\n}\n\n[data-motion=\"reduced\"] {\n  --merino-text-in-name: merino-text-in-fade;\n  --merino-text-out-name: merino-text-out-fade;\n}\n\n[data-motion=\"full\"] {\n  --merino-text-in-name: initial;\n  --merino-text-out-name: initial;\n}\n"
+    },
+    {
+      "path": "text-swap/text-swap.tsx",
+      "type": "registry:ui",
+      "target": "components/merino-ui/motion/text-swap.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useState, type ComponentProps } from \"react\";\n\nexport interface TextSwapProps extends Omit<ComponentProps<\"span\">, \"children\"> {\n  /** The text to show. When it changes the old text leaves and the new text enters. */\n  text: string;\n}\n\ninterface Leaving {\n  key: number;\n  text: string;\n}\n\n/** The copy that is leaving; it goes when its exit ends or is cancelled, or at once when none runs. */\nfunction LeavingCopy({ text, onGone }: { text: string; onGone: () => void }) {\n  const [node, setNode] = useState<HTMLSpanElement | null>(null);\n  useEffect(() => {\n    if (!node) return;\n    let live = true;\n    // Only this recipe's own keyframes count: an unrelated paused or endless animation must not keep the old copy mounted.\n    const running = (node.getAnimations?.() ?? []).filter(\n      (a) =>\n        a.playState !== \"finished\" &&\n        (a as Partial<CSSAnimation>).animationName?.startsWith(\"merino-text-\"),\n    );\n    // allSettled, because a cancelled animation rejects its finished promise and the copy must still go.\n    void Promise.allSettled(running.map((a) => a.finished)).then(() => {\n      if (live) onGone();\n    });\n    return () => {\n      live = false;\n    };\n  }, [node, onGone]);\n  return (\n    <span ref={setNode} data-state=\"out\" aria-hidden=\"true\">\n      {text}\n    </span>\n  );\n}\n\n/** A short text that swaps in place. Needs text-swap.css. */\nexport function TextSwap({ text, className, ...props }: TextSwapProps) {\n  const [current, setCurrent] = useState({ text, key: 0 });\n  const [leaving, setLeaving] = useState<Leaving[]>([]);\n\n  // Adjusting state during render is the supported way to derive state from a changed prop.\n  if (current.text !== text) {\n    setLeaving((list) => [...list, { key: current.key, text: current.text }]);\n    setCurrent({ text, key: current.key + 1 });\n  }\n\n  const drop = (key: number): void => setLeaving((list) => list.filter((item) => item.key !== key));\n\n  return (\n    <span data-merino-text-swap className={className} {...props}>\n      {leaving.map((item) => (\n        <LeavingCopy key={item.key} text={item.text} onGone={() => drop(item.key)} />\n      ))}\n      <span key={current.key} data-state=\"in\" data-initial={current.key === 0 ? \"\" : undefined}>\n        {current.text}\n      </span>\n    </span>\n  );\n}\n"
+    }
+  ],
+  "categories": [
+    "motion"
+  ],
+  "docs": "Import components/merino-ui/motion/text-swap.css in your global stylesheet, after merino-ui.css.",
+  "meta": {
+    "tier": "free",
+    "kind": "motion",
+    "tags": [
+      "motion",
+      "text",
+      "label"
+    ],
+    "keywords": [
+      "label change",
+      "crossfade text",
+      "status text",
+      "text transition"
+    ]
+  }
+}

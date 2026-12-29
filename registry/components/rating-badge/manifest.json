@@ -1,0 +1,197 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "rating-badge",
+  "title": "Rating badge",
+  "description": "An award badge: stars, a title and a review count between two laurel branches, plain or in a card, in three sizes.",
+  "tier": "free",
+  "kind": "component",
+  "category": "data-display",
+  "tags": ["rating", "award", "stars", "reviews", "social-proof"],
+  "keywords": [
+    "award badge",
+    "laurel",
+    "laurel wreath",
+    "review badge",
+    "star rating",
+    "social proof",
+    "trust badge",
+    "testimonial"
+  ],
+  "dependencies": ["@base-ui/react"],
+  "registryDependencies": ["merino-ui-foundation", "merino-ui-core", "rating-stars"],
+  "files": [
+    {
+      "path": "rating-badge.tsx"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "An award or a rating on a landing page, near the title or the sign-up button.",
+    "A row of two to four awards under a hero."
+  ],
+  "whenNotToUse": [
+    "The rating of each product in a list; use rating-stars, which take one line.",
+    "A status, category or count beside a name; use a badge.",
+    "An award or a number you cannot point to."
+  ],
+  "examples": [
+    {
+      "title": "Above a headline",
+      "note": "The small badge over a landing page's title and its main button.",
+      "demo": "hero.example.tsx"
+    },
+    {
+      "title": "A row of awards",
+      "note": "Grey laurels keep three badges quiet, and the row wraps on a phone.",
+      "demo": "row.example.tsx"
+    },
+    {
+      "title": "A link to the reviews",
+      "note": "render makes the whole raised card one link; its title is underlined under the pointer.",
+      "demo": "link.example.tsx"
+    },
+    {
+      "title": "Colours",
+      "note": "tone colours the stars and laurelTone the branches.",
+      "demo": "colours.example.tsx"
+    },
+    {
+      "title": "Without laurels",
+      "note": "Stars and text in a small outlined card, for a sidebar or a footer.",
+      "demo": "no-laurels.example.tsx"
+    },
+    {
+      "title": "Right to left",
+      "note": "In Arabic half a star fills from the right, and the branches still bow around the text.",
+      "demo": "right-to-left.example.tsx"
+    }
+  ],
+  "related": ["rating-stars", "badge", "stat"],
+  "props": [
+    {
+      "name": "title",
+      "type": "ReactNode",
+      "notes": "What was won or rated, such as \"Best design tool\"."
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "notes": "The line under the title, such as \"2,000+ reviews\"."
+    },
+    {
+      "name": "rating",
+      "type": "number",
+      "default": "5",
+      "notes": "The rating, from 0 to 5, drawn to the nearest half star. Defaults to 5."
+    },
+    {
+      "name": "ratingLabel",
+      "type": "string",
+      "notes": "What a screen reader says in place of \"Rated 5 out of 5\", for a page in another language."
+    },
+    {
+      "name": "variant",
+      "type": "\"plain\" | \"outline\" | \"raised\"",
+      "default": "\"plain\"",
+      "notes": "Plain has no frame, outline draws a hairline card, raised a card with a shadow. Defaults to plain."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "\"md\"",
+      "notes": "Size of the text, the stars and the laurels together. Defaults to md."
+    },
+    {
+      "name": "tone",
+      "type": "\"gold\" | \"accent\" | \"neutral\"",
+      "default": "\"gold\"",
+      "notes": "Colour of the stars. Defaults to gold."
+    },
+    {
+      "name": "laurels",
+      "type": "boolean",
+      "default": "true",
+      "notes": "Draws a laurel branch on either side. Defaults to true."
+    },
+    {
+      "name": "laurelTone",
+      "type": "\"gold\" | \"accent\" | \"neutral\"",
+      "default": "\"gold\"",
+      "notes": "Colour of the laurels. Defaults to gold."
+    },
+    {
+      "name": "render",
+      "type": "ReactElement | (props, state) => ReactElement",
+      "notes": "Render another element, such as <a href>, keeping the badge's hooks and classes."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "Merged last on the root, so a Tailwind utility overrides the default."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "notes": "Applied to the root."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLElement>",
+      "notes": "React 19 ref prop; points at the root element."
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "Tab, Enter",
+      "action": "Only when rendered as a link: Tab focuses it and Enter follows it. A plain badge is not a tab stop."
+    }
+  ],
+  "accessibility": [
+    "The stars are one picture named \"Rated 4.5 out of 5\"; the title and the review count follow as text.",
+    "The laurels are decoration and hidden from assistive technology.",
+    "Rendered as a link, its name is the rating, the title and the review count, and it shows the foundation's focus ring."
+  ],
+  "motion": "None: the badge does not move. Reduced motion changes nothing.",
+  "responsive": "As wide as its text, up to its container; a long title wraps between the laurels.",
+  "notesForAI": [
+    "Use only an award or a rating the product really has, and name where it comes from in description or link to it.",
+    "The title is plain text; pass a heading element as title where it belongs in the page outline.",
+    "On a page in another language translate title and description, and pass ratingLabel as the whole sentence.",
+    "For stars without a title use rating-stars."
+  ],
+  "settings": [
+    {
+      "prop": "variant",
+      "label": "Look"
+    },
+    {
+      "prop": "rating",
+      "label": "Rating",
+      "range": [0, 5],
+      "step": 0.5
+    },
+    {
+      "prop": "tone",
+      "label": "Star colour",
+      "names": {
+        "neutral": "Grey"
+      }
+    },
+    {
+      "prop": "laurels",
+      "label": "Laurels"
+    },
+    {
+      "prop": "laurelTone",
+      "label": "Laurel colour",
+      "names": {
+        "neutral": "Grey"
+      },
+      "when": [{ "prop": "laurels", "is": true }]
+    },
+    {
+      "prop": "size",
+      "label": "Size"
+    }
+  ]
+}

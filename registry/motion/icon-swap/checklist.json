@@ -1,0 +1,8 @@
+{
+  "contract": 1,
+  "checks": {
+    "behavior": "icon-swap.test.tsx",
+    "reducedMotion": "icon-swap.test.tsx",
+    "demo": "icon-swap.demo.tsx"
+  }
+}

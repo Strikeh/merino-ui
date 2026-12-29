@@ -1,0 +1,38 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "press",
+  "type": "registry:ui",
+  "title": "Press",
+  "description": "Any pressable surface scales down slightly while held and springs back on release.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://merino-ui.com/r/merino-ui-foundation.json"
+  ],
+  "files": [
+    {
+      "path": "press/press.css",
+      "type": "registry:ui",
+      "target": "components/merino-ui/motion/press.css",
+      "content": "/* The downstroke uses the Button press tokens (scale, time and ease-out); the release springs back faster. */\n[data-merino-press] {\n  transition-property: var(--merino-press-props, transform);\n  transition-duration: var(--merino-dur-fast);\n  transition-timing-function: var(--merino-ease-standard);\n}\n\n[data-merino-press]:active:not(:disabled, [aria-disabled=\"true\"]) {\n  transform: scale(var(--merino-button-press-scale));\n  transition-duration: var(--merino-button-press-in);\n  transition-timing-function: var(--merino-button-press-ease);\n}\n\n/* Reduced motion is set the way the foundation sets its tokens, as custom properties, so the nearest\n   data-motion switch wins, on the element itself or above it. \"initial\" restores full motion. */\n@media (prefers-reduced-motion: reduce) {\n  :root:not([data-motion]) {\n    --merino-press-props: none;\n  }\n}\n\n[data-motion=\"reduced\"] {\n  --merino-press-props: none;\n}\n\n[data-motion=\"full\"] {\n  --merino-press-props: initial;\n}\n"
+    }
+  ],
+  "categories": [
+    "motion"
+  ],
+  "docs": "Import components/merino-ui/motion/press.css in your global stylesheet, after merino-ui.css.",
+  "meta": {
+    "tier": "free",
+    "kind": "motion",
+    "tags": [
+      "motion",
+      "press",
+      "feedback"
+    ],
+    "keywords": [
+      "tap feedback",
+      "active scale",
+      "pressed state",
+      "touch feedback"
+    ]
+  }
+}

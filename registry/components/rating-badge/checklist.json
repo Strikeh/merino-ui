@@ -1,0 +1,13 @@
+{
+  "contract": 1,
+  "interactive": false,
+  "checks": {
+    "contract": "rating-badge.test.tsx",
+    "interaction": "rating-badge.test.tsx",
+    "keyboard": "rating-badge.test.tsx",
+    "axe": "rating-badge.test.tsx",
+    "themeOverride": "rating-badge.demo.tsx",
+    "keyboardPath": "rating-badge.demo.tsx",
+    "visual": "rating-badge.demo.tsx"
+  }
+}

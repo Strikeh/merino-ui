@@ -1,0 +1,12 @@
+[
+  "\"data-disabled:cursor-not-allowed data-disabled:bg-fill data-disabled:shadow-none\",",
+  "\"data-state\": isInvalid ? \"invalid\" : \"default\",",
+  "\"notes\": \"Invalid state without a message.\"",
+  "\"transition-[background-color,border-color] duration-(--merino-dur-fast) ease-(--merino-ease-standard)\",",
+  "<Button type=\"submit\" variant=\"primary\">",
+  "<DirectionProvider direction={direction}>",
+  "<div className=\"max-w-xl\">",
+  "await userEvent.keyboard(\"{ArrowLeft}\");",
+  "await userEvent.keyboard(\"{ArrowUp}\");",
+  "hook: \"--merino-accent-subtle\","
+]

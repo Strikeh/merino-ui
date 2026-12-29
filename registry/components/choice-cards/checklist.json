@@ -1,0 +1,13 @@
+{
+  "contract": 1,
+  "interactive": true,
+  "checks": {
+    "contract": "choice-cards.test.tsx",
+    "interaction": "choice-cards.test.tsx",
+    "keyboard": "choice-cards.test.tsx",
+    "axe": "choice-cards.test.tsx",
+    "themeOverride": "choice-cards.demo.tsx",
+    "keyboardPath": "choice-cards.demo.tsx",
+    "visual": "choice-cards.demo.tsx"
+  }
+}

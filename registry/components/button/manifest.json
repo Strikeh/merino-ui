@@ -1,0 +1,250 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "button",
+  "title": "Button",
+  "description": "The action control: six looks, three sizes, a loading state that keeps the layout, and a render prop to turn it into a link.",
+  "tier": "free",
+  "kind": "component",
+  "category": "actions",
+  "tags": ["button", "action", "form", "loading"],
+  "keywords": [
+    "button",
+    "cta",
+    "submit",
+    "primary action",
+    "icon button",
+    "loading button",
+    "soft button",
+    "link button",
+    "cancel button",
+    "delete button",
+    "confirm button"
+  ],
+  "dependencies": ["@base-ui/react"],
+  "registryDependencies": ["merino-ui-foundation", "merino-ui-core", "kbd"],
+  "files": [
+    {
+      "path": "button.tsx"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "Any action a person triggers: submit, save, open, cancel, confirm, delete.",
+    "Use render={<a href=... />} for a navigation that should look like a button."
+  ],
+  "whenNotToUse": [
+    "To switch a setting on or off; use the switch.",
+    "For plain navigation inside text; use a link."
+  ],
+  "examples": [
+    {
+      "title": "Looks and sizes",
+      "note": "Primary is the one main action of a view. Small is for dense rows, large for the main action of a page.",
+      "demo": "looks.example.tsx"
+    },
+    {
+      "title": "Icons",
+      "note": "Before the label, after it, or alone; an icon-only button needs an aria-label.",
+      "demo": "icons.example.tsx"
+    },
+    {
+      "title": "Loading state",
+      "note": "A primary button that keeps its width and ignores presses while a request runs.",
+      "demo": "loading.example.tsx"
+    },
+    {
+      "title": "Link that looks like a button",
+      "note": "The render prop swaps the root element for an anchor and keeps the button styling.",
+      "demo": "link.example.tsx"
+    },
+    {
+      "title": "Full width on a phone",
+      "note": "w-full below sm stacks the buttons with the main action last, nearest the thumb; from sm up they sit at the end.",
+      "demo": "full-width-phone.example.tsx"
+    },
+    {
+      "title": "Social sign-in",
+      "note": "The Social button builds on this one and adds each provider's mark, colours and words.",
+      "demo": "social.example.tsx"
+    }
+  ],
+  "related": ["icon-button", "button-group", "split-button"],
+  "props": [
+    {
+      "name": "variant",
+      "type": "\"primary\" | \"secondary\" | \"ghost\" | \"destructive\" | \"soft\" | \"link\"",
+      "default": "\"secondary\"",
+      "notes": "Defaults to secondary. Use one primary per view. Soft is an accent-subtle fill with accent text and no border; link has no box, accent text and an underline, and keeps the press."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "\"md\"",
+      "notes": "Defaults to md. Height comes from the control height tokens."
+    },
+    {
+      "name": "iconOnly",
+      "type": "boolean",
+      "default": "false",
+      "notes": "Square control. Always pass aria-label."
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "default": "false",
+      "notes": "Ignores presses, sets aria-busy, keeps focus and width."
+    },
+    {
+      "name": "count",
+      "type": "number",
+      "notes": "A tabular pill after the label. It is read as part of the name, such as \"Inbox 12\"."
+    },
+    {
+      "name": "countTone",
+      "type": "\"neutral\" | \"danger\"",
+      "default": "\"neutral\"",
+      "notes": "Danger marks a count that needs attention now: red, or white with a red number on primary and destructive. A disabled button shows the neutral count."
+    },
+    {
+      "name": "shortcut",
+      "type": "string",
+      "notes": "A mono key hint, such as \"Mod K\": ⌘K on a Mac and Ctrl K elsewhere. Sets aria-keyshortcuts. It binds no key; the caller owns the handler."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "notes": "Blocks presses and removes the button from the tab order."
+    },
+    {
+      "name": "render",
+      "type": "ReactElement | (props, state) => ReactElement",
+      "notes": "Renders another element, such as a link, with the button's props and hooks."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "Merged last, so a Tailwind utility here overrides the default."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "notes": "Applied to the root element."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLElement>",
+      "notes": "React 19 ref prop; points at the root element."
+    }
+  ],
+  "settings": [
+    {
+      "prop": "variant",
+      "label": "Look",
+      "start": "primary"
+    },
+    {
+      "prop": "size",
+      "label": "Size"
+    },
+    {
+      "prop": "icon",
+      "label": "Icon",
+      "madeOf": ["iconOnly"],
+      "options": [
+        {
+          "value": "none",
+          "label": "No icon"
+        },
+        {
+          "value": "before",
+          "label": "Icon before the text"
+        },
+        {
+          "value": "after",
+          "label": "Icon after the text"
+        },
+        {
+          "value": "only",
+          "label": "Icon only"
+        }
+      ]
+    },
+    {
+      "prop": "loading",
+      "label": "Loading"
+    },
+    {
+      "prop": "disabled",
+      "label": "Disabled"
+    },
+    {
+      "prop": "shortcut",
+      "label": "Key hint",
+      "on": "Mod R",
+      "when": [
+        {
+          "prop": "icon",
+          "not": "only"
+        }
+      ]
+    },
+    {
+      "prop": "count",
+      "label": "Count",
+      "range": [0, 99],
+      "when": [
+        {
+          "prop": "icon",
+          "not": "only"
+        }
+      ]
+    },
+    {
+      "prop": "countTone",
+      "label": "Count colour",
+      "names": {
+        "neutral": "Grey",
+        "danger": "Red"
+      },
+      "when": [
+        {
+          "prop": "count",
+          "above": 0
+        },
+        {
+          "prop": "icon",
+          "not": "only"
+        }
+      ]
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "Enter, Space",
+      "action": "Presses the button."
+    },
+    {
+      "keys": "Tab",
+      "action": "Moves focus to the button; disabled buttons are skipped."
+    }
+  ],
+  "accessibility": [
+    "Native button element, so role, focus and activation come from the platform.",
+    "Loading sets aria-busy and keeps the label in the accessibility tree.",
+    "Icon-only buttons need an aria-label.",
+    "Touch devices get a 44 px minimum hit area; the focus ring shows on keyboard focus only.",
+    "A count is part of the accessible name. A shortcut is exposed through aria-keyshortcuts and its hint is hidden from the name; the button binds no key."
+  ],
+  "motion": "Press scales to --merino-button-press-scale and colours fade over --merino-dur-fast, on every look, link included. With reduced motion the scale is 1 and the spinner stops; only colour changes remain.",
+  "responsive": "Width follows the content; height follows the size token and grows to the 44 px hit target on touch devices.",
+  "notesForAI": [
+    "Use variant=\"primary\" once per view, secondary for the rest.",
+    "Set loading while a request runs; do not also set disabled.",
+    "For a link that looks like a button use render, not an anchor inside a button.",
+    "Restyle through the --merino-button-* hooks, not by editing the item.",
+    "Use soft for a secondary call to action and link for an inline action; they are not for the one main action, which stays primary.",
+    "Use countTone=\"danger\" only for a count that needs attention now.",
+    "count and shortcut are display only: the button binds no key, so add the key handler yourself."
+  ]
+}

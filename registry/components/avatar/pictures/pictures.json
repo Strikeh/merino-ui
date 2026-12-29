@@ -1,0 +1,123 @@
+{
+  "note": "Demo portraits for Avatar and other previews. The people are invented and the pictures are made with AI (Higgsfield Soul 2.0), from written prompts without names or reference photos. Kept pictures are cropped to a square and saved as WebP, 256 x 256, each with the IPTC AI label (trainedAlgorithmicMedia).",
+  "licence": "These pictures are not covered by the MIT licence of this repository. They are AI-generated demo material: do not present them as made by a human, use them to train AI, or remove their AI label.",
+  "tries": [
+    {
+      "picture": "ines-okafor",
+      "kept": true,
+      "model": "text2image_soul_v2",
+      "seed": 7005,
+      "job_id": "848b4a73-72bf-4c4b-83f5-ead70fd94664",
+      "date": "2026-12-26",
+      "prompt": "A woman in her thirties with deep brown skin and short natural curly hair, bright open smile, wearing a plain cream shirt. Head and shoulders studio portrait, face centred and filling the middle of a square frame, looking at the camera, plain seamless muted lilac backdrop, large soft window light from the left, gentle shadow, 85 mm lens, natural skin texture, matte colours, calm premium editorial photograph. Smooth plain clothing without any pattern, no knitwear, no text, no logos, no jewellery, no hands."
+    },
+    {
+      "picture": "luc-marchand",
+      "kept": true,
+      "model": "text2image_soul_v2",
+      "seed": 7006,
+      "job_id": "26361ea3-f846-4906-a74e-69522ca46a77",
+      "date": "2026-12-26",
+      "prompt": "A man in his sixties with white swept-back hair and light stubble, kind eyes, wearing a plain grey crew-neck T-shirt. Head and shoulders studio portrait, face centred and filling the middle of a square frame, looking at the camera, plain seamless deep slate blue backdrop, large soft window light from the left, gentle shadow, 85 mm lens, natural skin texture, matte colours, calm premium editorial photograph. Smooth plain clothing without any pattern, no knitwear, no text, no logos, no jewellery, no hands."
+    },
+    {
+      "picture": "mara-jensen",
+      "kept": true,
+      "model": "text2image_soul_v2",
+      "seed": 7008,
+      "job_id": "cb5b15aa-a8ff-42e3-9234-581e29424bb4",
+      "date": "2026-12-26",
+      "prompt": "A woman in her forties with freckles and long copper red hair, calm smile, wearing a plain dark green shirt. Head and shoulders studio portrait, face centred and filling the middle of a square frame, looking at the camera, plain seamless light warm grey backdrop, large soft window light from the left, gentle shadow, 85 mm lens, natural skin texture, matte colours, calm premium editorial photograph. Smooth plain clothing without any pattern, no knitwear, no text, no logos, no jewellery, no hands."
+    },
+    {
+      "picture": "nadia-berg",
+      "kept": true,
+      "model": "text2image_soul_v2",
+      "seed": 7101,
+      "job_id": "5c4f644a-14b3-4ee5-85be-deaeb27733f3",
+      "date": "2026-12-26",
+      "prompt": "A friendly woman in her early thirties with shoulder-length dark brown hair, a relaxed closed-mouth smile, wearing a smooth plain black crew-neck T-shirt. Head and shoulders studio portrait, face centred and filling the middle of a square frame, looking at the camera, plain empty seamless soft azure blue backdrop from edge to edge, large soft window light from the left, gentle shadow, 85 mm lens, natural skin texture, matte colours, calm premium digital photograph. No film border, no frame."
+    },
+    {
+      "picture": "nadia-berg",
+      "kept": false,
+      "model": "text2image_soul_v2",
+      "seed": 7201,
+      "job_id": "a0e96ebd-87d1-48fc-b537-89591e0d20c2",
+      "date": "2026-12-26",
+      "prompt": "A friendly woman in her early thirties with shoulder-length dark brown hair, a relaxed closed-mouth smile, wearing a smooth plain black crew-neck T-shirt. Head and shoulders studio portrait, face centred and filling the middle of a square frame, looking at the camera, plain empty seamless soft azure blue backdrop from edge to edge, large soft window light from the left, gentle shadow, 85 mm lens, natural skin texture, matte colours, calm premium digital photograph. No film border, no frame."
+    },
+    {
+      "picture": "nadia-berg",
+      "kept": false,
+      "model": "text2image_soul_v2",
+      "seed": 7001,
+      "job_id": "92f4cc42-a811-4c12-87d2-bc88bcf108aa",
+      "date": "2026-12-26",
+      "prompt": "A friendly woman in her early thirties with shoulder-length dark brown hair, a relaxed closed-mouth smile, wearing a plain black crew-neck T-shirt. Head and shoulders studio portrait, face centred and filling the middle of a square frame, looking at the camera, plain seamless soft azure blue backdrop, large soft window light from the left, gentle shadow, 85 mm lens, natural skin texture, matte colours, calm premium editorial photograph. Smooth plain clothing without any pattern, no knitwear, no text, no logos, no jewellery, no hands."
+    },
+    {
+      "picture": "omar-haddad",
+      "kept": true,
+      "model": "text2image_soul_v2",
+      "seed": 7002,
+      "job_id": "7001efcf-633f-4e32-a607-87fb7399d4e7",
+      "date": "2026-12-26",
+      "prompt": "A man in his forties with short black hair, greying temples and a trimmed beard, quietly confident, wearing a plain dark navy open-collar shirt. Head and shoulders studio portrait, face centred and filling the middle of a square frame, looking at the camera, plain seamless warm sand beige backdrop, large soft window light from the left, gentle shadow, 85 mm lens, natural skin texture, matte colours, calm premium editorial photograph. Smooth plain clothing without any pattern, no knitwear, no text, no logos, no jewellery, no hands."
+    },
+    {
+      "picture": "petra-novak",
+      "kept": true,
+      "model": "text2image_soul_v2",
+      "seed": 7103,
+      "job_id": "ffc3dadb-5437-43e2-b77a-9c7f9abd7240",
+      "date": "2026-12-26",
+      "prompt": "A woman in her fifties with a short silver-blonde bob and clear glasses, amused expression, wearing a smooth solid charcoal blazer without stripes over a plain white round-neck T-shirt. Head and shoulders studio portrait, face centred and filling the middle of a square frame, looking at the camera, plain empty seamless muted terracotta clay backdrop from edge to edge, large soft window light from the left, gentle shadow, 85 mm lens, natural skin texture, matte colours, calm premium digital photograph. No film border, no frame."
+    },
+    {
+      "picture": "petra-novak",
+      "kept": false,
+      "model": "text2image_soul_v2",
+      "seed": 7203,
+      "job_id": "be3beeab-8370-484c-a849-2a7139a01770",
+      "date": "2026-12-26",
+      "prompt": "A woman in her fifties with a short silver-blonde bob and clear glasses, amused expression, wearing a smooth solid charcoal blazer without stripes over a plain white round-neck T-shirt. Head and shoulders studio portrait, face centred and filling the middle of a square frame, looking at the camera, plain empty seamless muted terracotta clay backdrop from edge to edge, large soft window light from the left, gentle shadow, 85 mm lens, natural skin texture, matte colours, calm premium digital photograph. No film border, no frame."
+    },
+    {
+      "picture": "petra-novak",
+      "kept": false,
+      "model": "text2image_soul_v2",
+      "seed": 7003,
+      "job_id": "f2ec4ffb-41ed-4985-a210-b60c90be7263",
+      "date": "2026-12-26",
+      "prompt": "A woman in her fifties with a short silver-blonde bob and clear glasses, amused expression, wearing a plain charcoal blazer over a white top. Head and shoulders studio portrait, face centred and filling the middle of a square frame, looking at the camera, plain seamless muted terracotta clay backdrop, large soft window light from the left, gentle shadow, 85 mm lens, natural skin texture, matte colours, calm premium editorial photograph. Smooth plain clothing without any pattern, no knitwear, no text, no logos, no jewellery, no hands."
+    },
+    {
+      "picture": "sam-patel",
+      "kept": true,
+      "model": "text2image_soul_v2",
+      "seed": 7007,
+      "job_id": "62984a38-f96b-41b1-a905-4cf5228cf453",
+      "date": "2026-12-26",
+      "prompt": "A person in their late twenties with brown skin, wavy chin-length dark hair and a light smile, wearing a plain olive overshirt. Head and shoulders studio portrait, face centred and filling the middle of a square frame, looking at the camera, plain seamless soft butter yellow backdrop, large soft window light from the left, gentle shadow, 85 mm lens, natural skin texture, matte colours, calm premium editorial photograph. Smooth plain clothing without any pattern, no knitwear, no text, no logos, no jewellery, no hands."
+    },
+    {
+      "picture": "tomas-rey",
+      "kept": true,
+      "model": "text2image_soul_v2",
+      "seed": 7009,
+      "job_id": "5650e7f2-7bb3-487f-a159-ef8c38b927b7",
+      "date": "2026-12-26",
+      "prompt": "A man in his early thirties with curly brown hair and a short moustache, cheerful, wearing a plain rust-coloured T-shirt. Head and shoulders studio portrait, face centred and filling the middle of a square frame, looking at the camera, plain seamless soft azure blue backdrop, large soft window light from the left, gentle shadow, 85 mm lens, natural skin texture, matte colours, calm premium editorial photograph. Smooth plain clothing without any pattern, no knitwear, no text, no logos, no jewellery, no hands."
+    },
+    {
+      "picture": "yuki-tanaka",
+      "kept": true,
+      "model": "text2image_soul_v2",
+      "seed": 7004,
+      "job_id": "68f356be-0127-47a8-816d-1bcb4258f219",
+      "date": "2026-12-26",
+      "prompt": "A woman in her late twenties with a straight black fringe and hair tied back, soft smile, wearing a plain white crew-neck T-shirt. Head and shoulders studio portrait, face centred and filling the middle of a square frame, looking at the camera, plain seamless pale sage green backdrop, large soft window light from the left, gentle shadow, 85 mm lens, natural skin texture, matte colours, calm premium editorial photograph. Smooth plain clothing without any pattern, no knitwear, no text, no logos, no jewellery, no hands."
+    }
+  ]
+}

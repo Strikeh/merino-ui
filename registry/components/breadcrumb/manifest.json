@@ -1,0 +1,142 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "breadcrumb",
+  "title": "Breadcrumb",
+  "description": "Shows where the current page sits in a hierarchy as a trail of links, and folds the middle of a long trail into a menu.",
+  "tier": "free",
+  "kind": "component",
+  "category": "navigation",
+  "tags": ["breadcrumb", "navigation", "trail", "hierarchy"],
+  "keywords": [
+    "breadcrumbs",
+    "path",
+    "you are here",
+    "parent pages",
+    "trail of links",
+    "folder path"
+  ],
+  "dependencies": ["@base-ui/react"],
+  "registryDependencies": ["merino-ui-foundation", "merino-ui-core", "dropdown-menu"],
+  "files": [
+    {
+      "path": "breadcrumb.tsx"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "A site or app with pages nested two or more levels deep, where people need a way back up.",
+    "Folder-like structures such as documents, projects or catalogue categories."
+  ],
+  "whenNotToUse": [
+    "A flat site with no hierarchy; the main navigation is enough.",
+    "Steps of a process in a fixed order; use a stepper.",
+    "Switching between views of the same page; use tabs."
+  ],
+  "examples": [
+    {
+      "title": "Folded trail",
+      "note": "A trail longer than maxItems keeps the first step and the last ones, and holds the rest in a menu.",
+      "demo": "folded-trail.example.tsx"
+    },
+    {
+      "title": "Custom separator",
+      "note": "The separator prop replaces the chevron; it stays hidden from assistive technology.",
+      "demo": "custom-separator.example.tsx"
+    },
+    {
+      "title": "Translated labels",
+      "note": "The labels prop replaces the landmark name and the menu button name for another language.",
+      "demo": "translated-labels.example.tsx"
+    }
+  ],
+  "related": ["navigation-menu", "tabs", "pagination"],
+  "props": [
+    {
+      "name": "items",
+      "type": "{ label: ReactNode; href?: string }[]",
+      "notes": "Required. The trail from the top to the current page. The last item is the current page: it gets aria-current=\"page\" and is never a link."
+    },
+    {
+      "name": "maxItems",
+      "type": "number",
+      "default": "4",
+      "notes": "The most steps shown at once, the menu button counted. A longer trail keeps the first step and the last ones and folds the middle. At least 3."
+    },
+    {
+      "name": "separator",
+      "type": "ReactNode",
+      "notes": "Replaces the chevron between steps. Decorative; hidden from assistive technology."
+    },
+    {
+      "name": "labels",
+      "type": "{ nav, more(count) }",
+      "default": "{ nav: \"Breadcrumb\", more: \"Show 3 more steps\" }",
+      "notes": "Replaces the landmark name and the accessible name of the menu button, for another language."
+    },
+    {
+      "name": "container",
+      "type": "HTMLElement | ref",
+      "notes": "Mount point of the menu of folded steps, to inherit a themed subtree."
+    },
+    {
+      "name": "render",
+      "type": "ReactElement | (props, state) => ReactElement",
+      "notes": "Render your own element for the nav, keeping hooks."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "Merged last, so a Tailwind utility overrides the default."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "notes": "Applied to the root."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLElement>",
+      "notes": "React 19 ref prop; points at the root nav element."
+    }
+  ],
+  "settings": [
+    {
+      "prop": "maxItems",
+      "label": "Steps shown",
+      "range": [2, 6]
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "Tab, Shift+Tab",
+      "action": "Moves between the links and the menu button in trail order. The current page is not a stop."
+    },
+    {
+      "keys": "Enter, Space, ArrowDown",
+      "action": "On the menu button, opens the folded steps."
+    },
+    {
+      "keys": "ArrowDown, ArrowUp, Enter",
+      "action": "In the menu, moves through the folded steps and follows the chosen link."
+    },
+    {
+      "keys": "Escape",
+      "action": "Closes the menu and returns focus to its button."
+    }
+  ],
+  "accessibility": [
+    "A nav landmark with a name (Breadcrumb by default) over an ordered list, so the trail is announced as a list of its length.",
+    "The current page is plain text with aria-current=\"page\", not a link.",
+    "Separators are hidden from assistive technology.",
+    "The menu button is named by labels.more, such as \"Show 3 more steps\", and the folded steps are links inside a menu.",
+    "Targets reach 44 px on coarse pointers."
+  ],
+  "motion": "Hover changes colour over --merino-dur-fast, and the folded menu enters and leaves with the dropdown menu's motion. With reduced motion the menu fades.",
+  "responsive": "The trail wraps onto more lines when it does not fit. Lower maxItems on a narrow screen to fold more of it.",
+  "notesForAI": [
+    "Pass items as the trail from the top to the current page; give the last item no href.",
+    "Give the nav an aria-label that says what the trail belongs to when a page has more than one; the default name is Breadcrumb.",
+    "Links come from the UiProvider Link component, so a router's link is used with no change.",
+    "Folding is automatic: set maxItems instead of splitting the list yourself."
+  ]
+}

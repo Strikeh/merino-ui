@@ -1,0 +1,8 @@
+{
+  "contract": 1,
+  "checks": {
+    "behavior": "step-forward-back.test.tsx",
+    "reducedMotion": "step-forward-back.test.tsx",
+    "demo": "step-forward-back.demo.tsx"
+  }
+}

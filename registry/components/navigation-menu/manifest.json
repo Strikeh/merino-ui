@@ -1,0 +1,189 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "navigation-menu",
+  "title": "Navigation menu",
+  "description": "A row of links and buttons for a site's main navigation, where a button opens a panel of links that each carry a short description.",
+  "tier": "free",
+  "kind": "component",
+  "category": "navigation",
+  "tags": ["navigation", "menu", "header", "links", "panel"],
+  "keywords": ["mega menu", "site navigation", "header menu", "nav bar", "flyout", "hover menu"],
+  "dependencies": ["@base-ui/react"],
+  "registryDependencies": ["merino-ui-foundation", "merino-ui-core"],
+  "files": [
+    {
+      "path": "navigation-menu.tsx"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "The main navigation of a site or app where some entries lead to groups of related pages.",
+    "Destinations that need a sentence of explanation to be told apart."
+  ],
+  "whenNotToUse": [
+    "Commands that act on something, such as Rename or Delete; use a dropdown menu.",
+    "A flat row of five links; a plain list of links is enough.",
+    "Moving a person up the page hierarchy; use a breadcrumb."
+  ],
+  "examples": [
+    {
+      "title": "Two columns",
+      "note": "columns={2} lays a longer panel out in two columns on a wide screen.",
+      "demo": "two-columns.example.tsx"
+    },
+    {
+      "title": "Controlled",
+      "note": "value and onValueChange make the open panel state, so other UI can follow it.",
+      "demo": "controlled.example.tsx"
+    },
+    {
+      "title": "One wide panel",
+      "note": "A lead link beside a list in one panel; on a phone the lead sits above.",
+      "demo": "wide-panel.example.tsx"
+    },
+    {
+      "title": "New and beta labels",
+      "note": "A panel link's title holds a badge.",
+      "demo": "badges.example.tsx"
+    }
+  ],
+  "related": ["breadcrumb", "dropdown-menu", "tabs"],
+  "props": [
+    {
+      "name": "value",
+      "type": "string | null",
+      "notes": "NavigationMenu: controlled open item, matched against the value of a NavigationMenuItem. null means none open. Pair with onValueChange."
+    },
+    {
+      "name": "defaultValue",
+      "type": "string | null",
+      "default": "null",
+      "notes": "NavigationMenu: the item open at the start when uncontrolled."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: string | null) => void",
+      "notes": "NavigationMenu: called when a panel opens or the open one closes."
+    },
+    {
+      "name": "delay",
+      "type": "number",
+      "default": "50",
+      "notes": "NavigationMenu: milliseconds a pointer rests on a trigger before its panel opens."
+    },
+    {
+      "name": "closeDelay",
+      "type": "number",
+      "default": "50",
+      "notes": "NavigationMenu: milliseconds before a panel closes after the pointer leaves."
+    },
+    {
+      "name": "container",
+      "type": "HTMLElement | RefObject | null",
+      "notes": "NavigationMenu: where panels mount. Pass an element inside a themed subtree to inherit its theme."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "notes": "NavigationMenuItem: names an item that opens a panel, so the menu can be controlled."
+    },
+    {
+      "name": "columns",
+      "type": "1 | 2",
+      "default": "1",
+      "notes": "NavigationMenuContent: one or two columns of links on a wide screen."
+    },
+    {
+      "name": "href",
+      "type": "string",
+      "notes": "NavigationMenuLink and NavigationMenuPanelLink: required. Goes through the UiProvider link component."
+    },
+    {
+      "name": "active",
+      "type": "boolean",
+      "default": "false",
+      "notes": "NavigationMenuLink and NavigationMenuPanelLink: marks the link of the current page with aria-current=\"page\"."
+    },
+    {
+      "name": "title",
+      "type": "ReactNode",
+      "notes": "NavigationMenuPanelLink: required. The name of the destination."
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "notes": "NavigationMenuPanelLink: one short sentence about what is there."
+    },
+    {
+      "name": "render",
+      "type": "ReactElement | (props, state) => ReactElement",
+      "notes": "NavigationMenu, NavigationMenuItem, NavigationMenuTrigger and NavigationMenuContent: render your own element, keeping hooks."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "Every part: merged last, so a Tailwind utility overrides the default."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "notes": "Every part: applied to its element."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLElement>",
+      "notes": "React 19 ref prop on every part; NavigationMenu points at the root nav element."
+    }
+  ],
+  "settings": [
+    {
+      "prop": "value",
+      "label": "Open",
+      "on": "products",
+      "code": false
+    },
+    {
+      "prop": "columns",
+      "label": "Columns",
+      "part": "NavigationMenuContent"
+    }
+  ],
+  "phoneHeight": 340,
+  "keyboard": [
+    {
+      "keys": "Tab, Shift+Tab",
+      "action": "Moves through the row's buttons and links, then into an open panel and out of it."
+    },
+    {
+      "keys": "ArrowRight, ArrowLeft",
+      "action": "Moves between the buttons and links of the row."
+    },
+    {
+      "keys": "Enter, Space",
+      "action": "On a button, opens its panel; the same key closes it."
+    },
+    {
+      "keys": "Tab",
+      "action": "From an open button, moves into the panel's links; Tab moves between them."
+    },
+    {
+      "keys": "Escape",
+      "action": "Closes the panel and returns focus to its button."
+    }
+  ],
+  "accessibility": [
+    "A nav landmark with a name; give it an aria-label such as Main, since a page often has more than one navigation.",
+    "A button that opens a panel has aria-expanded and aria-controls; the panel opens on hover for a pointer and on Enter or Space from the keyboard.",
+    "The link of the current page has aria-current=\"page\".",
+    "Every panel link has a visible title; its description is part of the link's name, so it is read with it.",
+    "Targets reach 44 px on coarse pointers."
+  ],
+  "motion": "The panel fades and scales in from its button with the overlay enter tokens and resizes with --merino-dur-base when another button is hovered. With reduced motion it fades and resizes with no movement.",
+  "responsive": "The row wraps onto more lines when it does not fit, and a panel is never wider than the screen. For a phone, show a drawer of links instead of this menu.",
+  "notesForAI": [
+    "Compose NavigationMenu, NavigationMenuItem, NavigationMenuTrigger, NavigationMenuContent and NavigationMenuPanelLink; a plain destination is a NavigationMenuLink inside a NavigationMenuItem.",
+    "Always give NavigationMenu an aria-label.",
+    "Mark the current page's link with active.",
+    "Panels are for sets of related pages; do not put commands or forms in them."
+  ]
+}

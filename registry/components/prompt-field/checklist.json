@@ -1,0 +1,13 @@
+{
+  "contract": 1,
+  "interactive": true,
+  "checks": {
+    "contract": "prompt-field.test.tsx",
+    "interaction": "prompt-field.test.tsx",
+    "keyboard": "prompt-field.test.tsx",
+    "axe": "prompt-field.test.tsx",
+    "themeOverride": "prompt-field.demo.tsx",
+    "keyboardPath": "prompt-field.demo.tsx",
+    "visual": "prompt-field.demo.tsx"
+  }
+}

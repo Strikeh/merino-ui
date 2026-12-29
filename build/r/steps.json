@@ -1,0 +1,42 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "steps",
+  "type": "registry:ui",
+  "title": "Steps",
+  "description": "Numbered steps that say where a person is in a flow: done, current and next, with links back to done steps.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "https://merino-ui.com/r/merino-ui-foundation.json",
+    "https://merino-ui.com/r/merino-ui-core.json"
+  ],
+  "files": [
+    {
+      "path": "steps/steps.tsx",
+      "type": "registry:ui",
+      "target": "components/merino-ui/steps.tsx",
+      "content": "\"use client\";\n\nimport type { ComponentProps, CSSProperties, ReactNode, Ref } from \"react\";\nimport { useRender } from \"@base-ui/react/use-render\";\nimport { cn, useUiComponents } from \"./core\";\n\nexport type StepsOrientation = \"horizontal\" | \"vertical\";\nexport type StepState = \"done\" | \"current\" | \"next\";\n\ntype StepsRender = useRender.ComponentProps<\"nav\">[\"render\"];\n\nexport interface StepItem {\n  label: ReactNode;\n  /** A line under the label, such as \"2 minutes\". */\n  description?: ReactNode;\n  /** Lets a done step link back to its page, through the UiProvider link component. */\n  href?: string;\n}\n\nexport interface StepsProps extends Omit<\n  ComponentProps<\"nav\">,\n  \"className\" | \"style\" | \"ref\" | \"children\"\n> {\n  steps: StepItem[];\n  /** Index of the current step, from 0. Steps before it are done; steps after it are next. */\n  current: number;\n  /** Lays the steps out in a row or a column. Defaults to horizontal. */\n  orientation?: StepsOrientation;\n  /** Accessible name of the steps navigation. Defaults to \"Progress\". */\n  label?: string;\n  /** Read after a done step's label by screen readers. Defaults to \"done\". */\n  doneLabel?: string;\n  /** Renders another element or component in place of the root nav. */\n  render?: StepsRender;\n  className?: string;\n  style?: CSSProperties;\n  ref?: Ref<HTMLElement>;\n}\n\n// The done marker is a fill behind a white check, so it keeps the plain accent. The current step's ring\n// and the line after a done step stand alone, so they take track-on, which the contrast sweep holds at\n// 3:1 on a surface in both themes.\nconst markerClass: Record<StepState, string> = {\n  done: \"border-accent bg-accent text-accent-fg\",\n  current: \"border-track-on bg-surface text-accent-text ring-3 ring-accent-subtle\",\n  next: \"border-border-strong bg-surface text-fg-muted\",\n};\n\nfunction stateOf(index: number, current: number): StepState {\n  if (index < current) return \"done\";\n  if (index === current) return \"current\";\n  return \"next\";\n}\n\n/** Where a person is in a flow of numbered steps: done, current and next. */\nexport function Steps({\n  steps,\n  current,\n  orientation = \"horizontal\",\n  label = \"Progress\",\n  doneLabel = \"done\",\n  render,\n  className,\n  ref,\n  ...props\n}: StepsProps) {\n  const { Link } = useUiComponents();\n  const horizontal = orientation === \"horizontal\";\n\n  return useRender({\n    defaultTagName: \"nav\",\n    render,\n    ref,\n    props: {\n      \"aria-label\": label,\n      \"data-slot\": \"steps\",\n      \"data-orientation\": orientation,\n      className: cn(\"w-full text-ui-base\", className),\n      ...props,\n      children: (\n        <ol\n          data-slot=\"steps-list\"\n          className={cn(\"flex\", horizontal ? \"w-full flex-row items-start\" : \"flex-col\")}\n        >\n          {steps.map((step, index) => {\n            const state = stateOf(index, current);\n            const last = index === steps.length - 1;\n            const name = (\n              <>\n                {step.label}\n                {state === \"done\" ? <span className=\"sr-only\">, {doneLabel}</span> : null}\n              </>\n            );\n            const labelClass = cn(\n              \"font-(--merino-label-weight) leading-ui-title\",\n              state === \"next\" ? \"text-fg-muted\" : \"text-fg\",\n            );\n            return (\n              <li\n                key={index}\n                data-slot=\"steps-item\"\n                data-state={state}\n                aria-current={state === \"current\" ? \"step\" : undefined}\n                // A step in a row has no min-w-0: equal shares alone can be narrower than a word, which then\n                // runs up to the next label. The last step's words wrap once the others have no room to give.\n                className={cn(\n                  \"flex\",\n                  horizontal ? \"flex-1 flex-col gap-2 last:flex-initial\" : \"min-w-0 flex-row gap-3\",\n                )}\n              >\n                <div\n                  className={cn(\n                    \"flex items-center\",\n                    horizontal ? \"flex-row gap-2 pe-2\" : \"flex-col gap-1 self-stretch\",\n                  )}\n                >\n                  <span\n                    data-slot=\"steps-marker\"\n                    aria-hidden=\"true\"\n                    className={cn(\n                      \"inline-flex size-7 shrink-0 items-center justify-center rounded-full border text-ui-sm font-(--merino-label-weight) tabular-nums\",\n                      \"transition-[background-color,border-color,color,box-shadow] duration-(--merino-dur-base) ease-(--merino-ease-standard)\",\n                      markerClass[state],\n                    )}\n                  >\n                    {state === \"done\" ? (\n                      <svg\n                        viewBox=\"0 0 16 16\"\n                        className=\"size-3.5\"\n                        fill=\"none\"\n                        stroke=\"currentColor\"\n                        strokeWidth=\"2\"\n                        strokeLinecap=\"round\"\n                        strokeLinejoin=\"round\"\n                      >\n                        <path d=\"m3.5 8.5 3 3 6-7\" />\n                      </svg>\n                    ) : (\n                      index + 1\n                    )}\n                  </span>\n                  {last ? null : (\n                    <span\n                      data-slot=\"steps-connector\"\n                      aria-hidden=\"true\"\n                      className={cn(\n                        \"flex-1\",\n                        horizontal ? \"h-px min-w-4\" : \"min-h-4 w-px\",\n                        state === \"done\" ? \"bg-track-on\" : \"bg-border-strong\",\n                      )}\n                    />\n                  )}\n                </div>\n                <div\n                  className={cn(\n                    \"flex min-w-0 flex-col gap-0.5\",\n                    horizontal ? \"pe-3\" : cn(\"pt-1\", !last && \"pb-5\"),\n                  )}\n                >\n                  {state === \"done\" && step.href !== undefined ? (\n                    <Link\n                      href={step.href}\n                      data-slot=\"steps-link\"\n                      className={cn(\n                        labelClass,\n                        \"w-fit rounded-button underline decoration-transparent underline-offset-2 hover:decoration-current\",\n                        \"transition-[text-decoration-color] duration-(--merino-dur-fast) ease-(--merino-ease-standard)\",\n                        \"pointer-coarse:relative pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:inset-y-[min(0px,(100%_-_var(--merino-hit-min))/2)]\",\n                      )}\n                    >\n                      {name}\n                    </Link>\n                  ) : (\n                    <span data-slot=\"steps-label\" className={labelClass}>\n                      {name}\n                    </span>\n                  )}\n                  {step.description !== undefined ? (\n                    <span data-slot=\"steps-description\" className=\"text-ui-sm text-fg-muted\">\n                      {step.description}\n                    </span>\n                  ) : null}\n                </div>\n              </li>\n            );\n          })}\n        </ol>\n      ),\n    },\n  });\n}\n"
+    }
+  ],
+  "categories": [
+    "feedback"
+  ],
+  "meta": {
+    "tier": "free",
+    "kind": "component",
+    "tags": [
+      "steps",
+      "progress",
+      "navigation",
+      "wizard"
+    ],
+    "keywords": [
+      "stepper",
+      "steps",
+      "wizard progress",
+      "checkout steps",
+      "onboarding steps"
+    ]
+  }
+}

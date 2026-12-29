@@ -1,0 +1,13 @@
+{
+  "contract": 1,
+  "interactive": false,
+  "checks": {
+    "contract": "skeleton.test.tsx",
+    "interaction": "skeleton.test.tsx",
+    "keyboard": "skeleton.test.tsx",
+    "axe": "skeleton.test.tsx",
+    "themeOverride": "skeleton.demo.tsx",
+    "keyboardPath": "skeleton.demo.tsx",
+    "visual": "skeleton.demo.tsx"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "kbd",
+  "type": "registry:ui",
+  "title": "Kbd",
+  "description": "A key cap for a keyboard shortcut, alone or as a combination: Ctrl K on Windows and ⌘ K on a Mac, picked for the person reading.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "https://merino-ui.com/r/merino-ui-foundation.json",
+    "https://merino-ui.com/r/merino-ui-core.json"
+  ],
+  "files": [
+    {
+      "path": "kbd/kbd.tsx",
+      "type": "registry:ui",
+      "target": "components/merino-ui/kbd.tsx",
+      "content": "\"use client\";\n\nimport { useSyncExternalStore, type CSSProperties, type ReactNode, type Ref } from \"react\";\nimport { mergeProps } from \"@base-ui/react/merge-props\";\nimport { useRender } from \"@base-ui/react/use-render\";\nimport { cn, shortcutKeys } from \"./core\";\n\nexport type KbdPlatform = \"auto\" | \"mac\" | \"windows\";\nexport type KbdVariant = \"cap\" | \"plain\";\n\nexport interface KbdProps extends Omit<\n  useRender.ComponentProps<\"kbd\">,\n  \"className\" | \"style\" | \"ref\" | \"children\"\n> {\n  /**\n   * The keys of one shortcut, pressed together: \"Mod K\" or [\"Mod\", \"K\"]. Mod, Ctrl, Alt and Shift are\n   * drawn as ⌘ ⌃ ⌥ ⇧ on a Mac and as Ctrl, Ctrl, Alt and Shift elsewhere.\n   */\n  keys?: string | readonly string[];\n  /** Whose keys to draw. Auto follows the person's device. Defaults to auto. */\n  platform?: KbdPlatform;\n  /** Cap draws a key cap per key; plain draws text, for a menu, a button or a tooltip. Defaults to cap. */\n  variant?: KbdVariant;\n  /** One key, drawn as written on every platform. Used when `keys` is not given. */\n  children?: ReactNode;\n  className?: string;\n  style?: CSSProperties;\n  ref?: Ref<HTMLElement>;\n}\n\n// The cap uses the same code type and size as the button's shortcut hint, so a hint in a button and a\n// key named in text read as the same key.\nconst capClass =\n  \"inline-flex h-5 min-w-5 items-center justify-center rounded-[min(5px,var(--merino-radius-checkbox))] border border-(--merino-control-edge) bg-piece px-1 font-code text-ui-xs leading-none font-normal text-fg-muted shadow-ui-lift\";\n\ninterface KeyName {\n  windows: string;\n  mac: string;\n  /** What a screen reader says for the Mac symbol. */\n  spoken: string;\n}\n\nconst control: KeyName = { windows: \"Ctrl\", mac: \"⌃\", spoken: \"Control\" };\nconst option: KeyName = { windows: \"Alt\", mac: \"⌥\", spoken: \"Option\" };\nconst keyNames = new Map<string, KeyName>([\n  [\"mod\", { windows: \"Ctrl\", mac: \"⌘\", spoken: \"Command\" }],\n  [\"ctrl\", control],\n  [\"control\", control],\n  [\"alt\", option],\n  [\"option\", option],\n  [\"shift\", { windows: \"Shift\", mac: \"⇧\", spoken: \"Shift\" }],\n]);\nconst keyName = (name: string): KeyName | undefined => keyNames.get(name.toLowerCase());\n\ntype Found = Exclude<KbdPlatform, \"auto\">;\n\nconst applePattern = /Mac|iPhone|iPad|iPod/;\n\nfunction readPlatform(): Found {\n  const set = document.documentElement.dataset[\"platform\"];\n  if (set === \"mac\" || set === \"windows\") return set;\n  return applePattern.test(navigator.platform || navigator.userAgent) ? \"mac\" : \"windows\";\n}\n\nfunction subscribe(): () => void {\n  return () => undefined;\n}\n\n// A code font squeezes ⌘ into the width of one letter, so the symbols take the text font. Without a line\n// height of their own that font would push the letters beside them down.\nfunction MacSymbol({ children }: { children: string }) {\n  return <span className=\"font-ui leading-none\">{children}</span>;\n}\n\nfunction MacKeys({ symbols, spoken }: { symbols: ReactNode; spoken: string }) {\n  return (\n    <>\n      <span aria-hidden=\"true\">{symbols}</span>\n      <span className=\"sr-only\">{spoken}</span>\n    </>\n  );\n}\n\n/**\n * The keys of one platform. Until the page hydrates nobody knows which that is, so both are in the\n * markup and data-platform on <html> decides which one shows; without it that is Windows.\n */\nfunction Keys({\n  platform,\n  windows,\n  mac,\n}: {\n  platform: Found | undefined;\n  windows: ReactNode;\n  mac: ReactNode;\n}) {\n  if (platform) return platform === \"mac\" ? mac : windows;\n  return (\n    <>\n      <span className=\"[html[data-platform=mac]_&]:hidden\">{windows}</span>\n      <span className=\"hidden [html[data-platform=mac]_&]:inline\">{mac}</span>\n    </>\n  );\n}\n\nfunction CapLabel({ name, platform }: { name: string; platform: Found | undefined }) {\n  const key = keyName(name);\n  if (!key) return name;\n  return (\n    <Keys\n      platform={platform}\n      windows={key.windows}\n      mac={<MacKeys symbols={<MacSymbol>{key.mac}</MacSymbol>} spoken={key.spoken} />}\n    />\n  );\n}\n\nfunction PlainLabel({ names, platform }: { names: string[]; platform: Found | undefined }) {\n  if (!names.some(keyName)) return names.join(\" \");\n  // A Mac writes its symbols against the key they go with: ⌘K, and ⇧⌘P.\n  const symbols = names.map((name, index) => {\n    const symbol = keyName(name)?.mac;\n    if (symbol) return <MacSymbol key={`${name}-${index}`}>{symbol}</MacSymbol>;\n    return index < names.length - 1 ? `${name} ` : name;\n  });\n  return (\n    <Keys\n      platform={platform}\n      windows={names.map((name) => keyName(name)?.windows ?? name).join(\" \")}\n      mac={\n        <MacKeys\n          symbols={symbols}\n          spoken={names.map((name) => keyName(name)?.spoken ?? name).join(\" \")}\n        />\n      }\n    />\n  );\n}\n\n/** The keys of a shortcut, as Mac or as Windows names them. Each key is a cap of its own, or plain text. */\nexport function Kbd({\n  keys,\n  platform = \"auto\",\n  variant = \"cap\",\n  className,\n  style,\n  render,\n  children,\n  ref,\n  ...props\n}: KbdProps) {\n  const device = useSyncExternalStore<Found | undefined>(subscribe, readPlatform, () => undefined);\n  const drawn = platform === \"auto\" ? device : platform;\n  const names = keys === undefined ? undefined : shortcutKeys(keys);\n  const hooks: Record<`data-${string}`, string | undefined> = {\n    \"data-slot\": \"kbd\",\n    \"data-variant\": variant,\n  };\n  const look =\n    variant === \"plain\"\n      ? \"font-code text-ui-xs font-normal whitespace-nowrap\"\n      : names\n        ? \"inline-flex items-center gap-1 align-middle font-code text-ui-xs\"\n        : cn(capClass, \"align-middle\");\n  let content = children;\n  if (names)\n    content =\n      variant === \"plain\" ? (\n        <PlainLabel names={names} platform={drawn} />\n      ) : (\n        names.map((name, index) => (\n          // A nested kbd per key is how HTML marks a combination of keys pressed together.\n          <kbd key={`${name}-${index}`} data-slot=\"kbd-key\" className={capClass}>\n            <CapLabel name={name} platform={drawn} />\n          </kbd>\n        ))\n      );\n  return useRender({\n    defaultTagName: \"kbd\",\n    render,\n    ref,\n    props: mergeProps<\"kbd\">(\n      {\n        ...hooks,\n        style,\n        // Relative keeps the words for a screen reader inside the key, so they never widen a page or a\n        // scroller the key sits in.\n        className: cn(\"relative\", look, className),\n        children: content,\n      },\n      props,\n    ),\n  });\n}\n"
+    }
+  ],
+  "categories": [
+    "data-display"
+  ],
+  "meta": {
+    "tier": "free",
+    "kind": "component",
+    "tags": [
+      "keyboard",
+      "shortcut",
+      "key"
+    ],
+    "keywords": [
+      "kbd",
+      "keyboard key",
+      "key cap",
+      "shortcut hint",
+      "hotkey",
+      "keyboard shortcut",
+      "mac shortcut",
+      "command key"
+    ]
+  }
+}

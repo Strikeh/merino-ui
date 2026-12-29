@@ -1,0 +1,227 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "textarea",
+  "title": "Textarea",
+  "description": "A multi-line text input with label, help text, error message, optional live character count and automatic growth.",
+  "tier": "free",
+  "kind": "component",
+  "category": "forms",
+  "tags": ["textarea", "form", "text", "validation"],
+  "keywords": [
+    "text area",
+    "multiline input",
+    "message box",
+    "feedback box",
+    "multi line input",
+    "comment field",
+    "bio field"
+  ],
+  "dependencies": ["@base-ui/react"],
+  "registryDependencies": ["merino-ui-foundation", "merino-ui-core"],
+  "files": [
+    {
+      "path": "textarea.tsx"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "Free text longer than a line: messages, comments, bios, notes.",
+    "Any multi-line input that needs a label, help text or an error."
+  ],
+  "whenNotToUse": ["A single line; use a text field.", "Rich text with formatting; use an editor."],
+  "examples": [
+    {
+      "title": "Sizes",
+      "note": "Small for dense rows and filters, large where the field is the main thing to do.",
+      "demo": "sizes.example.tsx"
+    },
+    {
+      "title": "Character counter",
+      "note": "A controlled textarea with maxLength and a live count.",
+      "demo": "counter.example.tsx"
+    },
+    {
+      "title": "Auto-resize",
+      "note": "The field grows with its content instead of scrolling.",
+      "demo": "auto-resize.example.tsx"
+    },
+    {
+      "title": "Send with a shortcut",
+      "note": "Ctrl or Command with Enter submits the form; Enter alone starts a line.",
+      "demo": "submit-shortcut.example.tsx"
+    },
+    {
+      "title": "Read only",
+      "note": "readOnly keeps the text selectable until Edit unlocks it.",
+      "demo": "read-only.example.tsx"
+    },
+    {
+      "title": "Locked",
+      "note": "A disabled textarea keeps its text in view.",
+      "demo": "locked.example.tsx"
+    }
+  ],
+  "related": ["text-field", "inline-edit"],
+  "props": [
+    {
+      "name": "label",
+      "type": "ReactNode",
+      "notes": "Required. Visible label that names the control."
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "notes": "Help text, linked with aria-describedby."
+    },
+    {
+      "name": "error",
+      "type": "ReactNode",
+      "notes": "Error message. Marks the field invalid and is linked with aria-describedby."
+    },
+    {
+      "name": "invalid",
+      "type": "boolean",
+      "notes": "Invalid state without a message."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "\"md\"",
+      "notes": "Defaults to md."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "notes": "Blocks input and removes the control from the tab order."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "notes": "Submits the value with a form."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "notes": "Controlled value. Pair with onValueChange."
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "default": "\"\"",
+      "notes": "Initial value when uncontrolled. Defaults to an empty string."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: string) => void",
+      "notes": "Called with the new text on every change."
+    },
+    {
+      "name": "rows",
+      "type": "number",
+      "default": "3",
+      "notes": "Visible lines; defaults to 3. With autoResize it is the minimum."
+    },
+    {
+      "name": "autoResize",
+      "type": "boolean",
+      "notes": "Grows with its content instead of scrolling; drops the resize handle."
+    },
+    {
+      "name": "maxLength",
+      "type": "number",
+      "notes": "Limits the text; with showCount it is the count's total."
+    },
+    {
+      "name": "showCount",
+      "type": "boolean",
+      "notes": "Shows a live \"n / maxLength\" count. Needs maxLength."
+    },
+    {
+      "name": "textareaRef",
+      "type": "Ref<HTMLTextAreaElement>",
+      "notes": "Ref to the textarea element."
+    },
+    {
+      "name": "render",
+      "type": "ReactElement | (props, state) => ReactElement",
+      "notes": "Renders the root as another element."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "Merged last onto the root element."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "notes": "Applied to the root element."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLDivElement>",
+      "notes": "React 19 ref prop; points at the root element."
+    }
+  ],
+  "settings": [
+    {
+      "prop": "size",
+      "label": "Size"
+    },
+    {
+      "prop": "autoResize",
+      "label": "Grow with text"
+    },
+    {
+      "prop": "counter",
+      "label": "Character count",
+      "madeOf": ["showCount", "maxLength"],
+      "options": [
+        {
+          "value": "off",
+          "label": "Off"
+        },
+        {
+          "value": "on",
+          "label": "On"
+        }
+      ]
+    },
+    {
+      "prop": "invalid",
+      "label": "Invalid"
+    },
+    {
+      "prop": "disabled",
+      "label": "Disabled"
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "Tab",
+      "action": "Moves focus into and out of the textarea; a disabled field is skipped."
+    },
+    {
+      "keys": "Enter",
+      "action": "Inserts a line break."
+    },
+    {
+      "keys": "Click on the label",
+      "action": "Moves focus to the textarea."
+    }
+  ],
+  "accessibility": [
+    "The label is a real label element tied to the textarea.",
+    "Description and error are linked with aria-describedby; an invalid field sets aria-invalid.",
+    "The character count is visual; maxLength stops input at the limit.",
+    "Touch devices keep a comfortable minimum height."
+  ],
+  "motion": "Border and shadow change over --merino-dur-fast; the error fades in over --merino-enter-fade. With reduced motion durations are short and linear and nothing else moves. When a field that was fine is found wrong after the first render, the control nudges once, as the error-nudge recipe does; never while typing, and with reduced motion only the message appears.",
+  "responsive": "Fills the width of its container; place it in a grid or flex item to size it. Height follows rows, or the content with autoResize.",
+  "notesForAI": [
+    "Always pass label; never use placeholder as the label.",
+    "Pass error as a string to show a message and mark the field invalid.",
+    "Use value with onValueChange for controlled use, defaultValue otherwise.",
+    "Pair showCount with maxLength.",
+    "ref points at the root; use textareaRef to focus the textarea."
+  ]
+}

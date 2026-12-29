@@ -1,0 +1,39 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "fold-open",
+  "type": "registry:ui",
+  "title": "Fold open",
+  "description": "A region unfolds to its natural height and folds back, pushing what is below it.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://merino-ui.com/r/merino-ui-foundation.json"
+  ],
+  "files": [
+    {
+      "path": "fold-open/fold-open.css",
+      "type": "registry:ui",
+      "target": "components/merino-ui/motion/fold-open.css",
+      "content": "/* Animating grid rows from 0fr to 1fr reaches the content's natural height without measuring it. */\n[data-merino-fold] {\n  display: grid;\n  grid-template-rows: 0fr;\n  opacity: 0;\n  transition-property: var(--merino-fold-props, grid-template-rows, opacity);\n  transition-duration: var(--merino-dur-base);\n  transition-timing-function: var(--merino-ease-standard);\n}\n\n[data-merino-fold][data-state=\"open\"] {\n  grid-template-rows: 1fr;\n  opacity: 1;\n}\n\n[data-merino-fold] > [data-merino-fold-content] {\n  min-height: 0;\n  overflow: hidden;\n}\n\n/* Reduced motion is set the way the foundation sets its tokens, as custom properties, so the nearest\n   data-motion switch wins, on the element itself or above it. \"initial\" restores full motion. */\n@media (prefers-reduced-motion: reduce) {\n  :root:not([data-motion]) {\n    --merino-fold-props: opacity;\n  }\n}\n\n[data-motion=\"reduced\"] {\n  --merino-fold-props: opacity;\n}\n\n[data-motion=\"full\"] {\n  --merino-fold-props: initial;\n}\n"
+    }
+  ],
+  "categories": [
+    "motion"
+  ],
+  "docs": "Import components/merino-ui/motion/fold-open.css in your global stylesheet, after merino-ui.css.",
+  "meta": {
+    "tier": "free",
+    "kind": "motion",
+    "tags": [
+      "motion",
+      "disclosure",
+      "height"
+    ],
+    "keywords": [
+      "accordion animation",
+      "collapse",
+      "expand",
+      "disclosure",
+      "height transition"
+    ]
+  }
+}

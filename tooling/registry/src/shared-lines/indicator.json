@@ -1,0 +1,3 @@
+[
+  "const nadia = new URL(\"../../components/avatar/pictures/nadia-berg.webp\", import.meta.url).href;"
+]

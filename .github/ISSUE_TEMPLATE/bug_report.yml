@@ -1,0 +1,31 @@
+name: Bug report
+description: Something in an item does not work or looks wrong
+labels: [bug]
+body:
+  - type: input
+    id: item
+    attributes:
+      label: Item
+      description: The item id, for example `button`.
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you did, what you expected and what you saw. Add a screenshot if it is visual.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Minimal example
+      description: Code that shows the problem.
+      render: tsx
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Release, React version, browser and operating system.
+    validations:
+      required: true

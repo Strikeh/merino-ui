@@ -1,0 +1,170 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "table",
+  "title": "Table",
+  "description": "A basic styled table with a focusable scroll area, sticky header, striped rows and numeric columns. It keeps no state: sorting, selection and paging are built on top.",
+  "tier": "free",
+  "kind": "component",
+  "category": "data-display",
+  "tags": ["table", "data", "rows", "columns"],
+  "keywords": ["table", "grid", "rows", "list of records", "invoice list", "data table"],
+  "dependencies": ["@base-ui/react"],
+  "registryDependencies": ["merino-ui-foundation", "merino-ui-core"],
+  "files": [
+    {
+      "path": "table.tsx"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "Showing records that share the same columns, such as invoices, members or logs.",
+    "A read-only table you will wrap with your own sorting, selection or paging."
+  ],
+  "whenNotToUse": [
+    "Layout; use CSS grid or flex.",
+    "Sorting, filtering, row selection or column resizing: these belong to the Pro data table.",
+    "Splitting a long list over pages: pair the table with the pagination item."
+  ],
+  "examples": [
+    {
+      "title": "Row density",
+      "note": "Compact and comfortable rows set explicitly instead of following the page.",
+      "demo": "density.example.tsx"
+    },
+    {
+      "title": "Sticky header",
+      "note": "The header stays visible while a long list scrolls inside its box.",
+      "demo": "sticky-header.example.tsx"
+    },
+    {
+      "title": "Actions per row",
+      "note": "A menu at the end of each row, named for the row it acts on.",
+      "demo": "row-actions.example.tsx"
+    },
+    {
+      "title": "Loading and empty",
+      "note": "Placeholder rows while the data loads, then an empty state across the columns.",
+      "demo": "loading-and-empty.example.tsx"
+    },
+    {
+      "title": "Caption, total and selected row",
+      "note": "A named table with a selected row and a total under it.",
+      "demo": "totals.example.tsx"
+    }
+  ],
+  "related": ["data-table", "pagination"],
+  "props": [
+    {
+      "name": "density",
+      "type": "\"compact\" | \"standard\" | \"comfortable\"",
+      "notes": "Table: row height and padding. Follows the page's data-density when omitted."
+    },
+    {
+      "name": "striped",
+      "type": "boolean",
+      "default": "false",
+      "notes": "Table: tints every second body row."
+    },
+    {
+      "name": "stickyHeader",
+      "type": "boolean",
+      "default": "false",
+      "notes": "Table: keeps the header row at the top of the scroll area. Give Table a max height, such as max-h-96, so it scrolls."
+    },
+    {
+      "name": "selected",
+      "type": "boolean",
+      "default": "false",
+      "notes": "TableRow: styles the row as chosen through data-selected. It holds no selection state."
+    },
+    {
+      "name": "align",
+      "type": "\"start\" | \"center\" | \"end\"",
+      "default": "\"start\"",
+      "notes": "TableHead and TableCell: text alignment. Defaults to start."
+    },
+    {
+      "name": "numeric",
+      "type": "boolean",
+      "default": "false",
+      "notes": "TableCell: right-aligns and uses figures of equal width."
+    },
+    {
+      "name": "scope",
+      "type": "\"col\" | \"row\" | \"colgroup\" | \"rowgroup\"",
+      "default": "\"col\"",
+      "notes": "TableHead: defaults to col. Use row for the first cell of a body row."
+    },
+    {
+      "name": "tableRef",
+      "type": "Ref<HTMLTableElement>",
+      "notes": "Table: points at the inner table element."
+    },
+    {
+      "name": "render",
+      "type": "ReactElement | (props, state) => ReactElement",
+      "notes": "Every part except Table: render another element."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "Every part: merged last. On Table it lands on the scroll wrapper."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "notes": "Every part: applied to its element; on Table, the scroll wrapper."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLElement>",
+      "notes": "React 19 ref prop on every part; Table's points at the scroll wrapper."
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "Tab",
+      "action": "Focuses the scroll area."
+    },
+    {
+      "keys": "Arrow keys, Page Up, Page Down, Home, End",
+      "action": "Scroll the table while the scroll area has focus."
+    }
+  ],
+  "accessibility": [
+    "Real table, row and cell elements, so assistive technology reads headers with each cell.",
+    "The scroll area is focusable so a wide table can scroll without a mouse; it becomes a named region when you pass aria-label or aria-labelledby.",
+    "Name every table, with TableCaption or aria-label. Use TableHead with scope=\"row\" for the first cell of a row that names it.",
+    "Selected is shown by a tint only; if the selection matters, add a visible mark or a checkbox column."
+  ],
+  "motion": "Row hover colour fades over --merino-dur-fast. With reduced motion the change is a short linear fade.",
+  "responsive": "The table is full width and scrolls sideways inside its wrapper when columns do not fit; header cells never wrap.",
+  "notesForAI": [
+    "Compose Table, TableHeader, TableBody, TableRow, TableHead and TableCell, in that nesting; TableCaption and TableFooter are optional.",
+    "Always pass aria-label or a TableCaption so the table has a name.",
+    "This table has no sorting, selection or paging. For sorting and selection use the Pro data table; for paging pair it with the pagination item.",
+    "Use numeric on TableCell and align=\"end\" on its TableHead for columns of numbers.",
+    "className, style and ref go to the scroll wrapper, not the table element; use tableRef for the table."
+  ],
+  "settings": [
+    {
+      "prop": "density",
+      "label": "Density",
+      "start": "standard",
+      "names": {
+        "compact": "Small",
+        "standard": "Medium",
+        "comfortable": "Large"
+      }
+    },
+    {
+      "prop": "striped",
+      "label": "Striped"
+    },
+    {
+      "prop": "stickyHeader",
+      "label": "Sticky header"
+    }
+  ],
+  "phoneHeight": 340
+}

@@ -1,0 +1,8 @@
+{
+  "contract": 1,
+  "checks": {
+    "behavior": "skeleton-reveal.test.tsx",
+    "reducedMotion": "skeleton-reveal.test.tsx",
+    "demo": "skeleton-reveal.demo.tsx"
+  }
+}

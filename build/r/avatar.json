@@ -1,0 +1,42 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "avatar",
+  "type": "registry:ui",
+  "title": "Avatar",
+  "description": "A person's picture with an initials fallback, optional presence dot, five sizes and an overlapping group with a +N count.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "https://merino-ui.com/r/merino-ui-foundation.json",
+    "https://merino-ui.com/r/merino-ui-core.json"
+  ],
+  "files": [
+    {
+      "path": "avatar/avatar.tsx",
+      "type": "registry:ui",
+      "target": "components/merino-ui/avatar.tsx",
+      "content": "\"use client\";\n\nimport {\n  Children,\n  createContext,\n  useContext,\n  type ComponentProps,\n  type CSSProperties,\n  type Ref,\n} from \"react\";\nimport { Avatar as BaseAvatar } from \"@base-ui/react/avatar\";\nimport { cn, useUiComponents } from \"./core\";\n\nexport type AvatarSize = \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\";\nexport type AvatarShape = \"circle\" | \"square\";\nexport type AvatarStatusTone = \"neutral\" | \"success\" | \"warning\" | \"danger\";\n\nconst sizeClass: Record<AvatarSize, string> = {\n  xs: \"size-5 text-[length:9px]\",\n  sm: \"size-7 text-ui-xs\",\n  md: \"size-9 text-ui-sm\",\n  lg: \"size-12 text-ui-lg\",\n  xl: \"size-16 text-ui-2xl\",\n};\n\n/**\n * How far each avatar of a group slides under the next. At xs and sm the initials are also a little\n * smaller: at full size a wide pair such as WM is wider than what the next avatar leaves free.\n */\nconst overlapClass: Record<AvatarSize, string> = {\n  xs: \"[--avatar-overlap:0.125rem] [&_[data-slot=avatar-fallback]]:text-[0.85em]\",\n  sm: \"[--avatar-overlap:0.25rem] [&_[data-slot=avatar-fallback]]:text-[0.85em]\",\n  md: \"[--avatar-overlap:0.375rem]\",\n  lg: \"[--avatar-overlap:0.625rem]\",\n  xl: \"[--avatar-overlap:0.875rem]\",\n};\n\nconst dotClass: Record<AvatarSize, string> = {\n  xs: \"size-1.5\",\n  sm: \"size-2\",\n  md: \"size-2.5\",\n  lg: \"size-3\",\n  xl: \"size-4\",\n};\n\nconst statusColor: Record<AvatarStatusTone, string> = {\n  neutral: \"bg-fg-subtle\",\n  success: \"bg-success\",\n  warning: \"bg-warning\",\n  danger: \"bg-danger\",\n};\n\nconst ShapeContext = createContext<AvatarShape>(\"circle\");\n\nexport interface AvatarProps extends Omit<BaseAvatar.Root.Props, \"className\" | \"style\" | \"ref\"> {\n  size?: AvatarSize;\n  shape?: AvatarShape;\n  /** Shows a presence dot on the corner. The dot is hidden from assistive technology; name the status in `statusLabel`. */\n  status?: AvatarStatusTone;\n  /** Accessible text for the status dot, such as \"Online\". Required with `status`. */\n  statusLabel?: string;\n  className?: string;\n  style?: CSSProperties;\n  ref?: Ref<HTMLSpanElement>;\n}\n\n/** Container for an image and its fallback. Compose it with AvatarImage and AvatarFallback. */\nexport function Avatar({\n  size = \"md\",\n  shape = \"circle\",\n  status,\n  statusLabel,\n  className,\n  style,\n  children,\n  ref,\n  ...props\n}: AvatarProps) {\n  return (\n    <ShapeContext.Provider value={shape}>\n      <BaseAvatar.Root\n        ref={ref}\n        data-slot=\"avatar\"\n        data-size={size}\n        data-shape={shape}\n        style={style}\n        className={cn(\n          \"relative inline-flex shrink-0 items-center justify-center align-middle font-(--merino-weight-medium) select-none\",\n          \"bg-surface-active text-fg\",\n          shape === \"circle\" ? \"rounded-full\" : \"rounded-button\",\n          sizeClass[size],\n          className,\n        )}\n        {...props}\n      >\n        {children}\n        {status ? (\n          <span\n            data-slot=\"avatar-status\"\n            data-tone={status}\n            role=\"img\"\n            aria-label={statusLabel}\n            className={cn(\n              \"absolute end-0 bottom-0 rounded-full ring-2 ring-bg\",\n              statusColor[status],\n              dotClass[size],\n            )}\n          />\n        ) : null}\n      </BaseAvatar.Root>\n    </ShapeContext.Provider>\n  );\n}\n\nexport interface AvatarImageProps extends Omit<\n  BaseAvatar.Image.Props,\n  \"className\" | \"ref\" | \"alt\" | \"src\"\n> {\n  /**\n   * Picture address. A string only: the app's image component takes a URL, and React's experimental\n   * types (which Next.js loads) would otherwise let a Blob through.\n   */\n  src?: string;\n  /** Describes the person. Pass an empty string when the name is written next to the avatar. */\n  alt: string;\n  className?: string;\n  ref?: Ref<HTMLImageElement>;\n}\n\n/** The picture. It renders through the app's image component (see UiProvider), and shows the fallback if it fails to load. */\nexport function AvatarImage({ className, alt, src, ref, ...props }: AvatarImageProps) {\n  const { Image } = useUiComponents();\n  const shape = useContext(ShapeContext);\n  return (\n    <BaseAvatar.Image\n      ref={ref}\n      keepMounted\n      data-slot=\"avatar-image\"\n      className={cn(\n        \"size-full object-cover\",\n        shape === \"circle\" ? \"rounded-full\" : \"rounded-button\",\n        \"data-error:hidden data-loading:hidden\",\n        className,\n      )}\n      render={(imageProps) => (\n        <Image {...imageProps} src={typeof src === \"string\" ? src : \"\"} alt={alt} />\n      )}\n      src={src}\n      {...props}\n    />\n  );\n}\n\nexport interface AvatarFallbackProps extends Omit<BaseAvatar.Fallback.Props, \"className\" | \"ref\"> {\n  className?: string;\n  ref?: Ref<HTMLSpanElement>;\n}\n\n/** Shown while the image loads, and when it is missing or fails. Usually initials. */\nexport function AvatarFallback({ className, ref, ...props }: AvatarFallbackProps) {\n  return (\n    <BaseAvatar.Fallback\n      ref={ref}\n      data-slot=\"avatar-fallback\"\n      className={cn(\"inline-flex size-full items-center justify-center uppercase\", className)}\n      {...props}\n    />\n  );\n}\n\nexport interface AvatarGroupProps extends Omit<\n  ComponentProps<\"div\">,\n  \"ref\" | \"role\" | \"aria-label\"\n> {\n  /** Names the set for assistive technology, such as \"Project members\". Required. */\n  label: string;\n  /** Most avatars shown before the rest collapse into a +N count. Defaults to 4. */\n  max?: number;\n  size?: AvatarSize;\n  ref?: Ref<HTMLDivElement>;\n}\n\n/** Overlapping stack of avatars. Children beyond `max` collapse into a +N count. */\nexport function AvatarGroup({\n  label,\n  max = 4,\n  size = \"md\",\n  className,\n  style,\n  children,\n  ref,\n  ...props\n}: AvatarGroupProps) {\n  const all = Children.toArray(children);\n  const shown = all.slice(0, max);\n  const hidden = all.length - shown.length;\n  return (\n    <div\n      ref={ref}\n      role=\"group\"\n      aria-label={label}\n      data-slot=\"avatar-group\"\n      data-size={size}\n      style={style}\n      className={cn(\n        \"inline-flex items-center *:ring-2 *:ring-bg *:not-first:-ms-(--avatar-overlap) [&_[data-slot=avatar-status]]:hidden\",\n        // Initials sit in the middle of the part the next avatar and its 2 px ring leave free.\n        \"[&>:not(:last-child)>[data-slot=avatar-fallback]]:pe-[calc(var(--avatar-overlap)+2px)]\",\n        overlapClass[size],\n        className,\n      )}\n      {...props}\n    >\n      {shown}\n      {hidden > 0 ? (\n        <span\n          data-slot=\"avatar-overflow\"\n          data-size={size}\n          className={cn(\n            \"relative inline-flex shrink-0 items-center justify-center rounded-full bg-surface-active font-(--merino-weight-medium) text-fg tabular-nums\",\n            sizeClass[size],\n          )}\n        >\n          <span aria-hidden=\"true\" dir=\"ltr\">\n            +{hidden}\n          </span>\n          <span className=\"sr-only\">{`${hidden} more`}</span>\n        </span>\n      ) : null}\n    </div>\n  );\n}\n"
+    }
+  ],
+  "categories": [
+    "data-display"
+  ],
+  "meta": {
+    "tier": "free",
+    "kind": "component",
+    "tags": [
+      "avatar",
+      "profile",
+      "user"
+    ],
+    "keywords": [
+      "profile picture",
+      "initials",
+      "user image",
+      "presence",
+      "member stack",
+      "avatar group"
+    ]
+  }
+}

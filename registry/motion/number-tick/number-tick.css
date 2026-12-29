@@ -1,0 +1,48 @@
+/* One strip per digit; the window shows one line. The roll is a transform on the strip. Its ten rows lie
+   in one place and each moves itself down from there, so at rest the strip's shift cancels out. Rows
+   stacked by layout each round to a whole pixel, and a digit could miss its line. */
+[data-merino-tick] {
+  display: inline-flex;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+[data-merino-tick] > [data-part="row"] {
+  display: flex;
+}
+
+[data-merino-tick] [data-part="digit"] {
+  display: inline-block;
+  height: 1em;
+  overflow: hidden;
+}
+
+[data-merino-tick] [data-part="strip"] {
+  display: grid;
+  transform: translateY(calc(var(--merino-digit, 0) * -1em));
+  transition-property: var(--merino-tick-props, transform);
+  transition-duration: var(--merino-dur-slow);
+  transition-timing-function: var(--merino-ease-standard);
+}
+
+[data-merino-tick] [data-part="strip"] > span {
+  grid-area: 1 / 1;
+  height: 1em;
+  transform: translateY(calc(var(--merino-digit, 0) * 1em));
+}
+
+/* Reduced motion is set the way the foundation sets its tokens, as custom properties, so the nearest
+   data-motion switch wins, on the element itself or above it. "initial" restores full motion. */
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion]) {
+    --merino-tick-props: none;
+  }
+}
+
+[data-motion="reduced"] {
+  --merino-tick-props: none;
+}
+
+[data-motion="full"] {
+  --merino-tick-props: initial;
+}

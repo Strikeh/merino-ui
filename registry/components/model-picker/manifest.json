@@ -1,0 +1,181 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "model-picker",
+  "title": "Model picker",
+  "description": "Choose a model from a list with a short note each, and how much effort it should use.",
+  "tier": "free",
+  "kind": "component",
+  "category": "ai",
+  "tags": ["ai", "select", "chat"],
+  "keywords": [
+    "model selector",
+    "llm picker",
+    "ai model dropdown",
+    "reasoning effort",
+    "switch model"
+  ],
+  "dependencies": ["@base-ui/react"],
+  "registryDependencies": ["merino-ui-foundation", "merino-ui-core"],
+  "files": [
+    {
+      "path": "model-picker.tsx"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "Letting a person choose which model answers.",
+    "A compact choice beside a prompt field."
+  ],
+  "whenNotToUse": [
+    "Any other single choice; use a select.",
+    "A long catalog that needs searching; use a combobox."
+  ],
+  "examples": [
+    {
+      "title": "Controlled with effort",
+      "note": "The model and the effort live in your state and go into the request.",
+      "demo": "effort.example.tsx"
+    },
+    {
+      "title": "A model that is locked",
+      "note": "A disabled model stays listed so people see what an upgrade adds.",
+      "demo": "locked.example.tsx"
+    }
+  ],
+  "related": ["prompt-field", "select", "radio-group"],
+  "props": [
+    {
+      "name": "models",
+      "type": "Array<{ id, name, note, tag?, disabled? }>",
+      "notes": "Required. Your own models and ids."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "notes": "Controlled model id. Pair with onValueChange."
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "default": "the first model's id",
+      "notes": "Initial model id; the first model when left out."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(id: string) => void",
+      "notes": "Called with the chosen id."
+    },
+    {
+      "name": "effort",
+      "type": "\"low\" | \"medium\" | \"high\"",
+      "notes": "Controlled effort; giving it or defaultEffort shows the control."
+    },
+    {
+      "name": "defaultEffort",
+      "type": "\"low\" | \"medium\" | \"high\"",
+      "default": "\"medium\"",
+      "notes": "Initial effort."
+    },
+    {
+      "name": "onEffortChange",
+      "type": "(effort: Effort) => void",
+      "notes": "Called with the chosen effort."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "\"Model\"",
+      "notes": "Names the model button."
+    },
+    {
+      "name": "effortLabel",
+      "type": "string",
+      "default": "\"Effort\"",
+      "notes": "Names the effort control."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "notes": "Blocks both controls."
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "notes": "Whether the list is open."
+    },
+    {
+      "name": "defaultOpen",
+      "type": "boolean",
+      "notes": "Starts the list open."
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "notes": "Called when the list opens or closes."
+    },
+    {
+      "name": "container",
+      "type": "HTMLElement | RefObject",
+      "notes": "Where the list mounts; pass an element inside a themed subtree."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "Merged last onto the root element."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "notes": "Applied to the root element."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLDivElement>",
+      "notes": "React 19 ref prop; points at the root element."
+    },
+    {
+      "name": "render",
+      "type": "ReactElement | (props) => ReactElement",
+      "notes": "Renders the root as another element."
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "Tab",
+      "action": "Moves to the model button, then to effort."
+    },
+    {
+      "keys": "Enter / Space / Arrow Down",
+      "action": "Opens the list."
+    },
+    {
+      "keys": "Arrow Up / Arrow Down",
+      "action": "Moves the highlight; disabled models are skipped."
+    },
+    {
+      "keys": "Enter",
+      "action": "Chooses the model and returns focus to the button."
+    },
+    {
+      "keys": "Escape",
+      "action": "Closes the list without a change."
+    },
+    {
+      "keys": "Arrow Left / Arrow Right",
+      "action": "Changes the effort."
+    }
+  ],
+  "accessibility": [
+    "The button is a combobox named by label; the list is a listbox whose options read name, tag and note.",
+    "Effort is a radio group with its own name.",
+    "Targets reach 44 px on touch devices."
+  ],
+  "motion": "The list fades and scales in with --merino-enter-fade and --merino-spring-enter. With reduced motion it appears with no scale.",
+  "responsive": "The two controls wrap onto two lines in a narrow space; the list stays inside the window.",
+  "notesForAI": [
+    "Pass your own ids; the component ships no model names or provider logos.",
+    "Leave effort and defaultEffort out when your model has no such setting.",
+    "Put it in Prompt field's tools slot."
+  ]
+}

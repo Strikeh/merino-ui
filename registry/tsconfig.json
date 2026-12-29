@@ -1,0 +1,5 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": { "paths": { "@merino-ui/core": ["../packages/core/src/index.ts"] } },
+  "include": ["**/*.ts", "**/*.tsx", "*.config.ts"]
+}

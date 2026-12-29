@@ -1,0 +1,8 @@
+{
+  "contract": 1,
+  "checks": {
+    "behavior": "slide-from-edge.test.tsx",
+    "reducedMotion": "slide-from-edge.test.tsx",
+    "demo": "slide-from-edge.demo.tsx"
+  }
+}

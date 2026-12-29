@@ -1,0 +1,41 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button-group",
+  "type": "registry:ui",
+  "title": "Button group",
+  "description": "Buttons joined under one frame with hairline dividers, across or down, with an optional text part.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "https://merino-ui.com/r/merino-ui-foundation.json",
+    "https://merino-ui.com/r/merino-ui-core.json"
+  ],
+  "files": [
+    {
+      "path": "button-group/button-group.tsx",
+      "type": "registry:ui",
+      "target": "components/merino-ui/button-group.tsx",
+      "content": "\"use client\";\n\nimport {\n  Children,\n  Fragment,\n  isValidElement,\n  type CSSProperties,\n  type ReactNode,\n  type Ref,\n} from \"react\";\nimport { mergeProps } from \"@base-ui/react/merge-props\";\nimport { useRender } from \"@base-ui/react/use-render\";\nimport { cn } from \"./core\";\n\nexport type ButtonGroupOrientation = \"horizontal\" | \"vertical\";\n\nexport interface ButtonGroupProps extends Omit<\n  useRender.ComponentProps<\"div\">,\n  \"className\" | \"style\" | \"ref\" | \"role\" | \"aria-label\"\n> {\n  /** Names the group for assistive technology, such as \"Text alignment\". */\n  \"aria-label\": string;\n  /** Direction of the buttons. Defaults to horizontal. */\n  orientation?: ButtonGroupOrientation;\n  /** Joins the buttons under one frame with hairline dividers. Defaults to true; false gives an 8 px gap. */\n  attached?: boolean;\n  className?: string;\n  style?: CSSProperties;\n  ref?: Ref<HTMLElement>;\n}\n\n/** Hairlines are separate elements, so a pressed button shrinks without moving them. */\nfunction withDividers(children: ReactNode, orientation: ButtonGroupOrientation): ReactNode[] {\n  const parts = Children.toArray(children).flatMap((child) =>\n    isValidElement(child) && child.type === Fragment\n      ? Children.toArray((child.props as { children?: ReactNode }).children)\n      : [child],\n  );\n  return parts.flatMap((child, index) =>\n    index === 0\n      ? [child]\n      : [\n          <span\n            key={`divider-${index}`}\n            data-slot=\"button-group-divider\"\n            aria-hidden=\"true\"\n            className={cn(\n              \"shrink-0 self-stretch bg-hairline\",\n              orientation === \"horizontal\" ? \"w-px\" : \"h-px\",\n            )}\n          />,\n          child,\n        ],\n  );\n}\n\n/** Buttons that belong together under one name, in a row or a column. */\nexport function ButtonGroup({\n  orientation = \"horizontal\",\n  attached = true,\n  className,\n  style,\n  render,\n  children,\n  ref,\n  ...props\n}: ButtonGroupProps) {\n  const hooks = {\n    \"data-slot\": \"button-group\",\n    \"data-orientation\": orientation,\n    ...(attached ? { \"data-attached\": \"\" } : null),\n  } as Record<`data-${string}`, string>;\n  return useRender({\n    defaultTagName: \"div\",\n    render,\n    ref,\n    props: mergeProps<\"div\">(\n      {\n        role: \"group\",\n        ...hooks,\n        style,\n        className: cn(\n          \"inline-flex\",\n          orientation === \"horizontal\" ? \"flex-row items-stretch\" : \"flex-col items-stretch\",\n          attached\n            ? [\n                \"rounded-button border border-(--merino-button-secondary-border) bg-(--merino-button-secondary-bg) shadow-(--merino-button-shadow)\",\n                // The frame and the hairlines stay still; a pressed part shrinks inside them. These hold for\n                // every part, whatever its slot: a slot condition would weigh as much as the end rules\n                // below and Tailwind sorts it after them, which squares the ends too.\n                \"*:rounded-none *:border-0 *:shadow-none\",\n                \"*:focus-visible:relative *:focus-visible:z-10\",\n                // The ends are found by the hairlines, not as first and last child: an open menu or popover\n                // puts focus guards beside its trigger, and those would then be the ends.\n                orientation === \"horizontal\"\n                  ? [\n                      \"*:[&:not([data-slot=button-group-divider],[data-slot=button-group-divider]~*)]:rounded-s-[calc(var(--merino-radius-button)-1px)]\",\n                      \"*:[&:not([data-slot=button-group-divider],:has(~[data-slot=button-group-divider]))]:rounded-e-[calc(var(--merino-radius-button)-1px)]\",\n                    ]\n                  : [\n                      \"*:[&:not([data-slot=button-group-divider],[data-slot=button-group-divider]~*)]:rounded-t-[calc(var(--merino-radius-button)-1px)]\",\n                      \"*:[&:not([data-slot=button-group-divider],:has(~[data-slot=button-group-divider]))]:rounded-b-[calc(var(--merino-radius-button)-1px)]\",\n                    ],\n              ]\n            : \"gap-2\",\n          className,\n        ),\n        children: attached ? withDividers(children, orientation) : children,\n      },\n      props,\n    ),\n  });\n}\n\nexport interface ButtonGroupTextProps extends Omit<\n  useRender.ComponentProps<\"span\">,\n  \"className\" | \"style\" | \"ref\"\n> {\n  className?: string;\n  style?: CSSProperties;\n  ref?: Ref<HTMLElement>;\n}\n\n/** A text part of the group, such as a count or a unit, in tabular figures. */\nexport function ButtonGroupText({ className, style, render, ref, ...props }: ButtonGroupTextProps) {\n  return useRender({\n    defaultTagName: \"span\",\n    render,\n    ref,\n    props: mergeProps<\"span\">(\n      {\n        ...({ \"data-slot\": \"button-group-text\" } as Record<`data-${string}`, string>),\n        style,\n        className: cn(\n          \"inline-flex h-(--merino-control-h-md) items-center px-(--merino-control-px-md) text-ui-base whitespace-nowrap text-fg-muted tabular-nums\",\n          className,\n        ),\n      },\n      props,\n    ),\n  });\n}\n"
+    }
+  ],
+  "categories": [
+    "actions"
+  ],
+  "meta": {
+    "tier": "free",
+    "kind": "component",
+    "tags": [
+      "group",
+      "segmented",
+      "actions"
+    ],
+    "keywords": [
+      "button group",
+      "joined buttons",
+      "segmented buttons",
+      "button bar",
+      "grouped actions"
+    ]
+  }
+}

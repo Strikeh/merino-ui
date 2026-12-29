@@ -1,0 +1,164 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "accordion",
+  "title": "Accordion",
+  "description": "A stack of headings that each reveal a panel, one at a time or several together, with a smooth height animation.",
+  "tier": "free",
+  "kind": "component",
+  "category": "disclosure",
+  "tags": ["accordion", "disclosure", "faq", "collapsible"],
+  "keywords": ["accordion", "faq", "expand", "collapse", "disclosure", "collapsible sections"],
+  "dependencies": ["@base-ui/react"],
+  "registryDependencies": ["merino-ui-foundation", "merino-ui-core"],
+  "files": [
+    {
+      "path": "accordion.tsx"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "Grouped content where most people need only one or two sections, such as an FAQ or settings groups.",
+    "Long pages where headings should stay visible and the detail can wait."
+  ],
+  "whenNotToUse": [
+    "Content every person must read; show it in the page.",
+    "Switching between peer views of the same thing; use tabs.",
+    "A single show-more toggle; use a disclosure button."
+  ],
+  "examples": [
+    {
+      "title": "Long answer with a list and a link",
+      "note": "A panel holds paragraphs, a list and a link, so a help answer reads in full without leaving the page.",
+      "demo": "long-answer.example.tsx"
+    },
+    {
+      "title": "Controlled",
+      "note": "Keeps the open item in state and reads it back, to sync with a form or the URL.",
+      "demo": "controlled.example.tsx"
+    },
+    {
+      "title": "Card variant, several open",
+      "note": "Each item is its own bordered surface and more than one can stay open.",
+      "demo": "card-multiple.example.tsx"
+    },
+    {
+      "title": "Headings with an icon and a summary",
+      "note": "A trigger can hold an icon and a muted line that sums up the closed section, as settings groups do.",
+      "demo": "icon-summary.example.tsx"
+    },
+    {
+      "title": "Disabled item",
+      "note": "A disabled item cannot be opened; keepMounted leaves closed panels in the page.",
+      "demo": "disabled-item.example.tsx"
+    },
+    {
+      "title": "Found by page search",
+      "note": "hiddenUntilFound keeps closed answers in the page, so the browser's find opens the one that matches.",
+      "demo": "page-search.example.tsx"
+    }
+  ],
+  "related": ["tabs", "card", "dialog"],
+  "settings": [
+    {
+      "prop": "variant",
+      "label": "Look"
+    },
+    {
+      "prop": "multiple",
+      "label": "Several open"
+    },
+    {
+      "prop": "disabled",
+      "label": "Disabled"
+    }
+  ],
+  "props": [
+    {
+      "name": "variant",
+      "type": "\"divided\" | \"card\"",
+      "notes": "Accordion: hairline-separated list or one bordered surface per item. Defaults to divided.",
+      "default": "\"divided\""
+    },
+    {
+      "name": "multiple",
+      "type": "boolean",
+      "notes": "Accordion: allow several items open. Defaults to false.",
+      "default": "false"
+    },
+    {
+      "name": "value",
+      "type": "string[]",
+      "notes": "Accordion: controlled open item values. Pair with onValueChange."
+    },
+    {
+      "name": "defaultValue",
+      "type": "string[]",
+      "notes": "Accordion: open item values when uncontrolled."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: string[]) => void",
+      "notes": "Accordion: called with the new list of open values."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "notes": "AccordionItem: its identifier in the accordion's value. Required."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "notes": "Accordion or AccordionItem: ignores interaction."
+    },
+    {
+      "name": "keepMounted",
+      "type": "boolean",
+      "default": "false",
+      "notes": "Accordion: keep closed panels in the DOM. Defaults to false."
+    },
+    {
+      "name": "hiddenUntilFound",
+      "type": "boolean",
+      "default": "false",
+      "notes": "Accordion: let the browser's page search open a closed panel. Defaults to false."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "Every part: merged last, so a Tailwind utility overrides the default."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "notes": "Every part: applied to its element."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLElement>",
+      "notes": "React 19 ref prop on every part; Accordion's points at the root element."
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "Enter, Space",
+      "action": "Opens or closes the focused item."
+    },
+    {
+      "keys": "Tab, Shift+Tab",
+      "action": "Moves between triggers; disabled items are skipped."
+    }
+  ],
+  "accessibility": [
+    "Each trigger is a button inside a heading, with aria-expanded and aria-controls pointing at its panel.",
+    "The panel has role=region named by its trigger.",
+    "Trigger text is the accessible name; keep it short and specific.",
+    "A disabled item is skipped by Tab and not announced as actionable."
+  ],
+  "motion": "The panel height animates over --merino-dur-base and the chevron turns with --merino-spring-toggle. With reduced motion the height changes in a short fade-length step and the chevron jumps.",
+  "responsive": "Fills the width of its container. Triggers reach 44 px tall on coarse pointers and long headings wrap instead of truncating.",
+  "notesForAI": [
+    "Compose Accordion, AccordionItem, AccordionTrigger and AccordionPanel; every AccordionItem needs a unique value.",
+    "Values are arrays of strings even in single mode: defaultValue={[\"billing\"]}.",
+    "Use variant=\"card\" for standalone questions on a page and the default divided look inside a panel or card."
+  ]
+}

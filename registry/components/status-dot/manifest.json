@@ -1,0 +1,90 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "status-dot",
+  "title": "Status dot",
+  "description": "A small coloured dot with an accessible label that shows a status at a glance.",
+  "tier": "free",
+  "kind": "component",
+  "category": "feedback",
+  "tags": ["status", "indicator"],
+  "keywords": ["status indicator", "presence", "health dot", "badge dot"],
+  "dependencies": [],
+  "registryDependencies": ["merino-ui-foundation", "merino-ui-core"],
+  "files": [
+    {
+      "path": "status-dot.tsx"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": ["Next to a name or label to show online, healthy, warning or failed state."],
+  "whenNotToUse": ["As the only carrier of an important message; pair it with visible text."],
+  "examples": [
+    {
+      "title": "Service status list",
+      "note": "Each tone paired with a visible state name and last-check time.",
+      "demo": "service-list.example.tsx"
+    },
+    {
+      "title": "Custom size",
+      "note": "The dot takes a className, so presence indicators can be larger or smaller.",
+      "demo": "sized.example.tsx"
+    },
+    {
+      "title": "In a table row",
+      "note": "The word beside the dot says the state, so the dot is hidden from screen readers.",
+      "demo": "table-row.example.tsx"
+    },
+    {
+      "title": "A state that changes",
+      "note": "A live region announces the new connection state as the dot changes colour.",
+      "demo": "connection.example.tsx"
+    }
+  ],
+  "related": ["badge", "avatar"],
+  "props": [
+    {
+      "name": "tone",
+      "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\"",
+      "default": "\"neutral\"",
+      "notes": "Defaults to neutral."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "notes": "Required. Becomes the accessible name."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "Merged last, so a Tailwind utility here overrides the default."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "notes": "Applied to the dot."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLSpanElement>",
+      "notes": "React 19 ref prop; points at the dot."
+    }
+  ],
+  "keyboard": [],
+  "accessibility": [
+    "Renders role=img with the label as its accessible name.",
+    "Colour is never the only signal: the label is required."
+  ],
+  "motion": "None.",
+  "responsive": "Fixed 0.5rem size; scales with the root font size.",
+  "notesForAI": ["Always pass a meaningful label; do not set it to an empty string."],
+  "settings": [
+    {
+      "prop": "tone",
+      "label": "Colour",
+      "names": {
+        "neutral": "Grey"
+      },
+      "start": "success"
+    }
+  ]
+}

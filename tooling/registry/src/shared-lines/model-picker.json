@@ -1,0 +1,4 @@
+[
+  "className=\"shrink-0 text-fg-muted\"",
+  "expect(themeOf(await screen.findByRole(\"listbox\"))).toBe(\"dark\");"
+]

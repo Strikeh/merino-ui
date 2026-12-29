@@ -1,0 +1,103 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "rise-in",
+  "title": "Rise in",
+  "description": "Content fades up into place on the enter spring when it mounts, optionally staggered by an index, and leaves faster.",
+  "tier": "free",
+  "kind": "motion",
+  "category": "motion",
+  "tags": ["motion", "enter", "stagger"],
+  "keywords": ["fade in", "enter animation", "stagger", "mount animation", "reveal list"],
+  "dependencies": [],
+  "registryDependencies": ["merino-ui-foundation"],
+  "files": [
+    {
+      "path": "rise-in.css",
+      "target": "components/merino-ui/motion/rise-in.css"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "A panel, card or list that appears when a page or section first renders.",
+    "Staggering a short list so items arrive one after another."
+  ],
+  "whenNotToUse": [
+    "Content that opens from a trigger; use grow-from-trigger so it starts at the trigger.",
+    "Items that are added to or removed from a live list; use list-enter-leave."
+  ],
+  "examples": [
+    {
+      "title": "Staggered list",
+      "note": "Each row sets its index, so the rows arrive one after another.",
+      "demo": "staggered-list.example.tsx"
+    },
+    {
+      "title": "Single panel",
+      "note": "One panel rises in once, with no index.",
+      "demo": "single-panel.example.tsx"
+    }
+  ],
+  "related": ["grow-from-trigger", "list-enter-leave", "step-forward-back"],
+  "props": [
+    {
+      "name": "data-merino-rise-in",
+      "type": "attribute",
+      "notes": "Put it on the element that rises in. It plays once when the element mounts."
+    },
+    {
+      "name": "--merino-rise-index",
+      "type": "CSS variable",
+      "default": "0",
+      "notes": "Position in a stagger. Each step delays the start by half of --merino-dur-fast."
+    }
+  ],
+  "keyboard": [],
+  "accessibility": [
+    "The content is in the DOM and readable from the first frame; only opacity and position animate.",
+    "Do not rise in content that a screen reader user needs at once, such as an error summary that takes focus."
+  ],
+  "motion": "Fades over --merino-enter-fade and moves up on --merino-spring-enter when it mounts; with data-state=\"leaving\" it fades and settles over --merino-exit-fade. With reduced motion (system setting or data-motion=\"reduced\") it only fades, with no movement and no stagger.",
+  "timeline": [
+    {
+      "property": "opacity",
+      "token": "--merino-enter-fade",
+      "phase": "enter",
+      "delayToken": "--merino-dur-fast",
+      "delayFactor": 0.5
+    },
+    {
+      "property": "transform",
+      "token": "--merino-spring-enter",
+      "phase": "enter",
+      "delayToken": "--merino-dur-fast",
+      "delayFactor": 0.5
+    },
+    {
+      "property": "opacity",
+      "token": "--merino-exit-fade",
+      "phase": "exit"
+    },
+    {
+      "property": "transform",
+      "token": "--merino-exit-fade",
+      "phase": "exit"
+    }
+  ],
+  "motionGroup": "enter-exit",
+  "responsive": "Independent of width. A long stagger delays the last item; keep staggers to about six items.",
+  "notesForAI": [
+    "Add data-merino-rise-in to each element and set --merino-rise-index={n} in its style for a stagger.",
+    "Import rise-in.css once, in the global stylesheet or beside the first use. Replay by remounting the element with a new key.",
+    "Never set durations or distances yourself; the tokens carry the reduced-motion branch. To leave, set data-state=\"leaving\" and remove the element when its animations finish."
+  ],
+  "postInstall": "Import components/merino-ui/motion/rise-in.css in your global stylesheet, after merino-ui.css.",
+  "usedBy": [
+    "back-to-top",
+    "dialog",
+    "toast",
+    "tooltip",
+    "selection-bar",
+    "alert-dialog",
+    "unsaved-changes-bar"
+  ]
+}

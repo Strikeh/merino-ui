@@ -1,0 +1,31 @@
+/* Content dragged by hand that glides to rest. The hook computes each position; this sets the grab cursor,
+   keeps a drag from selecting text, and hands the hook the glide's time from the motion tokens. It reads the
+   time back from transition-duration, so nothing on the element transitions. */
+[data-merino-glide] {
+  --merino-drag-glide-time: var(--merino-drag-glide, var(--merino-dur-slow));
+  cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
+  transition-property: none;
+  transition-duration: var(--merino-drag-glide-time);
+}
+
+[data-merino-gliding] {
+  cursor: grabbing;
+}
+
+/* Reduced motion is set the way the foundation sets its tokens, as custom properties, so the nearest
+   data-motion switch wins, on the element itself or above it. "initial" restores full motion. */
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion]) {
+    --merino-drag-glide: calc(var(--merino-dur-slow) * 0);
+  }
+}
+
+[data-motion="reduced"] {
+  --merino-drag-glide: calc(var(--merino-dur-slow) * 0);
+}
+
+[data-motion="full"] {
+  --merino-drag-glide: initial;
+}

@@ -1,0 +1,7 @@
+[
+  "<TabsTab value=\"profile\">Profile</TabsTab>",
+  "selector: '[data-slot=\"tabs-indicator\"][data-variant=\"line\"]',",
+  "{ press: \"ArrowRight\", expectFocus: '[data-slot=\"tabs-tab\"]:nth-child(2)' },",
+  "{ press: \"Tab\", expectFocus: '[data-slot=\"tabs-tab\"][aria-selected=\"true\"]' },",
+  "(node: HTMLDivElement | null) => {"
+]

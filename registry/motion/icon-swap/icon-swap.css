@@ -1,0 +1,37 @@
+/* The blur and the shrink are derived from the enter tokens and a shrink factor, so reduced motion removes them. */
+[data-merino-icon-swap] {
+  display: inline-grid;
+}
+
+[data-merino-icon-swap] > [data-icon] {
+  grid-area: 1 / 1;
+  opacity: 0;
+  scale: calc(var(--merino-enter-scale) - var(--merino-icon-shrink, 0.4));
+  filter: blur(calc(var(--merino-enter-y) / 2));
+  transition-property: opacity, scale, filter;
+  transition-duration: var(--merino-dur-base);
+  transition-timing-function: var(--merino-ease-standard);
+}
+
+[data-merino-icon-swap]:not([data-state="b"]) > [data-icon="a"],
+[data-merino-icon-swap][data-state="b"] > [data-icon="b"] {
+  opacity: 1;
+  scale: 1;
+  filter: blur(0);
+}
+
+/* Reduced motion is set the way the foundation sets its tokens, as custom properties, so the nearest
+   data-motion switch wins, on the element itself or above it. "initial" restores full motion. */
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion]) {
+    --merino-icon-shrink: 0;
+  }
+}
+
+[data-motion="reduced"] {
+  --merino-icon-shrink: 0;
+}
+
+[data-motion="full"] {
+  --merino-icon-shrink: initial;
+}

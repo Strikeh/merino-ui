@@ -1,0 +1,13 @@
+{
+  "contract": 1,
+  "interactive": true,
+  "checks": {
+    "contract": "tree-view.test.tsx",
+    "interaction": "tree-view.test.tsx",
+    "keyboard": "tree-view.test.tsx",
+    "axe": "tree-view.test.tsx",
+    "themeOverride": "tree-view.demo.tsx",
+    "keyboardPath": "tree-view.demo.tsx",
+    "visual": "tree-view.demo.tsx"
+  }
+}

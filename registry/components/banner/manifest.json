@@ -1,0 +1,168 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "banner",
+  "title": "Banner",
+  "description": "A notice across the full width of the top of a page, with a tone, an optional action and a close button whose memory the caller decides.",
+  "tier": "free",
+  "kind": "component",
+  "category": "feedback",
+  "tags": ["banner", "announcement", "feedback", "status"],
+  "keywords": ["banner", "announcement bar", "site notice", "top bar notice", "system notice"],
+  "dependencies": ["@base-ui/react"],
+  "registryDependencies": ["merino-ui-foundation", "merino-ui-core"],
+  "files": [
+    {
+      "path": "banner.tsx"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "A notice about the whole app or account: planned maintenance, a trial ending, a failed payment.",
+    "Above the page header, across its full width."
+  ],
+  "whenNotToUse": [
+    "A notice about one section or form; use an alert inside it.",
+    "Confirming an action that just happened; use a toast.",
+    "A choice the person must make before going on; use a dialog."
+  ],
+  "examples": [
+    {
+      "title": "Remembered close",
+      "note": "onOpenChange stores the close in localStorage, so the banner stays away after a reload.",
+      "demo": "remembered.example.tsx"
+    },
+    {
+      "title": "Cannot be closed",
+      "note": "A failed payment keeps its banner until the card is updated: closable is false.",
+      "demo": "required.example.tsx"
+    },
+    {
+      "title": "Above the app header",
+      "note": "First in the page, so it spans the width over the product's own navigation.",
+      "demo": "above-header.example.tsx"
+    },
+    {
+      "title": "Shown while offline",
+      "note": "open follows the connection, and the action retries; the banner leaves once it is back.",
+      "demo": "offline.example.tsx"
+    },
+    {
+      "title": "Tones",
+      "note": "One tone for each kind of announcement.",
+      "demo": "tones.example.tsx"
+    }
+  ],
+  "related": ["alert", "toast", "empty-state"],
+  "props": [
+    {
+      "name": "tone",
+      "type": "\"neutral\" | \"info\" | \"success\" | \"warning\" | \"danger\"",
+      "default": "\"info\"",
+      "notes": "Status colour and icon."
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "notes": "Controlled visibility. Pair with onOpenChange."
+    },
+    {
+      "name": "defaultOpen",
+      "type": "boolean",
+      "default": "true",
+      "notes": "Initial visibility when uncontrolled."
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "notes": "Called with false on close. Store it, in localStorage or on the account, to remember the close."
+    },
+    {
+      "name": "closable",
+      "type": "boolean",
+      "default": "true",
+      "notes": "Shows the close button."
+    },
+    {
+      "name": "closeLabel",
+      "type": "string",
+      "default": "\"Dismiss\"",
+      "notes": "Accessible name of the close button."
+    },
+    {
+      "name": "action",
+      "type": "ReactNode",
+      "notes": "A follow-up beside the message, usually a BannerAction."
+    },
+    {
+      "name": "icon",
+      "type": "ReactNode | null",
+      "notes": "Replaces the tone's icon; null hides it. Neutral has none."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "\"Announcement\"",
+      "notes": "Accessible name of the banner region."
+    },
+    {
+      "name": "href",
+      "type": "string",
+      "notes": "BannerAction: renders a link through the UiProvider link component; without it, a button."
+    },
+    {
+      "name": "render",
+      "type": "ReactElement | (props) => ReactElement",
+      "notes": "Renders another element in place of the root section."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "Merged last on the root, so a Tailwind utility overrides the default."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "notes": "Applied to the root."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLElement>",
+      "notes": "React 19 ref prop; points at the root element."
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "Tab",
+      "action": "Moves to the action, then to the close button."
+    },
+    {
+      "keys": "Enter, Space",
+      "action": "Runs the action, or closes the banner from the close button."
+    }
+  ],
+  "accessibility": [
+    "The root is a region landmark named by label, so it can be found from a landmark list.",
+    "It is not a live region: it is part of the page, not an announcement. Use a toast to announce something new.",
+    "The close button has an accessible name and a 44 px target on touch screens."
+  ],
+  "motion": "None: the banner shows and leaves at once. Reduced motion changes nothing.",
+  "responsive": "Fills the width of the page. On narrow screens the action wraps under the message while the close button stays at the end.",
+  "notesForAI": [
+    "Place it first in the page, above the header, and only one at a time.",
+    "The banner does not remember a close by itself: use open and onOpenChange and store the choice where it belongs.",
+    "Keep the message to one sentence; link to details with BannerAction href."
+  ],
+  "settings": [
+    {
+      "prop": "tone",
+      "label": "Colour",
+      "names": {
+        "neutral": "Grey"
+      }
+    },
+    {
+      "prop": "closable",
+      "label": "Close button"
+    }
+  ]
+}

@@ -1,0 +1,209 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "icon-button",
+  "title": "Icon button",
+  "description": "A square button for one icon: the label names it and fills a tooltip, with an optional key hint.",
+  "tier": "free",
+  "kind": "component",
+  "category": "actions",
+  "tags": ["icon", "tooltip", "action"],
+  "keywords": [
+    "icon button",
+    "toolbar button",
+    "square button",
+    "icon only button",
+    "button with tooltip"
+  ],
+  "dependencies": ["@base-ui/react"],
+  "registryDependencies": ["merino-ui-foundation", "merino-ui-core", "button", "tooltip"],
+  "files": [
+    {
+      "path": "icon-button.tsx"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "An action shown as an icon alone, such as edit, share or delete in a row or a toolbar.",
+    "When the action needs a tooltip and a spoken name from one label."
+  ],
+  "whenNotToUse": [
+    "When there is room for a text label; use the button.",
+    "To switch a state on or off; use a toggle."
+  ],
+  "examples": [
+    {
+      "title": "Row actions",
+      "note": "Icon buttons with a label each, one with a key hint in its tooltip.",
+      "demo": "row-actions.example.tsx"
+    },
+    {
+      "title": "Without a tooltip",
+      "note": "tooltip={false} hides only the tooltip; the label still names the button.",
+      "demo": "without-tooltip.example.tsx"
+    },
+    {
+      "title": "Pressed favourite",
+      "note": "A Base UI toggle keeps the star on or off under the same name.",
+      "demo": "favourite.example.tsx"
+    },
+    {
+      "title": "With a count",
+      "note": "An Indicator pins the unread count to the button and describes it.",
+      "demo": "with-count.example.tsx"
+    }
+  ],
+  "related": ["button", "tooltip", "toolbar"],
+  "settings": [
+    {
+      "prop": "variant",
+      "label": "Look",
+      "madeOf": ["variant"],
+      "options": [
+        {
+          "value": "primary",
+          "label": "Primary"
+        },
+        {
+          "value": "secondary",
+          "label": "Secondary"
+        },
+        {
+          "value": "ghost",
+          "label": "Ghost"
+        },
+        {
+          "value": "destructive",
+          "label": "Destructive"
+        },
+        {
+          "value": "soft",
+          "label": "Soft"
+        },
+        {
+          "value": "link",
+          "label": "Link"
+        }
+      ],
+      "start": "ghost"
+    },
+    {
+      "prop": "size",
+      "label": "Size"
+    },
+    {
+      "prop": "tooltip",
+      "label": "Tooltip",
+      "start": true
+    },
+    {
+      "prop": "tooltipSide",
+      "label": "Tooltip side",
+      "when": [
+        {
+          "prop": "tooltip",
+          "is": true
+        }
+      ]
+    },
+    {
+      "prop": "disabled",
+      "label": "Disabled"
+    }
+  ],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "notes": "Required. The accessible name and the tooltip text."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "notes": "The icon. It is decorative, so the label names the button."
+    },
+    {
+      "name": "shortcut",
+      "type": "string",
+      "notes": "A key hint in the tooltip, such as \"E\" or \"Mod K\", which is ⌘K on a Mac and Ctrl K elsewhere. Sets aria-keyshortcuts; it binds no key."
+    },
+    {
+      "name": "tooltip",
+      "type": "boolean",
+      "default": "true",
+      "notes": "Set false to hide only the tooltip."
+    },
+    {
+      "name": "tooltipSide",
+      "type": "\"top\" | \"right\" | \"bottom\" | \"left\"",
+      "default": "\"top\"",
+      "notes": "Side of the tooltip."
+    },
+    {
+      "name": "variant",
+      "type": "\"primary\" | \"secondary\" | \"ghost\" | \"destructive\" | \"soft\" | \"link\"",
+      "default": "\"ghost\"",
+      "notes": "Same looks as the button."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "\"md\"",
+      "notes": "Same sizes as the button."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "notes": "Blocks presses and removes the button from the tab order."
+    },
+    {
+      "name": "container",
+      "type": "HTMLElement | ref",
+      "notes": "Mount point of the tooltip, to inherit a themed subtree."
+    },
+    {
+      "name": "render",
+      "type": "ReactElement | (props, state) => ReactElement",
+      "notes": "Renders another element, such as a link, with the button's props."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "Merged last, so a Tailwind utility here overrides the default."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "notes": "Applied to the root element."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLElement>",
+      "notes": "React 19 ref prop; points at the root element."
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "Enter, Space",
+      "action": "Presses the button."
+    },
+    {
+      "keys": "Tab",
+      "action": "Moves focus to the button; the tooltip opens on focus and closes with Escape."
+    }
+  ],
+  "accessibility": [
+    "The label is the accessible name, so the icon needs no text of its own.",
+    "The tooltip repeats the name for sighted pointer and keyboard users and is not announced a second time.",
+    "A shortcut is exposed through aria-keyshortcuts.",
+    "Touch devices get a 44 px minimum hit area."
+  ],
+  "motion": "Press scales to --merino-button-press-scale like the button; the tooltip uses the foundation's enter and exit tokens. With reduced motion the scale is 1 and the tooltip only fades.",
+  "responsive": "A square of the size's control height, growing to the 44 px hit target on touch devices.",
+  "notesForAI": [
+    "Always pass label; there is no icon-only button without a name.",
+    "Use the ghost look for a row of actions and secondary when each action needs a frame.",
+    "The shortcut is a hint only: bind the key yourself.",
+    "Put several in a toolbar when they act on one object."
+  ]
+}

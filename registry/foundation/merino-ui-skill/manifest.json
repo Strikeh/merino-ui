@@ -1,0 +1,137 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "merino-ui-skill",
+  "title": "Merino UI agent skill",
+  "description": "Agent skill for building with Merino UI: a workflow over the MCP tools or the site's text catalog, a page guide, rules for design, motion, accessibility, composition and look, a review checklist, and a short instruction block for AGENTS.md or CLAUDE.md.",
+  "tier": "free",
+  "kind": "foundation",
+  "category": "foundation",
+  "registryType": "registry:item",
+  "tags": ["agent", "skill", "mcp", "ai"],
+  "keywords": [
+    "agent skill",
+    "claude skill",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "instructions",
+    "mcp",
+    "ai agents"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "SKILL.md",
+      "type": "registry:file",
+      "target": "~/.claude/skills/merino-ui/SKILL.md"
+    },
+    {
+      "path": "INSTRUCTIONS.md",
+      "type": "registry:file",
+      "target": "~/.claude/skills/merino-ui/INSTRUCTIONS.md"
+    },
+    {
+      "path": "references/pages.md",
+      "type": "registry:file",
+      "target": "~/.claude/skills/merino-ui/references/pages.md"
+    },
+    {
+      "path": "references/design.md",
+      "type": "registry:file",
+      "target": "~/.claude/skills/merino-ui/references/design.md"
+    },
+    {
+      "path": "references/motion.md",
+      "type": "registry:file",
+      "target": "~/.claude/skills/merino-ui/references/motion.md"
+    },
+    {
+      "path": "references/accessibility.md",
+      "type": "registry:file",
+      "target": "~/.claude/skills/merino-ui/references/accessibility.md"
+    },
+    {
+      "path": "references/composition.md",
+      "type": "registry:file",
+      "target": "~/.claude/skills/merino-ui/references/composition.md"
+    },
+    {
+      "path": "references/look.md",
+      "type": "registry:file",
+      "target": "~/.claude/skills/merino-ui/references/look.md"
+    },
+    {
+      "path": "references/review-checklist.md",
+      "type": "registry:file",
+      "target": "~/.claude/skills/merino-ui/references/review-checklist.md"
+    },
+    {
+      "path": "SKILL.md",
+      "type": "registry:file",
+      "target": "~/.agents/skills/merino-ui/SKILL.md"
+    },
+    {
+      "path": "INSTRUCTIONS.md",
+      "type": "registry:file",
+      "target": "~/.agents/skills/merino-ui/INSTRUCTIONS.md"
+    },
+    {
+      "path": "references/pages.md",
+      "type": "registry:file",
+      "target": "~/.agents/skills/merino-ui/references/pages.md"
+    },
+    {
+      "path": "references/design.md",
+      "type": "registry:file",
+      "target": "~/.agents/skills/merino-ui/references/design.md"
+    },
+    {
+      "path": "references/motion.md",
+      "type": "registry:file",
+      "target": "~/.agents/skills/merino-ui/references/motion.md"
+    },
+    {
+      "path": "references/accessibility.md",
+      "type": "registry:file",
+      "target": "~/.agents/skills/merino-ui/references/accessibility.md"
+    },
+    {
+      "path": "references/composition.md",
+      "type": "registry:file",
+      "target": "~/.agents/skills/merino-ui/references/composition.md"
+    },
+    {
+      "path": "references/look.md",
+      "type": "registry:file",
+      "target": "~/.agents/skills/merino-ui/references/look.md"
+    },
+    {
+      "path": "references/review-checklist.md",
+      "type": "registry:file",
+      "target": "~/.agents/skills/merino-ui/references/review-checklist.md"
+    }
+  ],
+  "usage": "usage.sh",
+  "whenToUse": [
+    "Once per project, when an AI agent (Claude Code, Codex, Grok Build) will build UI with Merino UI.",
+    "To make an agent search the catalog, install through one command and review its own work."
+  ],
+  "whenNotToUse": [
+    "A project with no AI agent; the skill is plain markdown and does nothing at runtime.",
+    "To grant access to Pro items; the skill never carries Pro source and tells agents not to reconstruct it."
+  ],
+  "examples": [],
+  "related": [],
+  "props": [],
+  "keyboard": [],
+  "accessibility": [
+    "The skill's accessibility reference tells agents to label controls, keep focus visible and respect reduced motion."
+  ],
+  "motion": "Not applicable: markdown files only.",
+  "responsive": "Not applicable: markdown files only.",
+  "notesForAI": [
+    "The same files land in .claude/skills/merino-ui/ and .agents/skills/merino-ui/, so Claude Code, Codex, Gemini CLI, OpenCode, Grok Build and other agents that read either folder find the skill. For an agent that reads neither, paste INSTRUCTIONS.md into its rules file.",
+    "SKILL.md says never to reconstruct a Pro item; follow it."
+  ],
+  "postInstall": "The skill is in .claude/skills/merino-ui/ and .agents/skills/merino-ui/. Add the block in its INSTRUCTIONS.md to your AGENTS.md or CLAUDE.md. Connect the Merino UI MCP server if you have it; without it the skill uses the site's text catalog and the shadcn CLI."
+}

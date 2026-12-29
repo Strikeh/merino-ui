@@ -1,0 +1,5 @@
+[
+  "const setting = element.closest(\"[data-motion]\")?.getAttribute(\"data-motion\");",
+  "useIsomorphicLayoutEffect,",
+  "usePrefersReducedMotion,"
+]

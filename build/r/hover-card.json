@@ -1,0 +1,42 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hover-card",
+  "type": "registry:ui",
+  "title": "Hover card",
+  "description": "A small card that previews what a link points to. It opens when the link is hovered for a moment or focused, and closes when the pointer or focus leaves.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "https://merino-ui.com/r/merino-ui-foundation.json",
+    "https://merino-ui.com/r/merino-ui-core.json"
+  ],
+  "files": [
+    {
+      "path": "hover-card/hover-card.tsx",
+      "type": "registry:ui",
+      "target": "components/merino-ui/hover-card.tsx",
+      "content": "\"use client\";\n\nimport type { ComponentProps, CSSProperties, ReactNode, Ref } from \"react\";\nimport { PreviewCard as BasePreviewCard } from \"@base-ui/react/preview-card\";\nimport { cn } from \"./core\";\n\nexport type HoverCardSize = \"sm\" | \"md\" | \"lg\";\nexport type HoverCardSide = \"top\" | \"right\" | \"bottom\" | \"left\";\nexport type HoverCardAlign = \"start\" | \"center\" | \"end\";\n\nexport interface HoverCardProps {\n  /** Controlled state. Pair with onOpenChange. */\n  open?: boolean;\n  /** Initial state when uncontrolled. */\n  defaultOpen?: boolean;\n  onOpenChange?: (open: boolean) => void;\n  children?: ReactNode;\n}\n\n/** State holder for a hover card; it renders no element. Compose it with the parts below. */\nexport function HoverCard({ open, defaultOpen, onOpenChange, children }: HoverCardProps) {\n  return (\n    <BasePreviewCard.Root\n      open={open}\n      defaultOpen={defaultOpen}\n      onOpenChange={onOpenChange ? (next) => onOpenChange(next) : undefined}\n    >\n      {children}\n    </BasePreviewCard.Root>\n  );\n}\n\nexport interface HoverCardTriggerProps extends Omit<\n  BasePreviewCard.Trigger.Props,\n  \"className\" | \"style\" | \"ref\"\n> {\n  className?: string;\n  style?: CSSProperties;\n  ref?: Ref<HTMLAnchorElement>;\n}\n\n/**\n * The link that owns the card. It opens after `delay` ms of hover and as soon as it takes focus;\n * `delay` defaults to 600 and `closeDelay` to 300.\n */\nexport function HoverCardTrigger({ className, ref, ...props }: HoverCardTriggerProps) {\n  return (\n    <BasePreviewCard.Trigger\n      ref={ref}\n      data-slot=\"hover-card-trigger\"\n      className={className}\n      {...props}\n    />\n  );\n}\n\nexport interface HoverCardContentProps extends Omit<\n  BasePreviewCard.Popup.Props,\n  \"className\" | \"style\" | \"ref\" | \"render\"\n> {\n  /** Width. Defaults to md. */\n  size?: HoverCardSize;\n  /** Preferred side of the trigger. Flips when there is no room. Defaults to bottom. */\n  side?: HoverCardSide;\n  align?: HoverCardAlign;\n  /** Gap to the trigger in px. Defaults to 8. */\n  sideOffset?: number;\n  /** Shows a small arrow pointing at the trigger. Defaults to false. */\n  arrow?: boolean;\n  /** Where the card mounts. Pass an element inside a themed subtree to inherit its theme. */\n  container?: ComponentProps<typeof BasePreviewCard.Portal>[\"container\"];\n  className?: string;\n  style?: CSSProperties;\n  ref?: Ref<HTMLDivElement>;\n}\n\nconst sizeClass: Record<HoverCardSize, string> = {\n  sm: \"w-60\",\n  md: \"w-72\",\n  lg: \"w-96\",\n};\n\nexport function HoverCardContent({\n  size = \"md\",\n  side = \"bottom\",\n  align = \"center\",\n  sideOffset = 8,\n  arrow = false,\n  container,\n  className,\n  children,\n  ref,\n  ...props\n}: HoverCardContentProps) {\n  return (\n    <BasePreviewCard.Portal container={container}>\n      <BasePreviewCard.Positioner\n        data-slot=\"hover-card-positioner\"\n        side={side}\n        align={align}\n        sideOffset={sideOffset}\n        collisionPadding={8}\n        className=\"z-50\"\n      >\n        <BasePreviewCard.Popup\n          ref={ref}\n          data-slot=\"hover-card\"\n          data-size={size}\n          className={cn(\n            \"relative flex max-w-[calc(100vw-1rem)] origin-(--transform-origin) flex-col gap-(--merino-gap-inline) rounded-overlay border border-(--merino-overlay-border) bg-surface-overlay p-4 text-ui-base text-fg shadow-(--merino-dialog-shadow)\",\n            \"[transition:opacity_var(--merino-enter-fade)_var(--merino-ease-enter),scale_var(--merino-spring-enter)]\",\n            \"data-starting-style:scale-(--merino-enter-scale) data-starting-style:opacity-0\",\n            \"data-ending-style:scale-(--merino-exit-scale) data-ending-style:opacity-0\",\n            \"data-ending-style:[transition:opacity_var(--merino-exit-fade)_var(--merino-ease-exit),scale_var(--merino-exit-fade)_var(--merino-ease-exit)]\",\n            sizeClass[size],\n            className,\n          )}\n          {...props}\n        >\n          {arrow ? (\n            <BasePreviewCard.Arrow\n              data-slot=\"hover-card-arrow\"\n              className={cn(\n                \"flex size-2.5 items-center justify-center\",\n                \"data-[side=bottom]:-top-[6px] data-[side=top]:-bottom-[6px] data-[side=left]:-right-[6px] data-[side=right]:-left-[6px]\",\n              )}\n            >\n              <span\n                aria-hidden=\"true\"\n                className=\"block size-2.5 [rotate:45deg] rounded-tl-[2px] border-t border-l border-(--merino-overlay-border) bg-surface-overlay in-data-[side=top]:[rotate:225deg] in-data-[side=left]:[rotate:135deg] in-data-[side=right]:[rotate:-45deg]\"\n              />\n            </BasePreviewCard.Arrow>\n          ) : null}\n          {children}\n        </BasePreviewCard.Popup>\n      </BasePreviewCard.Positioner>\n    </BasePreviewCard.Portal>\n  );\n}\n"
+    }
+  ],
+  "categories": [
+    "overlays"
+  ],
+  "meta": {
+    "tier": "free",
+    "kind": "component",
+    "tags": [
+      "hover-card",
+      "preview",
+      "link",
+      "overlay"
+    ],
+    "keywords": [
+      "link preview",
+      "profile card",
+      "user card",
+      "mention preview",
+      "peek"
+    ]
+  }
+}

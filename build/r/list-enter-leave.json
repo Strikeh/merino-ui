@@ -1,0 +1,45 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "list-enter-leave",
+  "type": "registry:ui",
+  "title": "List enter and leave",
+  "description": "Rows grow in when added and shrink out when removed, so the rows around them glide instead of jump.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://merino-ui.com/r/merino-ui-foundation.json"
+  ],
+  "files": [
+    {
+      "path": "list-enter-leave/list-enter-leave.css",
+      "type": "registry:ui",
+      "target": "components/merino-ui/motion/list-enter-leave.css",
+      "content": "/* Rows enter on mount and leave on a state change. Both animate the grid row track, which reaches the\n   content's natural height without measuring it. */\n@keyframes merino-list-enter {\n  from {\n    grid-template-rows: 0fr;\n    opacity: 0;\n  }\n}\n\n@keyframes merino-list-leave {\n  to {\n    grid-template-rows: 0fr;\n    opacity: 0;\n  }\n}\n\n@keyframes merino-list-fade-in {\n  from {\n    opacity: 0;\n  }\n}\n\n@keyframes merino-list-fade-out {\n  to {\n    opacity: 0;\n  }\n}\n\n[data-merino-list-item] {\n  display: grid;\n  grid-template-rows: 1fr;\n  animation-name: var(--merino-list-in-name, merino-list-enter);\n  animation-duration: var(--merino-dur-base);\n  animation-timing-function: var(--merino-ease-enter);\n}\n\n[data-merino-list-item] > * {\n  min-height: 0;\n  overflow: hidden;\n}\n\n[data-merino-list-item][data-state=\"leaving\"] {\n  animation-name: var(--merino-list-out-name, merino-list-leave);\n  animation-duration: var(--merino-dur-fast);\n  animation-timing-function: var(--merino-ease-exit);\n  animation-fill-mode: forwards;\n  pointer-events: none;\n}\n\n/* Reduced motion is set the way the foundation sets its tokens, as custom properties, so the nearest\n   data-motion switch wins, on the element itself or above it. \"initial\" restores full motion. */\n@media (prefers-reduced-motion: reduce) {\n  :root:not([data-motion]) {\n    --merino-list-in-name: merino-list-fade-in;\n    --merino-list-out-name: merino-list-fade-out;\n  }\n}\n\n[data-motion=\"reduced\"] {\n  --merino-list-in-name: merino-list-fade-in;\n  --merino-list-out-name: merino-list-fade-out;\n}\n\n[data-motion=\"full\"] {\n  --merino-list-in-name: initial;\n  --merino-list-out-name: initial;\n}\n"
+    },
+    {
+      "path": "list-enter-leave/list-enter-leave.ts",
+      "type": "registry:ui",
+      "target": "components/merino-ui/motion/list-enter-leave.ts",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, type RefObject } from \"react\";\n\n/**\n * Calls `onGone` once a row marked as leaving is done leaving: when its exit finishes, when the exit\n * is cancelled, and at once when no exit runs at all (animation turned off, or no stylesheet).\n * Attach the returned ref to the row.\n */\nexport function useLeaving<T extends HTMLElement>(\n  leaving: boolean,\n  onGone: () => void,\n): RefObject<T | null> {\n  const ref = useRef<T>(null);\n  const latest = useRef(onGone);\n  useEffect(() => {\n    latest.current = onGone;\n  });\n  useEffect(() => {\n    const element = ref.current;\n    if (!leaving || !element) return;\n    let live = true;\n    // Only this recipe's own keyframes count: an unrelated paused or endless animation on the row must not keep it mounted.\n    const running = (element.getAnimations?.() ?? []).filter(\n      (a) =>\n        a.playState !== \"finished\" &&\n        (a as Partial<CSSAnimation>).animationName?.startsWith(\"merino-list-\"),\n    );\n    // allSettled, because a cancelled animation rejects its finished promise and the row must still go.\n    void Promise.allSettled(running.map((a) => a.finished)).then(() => {\n      if (live) latest.current();\n    });\n    return () => {\n      live = false;\n    };\n  }, [leaving]);\n  return ref;\n}\n"
+    }
+  ],
+  "categories": [
+    "motion"
+  ],
+  "docs": "Import components/merino-ui/motion/list-enter-leave.css in your global stylesheet, after merino-ui.css.",
+  "meta": {
+    "tier": "free",
+    "kind": "motion",
+    "tags": [
+      "motion",
+      "list",
+      "height"
+    ],
+    "keywords": [
+      "add item animation",
+      "remove item",
+      "list transition",
+      "collapse row",
+      "todo list"
+    ]
+  }
+}

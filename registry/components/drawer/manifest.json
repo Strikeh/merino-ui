@@ -1,0 +1,196 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "drawer",
+  "title": "Drawer",
+  "description": "A panel that slides in from the edge of the screen, modal with focus trap, scroll lock, Escape and swipe to dismiss, built from small parts you compose. A bottom sheet can rest at snap points such as part and full height.",
+  "tier": "free",
+  "kind": "component",
+  "category": "overlays",
+  "tags": ["drawer", "sheet", "panel", "overlay", "focus-trap"],
+  "keywords": ["sheet", "side panel", "slide-over", "offcanvas", "bottom sheet", "filters panel"],
+  "dependencies": ["@base-ui/react"],
+  "registryDependencies": ["merino-ui-foundation", "merino-ui-core"],
+  "files": [
+    {
+      "path": "drawer.tsx"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "Secondary content or a short task that keeps the page visible behind it, such as filters or a detail view.",
+    "A bottom sheet for actions on a narrow screen."
+  ],
+  "whenNotToUse": [
+    "A decision that must be answered before anything else; use a dialog.",
+    "A small hint attached to one control; use a popover or tooltip."
+  ],
+  "examples": [
+    {
+      "title": "Left, non-modal",
+      "note": "A navigation panel from the left that leaves the page behind it usable.",
+      "demo": "left-side.example.tsx"
+    },
+    {
+      "title": "Bottom sheet",
+      "note": "Slides up from the bottom without a corner button; the footer copies a sample link or closes it.",
+      "demo": "bottom-sheet.example.tsx"
+    },
+    {
+      "title": "Controlled",
+      "note": "Open state lives in your component, so any control can open the large drawer.",
+      "demo": "controlled.example.tsx"
+    },
+    {
+      "title": "Snap points",
+      "note": "A bottom sheet that rests at part height and opens to full height by dragging or by a button, with the snap point held in your state.",
+      "demo": "snap-points.example.tsx"
+    }
+  ],
+  "related": ["dialog", "popover", "app-sidebar"],
+  "phoneHeight": 400,
+  "settings": [
+    {
+      "prop": "open",
+      "label": "Open",
+      "code": false
+    },
+    {
+      "prop": "side",
+      "label": "Side"
+    },
+    {
+      "prop": "size",
+      "label": "Size",
+      "part": "DrawerContent"
+    },
+    {
+      "prop": "showClose",
+      "label": "Close button",
+      "part": "DrawerContent"
+    }
+  ],
+  "props": [
+    {
+      "name": "open",
+      "type": "boolean",
+      "notes": "Drawer: controlled state. Pair with onOpenChange."
+    },
+    {
+      "name": "defaultOpen",
+      "type": "boolean",
+      "notes": "Drawer: initial state when uncontrolled."
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "notes": "Drawer: called when it should open or close."
+    },
+    {
+      "name": "modal",
+      "type": "boolean",
+      "default": "true",
+      "notes": "Drawer: defaults to true. False leaves the page interactive."
+    },
+    {
+      "name": "side",
+      "type": "\"right\" | \"left\" | \"bottom\" | \"top\"",
+      "default": "\"right\"",
+      "notes": "Drawer: edge it slides from, and the direction a swipe dismisses it. Defaults to right. On a right-to-left page right and left swap."
+    },
+    {
+      "name": "snapPoints",
+      "type": "(number | string)[]",
+      "notes": "Drawer: heights a bottom sheet rests at, such as [\"20rem\", 1] for part and full height. A number up to 1 is a share of the viewport height, a larger number is pixels, a string is px or rem. Only a bottom drawer takes them; without them the sheet is as tall as its content."
+    },
+    {
+      "name": "snapPoint",
+      "type": "number | string | null",
+      "notes": "Drawer: controlled snap point. Pair with onSnapPointChange."
+    },
+    {
+      "name": "defaultSnapPoint",
+      "type": "number | string | null",
+      "notes": "Drawer: initial snap point when uncontrolled. Defaults to the first of snapPoints.",
+      "default": "snapPoints[0]"
+    },
+    {
+      "name": "onSnapPointChange",
+      "type": "(snapPoint: number | string | null) => void",
+      "notes": "Drawer: called when a drag or your own state moves the sheet to another snap point."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "\"md\"",
+      "notes": "DrawerContent: width of a side drawer or maximum height of a top or bottom one. Defaults to md."
+    },
+    {
+      "name": "showClose",
+      "type": "boolean",
+      "default": "true",
+      "notes": "DrawerContent: corner close button. Defaults to true."
+    },
+    {
+      "name": "container",
+      "type": "HTMLElement | ref",
+      "notes": "DrawerContent: mount point. Use it to inherit a themed subtree."
+    },
+    {
+      "name": "initialFocus",
+      "type": "boolean | ref | function",
+      "notes": "DrawerContent: element to focus on open."
+    },
+    {
+      "name": "render",
+      "type": "ReactElement | (props, state) => ReactElement",
+      "notes": "DrawerTrigger and DrawerClose: render your own button or link."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "Every part: merged last, so a Tailwind utility overrides the default."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "notes": "Every part: applied to its element."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLElement>",
+      "notes": "React 19 ref prop on every part; DrawerContent's points at the drawer element."
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "Escape",
+      "action": "Closes the drawer and returns focus to the trigger."
+    },
+    {
+      "keys": "Tab, Shift+Tab",
+      "action": "Cycles focus inside the drawer; it never leaves while modal."
+    },
+    {
+      "keys": "Enter, Space",
+      "action": "Opens from the trigger; presses the focused button."
+    }
+  ],
+  "accessibility": [
+    "Popup has role=dialog and aria-modal, named by DrawerTitle and described by DrawerDescription.",
+    "Focus moves into the drawer on open and returns to the trigger on close.",
+    "The page behind is inert while the drawer is modal.",
+    "Swiping towards the edge dismisses it, as a convenience; Escape and the close button always work.",
+    "With snap points, dragging is a pointer convenience: give people a button that sets snapPoint so the keyboard reaches full height too.",
+    "Always include a DrawerTitle."
+  ],
+  "motion": "The scrim fades in and the panel slides in from its edge on --merino-spring-enter; it leaves faster along --merino-dur-slow. A swipe moves the panel with the finger without a transition; let go too early to dismiss it, the panel eases back on --merino-spring-layout. With snap points the sheet moves between heights on the same spring. With reduced motion the panel does not move: it only fades over a short duration, and a panel let go early or a snapped sheet jumps straight to its place.",
+  "responsive": "A side drawer is a fixed width capped at the viewport width; top and bottom drawers span the full width and scroll when taller than their size cap. A bottom sheet with snap points scrolls only at full height, so below it a finger drag up opens the sheet instead of scrolling it. Footer buttons stack on narrow screens.",
+  "notesForAI": [
+    "Compose Drawer, DrawerTrigger, DrawerContent, DrawerTitle, DrawerDescription and DrawerFooter; the title is required for accessibility.",
+    "Set side on Drawer, not on DrawerContent: the swipe direction follows it.",
+    "Use render={<Button />} on DrawerTrigger and DrawerClose to reuse the button item.",
+    "Pass container when the drawer must follow a themed subtree: portalled content is outside it otherwise.",
+    "Control it with open and onOpenChange, or leave both off and let the trigger drive it.",
+    "Snap points apply to side=\"bottom\" only. Pass snapPoints={[\"20rem\", 1]} for part and full height, and add a button that sets snapPoint, since dragging is not available from a keyboard."
+  ]
+}

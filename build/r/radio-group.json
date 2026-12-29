@@ -1,0 +1,42 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "radio-group",
+  "type": "registry:ui",
+  "title": "Radio group",
+  "description": "A set of mutually exclusive options with a legend, optional descriptions, vertical or horizontal layout and arrow key navigation.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "https://merino-ui.com/r/merino-ui-foundation.json",
+    "https://merino-ui.com/r/merino-ui-core.json"
+  ],
+  "files": [
+    {
+      "path": "radio-group/radio-group.tsx",
+      "type": "registry:ui",
+      "target": "components/merino-ui/radio-group.tsx",
+      "content": "\"use client\";\n\nimport { useId, type CSSProperties, type ReactNode, type Ref } from \"react\";\nimport { DirectionProvider, useDirection } from \"@base-ui/react/direction-provider\";\nimport { Radio as BaseRadio } from \"@base-ui/react/radio\";\nimport { RadioGroup as BaseRadioGroup } from \"@base-ui/react/radio-group\";\nimport { cn, useElementDirection } from \"./core\";\n\nexport interface RadioGroupProps extends Omit<\n  BaseRadioGroup.Props,\n  \"className\" | \"style\" | \"ref\" | \"onValueChange\" | \"value\" | \"defaultValue\"\n> {\n  /** Names the group, shown as a visible legend. Without one, pass aria-label. */\n  legend?: ReactNode;\n  /** Help text under the legend, linked with aria-describedby. */\n  description?: ReactNode;\n  /** Controlled value. */\n  value?: string;\n  /** Initial value of an uncontrolled group. */\n  defaultValue?: string;\n  onValueChange?: (value: string) => void;\n  /** Lays the options out in a row instead of a column. */\n  orientation?: \"vertical\" | \"horizontal\";\n  invalid?: boolean;\n  className?: string;\n  style?: CSSProperties;\n  ref?: Ref<HTMLDivElement>;\n}\n\nexport function RadioGroup({\n  legend,\n  description,\n  onValueChange,\n  orientation = \"vertical\",\n  invalid,\n  className,\n  children,\n  ref,\n  \"aria-describedby\": describedBy,\n  ...props\n}: RadioGroupProps) {\n  const id = useId();\n  const legendId = `${id}-legend`;\n  const descriptionId = `${id}-description`;\n  const [direction, directionRef] = useElementDirection(useDirection(), ref);\n  return (\n    // The browser's own radio buttons swap Left and Right on a right-to-left page in a column too.\n    <DirectionProvider direction={direction}>\n      <BaseRadioGroup\n        ref={directionRef}\n        data-slot=\"radio-group\"\n        data-orientation={orientation}\n        data-state={invalid ? \"invalid\" : \"default\"}\n        aria-labelledby={legend ? legendId : undefined}\n        aria-invalid={invalid || undefined}\n        aria-describedby={\n          [describedBy, description ? descriptionId : null].filter(Boolean).join(\" \") || undefined\n        }\n        onValueChange={onValueChange ? (next) => onValueChange(String(next)) : undefined}\n        className={cn(\"flex flex-col gap-3\", className)}\n        {...props}\n      >\n        {legend ? (\n          <span\n            id={legendId}\n            data-slot=\"radio-group-legend\"\n            className=\"text-(length:--merino-label-size) font-(--merino-label-weight) text-fg\"\n          >\n            {legend}\n          </span>\n        ) : null}\n        {description ? (\n          <span\n            id={descriptionId}\n            data-slot=\"radio-group-description\"\n            className=\"-mt-2 text-ui-sm text-fg-muted\"\n          >\n            {description}\n          </span>\n        ) : null}\n        <div\n          data-slot=\"radio-group-options\"\n          className={cn(\n            \"flex gap-3\",\n            orientation === \"horizontal\" ? \"flex-row flex-wrap gap-x-6\" : \"flex-col\",\n          )}\n        >\n          {children}\n        </div>\n      </BaseRadioGroup>\n    </DirectionProvider>\n  );\n}\n\nexport interface RadioProps extends Omit<\n  BaseRadio.Root.Props,\n  \"className\" | \"style\" | \"ref\" | \"children\"\n> {\n  /** The value this option submits and selects. */\n  value: string;\n  /** Visible label. Without one, pass aria-label. */\n  label?: ReactNode;\n  /** Help text under the label, linked with aria-describedby. */\n  description?: ReactNode;\n  /** Applied to the radio control, not to the label wrapper. */\n  className?: string;\n  style?: CSSProperties;\n  ref?: Ref<HTMLElement>;\n}\n\nexport function Radio({\n  label,\n  description,\n  className,\n  style,\n  ref,\n  id,\n  \"aria-describedby\": describedBy,\n  ...props\n}: RadioProps) {\n  const generatedId = useId();\n  const controlId = id ?? generatedId;\n  const descriptionId = `${controlId}-description`;\n\n  const control = (\n    <BaseRadio.Root\n      ref={ref}\n      id={controlId}\n      data-slot=\"radio\"\n      style={style}\n      aria-describedby={\n        [describedBy, description ? descriptionId : null].filter(Boolean).join(\" \") || undefined\n      }\n      className={cn(\n        \"relative inline-flex size-[18px] shrink-0 cursor-pointer items-center justify-center rounded-full border border-border-control bg-(--merino-field-bg)\",\n        \"transition-[background-color,border-color,box-shadow,scale] duration-(--merino-dur-fast) ease-(--merino-ease-standard)\",\n        \"hover:border-fg-subtle not-data-disabled:active:scale-(--merino-press-scale) in-data-[state=invalid]:border-danger\",\n        \"data-checked:border-accent data-checked:bg-accent data-checked:hover:bg-accent-hover\",\n        \"pointer-coarse:before:absolute pointer-coarse:before:-inset-3 pointer-coarse:before:content-['']\",\n        \"data-disabled:cursor-not-allowed data-disabled:border-border data-disabled:bg-fill\",\n        \"data-disabled:data-checked:bg-surface-active\",\n        className,\n      )}\n      {...props}\n    >\n      <BaseRadio.Indicator\n        keepMounted\n        data-slot=\"radio-indicator\"\n        className=\"block size-2 rounded-full bg-accent-fg [transition:scale_var(--merino-spring-toggle),opacity_var(--merino-dur-fast)_var(--merino-ease-standard)] data-unchecked:scale-(--merino-enter-scale) data-unchecked:opacity-0 data-disabled:bg-fg-disabled forced-colors:data-checked:forced-color-adjust-none forced-colors:data-checked:bg-[Highlight] forced-colors:data-checked:data-disabled:bg-[GrayText]\"\n      />\n    </BaseRadio.Root>\n  );\n\n  if (label === undefined && description === undefined) return control;\n\n  return (\n    <div data-slot=\"radio-field\" className=\"inline-flex items-start gap-(--merino-gap-inline)\">\n      <span className=\"flex h-(--merino-switch-h) items-center\">{control}</span>\n      <span className=\"flex flex-col gap-0.5\">\n        {label ? (\n          <label\n            data-slot=\"radio-label\"\n            htmlFor={controlId}\n            className=\"cursor-pointer text-(length:--merino-label-size) leading-(--merino-switch-h) font-(--merino-label-weight) text-fg\"\n          >\n            {label}\n          </label>\n        ) : null}\n        {description ? (\n          <span\n            id={descriptionId}\n            data-slot=\"radio-description\"\n            className=\"text-ui-sm text-fg-muted\"\n          >\n            {description}\n          </span>\n        ) : null}\n      </span>\n    </div>\n  );\n}\n"
+    }
+  ],
+  "categories": [
+    "forms"
+  ],
+  "meta": {
+    "tier": "free",
+    "kind": "component",
+    "tags": [
+      "radio",
+      "form",
+      "selection",
+      "group"
+    ],
+    "keywords": [
+      "radio buttons",
+      "single choice",
+      "option group",
+      "plan picker",
+      "exclusive choice"
+    ]
+  }
+}

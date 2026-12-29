@@ -1,0 +1,13 @@
+{
+  "contract": 1,
+  "interactive": false,
+  "checks": {
+    "contract": "progress.test.tsx",
+    "interaction": "progress.test.tsx",
+    "keyboard": "progress.test.tsx",
+    "axe": "progress.test.tsx",
+    "themeOverride": "progress.demo.tsx",
+    "keyboardPath": "progress.demo.tsx",
+    "visual": "progress.demo.tsx"
+  }
+}

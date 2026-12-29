@@ -1,0 +1,67 @@
+/* Rows enter on mount and leave on a state change. Both animate the grid row track, which reaches the
+   content's natural height without measuring it. */
+@keyframes merino-list-enter {
+  from {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+}
+
+@keyframes merino-list-leave {
+  to {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+}
+
+@keyframes merino-list-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes merino-list-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+[data-merino-list-item] {
+  display: grid;
+  grid-template-rows: 1fr;
+  animation-name: var(--merino-list-in-name, merino-list-enter);
+  animation-duration: var(--merino-dur-base);
+  animation-timing-function: var(--merino-ease-enter);
+}
+
+[data-merino-list-item] > * {
+  min-height: 0;
+  overflow: hidden;
+}
+
+[data-merino-list-item][data-state="leaving"] {
+  animation-name: var(--merino-list-out-name, merino-list-leave);
+  animation-duration: var(--merino-dur-fast);
+  animation-timing-function: var(--merino-ease-exit);
+  animation-fill-mode: forwards;
+  pointer-events: none;
+}
+
+/* Reduced motion is set the way the foundation sets its tokens, as custom properties, so the nearest
+   data-motion switch wins, on the element itself or above it. "initial" restores full motion. */
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion]) {
+    --merino-list-in-name: merino-list-fade-in;
+    --merino-list-out-name: merino-list-fade-out;
+  }
+}
+
+[data-motion="reduced"] {
+  --merino-list-in-name: merino-list-fade-in;
+  --merino-list-out-name: merino-list-fade-out;
+}
+
+[data-motion="full"] {
+  --merino-list-in-name: initial;
+  --merino-list-out-name: initial;
+}

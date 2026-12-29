@@ -1,0 +1,42 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "split-button",
+  "type": "registry:ui",
+  "title": "Split button",
+  "description": "A main action beside a menu of related actions, as two Tab stops, built on the dropdown menu.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://merino-ui.com/r/merino-ui-foundation.json",
+    "https://merino-ui.com/r/merino-ui-core.json",
+    "https://merino-ui.com/r/button.json",
+    "https://merino-ui.com/r/dropdown-menu.json"
+  ],
+  "files": [
+    {
+      "path": "split-button/split-button.tsx",
+      "type": "registry:ui",
+      "target": "components/merino-ui/split-button.tsx",
+      "content": "\"use client\";\n\nimport type { CSSProperties, ReactNode, Ref } from \"react\";\nimport { cn, type ControlSize } from \"./core\";\nimport { Button, type ButtonProps } from \"./button\";\nimport * as Menu from \"./dropdown-menu\";\n\nexport type SplitButtonVariant = \"primary\" | \"secondary\";\n\nexport interface SplitButtonProps extends Omit<\n  ButtonProps,\n  \"variant\" | \"size\" | \"iconOnly\" | \"render\" | \"nativeButton\" | \"className\" | \"style\" | \"ref\"\n> {\n  variant?: SplitButtonVariant;\n  size?: ControlSize;\n  /** The menu's items, such as Menu.DropdownMenuItem. Keep the main action out of it. */\n  menu: ReactNode;\n  /** Names the menu trigger for assistive technology. Defaults to \"More options\". */\n  menuLabel?: string;\n  /** Side of the trigger where the menu opens. Defaults to bottom. */\n  menuSide?: Menu.DropdownMenuSide;\n  /** Alignment of the menu to the trigger. Defaults to end. */\n  menuAlign?: Menu.DropdownMenuAlign;\n  /** Controlled menu state. Pair with onMenuOpenChange. */\n  menuOpen?: boolean;\n  /** Initial menu state when uncontrolled. */\n  defaultMenuOpen?: boolean;\n  onMenuOpenChange?: (open: boolean) => void;\n  /** Where the menu mounts. Pass an element inside a themed subtree to inherit its theme. */\n  container?: Menu.DropdownMenuContentProps[\"container\"];\n  className?: string;\n  style?: CSSProperties;\n  ref?: Ref<HTMLDivElement>;\n}\n\nconst frameClass: Record<SplitButtonVariant, string> = {\n  primary:\n    \"border-(--merino-control-edge) bg-(--merino-button-primary-bg) shadow-(--merino-button-primary-shadow) *:data-[slot=split-button-divider]:bg-accent-fg/30\",\n  secondary:\n    \"border-(--merino-button-secondary-border) bg-(--merino-button-secondary-bg) shadow-(--merino-button-shadow) *:data-[slot=split-button-divider]:bg-hairline\",\n};\n\n/** A main action beside a menu of related actions; two Tab stops, so each part is reachable. */\nexport function SplitButton({\n  variant = \"secondary\",\n  size = \"md\",\n  menu,\n  menuLabel = \"More options\",\n  menuSide = \"bottom\",\n  menuAlign = \"end\",\n  menuOpen,\n  defaultMenuOpen,\n  onMenuOpenChange,\n  container,\n  disabled,\n  className,\n  style,\n  ref,\n  children,\n  ...props\n}: SplitButtonProps) {\n  // The frame and the divider stay still; a pressed part shrinks inside them.\n  const partClass = \"rounded-none border-0 shadow-none focus-visible:relative focus-visible:z-10\";\n  return (\n    <div\n      ref={ref}\n      data-slot=\"split-button\"\n      data-variant={variant}\n      data-size={size}\n      style={style}\n      className={cn(\n        \"inline-flex items-stretch rounded-button border\",\n        frameClass[variant],\n        className,\n      )}\n    >\n      <Button\n        data-slot=\"split-button-main\"\n        variant={variant}\n        size={size}\n        disabled={disabled}\n        className={cn(partClass, \"rounded-s-[calc(var(--merino-radius-button)-1px)]\")}\n        {...props}\n      >\n        {children}\n      </Button>\n      <span data-slot=\"split-button-divider\" aria-hidden=\"true\" className=\"w-px shrink-0\" />\n      <Menu.DropdownMenu\n        open={menuOpen}\n        defaultOpen={defaultMenuOpen}\n        onOpenChange={onMenuOpenChange}\n      >\n        <Menu.DropdownMenuTrigger\n          disabled={disabled}\n          aria-label={menuLabel}\n          render={\n            <Button\n              data-slot=\"split-button-trigger\"\n              variant={variant}\n              size={size}\n              iconOnly\n              className={cn(partClass, \"group rounded-e-[calc(var(--merino-radius-button)-1px)]\")}\n            />\n          }\n        >\n          <svg\n            aria-hidden=\"true\"\n            viewBox=\"0 0 16 16\"\n            className=\"size-4 [transition:rotate_var(--merino-spring-toggle)] group-data-popup-open:[rotate:180deg]\"\n            fill=\"none\"\n            stroke=\"currentColor\"\n            strokeWidth=\"1.75\"\n            strokeLinecap=\"round\"\n            strokeLinejoin=\"round\"\n          >\n            <path d=\"m4 6.5 4 4 4-4\" />\n          </svg>\n        </Menu.DropdownMenuTrigger>\n        <Menu.DropdownMenuContent align={menuAlign} side={menuSide} container={container}>\n          {menu}\n        </Menu.DropdownMenuContent>\n      </Menu.DropdownMenu>\n    </div>\n  );\n}\n"
+    }
+  ],
+  "categories": [
+    "actions"
+  ],
+  "meta": {
+    "tier": "free",
+    "kind": "component",
+    "tags": [
+      "button",
+      "menu",
+      "split",
+      "dropdown"
+    ],
+    "keywords": [
+      "split button",
+      "button with dropdown",
+      "primary action menu",
+      "publish menu",
+      "button with chevron"
+    ]
+  }
+}

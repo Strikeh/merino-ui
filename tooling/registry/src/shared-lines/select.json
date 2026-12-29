@@ -1,0 +1,10 @@
+[
+  "const [submitted, setSubmitted] = useState(false);",
+  "it(\"does not open while disabled\", async () => {",
+  "lg: \"h-(--merino-control-h-lg) px-(--merino-control-px-lg)\",",
+  "md: \"h-(--merino-control-h-md) px-(--merino-control-px-md)\",",
+  "sm: \"h-(--merino-control-h-sm) px-(--merino-control-px-sm)\",",
+  "triggerRef?: Ref<HTMLButtonElement>;",
+  "{ value: \"admin\", label: \"Admin\" },",
+  "{ value: \"lisbon\", label: \"Lisbon\" },"
+]

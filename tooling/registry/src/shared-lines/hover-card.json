@@ -1,0 +1,5 @@
+[
+  "<span aria-hidden=\"true\" className=\"size-2 shrink-0 rounded-full bg-warning\" />",
+  "const mara = new URL(\"../../components/avatar/pictures/mara-jensen.webp\", import.meta.url).href;",
+  "expectVisible: '[data-slot=\"hover-card\"]',"
+]

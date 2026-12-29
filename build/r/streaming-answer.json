@@ -1,0 +1,57 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "streaming-answer",
+  "type": "registry:ui",
+  "title": "Streaming answer",
+  "description": "An answer that arrives piece by piece, with its status, a calm caret, and Copy and Try again.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "https://merino-ui.com/r/merino-ui-foundation.json",
+    "https://merino-ui.com/r/merino-ui-core.json",
+    "https://merino-ui.com/r/button.json",
+    "https://merino-ui.com/r/copy-button.json"
+  ],
+  "files": [
+    {
+      "path": "streaming-answer/streaming-answer.tsx",
+      "type": "registry:ui",
+      "target": "components/merino-ui/streaming-answer.tsx",
+      "content": "\"use client\";\n\nimport type { CSSProperties, HTMLAttributes, ReactNode, Ref } from \"react\";\nimport { mergeProps } from \"@base-ui/react/merge-props\";\nimport { useRender } from \"@base-ui/react/use-render\";\nimport { cn } from \"./core\";\nimport { Button } from \"./button\";\nimport { CopyButton } from \"./copy-button\";\nimport { finishedSentences } from \"./sentences\";\nimport \"./streaming-answer.css\";\n\nexport type AnswerStatus = \"thinking\" | \"writing\" | \"done\" | \"stopped\" | \"failed\";\n\nexport interface StreamingAnswerProps extends Omit<HTMLAttributes<HTMLDivElement>, \"children\"> {\n  status: AnswerStatus;\n  /** The answer so far, as your stream has delivered it. */\n  text: string;\n  /**\n   * Draws the text, such as with your Markdown renderer. Without it, blank lines separate plain\n   * paragraphs.\n   */\n  renderText?: (text: string) => ReactNode;\n  /** Shows Try again once the answer is done, stopped or failed. */\n  onRetry?: () => void;\n  /** More controls after Copy and Try again, such as Answer feedback. */\n  actions?: ReactNode;\n  /** The words for each status, for another language. */\n  statusLabels?: Partial<Record<AnswerStatus, string>>;\n  className?: string;\n  style?: CSSProperties;\n  ref?: Ref<HTMLDivElement>;\n  /** Renders the root as another element. */\n  render?: useRender.RenderProp;\n}\n\nconst words: Record<AnswerStatus, string> = {\n  thinking: \"Thinking\",\n  writing: \"Writing\",\n  done: \"Done\",\n  stopped: \"Stopped\",\n  failed: \"Failed\",\n};\n\nconst paragraphs = (text: string): ReactNode =>\n  text\n    .split(/\\n{2,}/)\n    .filter((part) => part.trim() !== \"\")\n    .map((part, index) => (\n      <p key={index} className=\"whitespace-pre-wrap\">\n        {part}\n      </p>\n    ));\n\n/** An answer that arrives piece by piece: its status, its text with a caret, and what to do with it. */\nexport function StreamingAnswer({\n  status,\n  text,\n  renderText = paragraphs,\n  onRetry,\n  actions,\n  statusLabels,\n  className,\n  style,\n  ref,\n  render,\n  ...props\n}: StreamingAnswerProps) {\n  const busy = status === \"thinking\" || status === \"writing\";\n  const label = statusLabels?.[status] ?? words[status];\n  const sentences = finishedSentences(text, status === \"done\");\n  const copyable = (status === \"done\" || status === \"stopped\") && text !== \"\";\n  const retry = !busy && onRetry;\n  const marks: Record<`data-${string}`, string> = {\n    \"data-slot\": \"streaming-answer\",\n    \"data-state\": status,\n  };\n\n  return useRender({\n    defaultTagName: \"div\",\n    render,\n    ref,\n    props: mergeProps<\"div\">(\n      {\n        ...marks,\n        style,\n        className: cn(\"flex w-full min-w-0 flex-col gap-2 text-ui-base text-fg\", className),\n        children: (\n          <>\n            <div\n              data-slot=\"streaming-answer-status\"\n              aria-hidden=\"true\"\n              className={cn(\n                \"flex items-center gap-2 text-fg-muted text-ui-sm\",\n                status === \"failed\" && \"text-danger-text\",\n              )}\n            >\n              <span\n                className={cn(\n                  \"size-2 shrink-0 rounded-full\",\n                  busy && \"bg-accent\",\n                  status === \"done\" && \"bg-success\",\n                  status === \"stopped\" && \"bg-fg-subtle\",\n                  status === \"failed\" && \"bg-danger\",\n                )}\n              />\n              {label}\n            </div>\n            <div\n              data-slot=\"streaming-answer-text\"\n              aria-busy={busy}\n              className=\"flex min-w-0 flex-col gap-3 leading-ui-body break-words empty:hidden\"\n            >\n              {/* With nothing written yet, an empty paragraph holds the caret. */}\n              {text === \"\" ? busy ? <p /> : null : renderText(text)}\n            </div>\n            {/* Each finished sentence is added once; text that is still arriving is never read. */}\n            <div\n              data-slot=\"streaming-answer-announcer\"\n              role=\"status\"\n              aria-atomic=\"false\"\n              aria-relevant=\"additions\"\n              className=\"sr-only\"\n            >\n              {sentences.map((sentence, index) => (\n                <p key={`${index} ${sentence}`}>{sentence}</p>\n              ))}\n              {status === \"writing\" ? null : <p key={status}>{label}</p>}\n            </div>\n            {copyable || retry || actions ? (\n              <div\n                data-slot=\"streaming-answer-actions\"\n                className=\"-ms-2 flex flex-wrap items-center gap-1\"\n              >\n                {/* Icon only: a text Copy button keeps the width of its longest label, a gap before Try again. */}\n                {copyable ? <CopyButton value={text} iconOnly variant=\"ghost\" size=\"sm\" /> : null}\n                {retry ? (\n                  <Button\n                    data-slot=\"streaming-answer-retry\"\n                    variant=\"ghost\"\n                    size=\"sm\"\n                    onClick={onRetry}\n                  >\n                    Try again\n                  </Button>\n                ) : null}\n                {actions}\n              </div>\n            ) : null}\n          </>\n        ),\n      },\n      props,\n    ),\n  });\n}\n"
+    },
+    {
+      "path": "streaming-answer/sentences.ts",
+      "type": "registry:ui",
+      "target": "components/merino-ui/sentences.ts",
+      "content": "/** A sentence ends at its mark once white space follows, at a full-width mark, or at a line break. */\nconst END = /[.!?…]+[\"'”’)\\]]*(?=\\s)|[。！？]+|\\n/g;\n\n/** Markdown's marks would be read aloud as symbols. */\nconst spoken = (part: string): string =>\n  part\n    .replace(/^\\s*(?:#{1,6}|>|[-*+])\\s+/, \"\")\n    .replace(/\\*\\*|__|`/g, \"\")\n    .trim();\n\n/**\n * The sentences of `text` that are finished. While text still arrives the last words may go on, so\n * they are held back until `complete`.\n */\nexport function finishedSentences(text: string, complete: boolean): string[] {\n  const out: string[] = [];\n  let start = 0;\n  for (const match of text.matchAll(END)) {\n    const end = match.index + match[0].length;\n    out.push(text.slice(start, end));\n    start = end;\n  }\n  if (complete) out.push(text.slice(start));\n  // A list number such as \"2.\" on its own says nothing yet.\n  return out.map(spoken).filter((part) => part !== \"\" && !/^\\d+\\.$/.test(part));\n}\n"
+    },
+    {
+      "path": "streaming-answer/streaming-answer.css",
+      "type": "registry:ui",
+      "target": "components/merino-ui/streaming-answer.css",
+      "content": "/* The caret sits after the last block of the answer, so it follows plain paragraphs and the caller's\n   own Markdown alike. It exists only while the text is marked busy, and blinks only then. */\n[data-slot=\"streaming-answer-text\"][aria-busy=\"true\"] > :last-child::after {\n  content: \"\";\n  display: inline-block;\n  width: 2px;\n  height: 1.1em;\n  margin-inline-start: 2px;\n  vertical-align: -0.2em;\n  background: var(--merino-accent);\n  animation-name: var(--merino-answer-blink, merino-answer-caret);\n  animation-duration: calc(var(--merino-dur-slow) * 5);\n  animation-timing-function: linear;\n  animation-iteration-count: infinite;\n}\n\n@keyframes merino-answer-caret {\n  0%,\n  45% {\n    opacity: 1;\n  }\n\n  55%,\n  95% {\n    opacity: 0;\n  }\n}\n\n/* Reduced motion is set the way the foundation sets its tokens, as custom properties, so the nearest\n   data-motion switch wins, on the element itself or above it. \"initial\" restores full motion. */\n@media (prefers-reduced-motion: reduce) {\n  :root:not([data-motion]) {\n    --merino-answer-blink: none;\n  }\n}\n\n[data-motion=\"reduced\"] {\n  --merino-answer-blink: none;\n}\n\n[data-motion=\"full\"] {\n  --merino-answer-blink: initial;\n}\n"
+    }
+  ],
+  "categories": [
+    "ai"
+  ],
+  "meta": {
+    "tier": "free",
+    "kind": "component",
+    "tags": [
+      "ai",
+      "chat",
+      "streaming",
+      "feedback"
+    ],
+    "keywords": [
+      "ai response",
+      "streaming text",
+      "typing caret",
+      "chat answer",
+      "llm output",
+      "try again"
+    ]
+  }
+}

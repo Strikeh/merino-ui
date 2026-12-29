@@ -1,0 +1,13 @@
+{
+  "contract": 1,
+  "interactive": false,
+  "checks": {
+    "contract": "empty-state.test.tsx",
+    "interaction": "empty-state.test.tsx",
+    "keyboard": "empty-state.test.tsx",
+    "axe": "empty-state.test.tsx",
+    "themeOverride": "empty-state.demo.tsx",
+    "keyboardPath": "empty-state.demo.tsx",
+    "visual": "empty-state.demo.tsx"
+  }
+}

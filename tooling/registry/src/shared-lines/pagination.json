@@ -1,0 +1,9 @@
+[
+  "\"pointer-coarse:min-h-(--merino-hit-min) pointer-coarse:min-w-(--merino-hit-min)\",",
+  "<a href={href} data-router=\"yes\" {...rest}>",
+  "container?: SelectProps[\"container\"];",
+  "expect((await axeViolations(container)).join()).toContain(\"landmark-unique\");",
+  "container?: SelectProps[\"container\"];",
+  "if (next === null) return;",
+  "hook: \"--merino-accent-text\","
+]

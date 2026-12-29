@@ -1,0 +1,8 @@
+{
+  "contract": 1,
+  "checks": {
+    "behavior": "error-nudge.test.tsx",
+    "reducedMotion": "error-nudge.test.tsx",
+    "demo": "error-nudge.demo.tsx"
+  }
+}

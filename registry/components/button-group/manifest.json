@@ -1,0 +1,130 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "button-group",
+  "title": "Button group",
+  "description": "Buttons joined under one frame with hairline dividers, across or down, with an optional text part.",
+  "tier": "free",
+  "kind": "component",
+  "category": "actions",
+  "tags": ["group", "segmented", "actions"],
+  "keywords": [
+    "button group",
+    "joined buttons",
+    "segmented buttons",
+    "button bar",
+    "grouped actions"
+  ],
+  "dependencies": ["@base-ui/react"],
+  "registryDependencies": ["merino-ui-foundation", "merino-ui-core"],
+  "files": [
+    {
+      "path": "button-group.tsx"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "A few related actions or choices that read as one control, such as a time range or a pager.",
+    "When a unit or a count belongs beside the buttons, through ButtonGroupText."
+  ],
+  "whenNotToUse": [
+    "A single choice that stays selected; use a toggle group.",
+    "Many actions with one main; use a split button."
+  ],
+  "examples": [
+    {
+      "title": "Time range",
+      "note": "Three joined buttons under one name.",
+      "demo": "range.example.tsx"
+    },
+    {
+      "title": "Pager",
+      "note": "Previous and next around a text part in tabular figures.",
+      "demo": "pager.example.tsx"
+    },
+    {
+      "title": "Stacked and detached",
+      "note": "A vertical group and a detached group with an 8 px gap.",
+      "demo": "stacked.example.tsx"
+    },
+    {
+      "title": "Review decision",
+      "note": "A quiet action joined to the main one.",
+      "demo": "review.example.tsx"
+    }
+  ],
+  "related": ["button", "toggle", "split-button"],
+  "settings": [
+    {
+      "prop": "orientation",
+      "label": "Direction"
+    },
+    {
+      "prop": "attached",
+      "label": "Joined",
+      "start": true
+    }
+  ],
+  "props": [
+    {
+      "name": "aria-label",
+      "type": "string",
+      "notes": "Required. Names the group for assistive technology."
+    },
+    {
+      "name": "orientation",
+      "type": "\"horizontal\" | \"vertical\"",
+      "default": "\"horizontal\"",
+      "notes": "Direction of the buttons."
+    },
+    {
+      "name": "attached",
+      "type": "boolean",
+      "default": "true",
+      "notes": "Joins the buttons under one frame. False gives an 8 px gap and no frame."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "notes": "Buttons, and optionally ButtonGroupText. Each keeps its own look."
+    },
+    {
+      "name": "render",
+      "type": "ReactElement | (props, state) => ReactElement",
+      "notes": "Renders another element in place of the div, such as a fieldset."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "Merged last, so a Tailwind utility here overrides the default."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "notes": "Applied to the root element."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLElement>",
+      "notes": "React 19 ref prop; points at the root element."
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "Tab",
+      "action": "Moves focus through each button in turn."
+    }
+  ],
+  "accessibility": [
+    "role=\"group\" with a required aria-label names the set.",
+    "Dividers are hidden from assistive technology.",
+    "Every button keeps its own focus ring, raised above its neighbours."
+  ],
+  "motion": "A pressed button shrinks to --merino-button-press-scale inside a frame and hairlines that stay still. With reduced motion the scale is 1.",
+  "responsive": "The group is as wide as its buttons; place it in a wrapping row so a long group moves to its own line.",
+  "notesForAI": [
+    "Always pass aria-label.",
+    "Use ButtonGroupText for a count, unit or page label, never for an action.",
+    "For one choice that stays on, use ToggleGroup, not a group of buttons.",
+    "Do not nest a group inside a group."
+  ]
+}

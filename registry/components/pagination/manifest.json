@@ -1,0 +1,209 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "pagination",
+  "title": "Pagination",
+  "description": "Page navigation with previous and next, numbered pages and ellipses that keep the same width while you page. Pages are buttons, or links when you give it addresses. An optional select sets how many rows a page holds.",
+  "tier": "free",
+  "kind": "component",
+  "category": "navigation",
+  "tags": ["pagination", "paging", "navigation", "pages"],
+  "keywords": ["pager", "page numbers", "next page", "previous page", "results", "list pages"],
+  "dependencies": ["@base-ui/react"],
+  "registryDependencies": ["merino-ui-core", "merino-ui-foundation", "select"],
+  "files": [
+    {
+      "path": "pagination.tsx"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "A long list or result set split into numbered pages the person can jump between.",
+    "Pages with their own address, such as search results: pass getHref so each page is a real link."
+  ],
+  "whenNotToUse": [
+    "An endless feed; load more on scroll or with a button instead.",
+    "Switching between a few views of the same content; use tabs."
+  ],
+  "examples": [
+    {
+      "title": "Slicing a list",
+      "note": "Controlled page state decides which rows of a customer list are shown.",
+      "demo": "page-slice.example.tsx"
+    },
+    {
+      "title": "Wide page range",
+      "note": "siblingCount and boundaryCount keep more pages visible around the current one and at the edges.",
+      "demo": "wide-range.example.tsx"
+    },
+    {
+      "title": "Translated labels",
+      "note": "The labels prop replaces the visible and spoken words for another language.",
+      "demo": "translated-labels.example.tsx"
+    },
+    {
+      "title": "Page size",
+      "note": "A rows per page select; choosing a size returns to page 1 and the parent recomputes the page count.",
+      "demo": "page-size.example.tsx"
+    },
+    {
+      "title": "Sizes",
+      "note": "Small for a dense table, large where the pages are the main way through.",
+      "demo": "sizes.example.tsx"
+    },
+    {
+      "title": "Pages as links",
+      "note": "With getHref every page is an anchor with its own address.",
+      "demo": "links.example.tsx"
+    }
+  ],
+  "related": ["table", "data-table", "tabs"],
+  "props": [
+    {
+      "name": "pageCount",
+      "type": "number",
+      "notes": "Total number of pages. Required."
+    },
+    {
+      "name": "page",
+      "type": "number",
+      "notes": "Controlled current page, 1-based. Pair with onPageChange."
+    },
+    {
+      "name": "defaultPage",
+      "type": "number",
+      "default": "1",
+      "notes": "Initial page when uncontrolled. Defaults to 1."
+    },
+    {
+      "name": "onPageChange",
+      "type": "(page: number) => void",
+      "notes": "Called when a different page is chosen."
+    },
+    {
+      "name": "siblingCount",
+      "type": "number",
+      "default": "1",
+      "notes": "Pages shown on each side of the current page. Defaults to 1."
+    },
+    {
+      "name": "boundaryCount",
+      "type": "number",
+      "default": "1",
+      "notes": "Pages always shown at the start and the end. Defaults to 1."
+    },
+    {
+      "name": "getHref",
+      "type": "(page: number) => string",
+      "notes": "Renders each page as a link through the UiProvider link component."
+    },
+    {
+      "name": "pageSizeOptions",
+      "type": "readonly number[]",
+      "notes": "The sizes the page size select offers, such as [10, 25, 50]. The select is hidden when omitted."
+    },
+    {
+      "name": "pageSize",
+      "type": "number",
+      "notes": "Controlled rows per page. Pair with onPageSizeChange. Defaults to the first of pageSizeOptions."
+    },
+    {
+      "name": "defaultPageSize",
+      "type": "number",
+      "notes": "Initial rows per page when uncontrolled.",
+      "default": "pageSizeOptions?.[0]"
+    },
+    {
+      "name": "onPageSizeChange",
+      "type": "(pageSize: number) => void",
+      "notes": "Called with the new size. Choosing a size also returns to page 1."
+    },
+    {
+      "name": "variant",
+      "type": "\"ghost\" | \"outline\"",
+      "default": "\"ghost\"",
+      "notes": "Visual weight of the page buttons. Defaults to ghost."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "\"md\"",
+      "notes": "Control height. Defaults to md."
+    },
+    {
+      "name": "labels",
+      "type": "{ nav, previous, next, page(n), pageSize }",
+      "notes": "Replaces the spoken and visible words, for another language."
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "default": "\"Pagination\"",
+      "notes": "Names the navigation landmark. Defaults to \"Pagination\"; give each pager on a page its own name."
+    },
+    {
+      "name": "container",
+      "type": "HTMLElement | ref",
+      "notes": "Mount point of the page size list, to inherit a themed subtree."
+    },
+    {
+      "name": "render",
+      "type": "ReactElement | (props, state) => ReactElement",
+      "notes": "Renders the nav as your own element."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "Merged last, so a Tailwind utility overrides the default."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "notes": "Applied to the nav."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLElement>",
+      "notes": "React 19 ref prop; points at the nav element."
+    }
+  ],
+  "settings": [
+    {
+      "prop": "variant",
+      "label": "Look"
+    },
+    {
+      "prop": "size",
+      "label": "Size"
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "Tab, Shift+Tab",
+      "action": "Moves between previous, each page and next; it is a list of controls, not a single stop."
+    },
+    {
+      "keys": "Enter, Space",
+      "action": "Goes to the focused page. A link page follows its address with Enter."
+    },
+    {
+      "keys": "Enter, Space, ArrowDown, ArrowUp",
+      "action": "With pageSizeOptions, opens the rows per page select, moves through the sizes and chooses one."
+    }
+  ],
+  "accessibility": [
+    "A nav landmark with a name; the current page has aria-current=\"page\".",
+    "Each page has an accessible name such as \"Page 3\"; previous and next are named \"Previous page\" and \"Next page\".",
+    "Previous is disabled on the first page and next on the last, so they leave the tab order there.",
+    "The ellipses are decoration and hidden from assistive technology.",
+    "Touch targets reach 44 px on coarse pointers."
+  ],
+  "motion": "Hover and press change colour over --merino-dur-fast and scale by --merino-press-scale. With reduced motion the press scale is 1 and colour changes use a short fade.",
+  "responsive": "As wide as its pages, up to its container. What does not fit on one line goes on under it, and the lines break at the same place on every page, so next keeps its place while paging. On touch a 320 px phone fits six controls a line, arrows included; set siblingCount to 0 for fewer lines. In a flex row the text beside it wraps before the pages do.",
+  "notesForAI": [
+    "Pass pageCount and either page with onPageChange (controlled) or nothing (uncontrolled).",
+    "For results with their own URLs, pass getHref and keep page in sync with the route; links come from the UiProvider Link component.",
+    "Give the nav an aria-label that says what is paged, such as \"Search results\", when a screen has more than one.",
+    "getPageRange({ page, pageCount, siblingCount, boundaryCount }) is exported if you need the same page list elsewhere.",
+    "Give pageSizeOptions to add a rows per page select; derive pageCount from the total and the current size, since the component does not know the total."
+  ]
+}

@@ -1,0 +1,40 @@
+/* The bar is one pixel wide and stretched with scale, so a width change is a transform, not a layout change. */
+[data-merino-indicator] {
+  position: relative;
+}
+
+[data-merino-indicator] > [data-part="indicator"] {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+  height: 2px;
+  background-color: currentColor;
+  /* It lies over the item it marks, whose lowest pixels would otherwise not answer a press. */
+  pointer-events: none;
+  transform-origin: 0 50%;
+  transform: translateX(calc(var(--merino-indicator-x, 0) * 1px))
+    scaleX(var(--merino-indicator-w, 0));
+}
+
+[data-merino-indicator][data-ready="true"] > [data-part="indicator"] {
+  transition-property: var(--merino-indicator-props, transform);
+  transition-duration: var(--merino-dur-base);
+  transition-timing-function: var(--merino-ease-standard);
+}
+
+/* Reduced motion is set the way the foundation sets its tokens, as custom properties, so the nearest
+   data-motion switch wins, on the element itself or above it. "initial" restores full motion. */
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion]) {
+    --merino-indicator-props: none;
+  }
+}
+
+[data-motion="reduced"] {
+  --merino-indicator-props: none;
+}
+
+[data-motion="full"] {
+  --merino-indicator-props: initial;
+}

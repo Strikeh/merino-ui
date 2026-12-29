@@ -1,0 +1,161 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "code-block",
+  "title": "Code block",
+  "description": "Code with a file name, line numbers, marked lines and a Copy button; colours come from your own highlighter.",
+  "tier": "free",
+  "kind": "component",
+  "category": "data-display",
+  "tags": ["code", "snippet", "copy", "syntax"],
+  "keywords": [
+    "code block",
+    "code snippet",
+    "syntax highlighting",
+    "pre",
+    "line numbers",
+    "copy code"
+  ],
+  "dependencies": [],
+  "registryDependencies": ["merino-ui-foundation", "merino-ui-core", "copy-button", "scroll-area"],
+  "files": [
+    {
+      "path": "code-block.tsx"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "A snippet, a config file or a command a person reads and copies.",
+    "Pointing at particular lines of an excerpt with highlightLines."
+  ],
+  "whenNotToUse": [
+    "A word or name of code inside a sentence; use a code element.",
+    "Code a person edits; use a code editor."
+  ],
+  "examples": [
+    {
+      "title": "With your highlighter",
+      "note": "Lines coloured by the caller, mapped to theme tokens; Copy still copies plain text.",
+      "demo": "highlighter.example.tsx"
+    },
+    {
+      "title": "Excerpt",
+      "note": "Numbered from line 41, with two lines marked.",
+      "demo": "excerpt.example.tsx"
+    },
+    {
+      "title": "A diff",
+      "note": "Removed and added lines coloured through lines, with their signs kept.",
+      "demo": "diff.example.tsx"
+    },
+    {
+      "title": "A command per package manager",
+      "note": "Tabs switch between install commands, each with its own Copy button.",
+      "demo": "package-managers.example.tsx"
+    }
+  ],
+  "related": ["copy-button", "scroll-area", "kbd"],
+  "props": [
+    {
+      "name": "code",
+      "type": "string",
+      "notes": "Required. The plain code: what Copy copies, and what shows when lines is not given."
+    },
+    {
+      "name": "lines",
+      "type": "ReactNode[]",
+      "notes": "The same code coloured by your highlighter, one node per line."
+    },
+    {
+      "name": "fileName",
+      "type": "string",
+      "notes": "Shown in the header and used as the scrolling region's name."
+    },
+    {
+      "name": "language",
+      "type": "string",
+      "notes": "Set as data-language for your highlighter's styles."
+    },
+    {
+      "name": "lineNumbers",
+      "type": "boolean",
+      "default": "true",
+      "notes": "Shows a number before each line; numbers are never copied or read out."
+    },
+    {
+      "name": "startLine",
+      "type": "number",
+      "default": "1",
+      "notes": "Number of the first line, for an excerpt."
+    },
+    {
+      "name": "highlightLines",
+      "type": "number[]",
+      "default": "[]",
+      "notes": "Line numbers to mark, counted as shown."
+    },
+    {
+      "name": "copyable",
+      "type": "boolean",
+      "default": "true",
+      "notes": "Shows the Copy button."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "\"Code\"",
+      "notes": "Name of the scrolling region when there is no file name."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "Merged last, so a Tailwind utility here overrides the default."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "notes": "Applied to the root element."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLDivElement>",
+      "notes": "React 19 ref prop; points at the root element."
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "Tab",
+      "action": "Moves to Copy, then into the code when it is wider than the block."
+    },
+    {
+      "keys": "Enter, Space",
+      "action": "Copies the code."
+    },
+    {
+      "keys": "Arrow Left, Arrow Right",
+      "action": "Scrolls wide code in the focused region natively."
+    }
+  ],
+  "accessibility": [
+    "Copy is the copy button, so it says Copied or Could not copy in words and in a polite live region.",
+    "Line numbers are hidden from assistive technology and cannot be selected, so copied text stays clean.",
+    "A marked line has a tint and a bar at its start, never colour alone.",
+    "Wide code scrolls in a named scroll area region instead of wrapping."
+  ],
+  "motion": "Only the Copy button moves, with the icon-swap and text-swap recipes; reduced motion keeps their fades.",
+  "responsive": "Fills its container; long lines scroll sideways and never wrap.",
+  "notesForAI": [
+    "Merino UI ships no highlighter. Run yours (for example at build time) and pass one node per line in lines, with colours from token classes such as text-accent-text.",
+    "Always pass the plain code too; Copy copies it.",
+    "Give each code block on a page a different fileName or label, so the scrolling regions have different names."
+  ],
+  "settings": [
+    {
+      "prop": "lineNumbers",
+      "label": "Line numbers"
+    },
+    {
+      "prop": "copyable",
+      "label": "Copy button"
+    }
+  ]
+}

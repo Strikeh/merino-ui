@@ -1,0 +1,22 @@
+[
+  "\"disabled:cursor-not-allowed disabled:border-(--merino-control-edge) disabled:bg-fill disabled:shadow-none disabled:text-fg-disabled\",",
+  "\"disabled:cursor-not-allowed disabled:border-border disabled:bg-surface-sunken disabled:text-fg-disabled\",",
+  "\"notes\": \"Help text, linked with aria-describedby.\"",
+  "\"transition-[border-color,box-shadow,background-color] duration-(--merino-dur-fast) ease-(--merino-ease-standard)\",",
+  "/** Visible label. Required: a field with no name fails assistive technology. */",
+  "<DirectionProvider direction=\"rtl\">",
+  "<div className=\"grid gap-5 sm:grid-cols-3\">",
+  "<div className=\"grid max-w-xl gap-6\">",
+  "<div className=\"max-w-sm\">",
+  "className=\"text-(length:--merino-label-size) font-(--merino-label-weight) text-fg data-disabled:text-fg-disabled\"",
+  "className=\"text-ui-sm text-danger-text transition-opacity duration-(--merino-enter-fade) ease-(--merino-ease-enter) data-starting-style:opacity-0\"",
+  "className={cn(\"flex w-full flex-col gap-1.5\", className)}",
+  "const isInvalid = invalid || (error !== undefined && error !== null && error !== false);",
+  "data-state={isInvalid ? \"invalid\" : \"default\"}",
+  "hook: \"--merino-field-bg\",",
+  "invalid={isInvalid || undefined}",
+  "match={isInvalid ? true : undefined}",
+  "render?: Field.Root.Props[\"render\"];",
+  "size={values.size as \"sm\" | \"md\" | \"lg\"}",
+  "size={values.size as \"sm\" | \"md\" | \"lg\"}"
+]

@@ -1,0 +1,163 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "rating-stars",
+  "title": "Rating stars",
+  "description": "A rating from 0 to 5 as five soft stars, half stars included, in three sizes and colours, read out as one sentence.",
+  "tier": "free",
+  "kind": "component",
+  "category": "data-display",
+  "tags": ["rating", "stars", "reviews", "social-proof"],
+  "keywords": [
+    "star rating",
+    "review stars",
+    "half star",
+    "score",
+    "product rating",
+    "testimonial"
+  ],
+  "dependencies": [],
+  "registryDependencies": ["merino-ui-foundation", "merino-ui-core"],
+  "files": [
+    {
+      "path": "rating-stars.tsx"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "The average rating of a product, a service or a place, beside its name or its review count.",
+    "The rating one person gave, above their review."
+  ],
+  "whenNotToUse": [
+    "Asking someone for a rating; use a radio group with five choices.",
+    "Something nobody has rated yet; write \"No reviews yet\" instead of five empty stars.",
+    "A level that is no opinion, such as storage used; use a meter."
+  ],
+  "examples": [
+    {
+      "title": "Score and review count",
+      "note": "showValue writes the number, and a link leads to the reviews it comes from.",
+      "demo": "review-count.example.tsx"
+    },
+    {
+      "title": "Reviews",
+      "note": "The small size beside each name, with half a star where someone gave one.",
+      "demo": "reviews.example.tsx"
+    },
+    {
+      "title": "Rating breakdown",
+      "note": "The average beside a meter for each number of stars.",
+      "demo": "breakdown.example.tsx"
+    },
+    {
+      "title": "Half or exact",
+      "note": "4.7 fills to the nearest half, or with precision=\"exact\" to seven tenths of the last star.",
+      "demo": "exact.example.tsx"
+    },
+    {
+      "title": "Another language",
+      "note": "label and locale translate the sentence and the number; in Arabic the stars fill from the right.",
+      "demo": "language.example.tsx"
+    },
+    {
+      "title": "Sizes and colours",
+      "note": "Three sizes, the three tones, and a text colour class for any other colour.",
+      "demo": "colours.example.tsx"
+    }
+  ],
+  "related": ["rating-badge", "meter", "stat"],
+  "props": [
+    {
+      "name": "rating",
+      "type": "number",
+      "notes": "The rating, from 0 to 5. A number outside that range counts as its nearest end."
+    },
+    {
+      "name": "precision",
+      "type": "\"half\" | \"exact\"",
+      "default": "\"half\"",
+      "notes": "Fills the last star by halves, or to the exact share; the number keeps one decimal. Defaults to half."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "\"md\"",
+      "notes": "Star size: 12, 16 or 20 px. Defaults to md."
+    },
+    {
+      "name": "tone",
+      "type": "\"gold\" | \"accent\" | \"neutral\"",
+      "default": "\"gold\"",
+      "notes": "Colour of the filled stars; a text colour class sets any other. Defaults to gold."
+    },
+    {
+      "name": "showValue",
+      "type": "boolean",
+      "default": "false",
+      "notes": "Writes the rating as a number after the stars. Defaults to false."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "notes": "What a screen reader says in place of \"Rated 3.5 out of 5\", for a page in another language."
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "default": "\"en\"",
+      "notes": "Language the number is written in, such as \"nl\" for 3,5. Defaults to en, as the sentence is."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "Merged last on the root, so a Tailwind utility overrides the default."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "notes": "Applied to the root."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLSpanElement>",
+      "notes": "React 19 ref prop; points at the root element."
+    }
+  ],
+  "keyboard": [],
+  "accessibility": [
+    "The root has role=img with one name, \"Rated 3.5 out of 5\", so a screen reader says a sentence and not five pictures.",
+    "The number after the stars is part of that picture and is not read a second time.",
+    "It is not a tab stop."
+  ],
+  "motion": "None: the stars show a rating and do not move. Reduced motion changes nothing.",
+  "responsive": "Keeps its size and never wraps. On a right-to-left page the stars fill from the right.",
+  "notesForAI": [
+    "It only shows a rating; for input use a radio group.",
+    "Pass the real average, such as 4.3, and let precision decide how it is drawn; do not round it first.",
+    "On a page in another language pass label as the whole sentence, and locale when showValue is on.",
+    "Stars alone do not say how many people rated; put the review count beside them."
+  ],
+  "settings": [
+    {
+      "prop": "rating",
+      "label": "Rating",
+      "start": 3.5,
+      "range": [0, 5],
+      "step": 0.5
+    },
+    {
+      "prop": "tone",
+      "label": "Colour",
+      "names": {
+        "neutral": "Grey"
+      }
+    },
+    {
+      "prop": "size",
+      "label": "Size"
+    },
+    {
+      "prop": "showValue",
+      "label": "Show number"
+    }
+  ]
+}

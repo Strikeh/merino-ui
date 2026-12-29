@@ -1,0 +1,295 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "date-picker",
+  "title": "Date picker",
+  "description": "A text field that reads a date typed in the locale's order, with a calendar button that opens Calendar in a popover and optional quick chips such as Today and Next Monday.",
+  "tier": "free",
+  "kind": "component",
+  "category": "forms",
+  "tags": ["date", "picker", "calendar", "form", "input"],
+  "keywords": [
+    "date picker",
+    "date field",
+    "date input",
+    "due date",
+    "birth date",
+    "quick dates",
+    "calendar popover"
+  ],
+  "dependencies": ["@base-ui/react"],
+  "registryDependencies": ["merino-ui-foundation", "merino-ui-core", "calendar"],
+  "files": [
+    {
+      "path": "date-picker.tsx"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "One date in a form: a due date, a delivery day, a birth date.",
+    "People who know the date and want to type it, and people who want to pick it.",
+    "Common dates that deserve a shortcut, passed as quick picks."
+  ],
+  "whenNotToUse": [
+    "A start and an end date; use Date range picker.",
+    "A month view that stays on the page; use Calendar.",
+    "A time of day; use Time field."
+  ],
+  "examples": [
+    {
+      "title": "Sizes",
+      "note": "Small for dense rows and filters, large where the field is the main thing to do.",
+      "demo": "sizes.example.tsx"
+    },
+    {
+      "title": "Quick picks",
+      "note": "Chips for Today, Tomorrow and Next Monday, each a function of today's date.",
+      "demo": "quick-picks.example.tsx"
+    },
+    {
+      "title": "Locale and limits",
+      "note": "Dutch order and month names, a first and last day, and Sundays switched off.",
+      "demo": "locale-limits.example.tsx"
+    },
+    {
+      "title": "Form validation",
+      "note": "A name submits the ISO date, and error shows until a date is chosen.",
+      "demo": "form-validation.example.tsx"
+    },
+    {
+      "title": "Locked",
+      "note": "A disabled field keeps its date in view and opens no calendar.",
+      "demo": "locked.example.tsx"
+    }
+  ],
+  "related": ["calendar", "time-field", "text-field"],
+  "props": [
+    {
+      "name": "label",
+      "type": "ReactNode",
+      "notes": "Required. Visible label that names the field."
+    },
+    {
+      "name": "value",
+      "type": "string | null",
+      "notes": "Controlled date as an ISO string, YYYY-MM-DD. Pair with onValueChange. null means none."
+    },
+    {
+      "name": "defaultValue",
+      "type": "string | null",
+      "default": "null",
+      "notes": "Initial date when uncontrolled."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: string | null) => void",
+      "notes": "Called with the ISO date, or null when the text is cleared or is not a usable date."
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "notes": "Controlled state of the popover. Pair with onOpenChange."
+    },
+    {
+      "name": "defaultOpen",
+      "type": "boolean",
+      "default": "false",
+      "notes": "Initial state of the popover when uncontrolled."
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "notes": "Called when the popover opens or closes."
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "default": "the runtime's locale",
+      "notes": "BCP 47 tag for the order of day, month and year, month names, weekdays, digits and the first day of the week."
+    },
+    {
+      "name": "weekStartsOn",
+      "type": "number",
+      "default": "0",
+      "notes": "0 Sunday to 6 Saturday. Used only where the runtime has no week data for the locale."
+    },
+    {
+      "name": "min / max",
+      "type": "string",
+      "notes": "Earliest and latest ISO date. A typed date outside them shows an error."
+    },
+    {
+      "name": "isDateDisabled",
+      "type": "(iso: string) => boolean",
+      "notes": "Marks single days as unavailable, in the calendar and for typed text."
+    },
+    {
+      "name": "quickPicks",
+      "type": "Array<{ label, date }>",
+      "default": "none",
+      "notes": "Chips above the calendar. date is an ISO date or a function of today. A chip outside min and max is disabled."
+    },
+    {
+      "name": "today",
+      "type": "string",
+      "default": "the machine's date",
+      "notes": "Today as an ISO date. Pass it for server rendering and tests."
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "default": "the locale's pattern, such as dd/mm/yyyy",
+      "notes": "Shown while the field is empty."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "notes": "Submits the ISO date in a hidden input of this name."
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "notes": "Marks the text input required."
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "notes": "Help text, linked with aria-describedby."
+    },
+    {
+      "name": "error",
+      "type": "ReactNode",
+      "notes": "Error message. Marks the field invalid and is linked with aria-describedby. Typed text that is not a date shows its own message when error is not set."
+    },
+    {
+      "name": "invalid",
+      "type": "boolean",
+      "notes": "Invalid state without a message."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "\"md\"",
+      "notes": "Defaults to md."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "notes": "Blocks the input and the calendar button and removes them from the tab order."
+    },
+    {
+      "name": "container",
+      "type": "HTMLElement | RefObject",
+      "notes": "Where the popover mounts; pass an element inside a themed subtree."
+    },
+    {
+      "name": "inputRef",
+      "type": "Ref<HTMLInputElement>",
+      "notes": "Ref to the text input."
+    },
+    {
+      "name": "render",
+      "type": "ReactElement | (props, state) => ReactElement",
+      "notes": "Renders the root as another element."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "Merged last onto the root element."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "notes": "Applied to the root element."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLDivElement>",
+      "notes": "React 19 ref prop; points at the root element."
+    }
+  ],
+  "settings": [
+    {
+      "prop": "open",
+      "label": "Open",
+      "code": false
+    },
+    {
+      "prop": "size",
+      "label": "Size"
+    },
+    {
+      "prop": "invalid",
+      "label": "Invalid"
+    },
+    {
+      "prop": "disabled",
+      "label": "Disabled"
+    },
+    {
+      "prop": "weekStart",
+      "label": "First day",
+      "madeOf": ["locale"],
+      "options": [
+        {
+          "value": "en-GB",
+          "label": "Mon",
+          "name": "Monday"
+        },
+        {
+          "value": "en-US",
+          "label": "Sun",
+          "name": "Sunday"
+        },
+        {
+          "value": "en-EG",
+          "label": "Sat",
+          "name": "Saturday"
+        }
+      ]
+    }
+  ],
+  "phoneHeight": 440,
+  "keyboard": [
+    {
+      "keys": "Tab",
+      "action": "Moves to the text input, then the calendar button; a disabled picker is skipped."
+    },
+    {
+      "keys": "Type, then Tab or Enter",
+      "action": "Reads the text as a date. Enter commits it without submitting the form."
+    },
+    {
+      "keys": "Enter / Space on the calendar button",
+      "action": "Opens the popover with focus on the chosen day, or today."
+    },
+    {
+      "keys": "Arrow keys, Home / End, Page Up / Page Down",
+      "action": "Move inside the calendar as Calendar describes."
+    },
+    {
+      "keys": "Enter / Space on a day or chip",
+      "action": "Chooses it, closes the popover and returns focus to the button."
+    },
+    {
+      "keys": "Escape",
+      "action": "Closes the popover and returns focus to the calendar button."
+    }
+  ],
+  "accessibility": [
+    "The text input is named by the label and linked to its description and error through aria-describedby.",
+    "The calendar button has the accessible name Choose date and opens a named dialog.",
+    "Calendar's grid, live month heading and full-date day names apply inside the popover.",
+    "Quick picks are buttons in a labelled list; the chip that matches the value has aria-pressed.",
+    "Text that is not a date marks the input aria-invalid and shows a message with an example in the locale."
+  ],
+  "motion": "The popover fades and scales in with --merino-enter-fade and --merino-spring-enter. With reduced motion the popover appears and disappears with no scale.",
+  "responsive": "The field fills its container. The popover is as wide as one month; on a screen too narrow for that the days narrow, long weekday names give way to one-letter ones, and without room for its height it scrolls.",
+  "notesForAI": [
+    "Dates in and out are ISO strings (YYYY-MM-DD), never Date objects, so no time zone can shift a day.",
+    "Always pass label. Use value with onValueChange for controlled use, defaultValue otherwise.",
+    "Typed text is read in the locale's order; pass locale on non-English pages. Month names are not read from text.",
+    "onValueChange gives null for emptied text and for text that is not a usable date, so a form never keeps a stale date.",
+    "quickPicks take a fixed ISO date or a function of today; pass today when rendering on a server.",
+    "name submits the ISO date, not the text shown. ref points at the root; use inputRef for the input."
+  ]
+}

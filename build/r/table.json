@@ -1,0 +1,43 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "table",
+  "type": "registry:ui",
+  "title": "Table",
+  "description": "A basic styled table with a focusable scroll area, sticky header, striped rows and numeric columns. It keeps no state: sorting, selection and paging are built on top.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "https://merino-ui.com/r/merino-ui-foundation.json",
+    "https://merino-ui.com/r/merino-ui-core.json"
+  ],
+  "files": [
+    {
+      "path": "table/table.tsx",
+      "type": "registry:ui",
+      "target": "components/merino-ui/table.tsx",
+      "content": "\"use client\";\n\nimport type { ComponentProps, CSSProperties, ReactNode, Ref } from \"react\";\nimport { mergeProps } from \"@base-ui/react/merge-props\";\nimport { useRender } from \"@base-ui/react/use-render\";\nimport { cn } from \"./core\";\n\nexport type TableDensity = \"compact\" | \"standard\" | \"comfortable\";\nexport type TableAlign = \"start\" | \"center\" | \"end\";\n\nconst alignClass: Record<TableAlign, string> = {\n  start: \"text-start\",\n  center: \"text-center\",\n  end: \"text-end\",\n};\n\nexport interface TableProps extends Omit<\n  ComponentProps<\"div\">,\n  \"className\" | \"style\" | \"ref\" | \"children\"\n> {\n  /** Row height and padding. Follows the page's data-density when omitted. */\n  density?: TableDensity;\n  /** Tints every second body row. */\n  striped?: boolean;\n  /** Keeps the header row at the top of the scroll area. Give the table a max height to scroll. */\n  stickyHeader?: boolean;\n  children?: ReactNode;\n  /** Applied to the scroll wrapper, which is the root element. */\n  className?: string;\n  style?: CSSProperties;\n  /** Points at the scroll wrapper. */\n  ref?: Ref<HTMLDivElement>;\n  /** Reach the inner table element, for example to set its aria attributes. */\n  tableRef?: Ref<HTMLTableElement>;\n}\n\n/**\n * A static, styled table. The root is a scroll wrapper that takes keyboard focus so a wide table\n * can be scrolled without a mouse; it becomes a named region when you pass aria-label or\n * aria-labelledby. Sorting, selection and paging are not part of it.\n */\nexport function Table({\n  density,\n  striped = false,\n  stickyHeader = false,\n  className,\n  style,\n  children,\n  ref,\n  tableRef,\n  ...props\n}: TableProps) {\n  const named = props[\"aria-label\"] !== undefined || props[\"aria-labelledby\"] !== undefined;\n  return (\n    <div\n      ref={ref}\n      data-slot=\"table\"\n      data-density={density}\n      data-striped={striped ? \"\" : undefined}\n      data-sticky-header={stickyHeader ? \"\" : undefined}\n      // A scrollable region must be reachable by keyboard so a wide table can scroll without a mouse.\n      // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex\n      tabIndex={0}\n      {...(named ? { role: \"region\" } : {})}\n      style={style}\n      className={cn(\n        \"group/table relative w-full overflow-auto rounded-card border border-border bg-surface text-fg\",\n        className,\n      )}\n      {...props}\n    >\n      <table\n        ref={tableRef}\n        data-slot=\"table-element\"\n        className=\"w-full border-collapse text-start text-ui-base leading-ui-body\"\n      >\n        {children}\n      </table>\n    </div>\n  );\n}\n\ntype PartProps<Tag extends \"thead\" | \"tbody\" | \"tfoot\" | \"tr\" | \"th\" | \"td\" | \"caption\", T> = Omit<\n  useRender.ComponentProps<Tag>,\n  \"className\" | \"style\" | \"ref\" | \"align\"\n> & {\n  className?: string;\n  style?: CSSProperties;\n  ref?: Ref<T>;\n};\n\nfunction useTablePart<Tag extends \"thead\" | \"tbody\" | \"tfoot\" | \"tr\" | \"th\" | \"td\" | \"caption\">(\n  tag: Tag,\n  slot: string,\n  classes: string,\n  { className, style, render, ref, ...props }: PartProps<Tag, HTMLElement>,\n  hooks: Record<string, string | undefined> = {},\n) {\n  return useRender({\n    defaultTagName: tag,\n    render,\n    ref,\n    props: mergeProps<\"div\">(\n      { \"data-slot\": slot, ...hooks, style, className: cn(classes, className) } as Record<\n        string,\n        unknown\n      >,\n      props as Record<string, unknown>,\n    ),\n  });\n}\n\nexport type TableCaptionProps = PartProps<\"caption\", HTMLTableCaptionElement>;\n\n/** The table's visible title. Without one, name the table through aria-label on Table. */\nexport function TableCaption(props: TableCaptionProps) {\n  return useTablePart(\n    \"caption\",\n    \"table-caption\",\n    \"caption-top px-(--merino-control-px-md) py-3 text-start text-ui-sm text-fg-muted\",\n    props,\n  );\n}\n\nexport type TableHeaderProps = PartProps<\"thead\", HTMLTableSectionElement>;\n\nexport function TableHeader(props: TableHeaderProps) {\n  return useTablePart(\n    \"thead\",\n    \"table-header\",\n    \"border-b border-border bg-surface-sunken group-data-sticky-header/table:sticky group-data-sticky-header/table:top-0 group-data-sticky-header/table:z-10\",\n    props,\n  );\n}\n\nexport type TableBodyProps = PartProps<\"tbody\", HTMLTableSectionElement>;\n\nexport function TableBody(props: TableBodyProps) {\n  return useTablePart(\"tbody\", \"table-body\", \"[&>tr:last-child]:border-b-0\", props);\n}\n\nexport type TableFooterProps = PartProps<\"tfoot\", HTMLTableSectionElement>;\n\nexport function TableFooter(props: TableFooterProps) {\n  return useTablePart(\n    \"tfoot\",\n    \"table-footer\",\n    \"border-t border-border bg-surface-sunken font-(--merino-weight-medium)\",\n    props,\n  );\n}\n\nexport type TableRowProps = PartProps<\"tr\", HTMLTableRowElement> & {\n  /** Marks the row as chosen. Only styles it; the table keeps no selection. */\n  selected?: boolean;\n};\n\nexport function TableRow({ selected = false, ...props }: TableRowProps) {\n  return useTablePart(\n    \"tr\",\n    \"table-row\",\n    [\n      \"border-b border-border-subtle\",\n      \"transition-colors duration-(--merino-dur-fast) ease-(--merino-ease-standard)\",\n      \"group-data-striped/table:even:bg-surface-sunken hover:bg-surface-hover data-selected:bg-accent-subtle group-data-striped/table:data-selected:even:bg-accent-subtle\",\n    ].join(\" \"),\n    props,\n    { \"data-selected\": selected ? \"\" : undefined },\n  );\n}\n\nexport type TableHeadProps = PartProps<\"th\", HTMLTableCellElement> & {\n  /** Defaults to \"col\". Use \"row\" for a header that names a row. */\n  scope?: \"col\" | \"row\" | \"colgroup\" | \"rowgroup\";\n  align?: TableAlign;\n};\n\n/** A header cell. */\nexport function TableHead({ scope = \"col\", align = \"start\", ...props }: TableHeadProps) {\n  return useTablePart(\n    \"th\",\n    \"table-head\",\n    cn(\n      \"h-(--merino-control-h-md) px-(--merino-control-px-md) text-ui-sm font-(--merino-label-weight) whitespace-nowrap text-fg-muted\",\n      alignClass[align],\n    ),\n    props,\n    { scope, \"data-align\": align },\n  );\n}\n\nexport type TableCellProps = PartProps<\"td\", HTMLTableCellElement> & {\n  align?: TableAlign;\n  /** Right-aligns by default and uses figures of equal width, so columns of numbers line up. */\n  numeric?: boolean;\n};\n\nexport function TableCell({ align, numeric = false, ...props }: TableCellProps) {\n  const resolved: TableAlign = align ?? (numeric ? \"end\" : \"start\");\n  return useTablePart(\n    \"td\",\n    \"table-cell\",\n    cn(\n      \"h-(--merino-control-h-md) px-(--merino-control-px-md) py-2 align-middle\",\n      alignClass[resolved],\n      numeric && \"tabular-nums\",\n    ),\n    props,\n    { \"data-align\": resolved, ...(numeric ? { \"data-numeric\": \"\" } : {}) },\n  );\n}\n"
+    }
+  ],
+  "categories": [
+    "data-display"
+  ],
+  "meta": {
+    "tier": "free",
+    "kind": "component",
+    "tags": [
+      "table",
+      "data",
+      "rows",
+      "columns"
+    ],
+    "keywords": [
+      "table",
+      "grid",
+      "rows",
+      "list of records",
+      "invoice list",
+      "data table"
+    ]
+  }
+}

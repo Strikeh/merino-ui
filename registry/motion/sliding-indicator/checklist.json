@@ -1,0 +1,8 @@
+{
+  "contract": 1,
+  "checks": {
+    "behavior": "sliding-indicator.test.tsx",
+    "reducedMotion": "sliding-indicator.test.tsx",
+    "demo": "sliding-indicator.demo.tsx"
+  }
+}

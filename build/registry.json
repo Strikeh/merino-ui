@@ -1,0 +1,4207 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "merino-ui",
+  "items": [
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "A stack of headings that each reveal a panel, one at a time or several together, with a smooth height animation.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json"
+      ],
+      "categories": [
+        "disclosure"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "accordion",
+          "disclosure",
+          "faq",
+          "collapsible"
+        ],
+        "keywords": [
+          "accordion",
+          "faq",
+          "expand",
+          "collapse",
+          "disclosure",
+          "collapsible sections"
+        ]
+      },
+      "files": [
+        {
+          "path": "accordion/accordion.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/accordion.tsx"
+        }
+      ]
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "An inline message with a tone, an icon, a title, a description and optional actions, shown in the flow of the page.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json"
+      ],
+      "categories": [
+        "feedback"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "alert",
+          "message",
+          "banner",
+          "feedback"
+        ],
+        "keywords": [
+          "callout",
+          "notice",
+          "inline message",
+          "warning box",
+          "error message",
+          "info banner"
+        ]
+      },
+      "files": [
+        {
+          "path": "alert/alert.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/alert.tsx"
+        }
+      ]
+    },
+    {
+      "name": "alert-dialog",
+      "type": "registry:ui",
+      "title": "Alert dialog",
+      "description": "A modal that asks one question before an action goes ahead. Focus starts on Cancel, the confirming button names the action in Button's destructive look, and only a button or Escape closes it.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json",
+        "https://merino-ui.com/r/button.json"
+      ],
+      "categories": [
+        "overlays"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "alert-dialog",
+          "confirm",
+          "modal",
+          "overlay",
+          "focus-trap"
+        ],
+        "keywords": [
+          "confirm dialog",
+          "are you sure",
+          "delete confirmation",
+          "destructive action",
+          "confirmation modal"
+        ]
+      },
+      "files": [
+        {
+          "path": "alert-dialog/alert-dialog.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/alert-dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "answer-feedback",
+      "type": "registry:ui",
+      "title": "Answer feedback",
+      "description": "Thumbs up or down for an answer; thumbs down asks what was wrong.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json",
+        "https://merino-ui.com/r/button.json",
+        "https://merino-ui.com/r/textarea.json",
+        "https://merino-ui.com/r/check-draw.json",
+        "https://merino-ui.com/r/fold-open.json"
+      ],
+      "categories": [
+        "ai"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "ai",
+          "feedback",
+          "chat",
+          "rating"
+        ],
+        "keywords": [
+          "thumbs up down",
+          "rate answer",
+          "ai feedback",
+          "like dislike",
+          "response rating"
+        ]
+      },
+      "files": [
+        {
+          "path": "answer-feedback/answer-feedback.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/answer-feedback.tsx"
+        }
+      ]
+    },
+    {
+      "name": "async-button",
+      "type": "registry:ui",
+      "title": "Async button",
+      "description": "Runs a task and shows working, done or failed on the button itself, at a fixed width.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json",
+        "https://merino-ui.com/r/button.json",
+        "https://merino-ui.com/r/spinner.json"
+      ],
+      "categories": [
+        "actions"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "async",
+          "loading",
+          "feedback"
+        ],
+        "keywords": [
+          "async button",
+          "action button",
+          "submit button",
+          "loading button",
+          "button with status"
+        ]
+      },
+      "files": [
+        {
+          "path": "async-button/async-button.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/async-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "A person's picture with an initials fallback, optional presence dot, five sizes and an overlapping group with a +N count.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json"
+      ],
+      "categories": [
+        "data-display"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "avatar",
+          "profile",
+          "user"
+        ],
+        "keywords": [
+          "profile picture",
+          "initials",
+          "user image",
+          "presence",
+          "member stack",
+          "avatar group"
+        ]
+      },
+      "files": [
+        {
+          "path": "avatar/avatar.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/avatar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "back-to-top",
+      "type": "registry:ui",
+      "title": "Back to top",
+      "description": "A round button that returns a page or a scroll container to its top; its edge is a ring that fills as you scroll and closes at the end.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json",
+        "https://merino-ui.com/r/button.json",
+        "https://merino-ui.com/r/tooltip.json"
+      ],
+      "categories": [
+        "navigation"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "scroll",
+          "navigation",
+          "progress"
+        ],
+        "keywords": [
+          "back to top",
+          "scroll to top",
+          "scroll progress",
+          "reading progress ring",
+          "floating button"
+        ]
+      },
+      "files": [
+        {
+          "path": "back-to-top/back-to-top.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/back-to-top.tsx"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "A small label for a status, category or count, with eight statuses that carry their own icon, nine label colours and three weights, that can render as a link.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json"
+      ],
+      "categories": [
+        "feedback"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "badge",
+          "label",
+          "status",
+          "count"
+        ],
+        "keywords": [
+          "tag",
+          "chip",
+          "pill",
+          "status label",
+          "status icon",
+          "label colour",
+          "counter",
+          "lozenge"
+        ]
+      },
+      "files": [
+        {
+          "path": "badge/badge.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/badge.tsx"
+        }
+      ]
+    },
+    {
+      "name": "banner",
+      "type": "registry:ui",
+      "title": "Banner",
+      "description": "A notice across the full width of the top of a page, with a tone, an optional action and a close button whose memory the caller decides.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json"
+      ],
+      "categories": [
+        "feedback"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "banner",
+          "announcement",
+          "feedback",
+          "status"
+        ],
+        "keywords": [
+          "banner",
+          "announcement bar",
+          "site notice",
+          "top bar notice",
+          "system notice"
+        ]
+      },
+      "files": [
+        {
+          "path": "banner/banner.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/banner.tsx"
+        }
+      ]
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:ui",
+      "title": "Breadcrumb",
+      "description": "Shows where the current page sits in a hierarchy as a trail of links, and folds the middle of a long trail into a menu.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json",
+        "https://merino-ui.com/r/dropdown-menu.json"
+      ],
+      "categories": [
+        "navigation"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "breadcrumb",
+          "navigation",
+          "trail",
+          "hierarchy"
+        ],
+        "keywords": [
+          "breadcrumbs",
+          "path",
+          "you are here",
+          "parent pages",
+          "trail of links",
+          "folder path"
+        ]
+      },
+      "files": [
+        {
+          "path": "breadcrumb/breadcrumb.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/breadcrumb.tsx"
+        }
+      ]
+    },
+    {
+      "name": "busy-button",
+      "type": "registry:ui",
+      "title": "Busy button",
+      "description": "A submit control swaps its label for three pulsing dots while work runs, without changing its width.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json"
+      ],
+      "categories": [
+        "motion"
+      ],
+      "docs": "Import components/merino-ui/motion/busy-button.css in your global stylesheet, after merino-ui.css.",
+      "meta": {
+        "tier": "free",
+        "kind": "motion",
+        "tags": [
+          "motion",
+          "loading",
+          "pending"
+        ],
+        "keywords": [
+          "loading control",
+          "submit spinner",
+          "pending state",
+          "aria-busy",
+          "progress dots"
+        ]
+      },
+      "files": [
+        {
+          "path": "busy-button/busy-button.css",
+          "type": "registry:ui",
+          "target": "components/merino-ui/motion/busy-button.css"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "The action control: six looks, three sizes, a loading state that keeps the layout, and a render prop to turn it into a link.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json",
+        "https://merino-ui.com/r/kbd.json"
+      ],
+      "categories": [
+        "actions"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "button",
+          "action",
+          "form",
+          "loading"
+        ],
+        "keywords": [
+          "button",
+          "cta",
+          "submit",
+          "primary action",
+          "icon button",
+          "loading button",
+          "soft button",
+          "link button",
+          "cancel button",
+          "delete button",
+          "confirm button"
+        ]
+      },
+      "files": [
+        {
+          "path": "button/button.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "button-group",
+      "type": "registry:ui",
+      "title": "Button group",
+      "description": "Buttons joined under one frame with hairline dividers, across or down, with an optional text part.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json"
+      ],
+      "categories": [
+        "actions"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "group",
+          "segmented",
+          "actions"
+        ],
+        "keywords": [
+          "button group",
+          "joined buttons",
+          "segmented buttons",
+          "button bar",
+          "grouped actions"
+        ]
+      },
+      "files": [
+        {
+          "path": "button-group/button-group.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/button-group.tsx"
+        }
+      ]
+    },
+    {
+      "name": "calendar",
+      "type": "registry:ui",
+      "title": "Calendar",
+      "description": "A month grid for picking one date, with arrow, Page Up, Page Down, Home and End keys, min, max and disabled days, and month names, digits and week start from the locale.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json"
+      ],
+      "categories": [
+        "forms"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "calendar",
+          "date",
+          "month",
+          "form"
+        ],
+        "keywords": [
+          "calendar",
+          "month view",
+          "date grid",
+          "delivery date",
+          "booking days",
+          "date selection"
+        ]
+      },
+      "files": [
+        {
+          "path": "calendar/calendar.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/calendar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "A surface that groups related content: header, photo, content and footer parts, words and chips on a photo, facts, progress, three looks, link or button behaviour and a link that the whole card follows.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json"
+      ],
+      "categories": [
+        "layout"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "card",
+          "surface",
+          "container",
+          "panel"
+        ],
+        "keywords": [
+          "tile",
+          "panel",
+          "box",
+          "container",
+          "teaser",
+          "product card",
+          "link card",
+          "image card",
+          "photo card",
+          "overlay card",
+          "horizontal card",
+          "progress card"
+        ]
+      },
+      "files": [
+        {
+          "path": "card/card.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "check-draw",
+      "type": "registry:ui",
+      "title": "Check draw",
+      "description": "A check mark draws itself in two strokes when something is confirmed.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json"
+      ],
+      "categories": [
+        "motion"
+      ],
+      "docs": "Import components/merino-ui/motion/check-draw.css in your global stylesheet, after merino-ui.css.",
+      "meta": {
+        "tier": "free",
+        "kind": "motion",
+        "tags": [
+          "motion",
+          "success",
+          "confirmation"
+        ],
+        "keywords": [
+          "checkmark animation",
+          "success tick",
+          "confirmation",
+          "draw check"
+        ]
+      },
+      "files": [
+        {
+          "path": "check-draw/check-draw.css",
+          "type": "registry:ui",
+          "target": "components/merino-ui/motion/check-draw.css"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "A box that is checked, unchecked or mixed, with optional label and description, plus a group that collects a list of values.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json"
+      ],
+      "categories": [
+        "forms"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "checkbox",
+          "form",
+          "selection",
+          "group"
+        ],
+        "keywords": [
+          "check box",
+          "tick box",
+          "multi select",
+          "terms",
+          "select all",
+          "indeterminate"
+        ]
+      },
+      "files": [
+        {
+          "path": "checkbox/checkbox.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/checkbox.tsx"
+        }
+      ]
+    },
+    {
+      "name": "choice-cards",
+      "type": "registry:ui",
+      "title": "Choice cards",
+      "description": "A radio or checkbox group drawn as cards, each with a title, a hint and an optional price.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json"
+      ],
+      "categories": [
+        "forms"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "radio",
+          "checkbox",
+          "cards",
+          "selection",
+          "form"
+        ],
+        "keywords": [
+          "selectable cards",
+          "radio cards",
+          "option cards",
+          "checkbox cards",
+          "selectable option cards"
+        ]
+      },
+      "files": [
+        {
+          "path": "choice-cards/choice-cards.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/choice-cards.tsx"
+        }
+      ]
+    },
+    {
+      "name": "code-block",
+      "type": "registry:ui",
+      "title": "Code block",
+      "description": "Code with a file name, line numbers, marked lines and a Copy button; colours come from your own highlighter.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json",
+        "https://merino-ui.com/r/copy-button.json",
+        "https://merino-ui.com/r/scroll-area.json"
+      ],
+      "categories": [
+        "data-display"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "code",
+          "snippet",
+          "copy",
+          "syntax"
+        ],
+        "keywords": [
+          "code block",
+          "code snippet",
+          "syntax highlighting",
+          "pre",
+          "line numbers",
+          "copy code"
+        ]
+      },
+      "files": [
+        {
+          "path": "code-block/code-block.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/code-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "code-field",
+      "type": "registry:ui",
+      "title": "Code field",
+      "description": "A one-time code input with one box per character; pasting a whole code fills every box. Built on Base UI OTP Field.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json"
+      ],
+      "categories": [
+        "forms"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "input",
+          "otp",
+          "code",
+          "verification",
+          "form"
+        ],
+        "keywords": [
+          "otp input",
+          "verification code",
+          "one time code",
+          "pin input",
+          "sms code",
+          "pin field",
+          "passcode"
+        ]
+      },
+      "files": [
+        {
+          "path": "code-field/code-field.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/code-field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "collapsible",
+      "type": "registry:ui",
+      "title": "Collapsible",
+      "description": "One trigger that folds a single region open and closed, using the fold-open motion recipe.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json"
+      ],
+      "categories": [
+        "disclosure"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "collapsible",
+          "disclosure",
+          "expand",
+          "fold"
+        ],
+        "keywords": [
+          "collapse",
+          "expand",
+          "show more",
+          "read more",
+          "truncate text",
+          "spoiler",
+          "toggle region",
+          "disclosure",
+          "fold open"
+        ]
+      },
+      "files": [
+        {
+          "path": "collapsible/collapsible.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/collapsible.tsx"
+        }
+      ]
+    },
+    {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "description": "A text input that filters a list of options as you type and lets you pick one, with label, empty state, help text and error message.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json"
+      ],
+      "categories": [
+        "forms"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "combobox",
+          "autocomplete",
+          "form",
+          "search"
+        ],
+        "keywords": [
+          "autocomplete",
+          "searchable select",
+          "typeahead",
+          "filter list",
+          "country picker"
+        ]
+      },
+      "files": [
+        {
+          "path": "combobox/combobox.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/combobox.tsx"
+        }
+      ]
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:ui",
+      "title": "Context menu",
+      "description": "A menu of commands for one area, opened with a right click, a long press or the keyboard's context-menu key, with the same item parts as the dropdown menu.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json",
+        "https://merino-ui.com/r/dropdown-menu.json"
+      ],
+      "categories": [
+        "overlays"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "context-menu",
+          "menu",
+          "right-click",
+          "overlay"
+        ],
+        "keywords": [
+          "right click menu",
+          "shortcut menu",
+          "long press menu",
+          "file actions",
+          "row actions"
+        ]
+      },
+      "files": [
+        {
+          "path": "context-menu/context-menu.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/context-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "copy-button",
+      "type": "registry:ui",
+      "title": "Copy button",
+      "description": "Copies a value, says Copied for 2 seconds, and says plainly when the clipboard refuses.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json",
+        "https://merino-ui.com/r/button.json",
+        "https://merino-ui.com/r/icon-button.json"
+      ],
+      "categories": [
+        "actions"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "button",
+          "copy",
+          "clipboard",
+          "feedback"
+        ],
+        "keywords": [
+          "copy button",
+          "copy to clipboard",
+          "copy link",
+          "copy code",
+          "clipboard"
+        ]
+      },
+      "files": [
+        {
+          "path": "copy-button/copy-button.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/copy-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "credit-card",
+      "type": "registry:ui",
+      "title": "Credit card",
+      "description": "A payment card's face with the company, contactless waves, number, holder, expiry date and network mark. Six looks, two-tone bands, a masked number and one width that keeps the proportions.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json"
+      ],
+      "categories": [
+        "data-display"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "payment",
+          "card",
+          "billing"
+        ],
+        "keywords": [
+          "bank card",
+          "debit card",
+          "payment method",
+          "virtual card",
+          "card number",
+          "masked number",
+          "glass"
+        ]
+      },
+      "files": [
+        {
+          "path": "credit-card/credit-card.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/credit-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "Date picker",
+      "description": "A text field that reads a date typed in the locale's order, with a calendar button that opens Calendar in a popover and optional quick chips such as Today and Next Monday.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json",
+        "https://merino-ui.com/r/calendar.json"
+      ],
+      "categories": [
+        "forms"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "date",
+          "picker",
+          "calendar",
+          "form",
+          "input"
+        ],
+        "keywords": [
+          "date picker",
+          "date field",
+          "date input",
+          "due date",
+          "birth date",
+          "quick dates",
+          "calendar popover"
+        ]
+      },
+      "files": [
+        {
+          "path": "date-picker/date-picker.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/date-picker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "description-list",
+      "type": "registry:ui",
+      "title": "Description list",
+      "description": "Label and value pairs, such as the facts of an invoice, in one or two columns, as a dl.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json"
+      ],
+      "categories": [
+        "data-display"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "details",
+          "key-value",
+          "facts",
+          "summary"
+        ],
+        "keywords": [
+          "description list",
+          "key value list",
+          "details list",
+          "dl",
+          "property list",
+          "data list"
+        ]
+      },
+      "files": [
+        {
+          "path": "description-list/description-list.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/description-list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "A modal dialog with focus trap, scroll lock, Escape to close and focus return, built from small parts you compose.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json"
+      ],
+      "categories": [
+        "overlays"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "dialog",
+          "modal",
+          "overlay",
+          "focus-trap"
+        ],
+        "keywords": [
+          "modal",
+          "dialog",
+          "popup",
+          "confirm",
+          "overlay",
+          "lightbox"
+        ]
+      },
+      "files": [
+        {
+          "path": "dialog/dialog.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "drag-glide",
+      "type": "registry:ui",
+      "title": "Drag and glide",
+      "description": "Content is dragged with a mouse or pen, then glides to rest or to a snap point without overshooting.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json"
+      ],
+      "categories": [
+        "motion"
+      ],
+      "docs": "Import components/merino-ui/motion/drag-glide.css in your global stylesheet, after merino-ui.css.",
+      "meta": {
+        "tier": "free",
+        "kind": "motion",
+        "tags": [
+          "motion",
+          "gesture"
+        ],
+        "keywords": [
+          "drag to scroll",
+          "flick",
+          "momentum",
+          "inertia",
+          "swipe with a mouse",
+          "snap"
+        ]
+      },
+      "files": [
+        {
+          "path": "drag-glide/drag-glide.css",
+          "type": "registry:ui",
+          "target": "components/merino-ui/motion/drag-glide.css"
+        },
+        {
+          "path": "drag-glide/drag-glide.ts",
+          "type": "registry:ui",
+          "target": "components/merino-ui/motion/drag-glide.ts"
+        }
+      ]
+    },
+    {
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "Drawer",
+      "description": "A panel that slides in from the edge of the screen, modal with focus trap, scroll lock, Escape and swipe to dismiss, built from small parts you compose. A bottom sheet can rest at snap points such as part and full height.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json"
+      ],
+      "categories": [
+        "overlays"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "drawer",
+          "sheet",
+          "panel",
+          "overlay",
+          "focus-trap"
+        ],
+        "keywords": [
+          "sheet",
+          "side panel",
+          "slide-over",
+          "offcanvas",
+          "bottom sheet",
+          "filters panel"
+        ]
+      },
+      "files": [
+        {
+          "path": "drawer/drawer.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/drawer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "Dropdown menu",
+      "description": "A menu of commands opened from a button, with arrow-key navigation, typeahead, checkbox and radio items, nested menus and focus return, built from small parts you compose.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json",
+        "https://merino-ui.com/r/kbd.json"
+      ],
+      "categories": [
+        "overlays"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "menu",
+          "dropdown",
+          "overlay",
+          "commands"
+        ],
+        "keywords": [
+          "dropdown",
+          "menu",
+          "context actions",
+          "kebab menu",
+          "action menu",
+          "commands",
+          "submenu",
+          "more actions"
+        ]
+      },
+      "files": [
+        {
+          "path": "dropdown-menu/dropdown-menu.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/dropdown-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "empty-state",
+      "type": "registry:ui",
+      "title": "Empty state",
+      "description": "A placeholder for a list, table or page with nothing to show: an icon, a title, a short explanation and the next step.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json"
+      ],
+      "categories": [
+        "feedback"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "empty",
+          "placeholder",
+          "zero-state"
+        ],
+        "keywords": [
+          "no results",
+          "no data",
+          "blank slate",
+          "zero state",
+          "nothing here yet"
+        ]
+      },
+      "files": [
+        {
+          "path": "empty-state/empty-state.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/empty-state.tsx"
+        }
+      ]
+    },
+    {
+      "name": "error-nudge",
+      "type": "registry:ui",
+      "title": "Error nudge",
+      "description": "A field shakes sideways once when its entry is rejected, so a failure is noticed without a pop-up.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json"
+      ],
+      "categories": [
+        "motion"
+      ],
+      "docs": "Import components/merino-ui/motion/error-nudge.css in your global stylesheet, after merino-ui.css.",
+      "meta": {
+        "tier": "free",
+        "kind": "motion",
+        "tags": [
+          "motion",
+          "validation",
+          "error"
+        ],
+        "keywords": [
+          "shake on error",
+          "invalid field shake",
+          "rejection nudge",
+          "nudge"
+        ]
+      },
+      "files": [
+        {
+          "path": "error-nudge/error-nudge.css",
+          "type": "registry:ui",
+          "target": "components/merino-ui/motion/error-nudge.css"
+        }
+      ]
+    },
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "title": "Field",
+      "description": "Gives any control or group of controls a label, a hint and an error, built on Base UI Field and Fieldset.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json"
+      ],
+      "categories": [
+        "forms"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "form",
+          "label",
+          "validation",
+          "fieldset"
+        ],
+        "keywords": [
+          "form field",
+          "label",
+          "error message",
+          "fieldset",
+          "legend",
+          "hint",
+          "form group",
+          "validation message"
+        ]
+      },
+      "files": [
+        {
+          "path": "field/field.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "fold-open",
+      "type": "registry:ui",
+      "title": "Fold open",
+      "description": "A region unfolds to its natural height and folds back, pushing what is below it.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json"
+      ],
+      "categories": [
+        "motion"
+      ],
+      "docs": "Import components/merino-ui/motion/fold-open.css in your global stylesheet, after merino-ui.css.",
+      "meta": {
+        "tier": "free",
+        "kind": "motion",
+        "tags": [
+          "motion",
+          "disclosure",
+          "height"
+        ],
+        "keywords": [
+          "accordion animation",
+          "collapse",
+          "expand",
+          "disclosure",
+          "height transition"
+        ]
+      },
+      "files": [
+        {
+          "path": "fold-open/fold-open.css",
+          "type": "registry:ui",
+          "target": "components/merino-ui/motion/fold-open.css"
+        }
+      ]
+    },
+    {
+      "name": "grow-from-trigger",
+      "type": "registry:ui",
+      "title": "Grow from trigger",
+      "description": "A popup scales and fades out of the control that opened it, and back into it when it closes.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json"
+      ],
+      "categories": [
+        "motion"
+      ],
+      "docs": "Import components/merino-ui/motion/grow-from-trigger.css in your global stylesheet, after merino-ui.css.",
+      "meta": {
+        "tier": "free",
+        "kind": "motion",
+        "tags": [
+          "motion",
+          "popover",
+          "origin"
+        ],
+        "keywords": [
+          "popover animation",
+          "menu open",
+          "scale from origin",
+          "transform origin",
+          "dropdown motion"
+        ]
+      },
+      "files": [
+        {
+          "path": "grow-from-trigger/grow-from-trigger.css",
+          "type": "registry:ui",
+          "target": "components/merino-ui/motion/grow-from-trigger.css"
+        }
+      ]
+    },
+    {
+      "name": "hover-card",
+      "type": "registry:ui",
+      "title": "Hover card",
+      "description": "A small card that previews what a link points to. It opens when the link is hovered for a moment or focused, and closes when the pointer or focus leaves.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json"
+      ],
+      "categories": [
+        "overlays"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "hover-card",
+          "preview",
+          "link",
+          "overlay"
+        ],
+        "keywords": [
+          "link preview",
+          "profile card",
+          "user card",
+          "mention preview",
+          "peek"
+        ]
+      },
+      "files": [
+        {
+          "path": "hover-card/hover-card.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/hover-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-button",
+      "type": "registry:ui",
+      "title": "Icon button",
+      "description": "A square button for one icon: the label names it and fills a tooltip, with an optional key hint.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json",
+        "https://merino-ui.com/r/button.json",
+        "https://merino-ui.com/r/tooltip.json"
+      ],
+      "categories": [
+        "actions"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "icon",
+          "tooltip",
+          "action"
+        ],
+        "keywords": [
+          "icon button",
+          "toolbar button",
+          "square button",
+          "icon only button",
+          "button with tooltip"
+        ]
+      },
+      "files": [
+        {
+          "path": "icon-button/icon-button.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/icon-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-swap",
+      "type": "registry:ui",
+      "title": "Icon swap",
+      "description": "Two icons share one spot and trade places with a quick scale, blur and fade.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json"
+      ],
+      "categories": [
+        "motion"
+      ],
+      "docs": "Import components/merino-ui/motion/icon-swap.css in your global stylesheet, after merino-ui.css.",
+      "meta": {
+        "tier": "free",
+        "kind": "motion",
+        "tags": [
+          "motion",
+          "icon",
+          "crossfade"
+        ],
+        "keywords": [
+          "icon morph",
+          "toggle icon",
+          "copy to check",
+          "menu to close",
+          "crossfade icon"
+        ]
+      },
+      "files": [
+        {
+          "path": "icon-swap/icon-swap.css",
+          "type": "registry:ui",
+          "target": "components/merino-ui/motion/icon-swap.css"
+        }
+      ]
+    },
+    {
+      "name": "indicator",
+      "type": "registry:ui",
+      "title": "Indicator",
+      "description": "A count or dot pinned to a corner of an avatar, icon or button, with text for screen readers.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json"
+      ],
+      "categories": [
+        "data-display"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "count",
+          "badge",
+          "notification",
+          "unread"
+        ],
+        "keywords": [
+          "notification badge",
+          "unread count",
+          "badge on avatar",
+          "dot badge",
+          "counter"
+        ]
+      },
+      "files": [
+        {
+          "path": "indicator/indicator.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/indicator.tsx"
+        }
+      ]
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd",
+      "description": "A key cap for a keyboard shortcut, alone or as a combination: Ctrl K on Windows and ⌘ K on a Mac, picked for the person reading.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json"
+      ],
+      "categories": [
+        "data-display"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "keyboard",
+          "shortcut",
+          "key"
+        ],
+        "keywords": [
+          "kbd",
+          "keyboard key",
+          "key cap",
+          "shortcut hint",
+          "hotkey",
+          "keyboard shortcut",
+          "mac shortcut",
+          "command key"
+        ]
+      },
+      "files": [
+        {
+          "path": "kbd/kbd.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/kbd.tsx"
+        }
+      ]
+    },
+    {
+      "name": "list",
+      "type": "registry:ui",
+      "title": "List",
+      "description": "Rows with a leading avatar or icon, a title, a description and trailing actions.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json"
+      ],
+      "categories": [
+        "data-display"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "rows",
+          "people",
+          "files",
+          "items"
+        ],
+        "keywords": [
+          "list",
+          "list group",
+          "item list",
+          "stacked list",
+          "member list",
+          "file list"
+        ]
+      },
+      "files": [
+        {
+          "path": "list/list.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "list-enter-leave",
+      "type": "registry:ui",
+      "title": "List enter and leave",
+      "description": "Rows grow in when added and shrink out when removed, so the rows around them glide instead of jump.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json"
+      ],
+      "categories": [
+        "motion"
+      ],
+      "docs": "Import components/merino-ui/motion/list-enter-leave.css in your global stylesheet, after merino-ui.css.",
+      "meta": {
+        "tier": "free",
+        "kind": "motion",
+        "tags": [
+          "motion",
+          "list",
+          "height"
+        ],
+        "keywords": [
+          "add item animation",
+          "remove item",
+          "list transition",
+          "collapse row",
+          "todo list"
+        ]
+      },
+      "files": [
+        {
+          "path": "list-enter-leave/list-enter-leave.css",
+          "type": "registry:ui",
+          "target": "components/merino-ui/motion/list-enter-leave.css"
+        },
+        {
+          "path": "list-enter-leave/list-enter-leave.ts",
+          "type": "registry:ui",
+          "target": "components/merino-ui/motion/list-enter-leave.ts"
+        }
+      ]
+    },
+    {
+      "name": "merino-ui-core",
+      "type": "registry:style",
+      "title": "Merino UI core",
+      "description": "Shared code every Merino UI item imports: the cn class merger, UiProvider for swapping the link and image components, FigureText for figures with rolling digits, SkipLink for the first stop of a page, the key names of a shortcut, and list-detail, controllable-state, reduced-motion, error-nudge and direction hooks.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [],
+      "categories": [
+        "foundation"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "foundation",
+        "tags": [
+          "utilities",
+          "hooks",
+          "provider"
+        ],
+        "keywords": [
+          "cn",
+          "class names",
+          "tailwind-merge",
+          "provider",
+          "controlled state",
+          "reduced motion"
+        ]
+      },
+      "files": [
+        {
+          "path": "merino-ui-core/caret.ts",
+          "type": "registry:lib",
+          "target": "components/merino-ui/core/caret.ts"
+        },
+        {
+          "path": "merino-ui-core/cn.ts",
+          "type": "registry:lib",
+          "target": "components/merino-ui/core/cn.ts"
+        },
+        {
+          "path": "merino-ui-core/contract.ts",
+          "type": "registry:lib",
+          "target": "components/merino-ui/core/contract.ts"
+        },
+        {
+          "path": "merino-ui-core/error-nudge.ts",
+          "type": "registry:lib",
+          "target": "components/merino-ui/core/error-nudge.ts"
+        },
+        {
+          "path": "merino-ui-core/figure.tsx",
+          "type": "registry:lib",
+          "target": "components/merino-ui/core/figure.tsx"
+        },
+        {
+          "path": "merino-ui-core/focus.ts",
+          "type": "registry:lib",
+          "target": "components/merino-ui/core/focus.ts"
+        },
+        {
+          "path": "merino-ui-core/hooks.ts",
+          "type": "registry:lib",
+          "target": "components/merino-ui/core/hooks.ts"
+        },
+        {
+          "path": "merino-ui-core/index.ts",
+          "type": "registry:lib",
+          "target": "components/merino-ui/core/index.ts"
+        },
+        {
+          "path": "merino-ui-core/line-direction.ts",
+          "type": "registry:lib",
+          "target": "components/merino-ui/core/line-direction.ts"
+        },
+        {
+          "path": "merino-ui-core/list-detail.ts",
+          "type": "registry:lib",
+          "target": "components/merino-ui/core/list-detail.ts"
+        },
+        {
+          "path": "merino-ui-core/provider.tsx",
+          "type": "registry:lib",
+          "target": "components/merino-ui/core/provider.tsx"
+        },
+        {
+          "path": "merino-ui-core/shortcut.ts",
+          "type": "registry:lib",
+          "target": "components/merino-ui/core/shortcut.ts"
+        },
+        {
+          "path": "merino-ui-core/skip-link.tsx",
+          "type": "registry:lib",
+          "target": "components/merino-ui/core/skip-link.tsx"
+        },
+        {
+          "path": "merino-ui-core/slider.ts",
+          "type": "registry:lib",
+          "target": "components/merino-ui/core/slider.ts"
+        }
+      ]
+    },
+    {
+      "name": "merino-ui-foundation",
+      "type": "registry:style",
+      "title": "Merino UI foundation",
+      "description": "Design tokens every Merino UI item reads: OKLCH colour scales, light and dark semantic roles, accent presets, radius, density, type, depth and motion, with the Tailwind v4 mapping.",
+      "dependencies": [
+        "@fontsource-variable/instrument-sans@^6.0.0"
+      ],
+      "registryDependencies": [],
+      "categories": [
+        "foundation"
+      ],
+      "docs": "Import the two installed CSS files in your global stylesheet, after Tailwind's own import: @import \"tailwindcss\"; @import \"<path to components/merino-ui>/merino-ui.css\"; @import \"<path to components/merino-ui>/merino-ui-tailwind.css\"; (for src/index.css in a project with a src folder, the path is ./components/merino-ui/...). The typeface, Instrument Sans, is installed with them. Where your app's font only came with its template (Geist, Inter, Arial, system-ui), remove it and add @theme inline { --font-sans: var(--merino-font-sans); }. Where you have a brand font, set --merino-font-sans and --merino-font-display to it.",
+      "meta": {
+        "tier": "free",
+        "kind": "foundation",
+        "tags": [
+          "tokens",
+          "theme",
+          "tailwind",
+          "dark-mode"
+        ],
+        "keywords": [
+          "design tokens",
+          "theme",
+          "css variables",
+          "oklch",
+          "dark mode",
+          "accent",
+          "density"
+        ]
+      },
+      "files": [
+        {
+          "path": "merino-ui-foundation/merino-ui.css",
+          "type": "registry:file",
+          "target": "components/merino-ui/merino-ui.css"
+        },
+        {
+          "path": "merino-ui-foundation/merino-ui-tailwind.css",
+          "type": "registry:file",
+          "target": "components/merino-ui/merino-ui-tailwind.css"
+        }
+      ]
+    },
+    {
+      "name": "merino-ui-skill",
+      "type": "registry:item",
+      "title": "Merino UI agent skill",
+      "description": "Agent skill for building with Merino UI: a workflow over the MCP tools or the site's text catalog, a page guide, rules for design, motion, accessibility, composition and look, a review checklist, and a short instruction block for AGENTS.md or CLAUDE.md.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "categories": [
+        "foundation"
+      ],
+      "docs": "The skill is in .claude/skills/merino-ui/ and .agents/skills/merino-ui/. Add the block in its INSTRUCTIONS.md to your AGENTS.md or CLAUDE.md. Connect the Merino UI MCP server if you have it; without it the skill uses the site's text catalog and the shadcn CLI.",
+      "meta": {
+        "tier": "free",
+        "kind": "foundation",
+        "tags": [
+          "agent",
+          "skill",
+          "mcp",
+          "ai"
+        ],
+        "keywords": [
+          "agent skill",
+          "claude skill",
+          "AGENTS.md",
+          "CLAUDE.md",
+          "instructions",
+          "mcp",
+          "ai agents"
+        ]
+      },
+      "files": [
+        {
+          "path": "merino-ui-skill/SKILL.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/merino-ui/SKILL.md"
+        },
+        {
+          "path": "merino-ui-skill/INSTRUCTIONS.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/merino-ui/INSTRUCTIONS.md"
+        },
+        {
+          "path": "merino-ui-skill/references/pages.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/merino-ui/references/pages.md"
+        },
+        {
+          "path": "merino-ui-skill/references/design.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/merino-ui/references/design.md"
+        },
+        {
+          "path": "merino-ui-skill/references/motion.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/merino-ui/references/motion.md"
+        },
+        {
+          "path": "merino-ui-skill/references/accessibility.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/merino-ui/references/accessibility.md"
+        },
+        {
+          "path": "merino-ui-skill/references/composition.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/merino-ui/references/composition.md"
+        },
+        {
+          "path": "merino-ui-skill/references/look.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/merino-ui/references/look.md"
+        },
+        {
+          "path": "merino-ui-skill/references/review-checklist.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/merino-ui/references/review-checklist.md"
+        },
+        {
+          "path": "merino-ui-skill/SKILL.md",
+          "type": "registry:file",
+          "target": "~/.agents/skills/merino-ui/SKILL.md"
+        },
+        {
+          "path": "merino-ui-skill/INSTRUCTIONS.md",
+          "type": "registry:file",
+          "target": "~/.agents/skills/merino-ui/INSTRUCTIONS.md"
+        },
+        {
+          "path": "merino-ui-skill/references/pages.md",
+          "type": "registry:file",
+          "target": "~/.agents/skills/merino-ui/references/pages.md"
+        },
+        {
+          "path": "merino-ui-skill/references/design.md",
+          "type": "registry:file",
+          "target": "~/.agents/skills/merino-ui/references/design.md"
+        },
+        {
+          "path": "merino-ui-skill/references/motion.md",
+          "type": "registry:file",
+          "target": "~/.agents/skills/merino-ui/references/motion.md"
+        },
+        {
+          "path": "merino-ui-skill/references/accessibility.md",
+          "type": "registry:file",
+          "target": "~/.agents/skills/merino-ui/references/accessibility.md"
+        },
+        {
+          "path": "merino-ui-skill/references/composition.md",
+          "type": "registry:file",
+          "target": "~/.agents/skills/merino-ui/references/composition.md"
+        },
+        {
+          "path": "merino-ui-skill/references/look.md",
+          "type": "registry:file",
+          "target": "~/.agents/skills/merino-ui/references/look.md"
+        },
+        {
+          "path": "merino-ui-skill/references/review-checklist.md",
+          "type": "registry:file",
+          "target": "~/.agents/skills/merino-ui/references/review-checklist.md"
+        }
+      ]
+    },
+    {
+      "name": "meter",
+      "type": "registry:ui",
+      "title": "Meter",
+      "description": "A level within a known range, such as storage used, with a label, value text and optional named segments.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json"
+      ],
+      "categories": [
+        "feedback"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "meter",
+          "usage",
+          "status"
+        ],
+        "keywords": [
+          "meter",
+          "gauge",
+          "usage bar",
+          "storage bar",
+          "quota",
+          "capacity"
+        ]
+      },
+      "files": [
+        {
+          "path": "meter/meter.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/meter.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mobile-app-store-button",
+      "type": "registry:ui",
+      "title": "Mobile app store button",
+      "description": "A link to your app in Google Play, the App Store or the Galaxy Store, drawn as that store's own badge: filled or outline, 40 or 48 px high.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json"
+      ],
+      "categories": [
+        "actions"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "link",
+          "mobile",
+          "app-store"
+        ],
+        "keywords": [
+          "app store badge",
+          "google play badge",
+          "get it on google play",
+          "download on the app store",
+          "available on galaxy store",
+          "samsung",
+          "ios",
+          "android",
+          "download app",
+          "store badge"
+        ]
+      },
+      "files": [
+        {
+          "path": "mobile-app-store-button/mobile-app-store-button.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/mobile-app-store-button.tsx"
+        },
+        {
+          "path": "mobile-app-store-button/mobile-app-store-artwork.ts",
+          "type": "registry:ui",
+          "target": "components/merino-ui/mobile-app-store-artwork.ts"
+        }
+      ]
+    },
+    {
+      "name": "model-picker",
+      "type": "registry:ui",
+      "title": "Model picker",
+      "description": "Choose a model from a list with a short note each, and how much effort it should use.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json"
+      ],
+      "categories": [
+        "ai"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "ai",
+          "select",
+          "chat"
+        ],
+        "keywords": [
+          "model selector",
+          "llm picker",
+          "ai model dropdown",
+          "reasoning effort",
+          "switch model"
+        ]
+      },
+      "files": [
+        {
+          "path": "model-picker/model-picker.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/model-picker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "navigation-menu",
+      "type": "registry:ui",
+      "title": "Navigation menu",
+      "description": "A row of links and buttons for a site's main navigation, where a button opens a panel of links that each carry a short description.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json"
+      ],
+      "categories": [
+        "navigation"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "navigation",
+          "menu",
+          "header",
+          "links",
+          "panel"
+        ],
+        "keywords": [
+          "mega menu",
+          "site navigation",
+          "header menu",
+          "nav bar",
+          "flyout",
+          "hover menu"
+        ]
+      },
+      "files": [
+        {
+          "path": "navigation-menu/navigation-menu.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/navigation-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "number-field",
+      "type": "registry:ui",
+      "title": "Number field",
+      "description": "A number input with minus and plus buttons, an optional unit after the value, min, max and step, built on Base UI Number Field.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json"
+      ],
+      "categories": [
+        "forms"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "input",
+          "number",
+          "stepper",
+          "form"
+        ],
+        "keywords": [
+          "number input",
+          "stepper",
+          "quantity",
+          "spin button",
+          "increment",
+          "seat count",
+          "numeric field"
+        ]
+      },
+      "files": [
+        {
+          "path": "number-field/number-field.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/number-field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "number-tick",
+      "type": "registry:ui",
+      "title": "Number tick",
+      "description": "Each digit of a number rolls to its new value, so a changing count reads as a change and not a flicker.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json"
+      ],
+      "categories": [
+        "motion"
+      ],
+      "docs": "Import components/merino-ui/motion/number-tick.css in your global stylesheet, after merino-ui.css.",
+      "meta": {
+        "tier": "free",
+        "kind": "motion",
+        "tags": [
+          "motion",
+          "number",
+          "counter"
+        ],
+        "keywords": [
+          "odometer",
+          "counting animation",
+          "rolling digits",
+          "metric change",
+          "animated number"
+        ]
+      },
+      "files": [
+        {
+          "path": "number-tick/number-tick.css",
+          "type": "registry:ui",
+          "target": "components/merino-ui/motion/number-tick.css"
+        },
+        {
+          "path": "number-tick/number-tick.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/motion/number-tick.tsx"
+        }
+      ]
+    },
+    {
+      "name": "on-this-page",
+      "type": "registry:ui",
+      "title": "On this page",
+      "description": "A list of a page's headings that marks the section in view and glides a 2 px bar to it as the page scrolls.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json"
+      ],
+      "categories": [
+        "navigation"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "navigation",
+          "table-of-contents",
+          "scroll",
+          "headings"
+        ],
+        "keywords": [
+          "toc",
+          "contents",
+          "scrollspy",
+          "in this article",
+          "jump links",
+          "section list",
+          "outline"
+        ]
+      },
+      "files": [
+        {
+          "path": "on-this-page/on-this-page.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/on-this-page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "Page navigation with previous and next, numbered pages and ellipses that keep the same width while you page. Pages are buttons, or links when you give it addresses. An optional select sets how many rows a page holds.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-core.json",
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/select.json"
+      ],
+      "categories": [
+        "navigation"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "pagination",
+          "paging",
+          "navigation",
+          "pages"
+        ],
+        "keywords": [
+          "pager",
+          "page numbers",
+          "next page",
+          "previous page",
+          "results",
+          "list pages"
+        ]
+      },
+      "files": [
+        {
+          "path": "pagination/pagination.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/pagination.tsx"
+        }
+      ]
+    },
+    {
+      "name": "password-field",
+      "type": "registry:ui",
+      "title": "Password field",
+      "description": "A password input with a reveal toggle, and opt-in live rules, a four-step strength meter with a next step, and Suggest one with Copy.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json",
+        "https://merino-ui.com/r/button.json",
+        "https://merino-ui.com/r/copy-button.json",
+        "https://merino-ui.com/r/tooltip.json"
+      ],
+      "categories": [
+        "forms"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "input",
+          "form",
+          "password",
+          "validation",
+          "security"
+        ],
+        "keywords": [
+          "password input",
+          "password strength",
+          "strength meter",
+          "password generator",
+          "reveal password",
+          "new password",
+          "password requirements"
+        ]
+      },
+      "files": [
+        {
+          "path": "password-field/password-field.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/password-field.tsx"
+        },
+        {
+          "path": "password-field/password-strength.ts",
+          "type": "registry:ui",
+          "target": "components/merino-ui/password-strength.ts"
+        },
+        {
+          "path": "password-field/password-words.ts",
+          "type": "registry:ui",
+          "target": "components/merino-ui/password-words.ts"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "A floating panel anchored to a trigger, with collision-aware placement, Escape and outside-click dismissal and focus return, built from small parts you compose.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json"
+      ],
+      "categories": [
+        "overlays"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "popover",
+          "overlay",
+          "floating",
+          "panel"
+        ],
+        "keywords": [
+          "popover",
+          "popup",
+          "flyout",
+          "floating panel",
+          "anchored",
+          "dropdown panel",
+          "share menu",
+          "info tip"
+        ]
+      },
+      "files": [
+        {
+          "path": "popover/popover.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/popover.tsx"
+        }
+      ]
+    },
+    {
+      "name": "press",
+      "type": "registry:ui",
+      "title": "Press",
+      "description": "Any pressable surface scales down slightly while held and springs back on release.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json"
+      ],
+      "categories": [
+        "motion"
+      ],
+      "docs": "Import components/merino-ui/motion/press.css in your global stylesheet, after merino-ui.css.",
+      "meta": {
+        "tier": "free",
+        "kind": "motion",
+        "tags": [
+          "motion",
+          "press",
+          "feedback"
+        ],
+        "keywords": [
+          "tap feedback",
+          "active scale",
+          "pressed state",
+          "touch feedback"
+        ]
+      },
+      "files": [
+        {
+          "path": "press/press.css",
+          "type": "registry:ui",
+          "target": "components/merino-ui/motion/press.css"
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "Progress for work with a known or unknown length, as a horizontal bar or a ring, with an optional label and value.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json"
+      ],
+      "categories": [
+        "feedback"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "progress",
+          "loading",
+          "status"
+        ],
+        "keywords": [
+          "progress bar",
+          "upload",
+          "loading bar",
+          "completion",
+          "indeterminate",
+          "progress ring"
+        ]
+      },
+      "files": [
+        {
+          "path": "progress/progress.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/progress.tsx"
+        }
+      ]
+    },
+    {
+      "name": "prompt-field",
+      "type": "registry:ui",
+      "title": "Prompt field",
+      "description": "A text box for asking an AI: grows as you type, holds attached files and tools, and turns Send into Stop.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json",
+        "https://merino-ui.com/r/icon-button.json",
+        "https://merino-ui.com/r/tag.json",
+        "https://merino-ui.com/r/icon-swap.json"
+      ],
+      "categories": [
+        "ai"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "ai",
+          "chat",
+          "form",
+          "input"
+        ],
+        "keywords": [
+          "prompt input",
+          "chat input",
+          "message composer",
+          "ask box",
+          "ai input",
+          "stop generating"
+        ]
+      },
+      "files": [
+        {
+          "path": "prompt-field/prompt-field.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/prompt-field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "Radio group",
+      "description": "A set of mutually exclusive options with a legend, optional descriptions, vertical or horizontal layout and arrow key navigation.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json"
+      ],
+      "categories": [
+        "forms"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "radio",
+          "form",
+          "selection",
+          "group"
+        ],
+        "keywords": [
+          "radio buttons",
+          "single choice",
+          "option group",
+          "plan picker",
+          "exclusive choice"
+        ]
+      },
+      "files": [
+        {
+          "path": "radio-group/radio-group.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/radio-group.tsx"
+        }
+      ]
+    },
+    {
+      "name": "rating-badge",
+      "type": "registry:ui",
+      "title": "Rating badge",
+      "description": "An award badge: stars, a title and a review count between two laurel branches, plain or in a card, in three sizes.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json",
+        "https://merino-ui.com/r/rating-stars.json"
+      ],
+      "categories": [
+        "data-display"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "rating",
+          "award",
+          "stars",
+          "reviews",
+          "social-proof"
+        ],
+        "keywords": [
+          "award badge",
+          "laurel",
+          "laurel wreath",
+          "review badge",
+          "star rating",
+          "social proof",
+          "trust badge",
+          "testimonial"
+        ]
+      },
+      "files": [
+        {
+          "path": "rating-badge/rating-badge.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/rating-badge.tsx"
+        }
+      ]
+    },
+    {
+      "name": "rating-stars",
+      "type": "registry:ui",
+      "title": "Rating stars",
+      "description": "A rating from 0 to 5 as five soft stars, half stars included, in three sizes and colours, read out as one sentence.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json"
+      ],
+      "categories": [
+        "data-display"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "rating",
+          "stars",
+          "reviews",
+          "social-proof"
+        ],
+        "keywords": [
+          "star rating",
+          "review stars",
+          "half star",
+          "score",
+          "product rating",
+          "testimonial"
+        ]
+      },
+      "files": [
+        {
+          "path": "rating-stars/rating-stars.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/rating-stars.tsx"
+        }
+      ]
+    },
+    {
+      "name": "reorder-glide",
+      "type": "registry:ui",
+      "title": "Reorder glide",
+      "description": "Items that change place glide to their new position instead of teleporting.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json"
+      ],
+      "categories": [
+        "motion"
+      ],
+      "docs": "Import components/merino-ui/motion/reorder-glide.css in your global stylesheet, after merino-ui.css.",
+      "meta": {
+        "tier": "free",
+        "kind": "motion",
+        "tags": [
+          "motion",
+          "reorder",
+          "list"
+        ],
+        "keywords": [
+          "sort animation",
+          "flip animation",
+          "shuffle",
+          "drag reorder",
+          "list reorder"
+        ]
+      },
+      "files": [
+        {
+          "path": "reorder-glide/reorder-glide.css",
+          "type": "registry:ui",
+          "target": "components/merino-ui/motion/reorder-glide.css"
+        },
+        {
+          "path": "reorder-glide/reorder-glide.ts",
+          "type": "registry:ui",
+          "target": "components/merino-ui/motion/reorder-glide.ts"
+        }
+      ]
+    },
+    {
+      "name": "resizable-panels",
+      "type": "registry:ui",
+      "title": "Resizable panels",
+      "description": "Two or more panels side by side or stacked, with handles you drag or move with the arrow keys. The caller can keep the sizes.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json"
+      ],
+      "categories": [
+        "layout"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "resizable",
+          "panels",
+          "split",
+          "layout",
+          "slider"
+        ],
+        "keywords": [
+          "split pane",
+          "resize",
+          "splitter",
+          "drag handle",
+          "panel layout",
+          "master detail"
+        ]
+      },
+      "files": [
+        {
+          "path": "resizable-panels/resizable-panels.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/resizable-panels.tsx"
+        }
+      ]
+    },
+    {
+      "name": "rise-in",
+      "type": "registry:ui",
+      "title": "Rise in",
+      "description": "Content fades up into place on the enter spring when it mounts, optionally staggered by an index, and leaves faster.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json"
+      ],
+      "categories": [
+        "motion"
+      ],
+      "docs": "Import components/merino-ui/motion/rise-in.css in your global stylesheet, after merino-ui.css.",
+      "meta": {
+        "tier": "free",
+        "kind": "motion",
+        "tags": [
+          "motion",
+          "enter",
+          "stagger"
+        ],
+        "keywords": [
+          "fade in",
+          "enter animation",
+          "stagger",
+          "mount animation",
+          "reveal list"
+        ]
+      },
+      "files": [
+        {
+          "path": "rise-in/rise-in.css",
+          "type": "registry:ui",
+          "target": "components/merino-ui/motion/rise-in.css"
+        }
+      ]
+    },
+    {
+      "name": "scroll-area",
+      "type": "registry:ui",
+      "title": "Scroll area",
+      "description": "A region that scrolls natively, with a thin scrollbar that appears on use and faded edges where there is more to see.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json"
+      ],
+      "categories": [
+        "layout"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "scroll",
+          "scrollbar",
+          "overflow",
+          "layout"
+        ],
+        "keywords": [
+          "scrollable region",
+          "custom scrollbar",
+          "overflow",
+          "fade edges",
+          "scroll container"
+        ]
+      },
+      "files": [
+        {
+          "path": "scroll-area/scroll-area.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/scroll-area.tsx"
+        }
+      ]
+    },
+    {
+      "name": "search-field",
+      "type": "registry:ui",
+      "title": "Search field",
+      "description": "A search input with a search icon, a clear button and an optional key hint that focuses it from anywhere on the page.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json",
+        "https://merino-ui.com/r/kbd.json"
+      ],
+      "categories": [
+        "forms"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "input",
+          "search",
+          "filter",
+          "form"
+        ],
+        "keywords": [
+          "search box",
+          "search input",
+          "filter field",
+          "clear button",
+          "slash to search",
+          "type to filter"
+        ]
+      },
+      "files": [
+        {
+          "path": "search-field/search-field.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/search-field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "A dropdown for choosing one option from a list, with label, groups, placeholder, help text and error message.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json"
+      ],
+      "categories": [
+        "forms"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "select",
+          "dropdown",
+          "form",
+          "listbox"
+        ],
+        "keywords": [
+          "dropdown",
+          "picker",
+          "single select",
+          "choose one",
+          "option list",
+          "listbox"
+        ]
+      },
+      "files": [
+        {
+          "path": "select/select.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/select.tsx"
+        }
+      ]
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "description": "A hairline that divides content, horizontal or vertical, with an optional label such as \"or continue with email\".",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json"
+      ],
+      "categories": [
+        "layout"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "separator",
+          "divider",
+          "hairline",
+          "layout"
+        ],
+        "keywords": [
+          "divider",
+          "hr",
+          "rule",
+          "line",
+          "or divider",
+          "vertical divider",
+          "label divider"
+        ]
+      },
+      "files": [
+        {
+          "path": "separator/separator.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/separator.tsx"
+        }
+      ]
+    },
+    {
+      "name": "short-read",
+      "type": "registry:ui",
+      "title": "Short read",
+      "description": "Text as long as the reader's time: a slider shows the marked sentences that fit, and the words that stay glide to their new place.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json",
+        "https://merino-ui.com/r/button.json",
+        "https://merino-ui.com/r/slider.json"
+      ],
+      "categories": [
+        "signature"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "reading",
+          "text",
+          "slider",
+          "content",
+          "article"
+        ],
+        "keywords": [
+          "short read",
+          "reading time",
+          "adjustable text length",
+          "summary slider",
+          "stretch text",
+          "tl;dr",
+          "expandable article"
+        ]
+      },
+      "files": [
+        {
+          "path": "short-read/short-read.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/short-read.tsx"
+        },
+        {
+          "path": "short-read/short-read-model.ts",
+          "type": "registry:ui",
+          "target": "components/merino-ui/short-read-model.ts"
+        },
+        {
+          "path": "short-read/short-read-text.ts",
+          "type": "registry:ui",
+          "target": "components/merino-ui/short-read-text.ts"
+        },
+        {
+          "path": "short-read/short-read-motion.ts",
+          "type": "registry:ui",
+          "target": "components/merino-ui/short-read-motion.ts"
+        }
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "A quiet placeholder block, text lines or circle that holds the shape of content while it loads.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json"
+      ],
+      "categories": [
+        "feedback"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "skeleton",
+          "loading",
+          "placeholder"
+        ],
+        "keywords": [
+          "loading state",
+          "shimmer",
+          "placeholder",
+          "content loader",
+          "pulse"
+        ]
+      },
+      "files": [
+        {
+          "path": "skeleton/skeleton.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/skeleton.tsx"
+        }
+      ]
+    },
+    {
+      "name": "skeleton-reveal",
+      "type": "registry:ui",
+      "title": "Skeleton reveal",
+      "description": "Placeholders fade out while the real content fades in over them, in the same space.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json"
+      ],
+      "categories": [
+        "motion"
+      ],
+      "docs": "Import components/merino-ui/motion/skeleton-reveal.css in your global stylesheet, after merino-ui.css.",
+      "meta": {
+        "tier": "free",
+        "kind": "motion",
+        "tags": [
+          "motion",
+          "loading",
+          "skeleton"
+        ],
+        "keywords": [
+          "loading to loaded",
+          "placeholder swap",
+          "content reveal",
+          "skeleton fade",
+          "data arrives"
+        ]
+      },
+      "files": [
+        {
+          "path": "skeleton-reveal/skeleton-reveal.css",
+          "type": "registry:ui",
+          "target": "components/merino-ui/motion/skeleton-reveal.css"
+        }
+      ]
+    },
+    {
+      "name": "slide-from-edge",
+      "type": "registry:ui",
+      "title": "Slide from edge",
+      "description": "A panel slides in from the left, right, top or bottom edge and back out the same way.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json"
+      ],
+      "categories": [
+        "motion"
+      ],
+      "docs": "Import components/merino-ui/motion/slide-from-edge.css in your global stylesheet, after merino-ui.css.",
+      "meta": {
+        "tier": "free",
+        "kind": "motion",
+        "tags": [
+          "motion",
+          "drawer",
+          "edge"
+        ],
+        "keywords": [
+          "drawer animation",
+          "sheet slide",
+          "side panel",
+          "bottom sheet",
+          "off-canvas"
+        ]
+      },
+      "files": [
+        {
+          "path": "slide-from-edge/slide-from-edge.css",
+          "type": "registry:ui",
+          "target": "components/merino-ui/motion/slide-from-edge.css"
+        }
+      ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "A precise slider for one value or a range, with a value readout, three sizes, vertical orientation and full keyboard control.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json"
+      ],
+      "categories": [
+        "forms"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "slider",
+          "range",
+          "input",
+          "form"
+        ],
+        "keywords": [
+          "slider",
+          "range slider",
+          "volume",
+          "price range",
+          "scrubber",
+          "thumb"
+        ]
+      },
+      "files": [
+        {
+          "path": "slider/slider.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/slider.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sliding-indicator",
+      "type": "registry:ui",
+      "title": "Sliding indicator",
+      "description": "A bar under the active tab or link glides to the next one instead of jumping.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json"
+      ],
+      "categories": [
+        "motion"
+      ],
+      "docs": "Import components/merino-ui/motion/sliding-indicator.css in your global stylesheet, after merino-ui.css.",
+      "meta": {
+        "tier": "free",
+        "kind": "motion",
+        "tags": [
+          "motion",
+          "tabs",
+          "indicator"
+        ],
+        "keywords": [
+          "tab underline",
+          "active indicator",
+          "sliding highlight",
+          "nav underline",
+          "segmented control"
+        ]
+      },
+      "files": [
+        {
+          "path": "sliding-indicator/sliding-indicator.css",
+          "type": "registry:ui",
+          "target": "components/merino-ui/motion/sliding-indicator.css"
+        },
+        {
+          "path": "sliding-indicator/sliding-indicator.ts",
+          "type": "registry:ui",
+          "target": "components/merino-ui/motion/sliding-indicator.ts"
+        }
+      ]
+    },
+    {
+      "name": "social-button",
+      "type": "registry:ui",
+      "title": "Social button",
+      "description": "Sign-in buttons for Google, Apple, Facebook, Microsoft, GitHub, X and Dribbble, in the words, colours and marks each of them publishes.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json",
+        "https://merino-ui.com/r/button.json"
+      ],
+      "categories": [
+        "actions"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "sign-in",
+          "social",
+          "auth"
+        ],
+        "keywords": [
+          "social login",
+          "sign in with google",
+          "sign in with apple",
+          "facebook login",
+          "sign in with microsoft",
+          "github login",
+          "sign in with x",
+          "twitter login",
+          "dribbble login",
+          "oauth",
+          "sso"
+        ]
+      },
+      "files": [
+        {
+          "path": "social-button/social-button.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/social-button.tsx"
+        },
+        {
+          "path": "social-button/social-button-artwork.ts",
+          "type": "registry:ui",
+          "target": "components/merino-ui/social-button-artwork.ts"
+        }
+      ]
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "description": "A turning arc for work of unknown length, named for screen readers and still under reduced motion.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json"
+      ],
+      "categories": [
+        "feedback"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "loading",
+          "status",
+          "feedback"
+        ],
+        "keywords": [
+          "spinner",
+          "loader",
+          "loading indicator",
+          "busy indicator",
+          "activity indicator"
+        ]
+      },
+      "files": [
+        {
+          "path": "spinner/spinner.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/spinner.tsx"
+        }
+      ]
+    },
+    {
+      "name": "split-button",
+      "type": "registry:ui",
+      "title": "Split button",
+      "description": "A main action beside a menu of related actions, as two Tab stops, built on the dropdown menu.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json",
+        "https://merino-ui.com/r/button.json",
+        "https://merino-ui.com/r/dropdown-menu.json"
+      ],
+      "categories": [
+        "actions"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "button",
+          "menu",
+          "split",
+          "dropdown"
+        ],
+        "keywords": [
+          "split button",
+          "button with dropdown",
+          "primary action menu",
+          "publish menu",
+          "button with chevron"
+        ]
+      },
+      "files": [
+        {
+          "path": "split-button/split-button.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/split-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "stat",
+      "type": "registry:ui",
+      "title": "Stat",
+      "description": "A labelled figure with an optional change that can mark a rise as bad news, a comparison note, a definition tooltip and a loading state; StatGroup lines several up between hairlines.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json",
+        "https://merino-ui.com/r/badge.json",
+        "https://merino-ui.com/r/card.json",
+        "https://merino-ui.com/r/skeleton.json",
+        "https://merino-ui.com/r/tooltip.json"
+      ],
+      "categories": [
+        "data-display"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "stat",
+          "metric",
+          "kpi",
+          "number",
+          "dashboard"
+        ],
+        "keywords": [
+          "statistic",
+          "kpi",
+          "metric",
+          "delta",
+          "trend",
+          "figure",
+          "key number"
+        ]
+      },
+      "files": [
+        {
+          "path": "stat/stat.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/stat.tsx"
+        }
+      ]
+    },
+    {
+      "name": "status-dot",
+      "type": "registry:ui",
+      "title": "Status dot",
+      "description": "A small coloured dot with an accessible label that shows a status at a glance.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json"
+      ],
+      "categories": [
+        "feedback"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "status",
+          "indicator"
+        ],
+        "keywords": [
+          "status indicator",
+          "presence",
+          "health dot",
+          "badge dot"
+        ]
+      },
+      "files": [
+        {
+          "path": "status-dot/status-dot.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/status-dot.tsx"
+        }
+      ]
+    },
+    {
+      "name": "step-forward-back",
+      "type": "registry:ui",
+      "title": "Step forward and back",
+      "description": "A multi-step flow slides the next step in from the right and the previous one in from the left.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json"
+      ],
+      "categories": [
+        "motion"
+      ],
+      "docs": "Import components/merino-ui/motion/step-forward-back.css in your global stylesheet, after merino-ui.css.",
+      "meta": {
+        "tier": "free",
+        "kind": "motion",
+        "tags": [
+          "motion",
+          "wizard",
+          "steps"
+        ],
+        "keywords": [
+          "wizard transition",
+          "stepper",
+          "onboarding steps",
+          "direction aware",
+          "carousel step"
+        ]
+      },
+      "files": [
+        {
+          "path": "step-forward-back/step-forward-back.css",
+          "type": "registry:ui",
+          "target": "components/merino-ui/motion/step-forward-back.css"
+        }
+      ]
+    },
+    {
+      "name": "steps",
+      "type": "registry:ui",
+      "title": "Steps",
+      "description": "Numbered steps that say where a person is in a flow: done, current and next, with links back to done steps.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json"
+      ],
+      "categories": [
+        "feedback"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "steps",
+          "progress",
+          "navigation",
+          "wizard"
+        ],
+        "keywords": [
+          "stepper",
+          "steps",
+          "wizard progress",
+          "checkout steps",
+          "onboarding steps"
+        ]
+      },
+      "files": [
+        {
+          "path": "steps/steps.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/steps.tsx"
+        }
+      ]
+    },
+    {
+      "name": "streaming-answer",
+      "type": "registry:ui",
+      "title": "Streaming answer",
+      "description": "An answer that arrives piece by piece, with its status, a calm caret, and Copy and Try again.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json",
+        "https://merino-ui.com/r/button.json",
+        "https://merino-ui.com/r/copy-button.json"
+      ],
+      "categories": [
+        "ai"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "ai",
+          "chat",
+          "streaming",
+          "feedback"
+        ],
+        "keywords": [
+          "ai response",
+          "streaming text",
+          "typing caret",
+          "chat answer",
+          "llm output",
+          "try again"
+        ]
+      },
+      "files": [
+        {
+          "path": "streaming-answer/streaming-answer.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/streaming-answer.tsx"
+        },
+        {
+          "path": "streaming-answer/sentences.ts",
+          "type": "registry:ui",
+          "target": "components/merino-ui/sentences.ts"
+        },
+        {
+          "path": "streaming-answer/streaming-answer.css",
+          "type": "registry:ui",
+          "target": "components/merino-ui/streaming-answer.css"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "An on and off control for a setting that applies at once, with optional label and description.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json"
+      ],
+      "categories": [
+        "forms"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "switch",
+          "toggle",
+          "form",
+          "setting"
+        ],
+        "keywords": [
+          "toggle",
+          "on off",
+          "switch",
+          "setting",
+          "preference"
+        ]
+      },
+      "files": [
+        {
+          "path": "switch/switch.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/switch.tsx"
+        }
+      ]
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "A basic styled table with a focusable scroll area, sticky header, striped rows and numeric columns. It keeps no state: sorting, selection and paging are built on top.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json"
+      ],
+      "categories": [
+        "data-display"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "table",
+          "data",
+          "rows",
+          "columns"
+        ],
+        "keywords": [
+          "table",
+          "grid",
+          "rows",
+          "list of records",
+          "invoice list",
+          "data table"
+        ]
+      },
+      "files": [
+        {
+          "path": "table/table.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/table.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Switches between related panels of content with an underline or pill list, a sliding indicator, arrow key navigation, horizontal or vertical layout and an optional More menu that holds the tabs without room.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json",
+        "https://merino-ui.com/r/dropdown-menu.json"
+      ],
+      "categories": [
+        "navigation"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "tabs",
+          "navigation",
+          "panels"
+        ],
+        "keywords": [
+          "tab bar",
+          "tabbed",
+          "segmented panels",
+          "switch view",
+          "sections"
+        ]
+      },
+      "files": [
+        {
+          "path": "tabs/tabs.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/tabs.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tag",
+      "type": "registry:ui",
+      "title": "Tag",
+      "description": "A label for a topic, person or filter, with an optional colour dot and a remove button named for it.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json"
+      ],
+      "categories": [
+        "data-display"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "label",
+          "chip",
+          "filter",
+          "remove"
+        ],
+        "keywords": [
+          "tag",
+          "chip",
+          "removable badge",
+          "filter chip",
+          "label",
+          "pill"
+        ]
+      },
+      "files": [
+        {
+          "path": "tag/tag.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/tag.tsx"
+        }
+      ]
+    },
+    {
+      "name": "text-field",
+      "type": "registry:ui",
+      "title": "Text field",
+      "description": "A single-line text input with label, help text, error message, adornments and three sizes, wired for assistive technology.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json"
+      ],
+      "categories": [
+        "forms"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "input",
+          "form",
+          "text",
+          "validation"
+        ],
+        "keywords": [
+          "text input",
+          "input field",
+          "form field",
+          "text box",
+          "email field",
+          "search field"
+        ]
+      },
+      "files": [
+        {
+          "path": "text-field/text-field.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/text-field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "text-swap",
+      "type": "registry:ui",
+      "title": "Text swap",
+      "description": "Changing text fades and blurs out while the new text fades in over it, in the same spot.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json"
+      ],
+      "categories": [
+        "motion"
+      ],
+      "docs": "Import components/merino-ui/motion/text-swap.css in your global stylesheet, after merino-ui.css.",
+      "meta": {
+        "tier": "free",
+        "kind": "motion",
+        "tags": [
+          "motion",
+          "text",
+          "label"
+        ],
+        "keywords": [
+          "label change",
+          "crossfade text",
+          "status text",
+          "text transition"
+        ]
+      },
+      "files": [
+        {
+          "path": "text-swap/text-swap.css",
+          "type": "registry:ui",
+          "target": "components/merino-ui/motion/text-swap.css"
+        },
+        {
+          "path": "text-swap/text-swap.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/motion/text-swap.tsx"
+        }
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "A multi-line text input with label, help text, error message, optional live character count and automatic growth.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json"
+      ],
+      "categories": [
+        "forms"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "textarea",
+          "form",
+          "text",
+          "validation"
+        ],
+        "keywords": [
+          "text area",
+          "multiline input",
+          "message box",
+          "feedback box",
+          "multi line input",
+          "comment field",
+          "bio field"
+        ]
+      },
+      "files": [
+        {
+          "path": "textarea/textarea.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/textarea.tsx"
+        }
+      ]
+    },
+    {
+      "name": "theme-toggle",
+      "type": "registry:ui",
+      "title": "Theme toggle",
+      "description": "Chooses system, light or dark in three looks, remembers the choice and sets data-theme.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json",
+        "https://merino-ui.com/r/icon-button.json",
+        "https://merino-ui.com/r/toggle.json"
+      ],
+      "categories": [
+        "actions"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "switcher",
+          "toggle",
+          "appearance"
+        ],
+        "keywords": [
+          "theme toggle",
+          "theme switcher",
+          "appearance switcher"
+        ]
+      },
+      "files": [
+        {
+          "path": "theme-toggle/theme-toggle.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/theme-toggle.tsx"
+        }
+      ]
+    },
+    {
+      "name": "time-field",
+      "type": "registry:ui",
+      "title": "Time field",
+      "description": "A time of day you can type or pick: 930 becomes 09:30, the list steps by 15 minutes unless you set step, and the clock is 12-hour or 24-hour by locale.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json"
+      ],
+      "categories": [
+        "forms"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "time",
+          "form",
+          "input"
+        ],
+        "keywords": [
+          "time field",
+          "time picker",
+          "time input",
+          "hour minute",
+          "appointment time",
+          "start time",
+          "12-hour",
+          "24-hour"
+        ]
+      },
+      "files": [
+        {
+          "path": "time-field/time-field.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/time-field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "timeline",
+      "type": "registry:ui",
+      "title": "Timeline",
+      "description": "Events in order, each with a time and a state dot, joined by a rail.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json"
+      ],
+      "categories": [
+        "data-display"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "history",
+          "activity",
+          "events",
+          "log"
+        ],
+        "keywords": [
+          "timeline",
+          "activity log",
+          "history",
+          "event list",
+          "audit trail",
+          "changelog"
+        ]
+      },
+      "files": [
+        {
+          "path": "timeline/timeline.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/timeline.tsx"
+        }
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "Short, non-blocking notifications with five tones, an optional action, timeouts, a limit, swipe to dismiss and a promise call that follows one task from working to done or failed, announced politely to screen readers.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json",
+        "https://merino-ui.com/r/spinner.json"
+      ],
+      "categories": [
+        "feedback"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "toast",
+          "notification",
+          "feedback",
+          "status"
+        ],
+        "keywords": [
+          "snackbar",
+          "notification",
+          "alert message",
+          "flash message",
+          "toast",
+          "promise toast"
+        ]
+      },
+      "files": [
+        {
+          "path": "toast/toast.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/toast.tsx"
+        }
+      ]
+    },
+    {
+      "name": "toggle",
+      "type": "registry:ui",
+      "title": "Toggle",
+      "description": "A button that stays on until pressed again, alone or in a group where one or several stay on.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json"
+      ],
+      "categories": [
+        "actions"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "toggle",
+          "pressed",
+          "group"
+        ],
+        "keywords": [
+          "toggle button",
+          "toggle group",
+          "segmented control",
+          "pressed button",
+          "bold italic toggle"
+        ]
+      },
+      "files": [
+        {
+          "path": "toggle/toggle.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/toggle.tsx"
+        }
+      ]
+    },
+    {
+      "name": "toolbar",
+      "type": "registry:ui",
+      "title": "Toolbar",
+      "description": "A row of buttons, toggles, groups and links that is one Tab stop with arrow keys, inline or floating.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json",
+        "https://merino-ui.com/r/button.json",
+        "https://merino-ui.com/r/toggle.json"
+      ],
+      "categories": [
+        "actions"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "toolbar",
+          "button",
+          "toggle",
+          "group"
+        ],
+        "keywords": [
+          "toolbar",
+          "formatting toolbar",
+          "floating toolbar",
+          "action bar",
+          "editor toolbar"
+        ]
+      },
+      "files": [
+        {
+          "path": "toolbar/toolbar.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/toolbar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "A short label that appears when a control is hovered or focused, positioned beside it and never taking focus.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json",
+        "https://merino-ui.com/r/kbd.json"
+      ],
+      "categories": [
+        "overlays"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "tooltip",
+          "hint",
+          "overlay",
+          "label"
+        ],
+        "keywords": [
+          "tooltip",
+          "hint",
+          "hover",
+          "label",
+          "shortcut",
+          "popup text"
+        ]
+      },
+      "files": [
+        {
+          "path": "tooltip/tooltip.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/tooltip.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tree-view",
+      "type": "registry:ui",
+      "title": "Tree view",
+      "description": "Nested rows, such as folders and files, that open and close; one row can be current.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json"
+      ],
+      "categories": [
+        "data-display"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "tree",
+          "folders",
+          "nested",
+          "navigation"
+        ],
+        "keywords": [
+          "tree view",
+          "file tree",
+          "folder tree",
+          "nested list",
+          "hierarchy",
+          "outline"
+        ]
+      },
+      "files": [
+        {
+          "path": "tree-view/tree-view.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/tree-view.tsx"
+        }
+      ]
+    }
+  ]
+}

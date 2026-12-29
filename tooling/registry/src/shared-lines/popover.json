@@ -1,0 +1,6 @@
+[
+  "expect(await screen.findByRole(\"dialog\")).toBeTruthy();",
+  "const popup = await screen.findByRole(\"dialog\");",
+  "BasePopover.Popup.Props,",
+  "<BasePopover.Description"
+]

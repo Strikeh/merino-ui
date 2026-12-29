@@ -1,0 +1,230 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "select",
+  "title": "Select",
+  "description": "A dropdown for choosing one option from a list, with label, groups, placeholder, help text and error message.",
+  "tier": "free",
+  "kind": "component",
+  "category": "forms",
+  "tags": ["select", "dropdown", "form", "listbox"],
+  "keywords": ["dropdown", "picker", "single select", "choose one", "option list", "listbox"],
+  "dependencies": ["@base-ui/react"],
+  "registryDependencies": ["merino-ui-foundation", "merino-ui-core"],
+  "files": [
+    {
+      "path": "select.tsx"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "Choosing one option from a list of five to about twenty.",
+    "A form field where space is tight and options need not all be visible."
+  ],
+  "whenNotToUse": [
+    "Two to five options; use a radio group.",
+    "Long lists that need searching; use a combobox.",
+    "A menu of actions; use a dropdown menu."
+  ],
+  "examples": [
+    {
+      "title": "Controlled with clear",
+      "note": "value and onValueChange keep the choice in state, and setting null empties the field.",
+      "demo": "controlled.example.tsx"
+    },
+    {
+      "title": "Required field validation",
+      "note": "The error prop marks the select invalid after a submit with nothing chosen.",
+      "demo": "validation.example.tsx"
+    },
+    {
+      "title": "Grouped options in a form",
+      "note": "Option groups with headings and a name so the value submits with a form.",
+      "demo": "grouped-form.example.tsx"
+    },
+    {
+      "title": "Unavailable options",
+      "note": "A disabled option stays in the list so people see what a higher plan adds; the arrow keys skip it.",
+      "demo": "unavailable-options.example.tsx"
+    },
+    {
+      "title": "Filters above a list",
+      "note": "Three small selects sit in a row above a table and stack when their container is narrower than 32rem, each with a visible label.",
+      "demo": "filters.example.tsx"
+    },
+    {
+      "title": "Locked with a reason",
+      "note": "A disabled select keeps its value in view, and the description says who can change it.",
+      "demo": "locked.example.tsx"
+    }
+  ],
+  "related": ["combobox", "radio-group", "multi-select"],
+  "props": [
+    {
+      "name": "label",
+      "type": "ReactNode",
+      "notes": "Required. Visible label that names the control."
+    },
+    {
+      "name": "options",
+      "type": "Array<{ value, label, disabled? } | { label, options }>",
+      "notes": "The choices, flat or in groups with a heading."
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "default": "\"Select an option\"",
+      "notes": "Shown while nothing is chosen."
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "notes": "Help text, linked with aria-describedby."
+    },
+    {
+      "name": "error",
+      "type": "ReactNode",
+      "notes": "Error message. Marks the field invalid and is linked with aria-describedby."
+    },
+    {
+      "name": "invalid",
+      "type": "boolean",
+      "notes": "Invalid state without a message."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "\"md\"",
+      "notes": "Defaults to md."
+    },
+    {
+      "name": "value",
+      "type": "string | null",
+      "notes": "Controlled value. Pair with onValueChange."
+    },
+    {
+      "name": "defaultValue",
+      "type": "string | null",
+      "notes": "Initial value when uncontrolled."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: string | null) => void",
+      "notes": "Called with the chosen value."
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "notes": "Controlled state of the list. Pair with onOpenChange."
+    },
+    {
+      "name": "defaultOpen",
+      "type": "boolean",
+      "default": "false",
+      "notes": "Initial state of the list when uncontrolled."
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "notes": "Called when the list opens or closes."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "notes": "Blocks opening and removes the trigger from the tab order."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "notes": "Submits the chosen value with a form."
+    },
+    {
+      "name": "container",
+      "type": "HTMLElement | RefObject",
+      "notes": "Where the list mounts; pass an element inside a themed subtree."
+    },
+    {
+      "name": "triggerRef",
+      "type": "Ref<HTMLButtonElement>",
+      "notes": "Ref to the trigger button."
+    },
+    {
+      "name": "render",
+      "type": "ReactElement | (props, state) => ReactElement",
+      "notes": "Renders the root as another element."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "Merged last onto the root element."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "notes": "Applied to the root element."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLDivElement>",
+      "notes": "React 19 ref prop; points at the root element."
+    }
+  ],
+  "settings": [
+    {
+      "prop": "open",
+      "label": "Open",
+      "code": false
+    },
+    {
+      "prop": "size",
+      "label": "Size"
+    },
+    {
+      "prop": "invalid",
+      "label": "Invalid"
+    },
+    {
+      "prop": "disabled",
+      "label": "Disabled"
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "Tab",
+      "action": "Moves focus to the trigger; a disabled select is skipped."
+    },
+    {
+      "keys": "Enter / Space / Arrow Down",
+      "action": "Opens the list."
+    },
+    {
+      "keys": "Arrow Up / Arrow Down",
+      "action": "Moves the highlight; disabled options are skipped."
+    },
+    {
+      "keys": "Enter",
+      "action": "Chooses the highlighted option and returns focus to the trigger."
+    },
+    {
+      "keys": "Escape",
+      "action": "Closes the list without changing the value."
+    },
+    {
+      "keys": "Type a letter",
+      "action": "Jumps to the next option starting with it."
+    }
+  ],
+  "accessibility": [
+    "The trigger has role=combobox with aria-expanded and the list is a listbox with option roles.",
+    "The label names the trigger; description and error are linked with aria-describedby.",
+    "The list mounts in the body; pass container to keep it inside a themed subtree.",
+    "Options and the trigger reach 44 px on touch devices."
+  ],
+  "motion": "The list fades and scales in with --merino-enter-fade and --merino-spring-enter. With reduced motion the list appears and disappears with no scale.",
+  "responsive": "The trigger fills its container; the list is as wide as the trigger and limited to the space available, then scrolls.",
+  "notesForAI": [
+    "Always pass label and options; each option needs a unique string value.",
+    "Use value with onValueChange for controlled use, defaultValue otherwise.",
+    "Use groups for long lists; use Combobox when the list needs searching.",
+    "ref points at the root; use triggerRef to focus the trigger."
+  ]
+}

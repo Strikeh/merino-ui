@@ -1,0 +1,133 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "kbd",
+  "title": "Kbd",
+  "description": "A key cap for a keyboard shortcut, alone or as a combination: Ctrl K on Windows and ⌘ K on a Mac, picked for the person reading.",
+  "tier": "free",
+  "kind": "component",
+  "category": "data-display",
+  "tags": ["keyboard", "shortcut", "key"],
+  "keywords": [
+    "kbd",
+    "keyboard key",
+    "key cap",
+    "shortcut hint",
+    "hotkey",
+    "keyboard shortcut",
+    "mac shortcut",
+    "command key"
+  ],
+  "dependencies": ["@base-ui/react"],
+  "registryDependencies": ["merino-ui-foundation", "merino-ui-core"],
+  "files": [
+    {
+      "path": "kbd.tsx"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "Naming a key or shortcut in help text, a menu or an empty state.",
+    "A list of the shortcuts a page supports."
+  ],
+  "whenNotToUse": [
+    "Inside a button; use the button's shortcut prop, which also sets aria-keyshortcuts.",
+    "Code or commands a person types; use inline code or a code block."
+  ],
+  "examples": [
+    {
+      "title": "Shortcut list",
+      "note": "Actions beside their combinations; Mod draws Ctrl, or ⌘ on a Mac.",
+      "demo": "shortcut-list.example.tsx"
+    },
+    {
+      "title": "Mac and Windows side by side",
+      "note": "A help page names both: platform draws the keys of one, whoever reads it.",
+      "demo": "mac-and-windows.example.tsx"
+    },
+    {
+      "title": "Keys in a sentence",
+      "note": "Single caps sit on the text line and take its size.",
+      "demo": "in-text.example.tsx"
+    },
+    {
+      "title": "Hint in a search field",
+      "note": "The shortcut that reaches the field sits at its end.",
+      "demo": "search-field.example.tsx"
+    },
+    {
+      "title": "Keys pressed in turn",
+      "note": "Single caps joined by then, for a sequence rather than a combination.",
+      "demo": "sequence.example.tsx"
+    }
+  ],
+  "related": ["button", "command-menu", "tooltip"],
+  "settings": [
+    {
+      "prop": "platform",
+      "label": "Keys",
+      "names": {
+        "auto": "Automatic",
+        "mac": "Mac",
+        "windows": "Windows"
+      }
+    }
+  ],
+  "props": [
+    {
+      "name": "keys",
+      "type": "string | string[]",
+      "notes": "The keys of one combination, \"Mod K\" or [\"Mod\", \"K\"]; each key gets its own nested kbd. Mod, Ctrl, Alt and Shift are drawn as ⌘ ⌃ ⌥ ⇧ on a Mac and as Ctrl, Ctrl, Alt and Shift elsewhere; any other key as written."
+    },
+    {
+      "name": "platform",
+      "type": "\"auto\" | \"mac\" | \"windows\"",
+      "default": "\"auto\"",
+      "notes": "Whose keys to draw. Auto follows data-platform=\"mac\" or \"windows\" on <html> when it is set, and the person's device otherwise."
+    },
+    {
+      "name": "variant",
+      "type": "\"cap\" | \"plain\"",
+      "default": "\"cap\"",
+      "notes": "Plain draws the shortcut as text, ⌘K or Ctrl K, as menus, buttons and tooltips show it."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "notes": "One key, drawn as written on every platform. Used when keys is not given."
+    },
+    {
+      "name": "render",
+      "type": "ReactElement | ((props, state) => ReactElement)",
+      "notes": "Renders the root as another element, keeping its hooks."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "Merged last, so a Tailwind utility here overrides the default."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "notes": "Applied to the root element."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLElement>",
+      "notes": "React 19 ref prop; points at the root kbd."
+    }
+  ],
+  "keyboard": [],
+  "accessibility": [
+    "Renders kbd elements, nested for a combination, as HTML marks keys pressed together.",
+    "The Mac symbols are hidden from assistive technology, which reads Command, Control, Option and Shift instead.",
+    "It is text, not a control: it binds no key and is never a tab stop."
+  ],
+  "motion": "None.",
+  "responsive": "Inline; a combination stays on one line and the caps scale with the root font size.",
+  "notesForAI": [
+    "Kbd only shows a key. Bind the shortcut yourself and, on a button, use its shortcut prop instead.",
+    "Write \"Mod\" for a shortcut that is Ctrl on Windows and Linux and Command on a Mac; \"Ctrl\" means the Control key itself, ⌃ on a Mac.",
+    "On a page a server renders, a Mac sees Ctrl until the page hydrates. Put platformScript from the core folder in an inline script in <head>, or set data-platform on <html> from the request's user agent, and it sees ⌘ from the first frame. React needs suppressHydrationWarning on that <html>.",
+    "Write key names in their usual case: Ctrl, Shift, Alt, Enter, Esc."
+  ]
+}

@@ -1,0 +1,175 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "alert-dialog",
+  "title": "Alert dialog",
+  "description": "A modal that asks one question before an action goes ahead. Focus starts on Cancel, the confirming button names the action in Button's destructive look, and only a button or Escape closes it.",
+  "tier": "free",
+  "kind": "component",
+  "category": "overlays",
+  "tags": ["alert-dialog", "confirm", "modal", "overlay", "focus-trap"],
+  "keywords": [
+    "confirm dialog",
+    "are you sure",
+    "delete confirmation",
+    "destructive action",
+    "confirmation modal"
+  ],
+  "dependencies": ["@base-ui/react"],
+  "registryDependencies": ["merino-ui-foundation", "merino-ui-core", "button"],
+  "files": [
+    {
+      "path": "alert-dialog.tsx"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "Confirming an action that deletes or changes something and cannot be undone.",
+    "Stopping a person from losing unsaved work by accident."
+  ],
+  "whenNotToUse": [
+    "A task with fields to fill in; use a dialog.",
+    "A message that needs no answer; use a toast or an alert."
+  ],
+  "examples": [
+    {
+      "title": "Delete a project",
+      "note": "A destructive confirmation with a danger icon tile, whose button reads Delete project and whose description gives the project's size.",
+      "demo": "delete-project.example.tsx"
+    },
+    {
+      "title": "Discard a draft",
+      "note": "The cancel button says Keep editing, and the description quotes the draft that would be lost.",
+      "demo": "discard-draft.example.tsx"
+    },
+    {
+      "title": "Wait for the action",
+      "note": "The confirming button shows Button's loading state and the dialog stays open until the request ends; Cancel and Escape wait too.",
+      "demo": "wait-for-action.example.tsx"
+    },
+    {
+      "title": "Controlled",
+      "note": "Open state lives in your component, so any control can ask the question.",
+      "demo": "controlled.example.tsx"
+    }
+  ],
+  "related": ["dialog", "popover", "drawer"],
+  "settings": [
+    {
+      "prop": "open",
+      "label": "Open",
+      "code": false
+    },
+    {
+      "prop": "size",
+      "label": "Size",
+      "part": "AlertDialogContent"
+    },
+    {
+      "prop": "tone",
+      "label": "Colour",
+      "names": {
+        "danger": "Red",
+        "warning": "Amber",
+        "neutral": "Grey"
+      },
+      "part": "AlertDialogIcon"
+    }
+  ],
+  "props": [
+    {
+      "name": "open",
+      "type": "boolean",
+      "notes": "AlertDialog: controlled state. Pair with onOpenChange."
+    },
+    {
+      "name": "defaultOpen",
+      "type": "boolean",
+      "notes": "AlertDialog: initial state when uncontrolled."
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "notes": "AlertDialog: called when it should open or close."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\"",
+      "default": "\"sm\"",
+      "notes": "AlertDialogContent: maximum width. Defaults to sm."
+    },
+    {
+      "name": "initialFocus",
+      "type": "boolean | ref | function",
+      "default": "the Cancel button",
+      "notes": "AlertDialogContent: element to focus on open. Without it, focus goes to AlertDialogCancel."
+    },
+    {
+      "name": "container",
+      "type": "HTMLElement | ref",
+      "notes": "AlertDialogContent: mount point. Use it to inherit a themed subtree."
+    },
+    {
+      "name": "tone",
+      "type": "\"danger\" | \"warning\" | \"neutral\"",
+      "default": "\"danger\"",
+      "notes": "AlertDialogIcon: colours the hairline tile that holds an icon above the title."
+    },
+    {
+      "name": "render",
+      "type": "ReactElement | (props, state) => ReactElement",
+      "notes": "AlertDialogTrigger, AlertDialogCancel and AlertDialogAction: render your own button or link. Without it, Cancel is Button's secondary look and the action Button's destructive look."
+    },
+    {
+      "name": "onClick",
+      "type": "(event) => void",
+      "notes": "AlertDialogAction: runs the confirmed action; the dialog closes after it."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "Every part: merged last, so a Tailwind utility overrides the default."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "notes": "Every part: applied to its element."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLElement>",
+      "notes": "React 19 ref prop on every part; AlertDialogContent's points at the dialog element."
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "Escape",
+      "action": "Closes the dialog without acting and returns focus to the trigger."
+    },
+    {
+      "keys": "Tab, Shift+Tab",
+      "action": "Cycles focus between Cancel and the confirming action; it never leaves while open."
+    },
+    {
+      "keys": "Enter, Space",
+      "action": "Opens from the trigger; presses the focused button, which starts on Cancel."
+    }
+  ],
+  "accessibility": [
+    "Popup has role=alertdialog and aria-modal, named by AlertDialogTitle and described by AlertDialogDescription.",
+    "Focus starts on Cancel, so pressing Enter right after it opens never confirms by accident.",
+    "Pressing the backdrop does not close it and there is no corner close button: the answer is a button or Escape.",
+    "The page behind is inert while it is open, and focus returns to the trigger when it closes.",
+    "AlertDialogIcon is hidden from assistive technology; the title carries the meaning.",
+    "Name the confirming button for what it does, such as Delete project, never OK or Yes."
+  ],
+  "motion": "Scrim fades over --merino-enter-fade; the popup rises by --merino-enter-y and scales from --merino-enter-scale with --merino-spring-enter, and leaves faster. With reduced motion there is no scale or movement, only a short fade.",
+  "responsive": "Full width up to its size cap with 1 rem of page margin; the buttons stack on narrow screens with the confirming action on top.",
+  "notesForAI": [
+    "Compose AlertDialog, AlertDialogTrigger, AlertDialogContent, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogCancel and AlertDialogAction; AlertDialogIcon is optional and goes first in the content.",
+    "Put AlertDialogCancel before AlertDialogAction in the footer; focus starts on Cancel by design.",
+    "Label the action with the verb and object, such as Delete project, and ask the question in the title.",
+    "AlertDialogAction is Button's destructive look and AlertDialogCancel its secondary look; pass render only to use another element. Use render={<Button variant=\"destructive\" />} on the trigger of a destructive action.",
+    "To keep the dialog open while the action runs, control open, call event.preventBaseUIHandler() in the action's onClick, pass loading to its Button through render, and close it when the work ends.",
+    "Use a dialog, not an alert dialog, when the person must fill something in."
+  ]
+}

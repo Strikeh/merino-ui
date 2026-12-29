@@ -1,0 +1,271 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "password-field",
+  "title": "Password field",
+  "description": "A password input with a reveal toggle, and opt-in live rules, a four-step strength meter with a next step, and Suggest one with Copy.",
+  "tier": "free",
+  "kind": "component",
+  "category": "forms",
+  "tags": ["input", "form", "password", "validation", "security"],
+  "keywords": [
+    "password input",
+    "password strength",
+    "strength meter",
+    "password generator",
+    "reveal password",
+    "new password",
+    "password requirements"
+  ],
+  "dependencies": ["@base-ui/react"],
+  "registryDependencies": [
+    "merino-ui-foundation",
+    "merino-ui-core",
+    "button",
+    "copy-button",
+    "tooltip"
+  ],
+  "files": [
+    {
+      "path": "password-field.tsx"
+    },
+    {
+      "path": "password-strength.ts"
+    },
+    {
+      "path": "password-words.ts"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "Any password a person types: sign in with the plain field, sign up and change password with rules, strength and suggest.",
+    "A form that lists which rules a new password still misses while the person types."
+  ],
+  "whenNotToUse": [
+    "A one-time code; use a code input.",
+    "A secret that must never show on screen, such as an API key shown once; use a read-only field with a copy button."
+  ],
+  "examples": [
+    {
+      "title": "Sizes",
+      "note": "Small for dense rows and filters, large where the field is the main thing to do.",
+      "demo": "sizes.example.tsx"
+    },
+    {
+      "title": "Change password card",
+      "note": "Rules, meter and Suggest one feed an Async button; a refused save shows the reason and nudges the field.",
+      "demo": "change-password.example.tsx"
+    },
+    {
+      "title": "Sign in",
+      "note": "The plain field: show and hide only, with current-password autofill.",
+      "demo": "sign-in.example.tsx"
+    },
+    {
+      "title": "Your own rules",
+      "note": "createPasswordRules with 10 characters, and every string translated through messages.",
+      "demo": "own-rules.example.tsx"
+    },
+    {
+      "title": "Refused and locked",
+      "note": "error names a wrong password; a disabled field says who can change it.",
+      "demo": "refused-and-locked.example.tsx"
+    }
+  ],
+  "related": ["text-field", "async-button", "copy-button"],
+  "props": [
+    {
+      "name": "label",
+      "type": "ReactNode",
+      "notes": "Required. Visible label that names the input."
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "notes": "Help text, linked with aria-describedby."
+    },
+    {
+      "name": "error",
+      "type": "ReactNode",
+      "notes": "Error message. Marks the field invalid and nudges it once when it appears."
+    },
+    {
+      "name": "invalid",
+      "type": "boolean",
+      "default": "false",
+      "notes": "Invalid state without a message."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "\"md\"",
+      "notes": "Control height from the size tokens."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "notes": "Controlled value. Pair with onValueChange."
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "default": "\"\"",
+      "notes": "Initial value when uncontrolled."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: string) => void",
+      "notes": "Called with the new value on every change, Suggest one included."
+    },
+    {
+      "name": "revealed",
+      "type": "boolean",
+      "notes": "Controlled visibility: true shows the password as text."
+    },
+    {
+      "name": "defaultRevealed",
+      "type": "boolean",
+      "default": "false",
+      "notes": "Initial visibility when uncontrolled."
+    },
+    {
+      "name": "onRevealedChange",
+      "type": "(revealed: boolean) => void",
+      "notes": "Called when the toggle, Suggest one or a form submit changes the visibility."
+    },
+    {
+      "name": "rules",
+      "type": "boolean | PasswordRule[]",
+      "default": "false",
+      "notes": "The live rule list: true for the default four rules at minLength, or your own { id, label, test } rows."
+    },
+    {
+      "name": "minLength",
+      "type": "number",
+      "default": "12",
+      "notes": "Characters the default rules and the score ask for. Not passed to the input, so the field never blocks a submit."
+    },
+    {
+      "name": "strength",
+      "type": "boolean",
+      "default": "false",
+      "notes": "Draws the four-step meter with the level word and a next step."
+    },
+    {
+      "name": "context",
+      "type": "string[]",
+      "default": "[]",
+      "notes": "Words the password should not hold, such as the person's name or the site's; each costs a strength step."
+    },
+    {
+      "name": "score",
+      "type": "(value, { minLength, context }) => StrengthResult",
+      "default": "estimateStrength",
+      "notes": "Another checker in place of estimateStrength, such as one with a real dictionary."
+    },
+    {
+      "name": "onStrengthChange",
+      "type": "({ level, word, met, total }) => void",
+      "notes": "Called when the level or the rules met change; use it to gate a Save button."
+    },
+    {
+      "name": "suggest",
+      "type": "boolean | (() => string)",
+      "default": "false",
+      "notes": "Adds Suggest one: true fills four words and a number from crypto.getRandomValues, or pass your own generator."
+    },
+    {
+      "name": "messages",
+      "type": "Partial<PasswordFieldMessages>",
+      "notes": "Every string the field writes: toggle and copy names, level words, hints, the status line."
+    },
+    {
+      "name": "autoComplete",
+      "type": "string",
+      "notes": "Defaults to new-password when strength or suggest is on, otherwise current-password. Rules alone do not change it."
+    },
+    {
+      "name": "inputRef",
+      "type": "Ref<HTMLInputElement>",
+      "notes": "Ref to the input element."
+    },
+    {
+      "name": "container",
+      "type": "HTMLElement | ref",
+      "notes": "Mount point of the show and copy buttons' tooltips, to inherit a themed subtree."
+    },
+    {
+      "name": "render",
+      "type": "ReactElement | (props, state) => ReactElement",
+      "notes": "Renders the root as another element."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "Merged last onto the root element."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "notes": "Applied to the root element."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLDivElement>",
+      "notes": "React 19 ref prop; points at the root element, not the input."
+    }
+  ],
+  "settings": [
+    {
+      "prop": "size",
+      "label": "Size"
+    },
+    {
+      "prop": "strength",
+      "label": "Strength meter",
+      "start": true
+    },
+    {
+      "prop": "revealed",
+      "label": "Show password",
+      "code": false
+    },
+    {
+      "prop": "invalid",
+      "label": "Invalid"
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "Tab",
+      "action": "Moves through Suggest one, the input, Copy (while shown) and the show toggle; a disabled field is skipped."
+    },
+    {
+      "keys": "Enter, Space",
+      "action": "On the toggle, shows or hides the password; on Suggest one, fills a new password and keeps focus on the button."
+    },
+    {
+      "keys": "Click on the label",
+      "action": "Moves focus to the input."
+    }
+  ],
+  "accessibility": [
+    "The label is a real label element tied to the input; the toggle is a button named Show password whose aria-pressed says whether the password shows, as Base UI advises; its tooltip reads Show password or Hide password.",
+    "The rule list is in the input's aria-describedby and each rule ends in a hidden met or not met.",
+    "The meter is a Base UI Meter named Password strength; aria-valuetext gives the level and the next step.",
+    "A polite status gives the level and rules met 700 ms after typing stops, never on each key, and says when Suggest one filled the field, or that no suggestion fits its maxLength.",
+    "Submitting the form hides the password again; the input turns autocomplete off while it shows.",
+    "On a right-to-left page a shown password still reads in the order it was typed, and stands under its label there; an empty or hidden field keeps the direction of the page.",
+    "Touch devices get a 44 px minimum hit area on the input, the toggle and Copy, and the text stops before them.",
+    "The strength hint names a pattern to avoid, never the characters it found, so nothing of a hidden password is shown or read aloud."
+  ],
+  "motion": "The eye icons trade places with the icon-swap recipe; rules tick with check-draw; the segments fill left to right over --merino-dur-base, each half of --merino-dur-fast after the last, and empty right to left; the level word changes with text-swap and the hint's number rolls with number-tick; a suggested value fades in; error-nudge shakes the field once when an error appears. With reduced motion (the nearest data-motion switch, or the system setting without one) there is no stagger, nudge or blur: checks and segments fade, digits change at once and a new error only shows its message.",
+  "responsive": "Fills the width of its container. The rule list shows two columns when the field is 360 px or wider and one below.",
+  "notesForAI": [
+    "Sign in: <PasswordField label=\"Password\" />. New password: add rules, strength and suggest.",
+    "Gate Save with onStrengthChange (met === total, or level >= 3); the field never blocks a submit itself.",
+    "Clear error when the person edits, so the next refused save nudges again.",
+    "Rules say what is required; the meter says how hard it is to guess. Length counts most in estimateStrength.",
+    "Pass context with the person's name or email name so passwords holding them score lower.",
+    "Translate every built-in string with messages; createPasswordRules takes labels for the rules."
+  ]
+}

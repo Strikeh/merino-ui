@@ -1,0 +1,13 @@
+{
+  "contract": 1,
+  "interactive": true,
+  "checks": {
+    "contract": "accordion.test.tsx",
+    "interaction": "accordion.test.tsx",
+    "keyboard": "accordion.test.tsx",
+    "axe": "accordion.test.tsx",
+    "themeOverride": "accordion.demo.tsx",
+    "keyboardPath": "accordion.demo.tsx",
+    "visual": "accordion.demo.tsx"
+  }
+}

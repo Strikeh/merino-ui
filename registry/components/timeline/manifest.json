@@ -1,0 +1,121 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "timeline",
+  "title": "Timeline",
+  "description": "Events in order, each with a time and a state dot, joined by a rail.",
+  "tier": "free",
+  "kind": "component",
+  "category": "data-display",
+  "tags": ["history", "activity", "events", "log"],
+  "keywords": ["timeline", "activity log", "history", "event list", "audit trail", "changelog"],
+  "dependencies": ["@base-ui/react"],
+  "registryDependencies": ["merino-ui-foundation", "merino-ui-core"],
+  "files": [
+    {
+      "path": "timeline.tsx"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "What happened to one record, newest first: an invoice, a contract, an order.",
+    "A short history of releases or status changes."
+  ],
+  "whenNotToUse": [
+    "Steps a person still has to take; use a checklist such as the onboarding checklist block.",
+    "A feed of many people's activity with avatars; use the activity feed block."
+  ],
+  "examples": [
+    {
+      "title": "Releases",
+      "note": "Every tone, each with a title that says the state, and short bodies.",
+      "demo": "deploys.example.tsx"
+    },
+    {
+      "title": "Under a heading",
+      "note": "A contract's history with dates in time elements.",
+      "demo": "activity.example.tsx"
+    },
+    {
+      "title": "With people",
+      "note": "Each comment leads with its author's avatar and name.",
+      "demo": "people.example.tsx"
+    },
+    {
+      "title": "Details that open",
+      "note": "An event keeps its long explanation in a collapsible, open for the failure.",
+      "demo": "details.example.tsx"
+    }
+  ],
+  "related": ["list", "status-dot", "activity-feed"],
+  "props": [
+    {
+      "name": "TimelineItem title",
+      "type": "ReactNode",
+      "notes": "Required. What happened; it carries the state, the dot only repeats it."
+    },
+    {
+      "name": "TimelineItem time",
+      "type": "ReactNode",
+      "notes": "When it happened, as people read it, in a time element."
+    },
+    {
+      "name": "TimelineItem dateTime",
+      "type": "string",
+      "notes": "Machine-readable form of the time, such as \"2026-12-19T09:00\"."
+    },
+    {
+      "name": "TimelineItem tone",
+      "type": "\"neutral\" | \"accent\" | \"success\" | \"warning\" | \"danger\"",
+      "default": "\"neutral\"",
+      "notes": "Colour of the state dot."
+    },
+    {
+      "name": "TimelineItem children",
+      "type": "ReactNode",
+      "notes": "Optional body under the time."
+    },
+    {
+      "name": "render",
+      "type": "ReactElement | ((props, state) => ReactElement)",
+      "notes": "Renders the root as another element, keeping its hooks."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "Merged last, so a Tailwind utility here overrides the default."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "notes": "Applied to the root ol."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLElement>",
+      "notes": "React 19 ref prop; points at the root ol."
+    }
+  ],
+  "keyboard": [],
+  "accessibility": [
+    "Renders an ol, so screen readers announce how many events there are.",
+    "The dot and rail are hidden from assistive technology; the title says the state in words.",
+    "Times sit in time elements; pass dateTime for a machine-readable value."
+  ],
+  "motion": "None.",
+  "responsive": "Fills its container; titles and bodies wrap beside the rail.",
+  "notesForAI": [
+    "Order events newest first unless the page reads as a story from the start.",
+    "Use tone for real state only: success for done, danger for failed, accent for in progress."
+  ],
+  "settings": [
+    {
+      "prop": "tone",
+      "label": "Colour",
+      "names": {
+        "neutral": "Grey"
+      },
+      "part": "TimelineItem",
+      "start": "success"
+    }
+  ]
+}

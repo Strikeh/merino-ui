@@ -1,0 +1,47 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "rating-badge",
+  "type": "registry:ui",
+  "title": "Rating badge",
+  "description": "An award badge: stars, a title and a review count between two laurel branches, plain or in a card, in three sizes.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "https://merino-ui.com/r/merino-ui-foundation.json",
+    "https://merino-ui.com/r/merino-ui-core.json",
+    "https://merino-ui.com/r/rating-stars.json"
+  ],
+  "files": [
+    {
+      "path": "rating-badge/rating-badge.tsx",
+      "type": "registry:ui",
+      "target": "components/merino-ui/rating-badge.tsx",
+      "content": "\"use client\";\n\nimport type { CSSProperties, ReactNode, Ref } from \"react\";\nimport { mergeProps } from \"@base-ui/react/merge-props\";\nimport { useRender } from \"@base-ui/react/use-render\";\nimport { cn, lineDirection, type ControlSize } from \"./core\";\nimport { RatingStars, ratingToneClass, type RatingTone } from \"./rating-stars\";\n\nexport type RatingBadgeVariant = \"plain\" | \"outline\" | \"raised\";\n\nexport interface RatingBadgeProps extends Omit<\n  useRender.ComponentProps<\"div\">,\n  \"children\" | \"className\" | \"ref\" | \"style\" | \"title\"\n> {\n  /** What was won or rated, such as \"Best design tool\". */\n  title: ReactNode;\n  /** The line under the title, such as \"2,000+ reviews\". */\n  description?: ReactNode;\n  /** The rating, from 0 to 5, drawn to the nearest half star. Defaults to 5. */\n  rating?: number;\n  /** What a screen reader says in place of \"Rated 5 out of 5\", for a page in another language. */\n  ratingLabel?: string;\n  /** Plain has no frame, outline draws a hairline card, raised a card with a shadow. Defaults to plain. */\n  variant?: RatingBadgeVariant;\n  /** Size of the text, the stars and the laurels together. Defaults to md. */\n  size?: ControlSize;\n  /** Colour of the stars. Defaults to gold. */\n  tone?: RatingTone;\n  /** Draws a laurel branch on either side. Defaults to true. */\n  laurels?: boolean;\n  /** Colour of the laurels. Defaults to gold. */\n  laurelTone?: RatingTone;\n  className?: string;\n  style?: CSSProperties;\n  ref?: Ref<HTMLElement>;\n}\n\nconst LEAF = \"M0 0C-5 -2 -6.4 -8.6 -2 -13.6Q0 -15.6 2 -13.6C6.4 -8.6 5 -2 0 0Z\";\n\n/** Where each leaf sits on the stem, from the foot up: x, y, turn in degrees and scale. */\ntype LeafPlace = readonly [x: number, y: number, turn: number, scale: number];\n\nconst outerLeaves: LeafPlace[] = [\n  [36.3, 82.5, -103, 0.89],\n  [22.7, 68.9, -79, 0.96],\n  [16.3, 51.2, -53, 0.97],\n  [18.2, 32.5, -27, 0.9],\n  [28, 16.3, -2, 0.83],\n  [33.7, 11.3, 53, 0.8],\n];\nconst innerLeaves: LeafPlace[] = [\n  [33.6, 80.6, -9, 0.76],\n  [21.1, 66.1, 16, 0.83],\n  [16, 48, 41, 0.83],\n  [19.3, 29.5, 67, 0.77],\n  [30.4, 14, 92, 0.71],\n];\n\nconst variantClass: Record<RatingBadgeVariant, string> = {\n  plain: \"border-transparent [--rating-badge-pad:0px]\",\n  outline:\n    \"border-(--merino-card-border) bg-surface shadow-(--merino-card-shadow) [--rating-badge-pad:var(--merino-card-pad)]\",\n  raised:\n    \"border-(--merino-card-border) bg-surface-raised shadow-ui-md [--rating-badge-pad:var(--merino-card-pad)]\",\n};\n\nconst sizeClass: Record<\n  ControlSize,\n  {\n    laurel: string;\n    beside: string;\n    content: string;\n    stars: string;\n    arc: string;\n    title: string;\n    description: string;\n  }\n> = {\n  sm: {\n    laurel: \"h-16\",\n    beside: \"[--rating-badge-laurel:2.25rem]\",\n    content: \"min-h-16\",\n    stars: \"mb-1\",\n    arc: \"*:nth-1:top-1 *:nth-2:top-px *:nth-4:top-px *:nth-5:top-1\",\n    title: \"text-ui-base\",\n    description: \"text-ui-xs\",\n  },\n  md: {\n    laurel: \"h-22\",\n    beside: \"[--rating-badge-laurel:3.25rem]\",\n    content: \"min-h-22\",\n    stars: \"mb-1.5\",\n    arc: \"*:nth-1:top-1.25 *:nth-2:top-px *:nth-4:top-px *:nth-5:top-1.25\",\n    title: \"text-ui-xl\",\n    description: \"text-ui-sm\",\n  },\n  lg: {\n    laurel: \"h-30\",\n    beside: \"[--rating-badge-laurel:4.25rem]\",\n    content: \"min-h-30\",\n    stars: \"mb-2\",\n    arc: \"*:nth-1:top-1.5 *:nth-2:top-0.5 *:nth-4:top-0.5 *:nth-5:top-1.5\",\n    title: \"text-ui-3xl\",\n    description: \"text-ui-lg\",\n  },\n};\n\nfunction leaves(places: LeafPlace[]) {\n  return places.map(([x, y, turn, scale]) => (\n    <path\n      key={`${x} ${y}`}\n      d={LEAF}\n      transform={`translate(${x} ${y}) rotate(${turn}) scale(${scale})`}\n    />\n  ));\n}\n\n/**\n * One branch, bowed to the left; the other is its mirror image. Both are placed by left and right, not\n * by start and end: swapped on a right-to-left page they would bow away from the text.\n */\nfunction Laurel({\n  side,\n  tone,\n  className,\n}: {\n  side: \"left\" | \"right\";\n  tone: RatingTone;\n  className: string;\n}) {\n  return (\n    <svg\n      viewBox=\"4 3 42 86\"\n      fill=\"currentColor\"\n      aria-hidden=\"true\"\n      data-slot=\"rating-badge-laurel\"\n      data-side={side}\n      data-tone={tone}\n      className={cn(\n        \"absolute inset-y-0 my-auto w-auto\",\n        side === \"left\" ? \"left-(--rating-badge-pad)\" : \"right-(--rating-badge-pad) -scale-x-100\",\n        ratingToneClass[tone],\n        className,\n      )}\n    >\n      <g opacity=\"0.5\">\n        <path\n          d=\"M44.8 86.8A46 44 0 0 1 33.7 11.3\"\n          fill=\"none\"\n          stroke=\"currentColor\"\n          strokeWidth=\"1.6\"\n          strokeLinecap=\"round\"\n        />\n        {leaves(innerLeaves)}\n      </g>\n      {leaves(outerLeaves)}\n    </svg>\n  );\n}\n\n/** An English line keeps its reading order on a right-to-left page, and an Arabic one on a page like this. */\nfunction OwnDirection({ words }: { words: ReactNode }) {\n  return <span dir={lineDirection(words)}>{words}</span>;\n}\n\n/** Stars, a title and a review count between two laurel branches. Make it a link with render={<a href=\"…\" />}. */\nexport function RatingBadge({\n  title,\n  description,\n  rating = 5,\n  ratingLabel,\n  variant = \"plain\",\n  size = \"md\",\n  tone = \"gold\",\n  laurels = true,\n  laurelTone = \"gold\",\n  className,\n  style,\n  render,\n  ref,\n  ...props\n}: RatingBadgeProps) {\n  const look = sizeClass[size];\n  const hooks = {\n    \"data-slot\": \"rating-badge\",\n    \"data-variant\": variant,\n    \"data-size\": size,\n  } as Record<`data-${string}`, string>;\n  return useRender({\n    defaultTagName: \"div\",\n    render,\n    ref,\n    props: mergeProps<\"div\">(\n      {\n        ...hooks,\n        style,\n        className: cn(\n          \"relative inline-flex w-fit max-w-full items-center justify-center rounded-card border py-(--rating-badge-pad) text-center align-middle text-fg\",\n          laurels\n            ? \"px-[calc(var(--rating-badge-pad)+var(--rating-badge-laurel))]\"\n            : \"px-(--rating-badge-pad)\",\n          laurels && look.beside,\n          variantClass[variant],\n          className,\n        ),\n        children: (\n          <>\n            {laurels ? <Laurel side=\"left\" tone={laurelTone} className={look.laurel} /> : null}\n            <div\n              data-slot=\"rating-badge-content\"\n              className={cn(\n                \"flex min-w-0 flex-col items-center justify-center\",\n                laurels && look.content,\n              )}\n            >\n              <RatingStars\n                rating={rating}\n                size={size}\n                tone={tone}\n                {...(ratingLabel === undefined ? null : { label: ratingLabel })}\n                className={cn(\n                  look.stars,\n                  // The row rises to the middle star, which closes the wreath the branches begin.\n                  laurels && look.arc,\n                )}\n              />\n              <div\n                data-slot=\"rating-badge-title\"\n                className={cn(\n                  \"leading-ui-title font-(--merino-weight-title) tracking-ui-title text-balance in-[a:hover]:underline\",\n                  look.title,\n                )}\n              >\n                <OwnDirection words={title} />\n              </div>\n              {description ? (\n                <div\n                  data-slot=\"rating-badge-description\"\n                  className={cn(\n                    \"mt-0.5 leading-ui-body text-balance text-fg-muted\",\n                    look.description,\n                  )}\n                >\n                  <OwnDirection words={description} />\n                </div>\n              ) : null}\n            </div>\n            {laurels ? <Laurel side=\"right\" tone={laurelTone} className={look.laurel} /> : null}\n          </>\n        ),\n      },\n      props,\n    ),\n  });\n}\n"
+    }
+  ],
+  "categories": [
+    "data-display"
+  ],
+  "meta": {
+    "tier": "free",
+    "kind": "component",
+    "tags": [
+      "rating",
+      "award",
+      "stars",
+      "reviews",
+      "social-proof"
+    ],
+    "keywords": [
+      "award badge",
+      "laurel",
+      "laurel wreath",
+      "review badge",
+      "star rating",
+      "social proof",
+      "trust badge",
+      "testimonial"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "textarea",
+  "type": "registry:ui",
+  "title": "Textarea",
+  "description": "A multi-line text input with label, help text, error message, optional live character count and automatic growth.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "https://merino-ui.com/r/merino-ui-foundation.json",
+    "https://merino-ui.com/r/merino-ui-core.json"
+  ],
+  "files": [
+    {
+      "path": "textarea/textarea.tsx",
+      "type": "registry:ui",
+      "target": "components/merino-ui/textarea.tsx",
+      "content": "\"use client\";\n\nimport type { CSSProperties, ReactNode, Ref, TextareaHTMLAttributes } from \"react\";\nimport { useImperativeHandle, useRef, useState } from \"react\";\nimport { Field } from \"@base-ui/react/field\";\nimport { cn, useErrorNudge, type ControlSize } from \"./core\";\n\nexport interface TextareaProps extends Omit<\n  TextareaHTMLAttributes<HTMLTextAreaElement>,\n  \"className\" | \"style\" | \"value\" | \"defaultValue\" | \"onChange\" | \"ref\"\n> {\n  /** Visible label. Required: a field with no name fails assistive technology. */\n  label: ReactNode;\n  /** Help text under the field, linked to it with aria-describedby. */\n  description?: ReactNode;\n  /** Error message. A message marks the field invalid and is linked through aria-describedby. */\n  error?: ReactNode;\n  /** Marks the field invalid without a message. */\n  invalid?: boolean;\n  size?: ControlSize;\n  /** Controlled value. */\n  value?: string;\n  /** Initial value of an uncontrolled field. */\n  defaultValue?: string;\n  onValueChange?: (value: string) => void;\n  /** Grows with its content instead of scrolling; `rows` stays the minimum. */\n  autoResize?: boolean;\n  /** Shows a live count next to `maxLength`. */\n  showCount?: boolean;\n  className?: string;\n  style?: CSSProperties;\n  /** The root element. Use textareaRef for the textarea. */\n  ref?: Ref<HTMLDivElement>;\n  textareaRef?: Ref<HTMLTextAreaElement>;\n  /** Renders the root as another element. */\n  render?: Field.Root.Props[\"render\"];\n}\n\nconst sizeClass: Record<ControlSize, string> = {\n  sm: \"px-(--merino-control-px-sm) py-1.5\",\n  md: \"px-(--merino-control-px-md) py-2\",\n  lg: \"px-(--merino-control-px-lg) py-2.5\",\n};\n\nexport function Textarea({\n  label,\n  description,\n  error,\n  invalid,\n  size = \"md\",\n  value,\n  defaultValue,\n  onValueChange,\n  autoResize,\n  showCount,\n  rows = 3,\n  maxLength,\n  disabled,\n  name,\n  className,\n  style,\n  ref,\n  textareaRef,\n  render,\n  ...textareaProps\n}: TextareaProps) {\n  const isInvalid = invalid || (error !== undefined && error !== null && error !== false);\n  const [innerValue, setInnerValue] = useState(defaultValue ?? \"\");\n  const length = value !== undefined ? value.length : innerValue.length;\n  const controlRef = useRef<HTMLTextAreaElement>(null);\n  useImperativeHandle(textareaRef, () => controlRef.current as HTMLTextAreaElement, []);\n  useErrorNudge(controlRef, error !== undefined && error !== null && error !== false);\n  return (\n    <Field.Root\n      ref={ref}\n      render={render}\n      data-slot=\"textarea\"\n      data-size={size}\n      data-state={isInvalid ? \"invalid\" : \"default\"}\n      name={name}\n      disabled={disabled}\n      invalid={isInvalid || undefined}\n      style={style}\n      className={cn(\"flex w-full flex-col gap-1.5\", className)}\n    >\n      <Field.Label\n        data-slot=\"textarea-label\"\n        className=\"text-(length:--merino-label-size) font-(--merino-label-weight) text-fg data-disabled:text-fg-disabled\"\n      >\n        {label}\n      </Field.Label>\n      <Field.Control\n        ref={controlRef}\n        render={<textarea rows={rows} maxLength={maxLength} />}\n        data-slot=\"textarea-field\"\n        data-size={size}\n        value={value}\n        defaultValue={defaultValue}\n        onValueChange={(next) => {\n          setInnerValue(next);\n          onValueChange?.(next);\n        }}\n        className={cn(\n          \"min-h-16 w-full min-w-0 resize-y rounded-control border border-(--merino-control-edge) bg-(--merino-field-bg) text-(length:--merino-field-font-size) leading-ui-body text-fg shadow-(--merino-field-shadow) placeholder:text-fg-muted\",\n          \"transition-[border-color,box-shadow,background-color] duration-(--merino-dur-fast) ease-(--merino-ease-standard)\",\n          \"hover:bg-fill-hover data-invalid:border-danger data-invalid:[--merino-field-shadow:none] data-invalid:hover:border-danger\",\n          \"data-disabled:cursor-not-allowed data-disabled:resize-none data-disabled:border-(--merino-control-edge) data-disabled:bg-fill data-disabled:shadow-none data-disabled:text-fg-disabled\",\n          autoResize ? \"field-sizing-content resize-none\" : null,\n          sizeClass[size],\n        )}\n        {...(textareaProps as object)}\n      />\n      <div className=\"flex items-start justify-between gap-(--merino-gap-inline)\">\n        <div className=\"flex min-w-0 flex-col gap-1.5\">\n          {description ? (\n            <Field.Description\n              data-slot=\"textarea-description\"\n              className=\"text-ui-sm text-fg-muted\"\n            >\n              {description}\n            </Field.Description>\n          ) : null}\n          <Field.Error\n            match={isInvalid ? true : undefined}\n            data-slot=\"textarea-error\"\n            className=\"text-ui-sm text-danger-text transition-opacity duration-(--merino-enter-fade) ease-(--merino-ease-enter) data-starting-style:opacity-0\"\n          >\n            {error}\n          </Field.Error>\n        </div>\n        {showCount && maxLength !== undefined ? (\n          <span\n            data-slot=\"textarea-count\"\n            className=\"ms-auto shrink-0 text-ui-sm text-fg-muted tabular-nums\"\n          >\n            {length} / {maxLength}\n          </span>\n        ) : null}\n      </div>\n    </Field.Root>\n  );\n}\n"
+    }
+  ],
+  "categories": [
+    "forms"
+  ],
+  "meta": {
+    "tier": "free",
+    "kind": "component",
+    "tags": [
+      "textarea",
+      "form",
+      "text",
+      "validation"
+    ],
+    "keywords": [
+      "text area",
+      "multiline input",
+      "message box",
+      "feedback box",
+      "multi line input",
+      "comment field",
+      "bio field"
+    ]
+  }
+}

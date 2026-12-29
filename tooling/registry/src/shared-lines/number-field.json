@@ -1,0 +1,13 @@
+[
+  "<div className=\"grid max-w-xl gap-5\">",
+  "await userEvent.click(screen.getByRole(\"button\", { name: \"Decrease\" }));",
+  "await userEvent.click(screen.getByRole(\"button\", { name: \"Increase\" }));",
+  "\"not-data-disabled:hover:bg-surface-hover not-data-disabled:hover:text-fg\",",
+  "\"not-data-disabled:active:bg-surface-active\",",
+  "format={{ style: \"currency\", currency: \"EUR\" }}",
+  "lg: \"h-(--merino-control-h-lg)\",",
+  "md: \"h-(--merino-control-h-md)\",",
+  "onValueChange={(next, details) => {",
+  "sm: \"h-(--merino-control-h-sm)\",",
+  "onValueChange?: (value: number | null) => void;"
+]

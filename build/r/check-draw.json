@@ -1,0 +1,38 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "check-draw",
+  "type": "registry:ui",
+  "title": "Check draw",
+  "description": "A check mark draws itself in two strokes when something is confirmed.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://merino-ui.com/r/merino-ui-foundation.json"
+  ],
+  "files": [
+    {
+      "path": "check-draw/check-draw.css",
+      "type": "registry:ui",
+      "target": "components/merino-ui/motion/check-draw.css",
+      "content": "/* Two bars rotated into a check, each grown from its start with scale. Scale on a rotated bar keeps the\n   stroke straight, which a path draw would need stroke-dashoffset for. Reduced motion fades the finished check. */\n[data-merino-check] {\n  position: relative;\n  display: inline-block;\n  width: 1.25em;\n  height: 1.25em;\n  vertical-align: -0.25em;\n}\n\n[data-merino-check] > [data-part] {\n  position: absolute;\n  height: 0.14em;\n  border-radius: 0.07em;\n  background: currentColor;\n  transform-origin: 0 50%;\n  opacity: var(--merino-check-off-opacity, 1);\n  scale: var(--merino-check-start, 0) 1;\n  transition-property: var(--merino-check-props, scale);\n  transition-duration: var(--merino-dur-fast);\n  transition-timing-function: var(--merino-ease-enter);\n}\n\n[data-merino-check] > [data-part=\"short\"] {\n  left: 0.2em;\n  top: 0.6em;\n  width: 0.4em;\n  rotate: 45deg;\n}\n\n[data-merino-check] > [data-part=\"long\"] {\n  left: 0.48em;\n  top: 0.88em;\n  width: 0.9em;\n  rotate: -50deg;\n  transition-duration: var(--merino-dur-base);\n  transition-delay: calc(var(--merino-dur-fast) * var(--merino-check-stagger, 1));\n}\n\n[data-merino-check][data-state=\"on\"] > [data-part] {\n  opacity: 1;\n  scale: 1 1;\n}\n\n[data-merino-check][data-state=\"off\"] > [data-part] {\n  transition-delay: calc(var(--merino-dur-fast) * 0);\n  transition-duration: var(--merino-dur-fast);\n}\n\n/* Reduced motion is set the way the foundation sets its tokens, as custom properties, so the nearest\n   data-motion switch wins, on the element itself or above it. \"initial\" restores full motion. */\n@media (prefers-reduced-motion: reduce) {\n  :root:not([data-motion]) {\n    --merino-check-off-opacity: 0;\n    --merino-check-start: 1;\n    --merino-check-props: opacity;\n    --merino-check-stagger: 0;\n  }\n}\n\n[data-motion=\"reduced\"] {\n  --merino-check-off-opacity: 0;\n  --merino-check-start: 1;\n  --merino-check-props: opacity;\n  --merino-check-stagger: 0;\n}\n\n[data-motion=\"full\"] {\n  --merino-check-off-opacity: initial;\n  --merino-check-start: initial;\n  --merino-check-props: initial;\n  --merino-check-stagger: initial;\n}\n"
+    }
+  ],
+  "categories": [
+    "motion"
+  ],
+  "docs": "Import components/merino-ui/motion/check-draw.css in your global stylesheet, after merino-ui.css.",
+  "meta": {
+    "tier": "free",
+    "kind": "motion",
+    "tags": [
+      "motion",
+      "success",
+      "confirmation"
+    ],
+    "keywords": [
+      "checkmark animation",
+      "success tick",
+      "confirmation",
+      "draw check"
+    ]
+  }
+}

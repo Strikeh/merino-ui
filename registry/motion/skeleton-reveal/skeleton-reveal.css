@@ -1,0 +1,39 @@
+/* Both layers stay mounted in one cell, so the reveal cannot shift the layout around it. */
+[data-merino-reveal] {
+  display: grid;
+}
+
+[data-merino-reveal] > [data-part] {
+  grid-area: 1 / 1;
+  transition-property: var(--merino-reveal-props, opacity, transform, filter);
+  transition-duration: var(--merino-dur-slow);
+  transition-timing-function: var(--merino-ease-standard);
+}
+
+[data-merino-reveal][data-state="loading"] > [data-part="content"] {
+  opacity: 0;
+  transform: translateY(var(--merino-enter-y));
+  filter: blur(calc(var(--merino-enter-y) / 2));
+}
+
+[data-merino-reveal][data-state="ready"] > [data-part="placeholder"] {
+  opacity: 0;
+  filter: blur(calc(var(--merino-enter-y) / 2));
+  pointer-events: none;
+}
+
+/* Reduced motion is set the way the foundation sets its tokens, as custom properties, so the nearest
+   data-motion switch wins, on the element itself or above it. "initial" restores full motion. */
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion]) {
+    --merino-reveal-props: opacity;
+  }
+}
+
+[data-motion="reduced"] {
+  --merino-reveal-props: opacity;
+}
+
+[data-motion="full"] {
+  --merino-reveal-props: initial;
+}

@@ -1,0 +1,13 @@
+{
+  "contract": 1,
+  "interactive": true,
+  "checks": {
+    "contract": "context-menu.test.tsx",
+    "interaction": "context-menu.test.tsx",
+    "keyboard": "context-menu.test.tsx",
+    "axe": "context-menu.test.tsx",
+    "themeOverride": "context-menu.demo.tsx",
+    "keyboardPath": "context-menu.demo.tsx",
+    "visual": "context-menu.demo.tsx"
+  }
+}

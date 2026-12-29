@@ -1,0 +1,188 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "popover",
+  "title": "Popover",
+  "description": "A floating panel anchored to a trigger, with collision-aware placement, Escape and outside-click dismissal and focus return, built from small parts you compose.",
+  "tier": "free",
+  "kind": "component",
+  "category": "overlays",
+  "tags": ["popover", "overlay", "floating", "panel"],
+  "keywords": [
+    "popover",
+    "popup",
+    "flyout",
+    "floating panel",
+    "anchored",
+    "dropdown panel",
+    "share menu",
+    "info tip"
+  ],
+  "dependencies": ["@base-ui/react"],
+  "registryDependencies": ["merino-ui-foundation", "merino-ui-core"],
+  "files": [
+    {
+      "path": "popover.tsx"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "Extra content or a small form that belongs to one control and should stay next to it.",
+    "A short explanation with an action, which a tooltip cannot hold."
+  ],
+  "whenNotToUse": [
+    "A list of commands; use the dropdown menu.",
+    "A label that only names a control; use a tooltip.",
+    "A task that needs the person's full attention; use a dialog."
+  ],
+  "examples": [
+    {
+      "title": "Controlled rename form",
+      "note": "open and onOpenChange let a form inside the popover close it after saving.",
+      "demo": "controlled-form.example.tsx"
+    },
+    {
+      "title": "Modal confirmation",
+      "note": "modal traps focus and blocks the page while a destructive choice is pending.",
+      "demo": "modal.example.tsx"
+    },
+    {
+      "title": "Hint with an arrow",
+      "note": "A large popover opening above its trigger with an arrow, used for short help text.",
+      "demo": "hint-with-arrow.example.tsx"
+    },
+    {
+      "title": "Info tip",
+      "note": "A small info icon beside a field label opens short help on hover or press.",
+      "demo": "info-tip.example.tsx"
+    }
+  ],
+  "related": ["dropdown-menu", "tooltip", "dialog"],
+  "settings": [
+    {
+      "prop": "open",
+      "label": "Open",
+      "code": false
+    },
+    {
+      "prop": "side",
+      "label": "Side",
+      "part": "PopoverContent"
+    },
+    {
+      "prop": "size",
+      "label": "Size",
+      "part": "PopoverContent"
+    },
+    {
+      "prop": "arrow",
+      "label": "Arrow",
+      "part": "PopoverContent"
+    }
+  ],
+  "props": [
+    {
+      "name": "open",
+      "type": "boolean",
+      "notes": "Popover: controlled state. Pair with onOpenChange."
+    },
+    {
+      "name": "defaultOpen",
+      "type": "boolean",
+      "notes": "Popover: initial state when uncontrolled."
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "notes": "Popover: called when it should open or close."
+    },
+    {
+      "name": "modal",
+      "type": "boolean",
+      "default": "false",
+      "notes": "Popover: true traps focus and blocks the page behind. Defaults to false."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "\"md\"",
+      "notes": "PopoverContent: width. Defaults to md."
+    },
+    {
+      "name": "side",
+      "type": "\"top\" | \"right\" | \"bottom\" | \"left\"",
+      "default": "\"bottom\"",
+      "notes": "PopoverContent: preferred side; flips when there is no room. Defaults to bottom."
+    },
+    {
+      "name": "align",
+      "type": "\"start\" | \"center\" | \"end\"",
+      "default": "\"center\"",
+      "notes": "PopoverContent: alignment along the trigger. Defaults to center."
+    },
+    {
+      "name": "sideOffset",
+      "type": "number",
+      "default": "8",
+      "notes": "PopoverContent: gap to the trigger in px. Defaults to 8."
+    },
+    {
+      "name": "arrow",
+      "type": "boolean",
+      "default": "false",
+      "notes": "PopoverContent: shows an arrow pointing at the trigger. Defaults to false."
+    },
+    {
+      "name": "container",
+      "type": "HTMLElement | ref",
+      "notes": "PopoverContent: mount point. Use it to inherit a themed subtree."
+    },
+    {
+      "name": "render",
+      "type": "ReactElement | (props, state) => ReactElement",
+      "notes": "PopoverTrigger and PopoverClose: render your own button or link."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "Every part: merged last, so a Tailwind utility overrides the default."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "notes": "Every part: applied to its element."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLElement>",
+      "notes": "React 19 ref prop on every part; PopoverContent's points at the popup element."
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "Enter, Space",
+      "action": "Opens from the trigger; presses the focused button."
+    },
+    {
+      "keys": "Tab, Shift+Tab",
+      "action": "Moves through the popover's controls, then on to the page."
+    },
+    {
+      "keys": "Escape",
+      "action": "Closes the popover and returns focus to the trigger."
+    }
+  ],
+  "accessibility": [
+    "The trigger carries aria-expanded and aria-controls; the popup is named by PopoverTitle and described by PopoverDescription.",
+    "Focus moves into the popover on open and returns to the trigger on close.",
+    "A click outside closes it unless the parent keeps it open.",
+    "Always include a PopoverTitle, or give the popup an aria-label."
+  ],
+  "motion": "The popup fades over --merino-enter-fade and scales from --merino-enter-scale around the trigger with --merino-spring-enter, and leaves faster. With reduced motion there is no scale, only a short fade.",
+  "responsive": "Width is capped to the viewport minus 0.5 rem; placement flips and shifts to stay on screen, so it works at 360 px.",
+  "notesForAI": [
+    "Compose Popover, PopoverTrigger, PopoverContent, PopoverTitle, PopoverDescription and PopoverClose.",
+    "Use render={<Button />} on PopoverTrigger and PopoverClose to reuse the button item.",
+    "Pass container when the popover must follow a themed subtree: portalled content is outside it otherwise.",
+    "Control it with open and onOpenChange, or leave both off and let the trigger drive it."
+  ]
+}

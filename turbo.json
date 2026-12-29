@@ -1,0 +1,40 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "tasks": {
+    // The docs pages decide while they are built whether to offer the waitlist.
+    "build": {
+      "dependsOn": ["^build"],
+      "outputs": ["dist/**"],
+      "env": ["WAITLIST_OPEN"]
+    },
+    // The docs, MCP, playground, tokens and registry-tools checks read the item sources, the registry
+    // build code and the Pro licence from outside their own package. Without these inputs a registry
+    // change keeps the old hash and turbo replays a cached pass.
+    "typecheck": {
+      "dependsOn": ["^build"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/registry/**",
+        "!$TURBO_ROOT$/registry/node_modules/**",
+        "$TURBO_ROOT$/tooling/registry/src/**",
+        "$TURBO_ROOT$/LICENSE-PRO.md",
+        // The docs site copies text through these two.
+        "$TURBO_ROOT$/apps/playground/src/copy-text.ts",
+        "$TURBO_ROOT$/apps/playground/e2e/plain-http.ts"
+      ]
+    },
+    "test": {
+      "dependsOn": ["^build"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/apps/playground/src/copy-text.ts",
+        // The docs tests compare this generated file with the geometry it is drawn from.
+        "$TURBO_ROOT$/apps/playground/src/lockup.svg",
+        "$TURBO_ROOT$/registry/**",
+        "!$TURBO_ROOT$/registry/node_modules/**",
+        "$TURBO_ROOT$/tooling/registry/src/**",
+        "$TURBO_ROOT$/LICENSE-PRO.md"
+      ]
+    }
+  }
+}

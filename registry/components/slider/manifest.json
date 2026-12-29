@@ -1,0 +1,221 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "slider",
+  "title": "Slider",
+  "description": "A precise slider for one value or a range, with a value readout, three sizes, vertical orientation and full keyboard control.",
+  "tier": "free",
+  "kind": "component",
+  "category": "forms",
+  "tags": ["slider", "range", "input", "form"],
+  "keywords": ["slider", "range slider", "volume", "price range", "scrubber", "thumb"],
+  "dependencies": ["@base-ui/react"],
+  "registryDependencies": ["merino-ui-foundation", "merino-ui-core"],
+  "files": [
+    {
+      "path": "slider.tsx"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "Picking a number from a bounded range where the rough position matters more than the exact digit, such as volume or brightness.",
+    "Choosing a minimum and a maximum together, such as a price filter, with an array value."
+  ],
+  "whenNotToUse": [
+    "An exact number that people type or know; use a text field.",
+    "A choice among a few named options; use a radio group or select.",
+    "Progress that people only read; use a progress bar."
+  ],
+  "examples": [
+    {
+      "title": "Sizes",
+      "note": "The track and the thumb grow together.",
+      "demo": "sizes.example.tsx"
+    },
+    {
+      "title": "Controlled with currency format",
+      "note": "A stepped slider holds its value in state and shows it as euros through format.",
+      "demo": "controlled-currency.example.tsx"
+    },
+    {
+      "title": "Range committed on release",
+      "note": "Two thumbs with a minimum gap; onValueCommitted fires once when a drag ends.",
+      "demo": "range-commit.example.tsx"
+    },
+    {
+      "title": "Submitting with a form",
+      "note": "The name prop adds a hidden input so the value is part of the form data.",
+      "demo": "form-field.example.tsx"
+    },
+    {
+      "title": "Vertical and locked",
+      "note": "A vertical slider fills the height of its parent; a disabled one only shows its value.",
+      "demo": "vertical-and-locked.example.tsx"
+    }
+  ],
+  "related": ["number-scrubber", "progress", "switch"],
+  "props": [
+    {
+      "name": "value",
+      "type": "number | number[]",
+      "notes": "Controlled value. An array renders one thumb per number. Pair with onValueChange."
+    },
+    {
+      "name": "defaultValue",
+      "type": "number | number[]",
+      "notes": "Initial value when uncontrolled. Defaults to min."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: number | readonly number[]) => void",
+      "notes": "Called while dragging or pressing keys. Receives a number for a single value and an array for a range."
+    },
+    {
+      "name": "onValueCommitted",
+      "type": "(value: number | readonly number[]) => void",
+      "notes": "Called once when a drag or key press ends."
+    },
+    {
+      "name": "min",
+      "type": "number",
+      "default": "0",
+      "notes": "Lowest value. Defaults to 0."
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "default": "100",
+      "notes": "Highest value. Defaults to 100."
+    },
+    {
+      "name": "step",
+      "type": "number",
+      "default": "1",
+      "notes": "Increment. Defaults to 1."
+    },
+    {
+      "name": "largeStep",
+      "type": "number",
+      "default": "10",
+      "notes": "Increment for Page Up, Page Down and Shift with an arrow. Defaults to 10."
+    },
+    {
+      "name": "minStepsBetweenValues",
+      "type": "number",
+      "notes": "Range: smallest gap between thumbs, in steps."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "\"md\"",
+      "notes": "Track and thumb size. Defaults to md."
+    },
+    {
+      "name": "orientation",
+      "type": "\"horizontal\" | \"vertical\"",
+      "default": "\"horizontal\"",
+      "notes": "Defaults to horizontal. A vertical slider fills the height of its parent."
+    },
+    {
+      "name": "label",
+      "type": "ReactNode",
+      "notes": "Visible label that names the thumbs. Without one, pass aria-label or aria-labelledby."
+    },
+    {
+      "name": "showValue",
+      "type": "boolean",
+      "default": "false",
+      "notes": "Shows the current value or range beside the label."
+    },
+    {
+      "name": "thumbLabels",
+      "type": "string[]",
+      "notes": "Range: an accessible name per thumb, such as [\"Minimum price\", \"Maximum price\"]."
+    },
+    {
+      "name": "format",
+      "type": "Intl.NumberFormatOptions",
+      "notes": "Formats the readout and the spoken value, such as { style: \"currency\", currency: \"EUR\" }."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "notes": "Ignores pointer and keyboard."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "notes": "Name of the hidden input for form submission."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "Merged last on the root, so a Tailwind utility overrides the default."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "notes": "Applied to the root element."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLDivElement>",
+      "notes": "React 19 ref prop that points at the root element."
+    }
+  ],
+  "settings": [
+    {
+      "prop": "size",
+      "label": "Size"
+    },
+    {
+      "prop": "orientation",
+      "label": "Direction"
+    },
+    {
+      "prop": "showValue",
+      "label": "Show value",
+      "start": true
+    },
+    {
+      "prop": "disabled",
+      "label": "Disabled"
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "Arrow Right, Arrow Up",
+      "action": "Raises the focused thumb by one step. In right-to-left pages a horizontal slider counts from the right, so Left and Right swap."
+    },
+    {
+      "keys": "Arrow Left, Arrow Down",
+      "action": "Lowers the focused thumb by one step. Left and Right swap in right-to-left pages, as above."
+    },
+    {
+      "keys": "Page Up, Page Down",
+      "action": "Moves by the large step."
+    },
+    {
+      "keys": "Home, End",
+      "action": "Jumps to the minimum or maximum."
+    },
+    {
+      "keys": "Tab, Shift+Tab",
+      "action": "Moves between the thumbs of a range; a disabled slider is skipped."
+    }
+  ],
+  "accessibility": [
+    "Each thumb is a native range input with role slider, aria-valuenow, aria-valuemin and aria-valuemax.",
+    "The label names the thumbs. Give a range thumbLabels so each thumb has its own name.",
+    "Touch targets reach 44 px on coarse pointers. Between two close thumbs of a range they meet halfway, so a finger takes the nearest thumb. Focus shows as a ring on the thumb.",
+    "A value is never shown by colour alone: the readout and aria-valuetext carry it."
+  ],
+  "motion": "The thumb grows slightly while dragged and settles with --merino-spring-toggle; focus ring and colours change over --merino-dur-fast. With reduced motion the thumb does not scale and changes are instant.",
+  "responsive": "Fills the width of its container; the touch target grows to 44 px on coarse pointers. A vertical slider fills its parent's height, with at least 10 rem.",
+  "notesForAI": [
+    "Pass an array as value or defaultValue for a range; the number of thumbs follows its length.",
+    "Always give a name: label for a visible one, aria-label otherwise, thumbLabels for each range thumb.",
+    "Use format to show units; showValue then reads the formatted value.",
+    "A vertical slider needs a parent with a height.",
+    "Right-to-left needs only dir=\"rtl\" on the page or on an element around the slider; Base UI's DirectionProvider is not needed for it."
+  ]
+}

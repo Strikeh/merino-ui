@@ -1,0 +1,39 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "slide-from-edge",
+  "type": "registry:ui",
+  "title": "Slide from edge",
+  "description": "A panel slides in from the left, right, top or bottom edge and back out the same way.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://merino-ui.com/r/merino-ui-foundation.json"
+  ],
+  "files": [
+    {
+      "path": "slide-from-edge/slide-from-edge.css",
+      "type": "registry:ui",
+      "target": "components/merino-ui/motion/slide-from-edge.css",
+      "content": "/* The distance is the panel's own size, a ratio rather than a length, so no token applies. The travel\n   factor is 1 in full motion and 0 in reduced motion, which leaves the panel in place and fades it. */\n[data-merino-slide] {\n  --merino-slide-t: var(--merino-slide-travel, 1);\n  transition-property: var(--merino-slide-props, opacity, transform);\n  transition-duration: var(--merino-dur-slow);\n  transition-timing-function: var(--merino-ease-enter);\n}\n\n[data-merino-slide][data-state=\"open\"] {\n  opacity: 1;\n  transform: translate(0%, 0%);\n}\n\n[data-merino-slide][data-state=\"closed\"] {\n  opacity: 0;\n  transition-duration: var(--merino-dur-base);\n  transition-timing-function: var(--merino-ease-exit);\n  pointer-events: none;\n}\n\n[data-merino-slide][data-edge=\"left\"][data-state=\"closed\"] {\n  transform: translate(calc(-100% * var(--merino-slide-t)), 0%);\n}\n\n[data-merino-slide][data-edge=\"right\"][data-state=\"closed\"],\n[data-merino-slide]:not([data-edge])[data-state=\"closed\"] {\n  transform: translate(calc(100% * var(--merino-slide-t)), 0%);\n}\n\n[data-merino-slide][data-edge=\"top\"][data-state=\"closed\"] {\n  transform: translate(0%, calc(-100% * var(--merino-slide-t)));\n}\n\n[data-merino-slide][data-edge=\"bottom\"][data-state=\"closed\"] {\n  transform: translate(0%, calc(100% * var(--merino-slide-t)));\n}\n\n/* Reduced motion is set the way the foundation sets its tokens, as custom properties, so the nearest\n   data-motion switch wins, on the element itself or above it. \"initial\" restores full motion. */\n@media (prefers-reduced-motion: reduce) {\n  :root:not([data-motion]) {\n    --merino-slide-travel: 0;\n    --merino-slide-props: opacity;\n  }\n}\n\n[data-motion=\"reduced\"] {\n  --merino-slide-travel: 0;\n  --merino-slide-props: opacity;\n}\n\n[data-motion=\"full\"] {\n  --merino-slide-travel: initial;\n  --merino-slide-props: initial;\n}\n"
+    }
+  ],
+  "categories": [
+    "motion"
+  ],
+  "docs": "Import components/merino-ui/motion/slide-from-edge.css in your global stylesheet, after merino-ui.css.",
+  "meta": {
+    "tier": "free",
+    "kind": "motion",
+    "tags": [
+      "motion",
+      "drawer",
+      "edge"
+    ],
+    "keywords": [
+      "drawer animation",
+      "sheet slide",
+      "side panel",
+      "bottom sheet",
+      "off-canvas"
+    ]
+  }
+}

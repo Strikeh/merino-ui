@@ -1,0 +1,13 @@
+{
+  "contract": 1,
+  "interactive": true,
+  "checks": {
+    "contract": "alert-dialog.test.tsx",
+    "interaction": "alert-dialog.test.tsx",
+    "keyboard": "alert-dialog.test.tsx",
+    "axe": "alert-dialog.test.tsx",
+    "themeOverride": "alert-dialog.demo.tsx",
+    "keyboardPath": "alert-dialog.demo.tsx",
+    "visual": "alert-dialog.demo.tsx"
+  }
+}

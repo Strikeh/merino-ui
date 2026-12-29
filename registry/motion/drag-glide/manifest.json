@@ -1,0 +1,107 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "drag-glide",
+  "title": "Drag and glide",
+  "description": "Content is dragged with a mouse or pen, then glides to rest or to a snap point without overshooting.",
+  "tier": "free",
+  "kind": "motion",
+  "category": "motion",
+  "tags": ["motion", "gesture"],
+  "keywords": ["drag to scroll", "flick", "momentum", "inertia", "swipe with a mouse", "snap"],
+  "dependencies": [],
+  "registryDependencies": ["merino-ui-foundation"],
+  "files": [
+    {
+      "path": "drag-glide.css",
+      "target": "components/merino-ui/motion/drag-glide.css"
+    },
+    {
+      "path": "drag-glide.ts",
+      "target": "components/merino-ui/motion/drag-glide.ts"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "A row or canvas that a mouse should move the way a finger swipes it.",
+    "Content that rests on fixed places, such as cards or pictures, and should settle on one after a flick."
+  ],
+  "whenNotToUse": [
+    "Lists whose order people change; use a reorder recipe.",
+    "A page or panel that only needs to scroll; native scrolling is enough."
+  ],
+  "examples": [
+    {
+      "title": "Drag a scrolling row",
+      "note": "A native scroller keeps touch and trackpad; a mouse can drag it too.",
+      "demo": "scroll-row.example.tsx"
+    },
+    {
+      "title": "Move a canvas",
+      "note": "Both directions, inside bounds, resting where the flick ends.",
+      "demo": "canvas.example.tsx"
+    }
+  ],
+  "related": ["slide-from-edge", "reorder-glide", "sliding-indicator"],
+  "usedBy": ["cover-flow", "deconstructed-carousel", "draggable-gallery"],
+  "props": [
+    {
+      "name": "useDragGlide",
+      "type": "(ref, { axis, bounds, snap, onMove, onRelease, touch }) => { setPosition, stop }",
+      "notes": "Lets a mouse or pen drag the element in ref. The hook computes positions; you apply them in onMove."
+    },
+    {
+      "name": "axis",
+      "type": "\"x\" | \"y\" | \"both\"",
+      "default": "\"x\"",
+      "notes": "The directions the position follows the pointer in."
+    },
+    {
+      "name": "bounds",
+      "type": "{ minX?, maxX?, minY?, maxY? }",
+      "notes": "Where the position may rest. A drag past them resists at 0.35 and a release returns."
+    },
+    {
+      "name": "snap",
+      "type": "(target, from) => point",
+      "notes": "Turns the point a release would reach into the point it rests on; from is where the drag began."
+    },
+    {
+      "name": "onMove",
+      "type": "(position, phase) => void",
+      "notes": "Every new position, with phase \"drag\", \"glide\" or \"rest\"."
+    },
+    {
+      "name": "onRelease",
+      "type": "(velocity) => void",
+      "notes": "Takes the release over: the hook rests where the drag ended and passes the speed in px per millisecond, so you can run your own glide."
+    },
+    {
+      "name": "touch",
+      "type": "boolean",
+      "default": "false",
+      "notes": "Lets a finger drag too. A swipe that sets off up or down stays with the page."
+    }
+  ],
+  "keyboard": [],
+  "accessibility": [
+    "Dragging is a second way in: give the same content a button or native scrolling so it is reachable without a drag.",
+    "A drag does not click the link or button it started on; a press that stays within 6 px still does."
+  ],
+  "motion": "The content follows the pointer with no easing. On release it eases to rest over one to two and a half times --merino-dur-slow and never passes the resting point. With reduced motion (system setting or data-motion=\"reduced\") there is no glide: it rests at once.",
+  "timeline": [
+    {
+      "property": "transform",
+      "token": "--merino-dur-slow",
+      "phase": "exit"
+    }
+  ],
+  "motionGroup": "layout",
+  "responsive": "Mouse and pen; touch is left to native scrolling unless touch is set. Set touch-action on the element to the direction the page should still scroll.",
+  "notesForAI": [
+    "Import the stylesheet: without it the hook still drags, but releases rest at once.",
+    "Positions follow the pointer, so for a native scroller scrollLeft is the negative of x. Call setPosition from its scroll handler to keep the two in step.",
+    "Turn off scroll snapping while the element has data-merino-gliding, or the browser fights each position.",
+    "Do not put a transition on the element in ref; the stylesheet uses its transition-duration to carry the glide time."
+  ],
+  "postInstall": "Import components/merino-ui/motion/drag-glide.css in your global stylesheet, after merino-ui.css."
+}

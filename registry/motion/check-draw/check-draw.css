@@ -1,0 +1,73 @@
+/* Two bars rotated into a check, each grown from its start with scale. Scale on a rotated bar keeps the
+   stroke straight, which a path draw would need stroke-dashoffset for. Reduced motion fades the finished check. */
+[data-merino-check] {
+  position: relative;
+  display: inline-block;
+  width: 1.25em;
+  height: 1.25em;
+  vertical-align: -0.25em;
+}
+
+[data-merino-check] > [data-part] {
+  position: absolute;
+  height: 0.14em;
+  border-radius: 0.07em;
+  background: currentColor;
+  transform-origin: 0 50%;
+  opacity: var(--merino-check-off-opacity, 1);
+  scale: var(--merino-check-start, 0) 1;
+  transition-property: var(--merino-check-props, scale);
+  transition-duration: var(--merino-dur-fast);
+  transition-timing-function: var(--merino-ease-enter);
+}
+
+[data-merino-check] > [data-part="short"] {
+  left: 0.2em;
+  top: 0.6em;
+  width: 0.4em;
+  rotate: 45deg;
+}
+
+[data-merino-check] > [data-part="long"] {
+  left: 0.48em;
+  top: 0.88em;
+  width: 0.9em;
+  rotate: -50deg;
+  transition-duration: var(--merino-dur-base);
+  transition-delay: calc(var(--merino-dur-fast) * var(--merino-check-stagger, 1));
+}
+
+[data-merino-check][data-state="on"] > [data-part] {
+  opacity: 1;
+  scale: 1 1;
+}
+
+[data-merino-check][data-state="off"] > [data-part] {
+  transition-delay: calc(var(--merino-dur-fast) * 0);
+  transition-duration: var(--merino-dur-fast);
+}
+
+/* Reduced motion is set the way the foundation sets its tokens, as custom properties, so the nearest
+   data-motion switch wins, on the element itself or above it. "initial" restores full motion. */
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion]) {
+    --merino-check-off-opacity: 0;
+    --merino-check-start: 1;
+    --merino-check-props: opacity;
+    --merino-check-stagger: 0;
+  }
+}
+
+[data-motion="reduced"] {
+  --merino-check-off-opacity: 0;
+  --merino-check-start: 1;
+  --merino-check-props: opacity;
+  --merino-check-stagger: 0;
+}
+
+[data-motion="full"] {
+  --merino-check-off-opacity: initial;
+  --merino-check-start: initial;
+  --merino-check-props: initial;
+  --merino-check-stagger: initial;
+}

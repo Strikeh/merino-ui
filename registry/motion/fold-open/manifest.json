@@ -1,0 +1,84 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "fold-open",
+  "title": "Fold open",
+  "description": "A region unfolds to its natural height and folds back, pushing what is below it.",
+  "tier": "free",
+  "kind": "motion",
+  "category": "motion",
+  "tags": ["motion", "disclosure", "height"],
+  "keywords": ["accordion animation", "collapse", "expand", "disclosure", "height transition"],
+  "dependencies": [],
+  "registryDependencies": ["merino-ui-foundation"],
+  "files": [
+    {
+      "path": "fold-open.css",
+      "target": "components/merino-ui/motion/fold-open.css"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "A disclosure, accordion row or details panel that reveals content in the flow of the page.",
+    "A form section that expands when an option is chosen."
+  ],
+  "whenNotToUse": [
+    "A floating surface that overlays the page; use grow-from-trigger.",
+    "A list where rows are added and removed; use list-enter-leave."
+  ],
+  "examples": [
+    {
+      "title": "FAQ rows",
+      "note": "Two questions each fold open on their own.",
+      "demo": "faq-rows.example.tsx"
+    },
+    {
+      "title": "Option reveals a field",
+      "note": "Choosing the checkbox unfolds an extra field under it.",
+      "demo": "option-field.example.tsx"
+    }
+  ],
+  "related": ["list-enter-leave", "grow-from-trigger", "slide-from-edge"],
+  "usedBy": ["accordion", "collapsible", "tree-view", "onboarding-checklist"],
+  "props": [
+    {
+      "name": "data-merino-fold",
+      "type": "attribute",
+      "notes": "Put it on the wrapper. Its single child with data-merino-fold-content holds the content."
+    },
+    {
+      "name": "data-merino-fold-content",
+      "type": "attribute",
+      "notes": "Put it on the one child that holds the content."
+    },
+    {
+      "name": "data-state",
+      "type": "\"open\" | \"closed\"",
+      "notes": "Drives the transition."
+    }
+  ],
+  "keyboard": [],
+  "accessibility": [
+    "Set inert on the wrapper while it is closed so hidden controls are not focusable.",
+    "Connect the trigger with aria-expanded and aria-controls."
+  ],
+  "motion": "Animates height (the grid row going from 0fr to 1fr) and opacity over --merino-dur-base with --merino-ease-standard. This is one of two recipes that animate height. With reduced motion (system setting or data-motion=\"reduced\") the height changes at once and only the opacity fades.",
+  "timeline": [
+    {
+      "property": "grid-template-rows",
+      "token": "--merino-dur-base",
+      "phase": "change"
+    },
+    {
+      "property": "opacity",
+      "token": "--merino-dur-base",
+      "phase": "change"
+    }
+  ],
+  "motionGroup": "layout",
+  "responsive": "Natural height follows the content at any width, with no fixed pixel value.",
+  "notesForAI": [
+    "Wrap the content in a child with data-merino-fold-content; the wrapper needs no height.",
+    "Toggle data-state and add inert when closed. The height animates by design here; do not copy it to other recipes."
+  ],
+  "postInstall": "Import components/merino-ui/motion/fold-open.css in your global stylesheet, after merino-ui.css."
+}

@@ -1,0 +1,13 @@
+{
+  "contract": 1,
+  "interactive": true,
+  "checks": {
+    "contract": "pagination.test.tsx",
+    "interaction": "pagination.test.tsx",
+    "keyboard": "pagination.test.tsx",
+    "axe": "pagination.test.tsx",
+    "themeOverride": "pagination.demo.tsx",
+    "keyboardPath": "pagination.demo.tsx",
+    "visual": "pagination.demo.tsx"
+  }
+}

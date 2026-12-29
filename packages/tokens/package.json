@@ -1,0 +1,51 @@
+{
+  "name": "@merino-ui/tokens",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./brand": {
+      "types": "./dist/brand.d.ts",
+      "default": "./dist/brand.js"
+    },
+    "./brand-record": {
+      "types": "./dist/brand-record.d.ts",
+      "default": "./dist/brand-record.js"
+    },
+    "./merino-ui.css": "./dist/css/merino-ui.css",
+    "./merino-ui-tailwind.css": "./dist/css/merino-ui-tailwind.css",
+    "./theme.schema.json": "./theme.schema.json"
+  },
+  "files": [
+    "dist",
+    "theme.schema.json"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node dist/cli.js build --out dist/css",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "cli": "tsx src/cli.ts"
+  },
+  "devDependencies": {
+    "@tailwindcss/node": "^4.3.5",
+    "@types/node": "^22.0.0",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0"
+  },
+  "description": "Merino UI design tokens: OKLCH scales, semantic roles, theme builder and contrast checks",
+  "bin": {
+    "merino-ui-tokens": "./dist/cli.js"
+  },
+  "dependencies": {
+    "zod": "^4.1.0"
+  }
+}

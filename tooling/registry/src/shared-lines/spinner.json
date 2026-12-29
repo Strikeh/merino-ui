@@ -1,0 +1,5 @@
+[
+  "expect(screen.queryByRole(\"status\")).toBeNull();",
+  "<div className=\"grid w-full max-w-sm gap-3\">",
+  "<span role=\"status\" className=\"sr-only\">"
+]

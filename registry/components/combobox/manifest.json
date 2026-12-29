@@ -1,0 +1,231 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "combobox",
+  "title": "Combobox",
+  "description": "A text input that filters a list of options as you type and lets you pick one, with label, empty state, help text and error message.",
+  "tier": "free",
+  "kind": "component",
+  "category": "forms",
+  "tags": ["combobox", "autocomplete", "form", "search"],
+  "keywords": ["autocomplete", "searchable select", "typeahead", "filter list", "country picker"],
+  "dependencies": ["@base-ui/react"],
+  "registryDependencies": ["merino-ui-foundation", "merino-ui-core"],
+  "files": [
+    {
+      "path": "combobox.tsx"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "Choosing one option from a long list where typing is faster than scrolling.",
+    "Pickers for countries, users, tags or timezones."
+  ],
+  "whenNotToUse": [
+    "A short list; use a select or radio group.",
+    "Free text that may match nothing; use a text field.",
+    "A search that fetches results from a server; compose Base UI's combobox directly."
+  ],
+  "examples": [
+    {
+      "title": "Sizes",
+      "note": "Small for dense rows and filters, large where the field is the main thing to do.",
+      "demo": "sizes.example.tsx"
+    },
+    {
+      "title": "Controlled",
+      "note": "Holds the chosen value in state and reads it back; null means no choice.",
+      "demo": "controlled.example.tsx"
+    },
+    {
+      "title": "Validation message",
+      "note": "An error string marks the field invalid and links the message to the input.",
+      "demo": "validation.example.tsx"
+    },
+    {
+      "title": "Field in a form",
+      "note": "A named, required, large field with a disabled option that cannot be chosen.",
+      "demo": "form-field.example.tsx"
+    },
+    {
+      "title": "Locked",
+      "note": "A disabled combobox keeps its value in view.",
+      "demo": "locked.example.tsx"
+    }
+  ],
+  "related": ["select", "multi-select", "command-menu"],
+  "props": [
+    {
+      "name": "label",
+      "type": "ReactNode",
+      "notes": "Required. Visible label that names the control."
+    },
+    {
+      "name": "options",
+      "type": "Array<{ value, label, disabled? }>",
+      "notes": "The choices. Typing filters them by label."
+    },
+    {
+      "name": "emptyMessage",
+      "type": "string",
+      "default": "\"No results found.\"",
+      "notes": "Shown when nothing matches; defaults to \"No results found.\""
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "notes": "Shown in the input while empty."
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "notes": "Help text, linked with aria-describedby."
+    },
+    {
+      "name": "error",
+      "type": "ReactNode",
+      "notes": "Error message. Marks the field invalid and is linked with aria-describedby."
+    },
+    {
+      "name": "invalid",
+      "type": "boolean",
+      "notes": "Invalid state without a message."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "\"md\"",
+      "notes": "Defaults to md."
+    },
+    {
+      "name": "value",
+      "type": "string | null",
+      "notes": "Controlled value. Pair with onValueChange."
+    },
+    {
+      "name": "defaultValue",
+      "type": "string | null",
+      "notes": "Initial value when uncontrolled."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: string | null) => void",
+      "notes": "Called with the chosen value."
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "notes": "Controlled state of the list. Pair with onOpenChange."
+    },
+    {
+      "name": "defaultOpen",
+      "type": "boolean",
+      "default": "false",
+      "notes": "Initial state of the list when uncontrolled."
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "notes": "Called when the list opens or closes."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "notes": "Blocks input and removes the control from the tab order."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "notes": "Submits the chosen value with a form."
+    },
+    {
+      "name": "container",
+      "type": "HTMLElement | RefObject",
+      "notes": "Where the list mounts; pass an element inside a themed subtree."
+    },
+    {
+      "name": "inputRef",
+      "type": "Ref<HTMLInputElement>",
+      "notes": "Ref to the text input."
+    },
+    {
+      "name": "render",
+      "type": "ReactElement | (props, state) => ReactElement",
+      "notes": "Renders the root as another element."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "Merged last onto the root element."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "notes": "Applied to the root element."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLDivElement>",
+      "notes": "React 19 ref prop; points at the root element."
+    }
+  ],
+  "settings": [
+    {
+      "prop": "open",
+      "label": "Open",
+      "code": false
+    },
+    {
+      "prop": "size",
+      "label": "Size"
+    },
+    {
+      "prop": "invalid",
+      "label": "Invalid"
+    },
+    {
+      "prop": "disabled",
+      "label": "Disabled"
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "Tab",
+      "action": "Moves focus into the input; a disabled combobox is skipped."
+    },
+    {
+      "keys": "Type",
+      "action": "Filters the options by label and opens the list."
+    },
+    {
+      "keys": "Home / End",
+      "action": "Moves the caret to the start or the end of the text and scrolls it into view."
+    },
+    {
+      "keys": "Arrow Down / Arrow Up",
+      "action": "Opens the list, then moves the highlight; disabled options are skipped."
+    },
+    {
+      "keys": "Enter",
+      "action": "Chooses the highlighted option."
+    },
+    {
+      "keys": "Escape",
+      "action": "Closes the list; focus stays in the input."
+    }
+  ],
+  "accessibility": [
+    "The input has role=combobox with aria-expanded, aria-autocomplete=list and aria-activedescendant; the list is a listbox.",
+    "Focus stays in the input while the highlight moves, as in the WAI-ARIA combobox pattern.",
+    "The chevron button is named Show options and is outside the tab order; the input is the one tab stop.",
+    "Description and error are linked with aria-describedby; options reach 44 px on touch devices."
+  ],
+  "motion": "The list fades and scales in with --merino-enter-fade and --merino-spring-enter. With reduced motion the list appears and disappears with no scale.",
+  "responsive": "The control fills its container; the list is as wide as the control and limited to the space available, then scrolls.",
+  "notesForAI": [
+    "Always pass label and options; each option needs a unique string value.",
+    "The form value is the option's value, not the text shown in the input.",
+    "Use value with onValueChange for controlled use, defaultValue otherwise.",
+    "Use Select instead when the list has fewer than about eight options.",
+    "ref points at the root; use inputRef to focus the input."
+  ]
+}

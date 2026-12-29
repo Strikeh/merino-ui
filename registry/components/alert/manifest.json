@@ -1,0 +1,161 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "alert",
+  "title": "Alert",
+  "description": "An inline message with a tone, an icon, a title, a description and optional actions, shown in the flow of the page.",
+  "tier": "free",
+  "kind": "component",
+  "category": "feedback",
+  "tags": ["alert", "message", "banner", "feedback"],
+  "keywords": [
+    "callout",
+    "notice",
+    "inline message",
+    "warning box",
+    "error message",
+    "info banner"
+  ],
+  "dependencies": ["@base-ui/react"],
+  "registryDependencies": ["merino-ui-foundation", "merino-ui-core"],
+  "files": [
+    {
+      "path": "alert.tsx"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "A message about the current page or form that stays until it is resolved or dismissed.",
+    "An error summary, a warning before a risky step, or a confirmation next to the content it concerns."
+  ],
+  "whenNotToUse": [
+    "A short confirmation that can disappear by itself; use a toast.",
+    "A decision that must block the person; use a dialog.",
+    "A status of one item in a list; use a badge or a status dot."
+  ],
+  "examples": [
+    {
+      "title": "With an action",
+      "note": "AlertActions puts the next step under the text: a link to fix the cause and a button that puts the message off.",
+      "demo": "with-action.example.tsx"
+    },
+    {
+      "title": "Dismissible",
+      "note": "onDismiss adds a close button with its own accessible name; the parent removes the alert.",
+      "demo": "dismissible.example.tsx"
+    },
+    {
+      "title": "Error summary",
+      "note": "A danger alert above a form lists each problem as a link to its field, so people fix them in order.",
+      "demo": "error-summary.example.tsx"
+    },
+    {
+      "title": "Shown after a failed save",
+      "note": "Insert the alert when the save fails so screen readers announce it; an alert already on the page at load is not read.",
+      "demo": "after-failed-save.example.tsx"
+    },
+    {
+      "title": "Tones and the outline",
+      "note": "Five tones, and the outline variant that keeps the page surface.",
+      "demo": "tones.example.tsx"
+    },
+    {
+      "title": "Custom or no icon",
+      "note": "Replace the tone icon with your own, or pass null to hide it.",
+      "demo": "custom-icon.example.tsx"
+    }
+  ],
+  "related": ["toast", "dialog"],
+  "props": [
+    {
+      "name": "tone",
+      "type": "\"neutral\" | \"info\" | \"success\" | \"warning\" | \"danger\"",
+      "default": "\"neutral\"",
+      "notes": "Alert: status colour and icon. Defaults to neutral."
+    },
+    {
+      "name": "variant",
+      "type": "\"subtle\" | \"outline\"",
+      "default": "\"subtle\"",
+      "notes": "Alert: subtle fills with the tone surface, outline keeps the page surface. Defaults to subtle."
+    },
+    {
+      "name": "icon",
+      "type": "ReactNode",
+      "notes": "Alert: replaces the tone icon. Pass null to hide it."
+    },
+    {
+      "name": "onDismiss",
+      "type": "() => void",
+      "notes": "Alert: shows a close button that calls this. The parent unmounts the alert."
+    },
+    {
+      "name": "dismissLabel",
+      "type": "string",
+      "default": "\"Dismiss\"",
+      "notes": "Alert: accessible name of the close button. Defaults to \"Dismiss\"."
+    },
+    {
+      "name": "role",
+      "type": "\"alert\" | \"status\" | string",
+      "notes": "Alert: defaults to alert for warning and danger and status for the other tones."
+    },
+    {
+      "name": "render",
+      "type": "ReactElement | (props, state) => ReactElement",
+      "notes": "Alert: render another element in place of the root div."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "Every part: merged last, so a Tailwind utility overrides the default."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "notes": "Alert: applied to the root."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLElement>",
+      "notes": "React 19 ref prop; points at the root of each part."
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "Tab, Shift+Tab",
+      "action": "Moves focus through the actions and the close button; the alert itself is not a tab stop."
+    },
+    {
+      "keys": "Enter, Space",
+      "action": "Presses the focused action or the close button."
+    }
+  ],
+  "accessibility": [
+    "Warning and danger use role=alert, which interrupts assistive technology; the other tones use role=status.",
+    "Insert an alert into the page when the message appears: a live region announces content added after load, not one present at load.",
+    "The icon is decorative; the tone is never the only signal, so write the title in words.",
+    "The close button has the accessible name from dismissLabel."
+  ],
+  "motion": "None on the alert. The close button fades its hover colour over --merino-dur-fast; reduced motion shortens that to a cut-like fade.",
+  "responsive": "Fills the width of its container; text wraps and the actions wrap under it. The close button reaches 44 px on touch screens.",
+  "notesForAI": [
+    "Compose Alert with AlertTitle, AlertDescription and AlertActions; the title says what happened in a few words.",
+    "Choose the tone for the meaning: danger for a failure, warning before a risky step, success for a done action, info for neutral news.",
+    "Pass onDismiss only when the message can be closed, and remove the alert from the tree in that handler.",
+    "Use render={<a href=\"...\" />} to make the whole alert a link."
+  ],
+  "settings": [
+    {
+      "prop": "tone",
+      "label": "Colour",
+      "names": {
+        "neutral": "Grey"
+      },
+      "start": "info"
+    },
+    {
+      "prop": "variant",
+      "label": "Look"
+    }
+  ]
+}

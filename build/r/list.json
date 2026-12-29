@@ -1,0 +1,43 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "list",
+  "type": "registry:ui",
+  "title": "List",
+  "description": "Rows with a leading avatar or icon, a title, a description and trailing actions.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "https://merino-ui.com/r/merino-ui-foundation.json",
+    "https://merino-ui.com/r/merino-ui-core.json"
+  ],
+  "files": [
+    {
+      "path": "list/list.tsx",
+      "type": "registry:ui",
+      "target": "components/merino-ui/list.tsx",
+      "content": "\"use client\";\n\nimport type { CSSProperties, HTMLAttributes, ReactNode, Ref } from \"react\";\nimport { mergeProps } from \"@base-ui/react/merge-props\";\nimport { useRender } from \"@base-ui/react/use-render\";\nimport { cn } from \"./core\";\n\nexport type ListVariant = \"outline\" | \"plain\";\n\nexport interface ListProps extends Omit<\n  useRender.ComponentProps<\"ul\">,\n  \"className\" | \"style\" | \"ref\"\n> {\n  /** Outline draws a card edge around the rows; plain keeps only the hairlines between them. */\n  variant?: ListVariant;\n  className?: string;\n  style?: CSSProperties;\n  ref?: Ref<HTMLElement>;\n}\n\n/** Rows of people, files or records with media, text and actions. Fill it with ListItem. */\nexport function List({ variant = \"outline\", className, style, render, ref, ...props }: ListProps) {\n  const hooks: Record<`data-${string}`, string | undefined> = {\n    \"data-slot\": \"list\",\n    \"data-variant\": variant,\n  };\n  return useRender({\n    defaultTagName: \"ul\",\n    render,\n    ref,\n    props: mergeProps<\"ul\">(\n      {\n        ...hooks,\n        style,\n        className: cn(\n          \"flex w-full flex-col divide-y divide-border-subtle text-ui-base leading-ui-body text-fg\",\n          variant === \"outline\" && \"rounded-card border border-border bg-surface\",\n          className,\n        ),\n      },\n      props,\n    ),\n  });\n}\n\nexport interface ListItemProps extends Omit<HTMLAttributes<HTMLLIElement>, \"title\"> {\n  /** Leading avatar or icon. */\n  media?: ReactNode;\n  /** The row's main text, such as a name. Put a link here to make the row open something. */\n  title: ReactNode;\n  /** A second line, such as an email address. */\n  description?: ReactNode;\n  /** Trailing badges and buttons. Name each button for its row, such as \"Actions for Ana Verbeke\". */\n  actions?: ReactNode;\n  className?: string;\n  style?: CSSProperties;\n  ref?: Ref<HTMLLIElement>;\n}\n\nexport function ListItem({\n  media,\n  title,\n  description,\n  actions,\n  children,\n  className,\n  ref,\n  ...props\n}: ListItemProps) {\n  return (\n    <li\n      ref={ref}\n      data-slot=\"list-item\"\n      className={cn(\n        \"flex min-w-0 items-center gap-3 px-4 py-3 in-data-[variant=plain]:px-0\",\n        className,\n      )}\n      {...props}\n    >\n      {media ? (\n        <span data-slot=\"list-item-media\" className=\"flex shrink-0 items-center text-fg-muted\">\n          {media}\n        </span>\n      ) : null}\n      <span data-slot=\"list-item-text\" className=\"flex min-w-0 flex-1 flex-col\">\n        <span\n          data-slot=\"list-item-title\"\n          className=\"truncate font-(--merino-weight-medium) text-fg\"\n        >\n          {title}\n        </span>\n        {description ? (\n          <span data-slot=\"list-item-description\" className=\"truncate text-ui-sm text-fg-muted\">\n            {description}\n          </span>\n        ) : null}\n        {children}\n      </span>\n      {actions ? (\n        <span data-slot=\"list-item-actions\" className=\"flex shrink-0 items-center gap-2\">\n          {actions}\n        </span>\n      ) : null}\n    </li>\n  );\n}\n"
+    }
+  ],
+  "categories": [
+    "data-display"
+  ],
+  "meta": {
+    "tier": "free",
+    "kind": "component",
+    "tags": [
+      "rows",
+      "people",
+      "files",
+      "items"
+    ],
+    "keywords": [
+      "list",
+      "list group",
+      "item list",
+      "stacked list",
+      "member list",
+      "file list"
+    ]
+  }
+}

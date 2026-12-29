@@ -1,0 +1,13 @@
+{
+  "contract": 1,
+  "interactive": false,
+  "checks": {
+    "contract": "avatar.test.tsx",
+    "interaction": "avatar.test.tsx",
+    "keyboard": "avatar.test.tsx",
+    "axe": "avatar.test.tsx",
+    "themeOverride": "avatar.demo.tsx",
+    "keyboardPath": "avatar.demo.tsx",
+    "visual": "avatar.demo.tsx"
+  }
+}

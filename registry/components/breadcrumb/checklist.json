@@ -1,0 +1,13 @@
+{
+  "contract": 1,
+  "interactive": true,
+  "checks": {
+    "contract": "breadcrumb.test.tsx",
+    "interaction": "breadcrumb.test.tsx",
+    "keyboard": "breadcrumb.test.tsx",
+    "axe": "breadcrumb.test.tsx",
+    "themeOverride": "breadcrumb.demo.tsx",
+    "keyboardPath": "breadcrumb.demo.tsx",
+    "visual": "breadcrumb.demo.tsx"
+  }
+}

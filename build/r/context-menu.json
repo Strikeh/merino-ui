@@ -1,0 +1,43 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "context-menu",
+  "type": "registry:ui",
+  "title": "Context menu",
+  "description": "A menu of commands for one area, opened with a right click, a long press or the keyboard's context-menu key, with the same item parts as the dropdown menu.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "https://merino-ui.com/r/merino-ui-foundation.json",
+    "https://merino-ui.com/r/merino-ui-core.json",
+    "https://merino-ui.com/r/dropdown-menu.json"
+  ],
+  "files": [
+    {
+      "path": "context-menu/context-menu.tsx",
+      "type": "registry:ui",
+      "target": "components/merino-ui/context-menu.tsx",
+      "content": "\"use client\";\n\nimport type { ComponentProps, CSSProperties, Ref } from \"react\";\nimport { ContextMenu as BaseContextMenu } from \"@base-ui/react/context-menu\";\nimport { DirectionProvider, useDirection } from \"@base-ui/react/direction-provider\";\nimport { cn, useElementDirection } from \"./core\";\nimport * as Dropdown from \"./dropdown-menu\";\n\nexport type ContextMenuSide = \"top\" | \"right\" | \"bottom\" | \"left\";\nexport type ContextMenuAlign = \"start\" | \"center\" | \"end\";\nexport type ContextMenuTone = Dropdown.DropdownMenuTone;\n\nexport type ContextMenuProps = Omit<Dropdown.DropdownMenuProps, \"modal\">;\n\n/** State holder for a context menu; it renders no element. Compose it with the parts below. */\nexport function ContextMenu({ open, defaultOpen, onOpenChange, children }: ContextMenuProps) {\n  return (\n    <BaseContextMenu.Root\n      open={open}\n      defaultOpen={defaultOpen}\n      onOpenChange={onOpenChange ? (next) => onOpenChange(next) : undefined}\n    >\n      {children}\n    </BaseContextMenu.Root>\n  );\n}\n\n/** State holder for a nested menu; place it inside a ContextMenuContent. */\nexport const ContextMenuSub = Dropdown.DropdownMenuSub;\n\nexport interface ContextMenuTriggerProps extends Omit<\n  BaseContextMenu.Trigger.Props,\n  \"className\" | \"style\" | \"ref\"\n> {\n  className?: string;\n  style?: CSSProperties;\n  ref?: Ref<HTMLDivElement>;\n}\n\n/**\n * The area that opens the menu on right click or long press. It takes Tab focus, so the keyboard's\n * context-menu key or Shift+F10 opens the menu there too. Give it an aria-label when it has no text.\n */\nexport function ContextMenuTrigger({ className, ref, ...props }: ContextMenuTriggerProps) {\n  return (\n    <BaseContextMenu.Trigger\n      ref={ref}\n      data-slot=\"context-menu-trigger\"\n      tabIndex={0}\n      className={cn(\"rounded-control\", className)}\n      {...props}\n    />\n  );\n}\n\nconst popupClass = cn(\n  \"relative min-w-44 max-w-[calc(100vw-1rem)] origin-(--transform-origin) rounded-menu border border-(--merino-overlay-border) bg-surface-overlay p-1 text-ui-base text-fg shadow-(--merino-dialog-shadow) outline-none focus-visible:shadow-(--merino-dialog-shadow)!\",\n  \"[transition:opacity_var(--merino-enter-fade)_var(--merino-ease-enter),scale_var(--merino-spring-enter)]\",\n  \"data-starting-style:scale-(--merino-enter-scale) data-starting-style:opacity-0\",\n  \"data-ending-style:scale-(--merino-exit-scale) data-ending-style:opacity-0\",\n  \"data-ending-style:[transition:opacity_var(--merino-exit-fade)_var(--merino-ease-exit),scale_var(--merino-exit-fade)_var(--merino-ease-exit)]\",\n);\n\nexport interface ContextMenuContentProps extends Omit<\n  BaseContextMenu.Popup.Props,\n  \"className\" | \"style\" | \"ref\" | \"render\"\n> {\n  /** Preferred side of the pointer. Flips when there is no room. Defaults to bottom. */\n  side?: ContextMenuSide;\n  align?: ContextMenuAlign;\n  /** Gap to the pointer in px. Defaults to 2. */\n  sideOffset?: number;\n  /** Where the menu mounts. Pass an element inside a themed subtree to inherit its theme. */\n  container?: ComponentProps<typeof BaseContextMenu.Portal>[\"container\"];\n  className?: string;\n  style?: CSSProperties;\n  ref?: Ref<HTMLDivElement>;\n}\n\nexport function ContextMenuContent({\n  side = \"bottom\",\n  align = \"start\",\n  sideOffset = 2,\n  container,\n  className,\n  ref,\n  children,\n  ...props\n}: ContextMenuContentProps) {\n  const [direction, directionRef] = useElementDirection(useDirection(), ref);\n  return (\n    <BaseContextMenu.Portal container={container}>\n      <BaseContextMenu.Positioner\n        data-slot=\"context-menu-positioner\"\n        side={side}\n        align={align}\n        sideOffset={sideOffset}\n        collisionPadding={8}\n        className=\"z-50 outline-none\"\n      >\n        <BaseContextMenu.Popup\n          ref={directionRef}\n          data-slot=\"context-menu\"\n          className={cn(popupClass, className)}\n          {...props}\n        >\n          <DirectionProvider direction={direction}>{children}</DirectionProvider>\n        </BaseContextMenu.Popup>\n      </BaseContextMenu.Positioner>\n    </BaseContextMenu.Portal>\n  );\n}\n\n/**\n * The panel of a nested menu. It opens to the right, or to the left where the page reads right to\n * left, and flips when there is no room.\n */\nexport function ContextMenuSubContent({ side, sideOffset = 2, ...props }: ContextMenuContentProps) {\n  const inlineEnd = useDirection() === \"rtl\" ? \"left\" : \"right\";\n  return <ContextMenuContent side={side ?? inlineEnd} sideOffset={sideOffset} {...props} />;\n}\n\nexport type ContextMenuItemProps = Dropdown.DropdownMenuItemProps;\n\n/** One command. It takes an icon, a shortcut hint and tone=\"danger\", like the dropdown menu's item. */\nexport function ContextMenuItem(props: ContextMenuItemProps) {\n  return <Dropdown.DropdownMenuItem data-slot=\"context-menu-item\" {...props} />;\n}\n\nexport type ContextMenuCheckboxItemProps = Dropdown.DropdownMenuCheckboxItemProps;\n\nexport function ContextMenuCheckboxItem(props: ContextMenuCheckboxItemProps) {\n  return <Dropdown.DropdownMenuCheckboxItem data-slot=\"context-menu-checkbox-item\" {...props} />;\n}\n\nexport type ContextMenuRadioGroupProps = Dropdown.DropdownMenuRadioGroupProps;\n\nexport function ContextMenuRadioGroup(props: ContextMenuRadioGroupProps) {\n  return <Dropdown.DropdownMenuRadioGroup data-slot=\"context-menu-radio-group\" {...props} />;\n}\n\nexport type ContextMenuRadioItemProps = Dropdown.DropdownMenuRadioItemProps;\n\nexport function ContextMenuRadioItem(props: ContextMenuRadioItemProps) {\n  return <Dropdown.DropdownMenuRadioItem data-slot=\"context-menu-radio-item\" {...props} />;\n}\n\nexport type ContextMenuSubTriggerProps = Dropdown.DropdownMenuSubTriggerProps;\n\n/** The item that opens a nested menu. Place it inside ContextMenuSub. */\nexport function ContextMenuSubTrigger(props: ContextMenuSubTriggerProps) {\n  return <Dropdown.DropdownMenuSubTrigger data-slot=\"context-menu-sub-trigger\" {...props} />;\n}\n\nexport type ContextMenuGroupProps = Dropdown.DropdownMenuGroupProps;\n\n/** Groups items under a ContextMenuLabel. */\nexport function ContextMenuGroup(props: ContextMenuGroupProps) {\n  return <Dropdown.DropdownMenuGroup data-slot=\"context-menu-group\" {...props} />;\n}\n\nexport type ContextMenuLabelProps = Dropdown.DropdownMenuLabelProps;\n\n/** Names a ContextMenuGroup. */\nexport function ContextMenuLabel(props: ContextMenuLabelProps) {\n  return <Dropdown.DropdownMenuLabel data-slot=\"context-menu-label\" {...props} />;\n}\n\nexport type ContextMenuSeparatorProps = Dropdown.DropdownMenuSeparatorProps;\n\nexport function ContextMenuSeparator(props: ContextMenuSeparatorProps) {\n  return <Dropdown.DropdownMenuSeparator data-slot=\"context-menu-separator\" {...props} />;\n}\n"
+    }
+  ],
+  "categories": [
+    "overlays"
+  ],
+  "meta": {
+    "tier": "free",
+    "kind": "component",
+    "tags": [
+      "context-menu",
+      "menu",
+      "right-click",
+      "overlay"
+    ],
+    "keywords": [
+      "right click menu",
+      "shortcut menu",
+      "long press menu",
+      "file actions",
+      "row actions"
+    ]
+  }
+}

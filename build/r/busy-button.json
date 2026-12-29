@@ -1,0 +1,39 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "busy-button",
+  "type": "registry:ui",
+  "title": "Busy button",
+  "description": "A submit control swaps its label for three pulsing dots while work runs, without changing its width.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://merino-ui.com/r/merino-ui-foundation.json"
+  ],
+  "files": [
+    {
+      "path": "busy-button/busy-button.css",
+      "type": "registry:ui",
+      "target": "components/merino-ui/motion/busy-button.css",
+      "content": "/* The dots pulse only inside [aria-busy=\"true\"]: the loop is tied to pending work, never to load. */\n@keyframes merino-busy-dot {\n  50% {\n    opacity: 0.25;\n  }\n}\n\n[data-merino-busy] {\n  position: relative;\n}\n\n[data-merino-busy] > [data-part=\"label\"] {\n  display: inline-block;\n  transition-property: var(--merino-busy-props, opacity, transform, filter);\n  transition-duration: var(--merino-dur-base);\n  transition-timing-function: var(--merino-ease-standard);\n}\n\n[data-merino-busy] > [data-part=\"dots\"] {\n  position: absolute;\n  inset: 0;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  gap: 0.25em;\n  opacity: 0;\n  transition-property: opacity;\n  transition-duration: var(--merino-dur-base);\n  transition-timing-function: var(--merino-ease-standard);\n}\n\n[data-merino-busy] [data-part=\"dot\"] {\n  width: 0.35em;\n  height: 0.35em;\n  border-radius: 50%;\n  background: currentColor;\n}\n\n[data-merino-busy][aria-busy=\"true\"] > [data-part=\"label\"] {\n  opacity: 0;\n  transform: translateY(calc(var(--merino-enter-y) * -1));\n  filter: blur(calc(var(--merino-enter-y) / 2));\n}\n\n[data-merino-busy][aria-busy=\"true\"] > [data-part=\"dots\"] {\n  opacity: 1;\n}\n\n[data-merino-busy][aria-busy=\"true\"] [data-part=\"dot\"] {\n  animation-name: var(--merino-busy-dots, merino-busy-dot);\n  animation-duration: calc(var(--merino-dur-slow) * 4);\n  animation-timing-function: var(--merino-ease-standard);\n  animation-iteration-count: infinite;\n}\n\n[data-merino-busy][aria-busy=\"true\"] [data-part=\"dot\"]:nth-child(2) {\n  animation-delay: var(--merino-dur-fast);\n}\n\n[data-merino-busy][aria-busy=\"true\"] [data-part=\"dot\"]:nth-child(3) {\n  animation-delay: calc(var(--merino-dur-fast) * 2);\n}\n\n/* Reduced motion is set the way the foundation sets its tokens, as custom properties, so the nearest\n   data-motion switch wins, on the element itself or above it. \"initial\" restores full motion. */\n@media (prefers-reduced-motion: reduce) {\n  :root:not([data-motion]) {\n    --merino-busy-props: opacity;\n    --merino-busy-dots: none;\n  }\n}\n\n[data-motion=\"reduced\"] {\n  --merino-busy-props: opacity;\n  --merino-busy-dots: none;\n}\n\n[data-motion=\"full\"] {\n  --merino-busy-props: initial;\n  --merino-busy-dots: initial;\n}\n"
+    }
+  ],
+  "categories": [
+    "motion"
+  ],
+  "docs": "Import components/merino-ui/motion/busy-button.css in your global stylesheet, after merino-ui.css.",
+  "meta": {
+    "tier": "free",
+    "kind": "motion",
+    "tags": [
+      "motion",
+      "loading",
+      "pending"
+    ],
+    "keywords": [
+      "loading control",
+      "submit spinner",
+      "pending state",
+      "aria-busy",
+      "progress dots"
+    ]
+  }
+}

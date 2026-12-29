@@ -1,0 +1,115 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "empty-state",
+  "title": "Empty state",
+  "description": "A placeholder for a list, table or page with nothing to show: an icon, a title, a short explanation and the next step.",
+  "tier": "free",
+  "kind": "component",
+  "category": "feedback",
+  "tags": ["empty", "placeholder", "zero-state"],
+  "keywords": ["no results", "no data", "blank slate", "zero state", "nothing here yet"],
+  "dependencies": ["@base-ui/react"],
+  "registryDependencies": ["merino-ui-foundation", "merino-ui-core"],
+  "files": [
+    {
+      "path": "empty-state.tsx"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "A list, table or page that has no content yet, so the person knows what to do next.",
+    "A search or filter that returned no results."
+  ],
+  "whenNotToUse": [
+    "A loading state; use a skeleton or progress.",
+    "An error; use an alert that says what failed and how to retry."
+  ],
+  "examples": [
+    {
+      "title": "Load error with retry",
+      "note": "A large section-level empty state that explains a failure and offers a retry action.",
+      "demo": "load-error.example.tsx"
+    },
+    {
+      "title": "Empty search results",
+      "note": "A compact start-aligned state that replaces a list when the typed query matches nothing.",
+      "demo": "search-results.example.tsx"
+    },
+    {
+      "title": "All caught up",
+      "note": "A positive empty state with an icon and no actions, for a finished queue.",
+      "demo": "inbox-zero.example.tsx"
+    },
+    {
+      "title": "Sizes and alignment",
+      "note": "Small to large, centred or aligned to the start.",
+      "demo": "sizes.example.tsx"
+    }
+  ],
+  "related": ["skeleton", "alert", "table"],
+  "props": [
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "\"md\"",
+      "notes": "EmptyState: padding and spacing. Defaults to md."
+    },
+    {
+      "name": "align",
+      "type": "\"center\" | \"start\"",
+      "default": "\"center\"",
+      "notes": "EmptyState: content alignment. Defaults to center."
+    },
+    {
+      "name": "as",
+      "type": "\"h2\" | \"h3\" | \"h4\"",
+      "default": "\"h3\"",
+      "notes": "EmptyStateTitle: heading level. Defaults to h3."
+    },
+    {
+      "name": "render",
+      "type": "ReactElement | (props, state) => ReactElement",
+      "notes": "EmptyState: render as another element, such as a section."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "Every part: merged last, so a Tailwind utility overrides the default."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "notes": "EmptyState: applied to the root."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLElement>",
+      "notes": "React 19 ref prop on every part; EmptyState's points at the root."
+    }
+  ],
+  "keyboard": [],
+  "accessibility": [
+    "The icon is decorative and hidden from assistive technology; the title carries the meaning.",
+    "The title is a real heading; choose its level with `as` to keep the page outline in order.",
+    "Buttons in EmptyStateActions are ordinary controls in the tab order."
+  ],
+  "motion": "None. Nothing moves, so reduced motion changes nothing.",
+  "responsive": "Fills the width of its container. The actions wrap onto several lines on narrow screens and the description keeps a readable maximum width.",
+  "notesForAI": [
+    "Compose EmptyState with EmptyStateIcon, EmptyStateTitle, EmptyStateDescription and EmptyStateActions; every part is optional.",
+    "Say what is missing and what to do next, in sentence case: 'No invoices yet', then a button 'Create invoice'.",
+    "Put one primary action in EmptyStateActions; use a secondary button for a second path.",
+    "For a no-results search, say which filters applied and offer a button that clears them."
+  ],
+  "settings": [
+    {
+      "prop": "size",
+      "label": "Size"
+    },
+    {
+      "prop": "align",
+      "label": "Alignment"
+    }
+  ],
+  "phoneHeight": 320
+}

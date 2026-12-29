@@ -1,0 +1,45 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "number-tick",
+  "type": "registry:ui",
+  "title": "Number tick",
+  "description": "Each digit of a number rolls to its new value, so a changing count reads as a change and not a flicker.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://merino-ui.com/r/merino-ui-foundation.json"
+  ],
+  "files": [
+    {
+      "path": "number-tick/number-tick.css",
+      "type": "registry:ui",
+      "target": "components/merino-ui/motion/number-tick.css",
+      "content": "/* One strip per digit; the window shows one line. The roll is a transform on the strip. Its ten rows lie\n   in one place and each moves itself down from there, so at rest the strip's shift cancels out. Rows\n   stacked by layout each round to a whole pixel, and a digit could miss its line. */\n[data-merino-tick] {\n  display: inline-flex;\n  font-variant-numeric: tabular-nums;\n  line-height: 1;\n}\n\n[data-merino-tick] > [data-part=\"row\"] {\n  display: flex;\n}\n\n[data-merino-tick] [data-part=\"digit\"] {\n  display: inline-block;\n  height: 1em;\n  overflow: hidden;\n}\n\n[data-merino-tick] [data-part=\"strip\"] {\n  display: grid;\n  transform: translateY(calc(var(--merino-digit, 0) * -1em));\n  transition-property: var(--merino-tick-props, transform);\n  transition-duration: var(--merino-dur-slow);\n  transition-timing-function: var(--merino-ease-standard);\n}\n\n[data-merino-tick] [data-part=\"strip\"] > span {\n  grid-area: 1 / 1;\n  height: 1em;\n  transform: translateY(calc(var(--merino-digit, 0) * 1em));\n}\n\n/* Reduced motion is set the way the foundation sets its tokens, as custom properties, so the nearest\n   data-motion switch wins, on the element itself or above it. \"initial\" restores full motion. */\n@media (prefers-reduced-motion: reduce) {\n  :root:not([data-motion]) {\n    --merino-tick-props: none;\n  }\n}\n\n[data-motion=\"reduced\"] {\n  --merino-tick-props: none;\n}\n\n[data-motion=\"full\"] {\n  --merino-tick-props: initial;\n}\n"
+    },
+    {
+      "path": "number-tick/number-tick.tsx",
+      "type": "registry:ui",
+      "target": "components/merino-ui/motion/number-tick.tsx",
+      "content": "import type { ComponentProps, CSSProperties } from \"react\";\n\nexport interface NumberTickProps extends Omit<ComponentProps<\"span\">, \"children\"> {\n  /** The number to show. */\n  value: number;\n  /** Locale for grouping and separators. Defaults to en-US. */\n  locale?: string;\n}\n\nconst digits = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];\n\n/** A number whose digits roll. Needs number-tick.css; it renders the same text without it. */\nexport function NumberTick({ value, locale = \"en-US\", className, ...props }: NumberTickProps) {\n  const text = new Intl.NumberFormat(locale).format(value);\n  const chars = [...text];\n  return (\n    <span data-merino-tick className={className} {...props}>\n      <span className=\"sr-only\">{text}</span>\n      {/* The digits are boxes, not text, so a right-to-left page would lay them out in reverse. The\n          wrapper keeps the page's direction, which its className's logical spacing follows. */}\n      <span data-part=\"row\" dir=\"ltr\" aria-hidden=\"true\">\n        {chars.map((char, index) => {\n          // Keyed from the right so a new leading digit leaves the others mounted and rolling.\n          const key = chars.length - index;\n          return /\\d/.test(char) ? (\n            <span key={key} data-part=\"digit\">\n              <span data-part=\"strip\" style={{ \"--merino-digit\": Number(char) } as CSSProperties}>\n                {digits.map((digit) => (\n                  <span key={digit} style={{ \"--merino-digit\": digit } as CSSProperties}>\n                    {digit}\n                  </span>\n                ))}\n              </span>\n            </span>\n          ) : (\n            <span key={key}>{char}</span>\n          );\n        })}\n      </span>\n    </span>\n  );\n}\n"
+    }
+  ],
+  "categories": [
+    "motion"
+  ],
+  "docs": "Import components/merino-ui/motion/number-tick.css in your global stylesheet, after merino-ui.css.",
+  "meta": {
+    "tier": "free",
+    "kind": "motion",
+    "tags": [
+      "motion",
+      "number",
+      "counter"
+    ],
+    "keywords": [
+      "odometer",
+      "counting animation",
+      "rolling digits",
+      "metric change",
+      "animated number"
+    ]
+  }
+}

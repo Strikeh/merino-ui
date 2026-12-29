@@ -1,0 +1,211 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "toast",
+  "title": "Toast",
+  "description": "Short, non-blocking notifications with five tones, an optional action, timeouts, a limit, swipe to dismiss and a promise call that follows one task from working to done or failed, announced politely to screen readers.",
+  "tier": "free",
+  "kind": "component",
+  "category": "feedback",
+  "tags": ["toast", "notification", "feedback", "status"],
+  "keywords": [
+    "snackbar",
+    "notification",
+    "alert message",
+    "flash message",
+    "toast",
+    "promise toast"
+  ],
+  "dependencies": ["@base-ui/react"],
+  "registryDependencies": ["merino-ui-foundation", "merino-ui-core", "spinner"],
+  "files": [
+    {
+      "path": "toast.tsx"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "Confirming a finished action: saved, copied, published.",
+    "A background event that does not need an answer right now.",
+    "Following a background task, such as saving or sending, from working to its outcome: use promise."
+  ],
+  "whenNotToUse": [
+    "A message the person must act on before continuing; use a dialog.",
+    "An error tied to one field; use the text field's error."
+  ],
+  "examples": [
+    {
+      "title": "Undo action",
+      "note": "A toast with an action button that reverses the last change.",
+      "demo": "action.example.tsx"
+    },
+    {
+      "title": "Stays until dismissed",
+      "note": "An urgent error with timeout 0, plus a button that closes every toast.",
+      "demo": "persistent.example.tsx"
+    },
+    {
+      "title": "Follows a promise",
+      "note": "One toast moves from Saving invoice to Invoice saved, or to Could not save with Try again.",
+      "demo": "promise.example.tsx"
+    },
+    {
+      "title": "Tones",
+      "note": "A button for each tone; a danger toast is announced at once.",
+      "demo": "tones.example.tsx"
+    }
+  ],
+  "related": ["alert", "dialog", "async-button"],
+  "props": [
+    {
+      "name": "limit",
+      "type": "number",
+      "default": "3",
+      "notes": "ToastProvider: most toasts shown at once. Defaults to 3."
+    },
+    {
+      "name": "timeout",
+      "type": "number",
+      "default": "5000",
+      "notes": "ToastProvider: default milliseconds before closing. Defaults to 5000. On a toast, 0 keeps it."
+    },
+    {
+      "name": "container",
+      "type": "HTMLElement | ref",
+      "notes": "ToastProvider: mount point. Use it to inherit a themed subtree."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "\"Notifications\"",
+      "notes": "ToastProvider: accessible name of the region. Defaults to Notifications."
+    },
+    {
+      "name": "closeLabel",
+      "type": "string",
+      "default": "\"Dismiss notification\"",
+      "notes": "ToastProvider: accessible name of the button that closes a toast."
+    },
+    {
+      "name": "apiRef",
+      "type": "Ref<ToastApi>",
+      "notes": "ToastProvider: what useToast returns, for the component that renders the provider and so cannot call it."
+    },
+    {
+      "name": "title",
+      "type": "ReactNode",
+      "notes": "ToastOptions: required headline."
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "notes": "ToastOptions: supporting text."
+    },
+    {
+      "name": "tone",
+      "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
+      "default": "\"neutral\"",
+      "notes": "ToastOptions: defaults to neutral."
+    },
+    {
+      "name": "urgent",
+      "type": "boolean",
+      "notes": "ToastOptions: announces immediately instead of at the next pause."
+    },
+    {
+      "name": "action",
+      "type": "{ label: string; onClick: () => void }",
+      "notes": "ToastOptions: one button inside the toast."
+    },
+    {
+      "name": "render",
+      "type": "ReactElement | (props, state) => ReactElement",
+      "notes": "ToastProvider: renders the toast region as another element."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "ToastProvider: merged last onto the toast region."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "notes": "ToastProvider: applied to the toast region."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLDivElement>",
+      "notes": "React 19 ref prop; points at the toast region element."
+    },
+    {
+      "name": "promise",
+      "type": "(task: () => Promise<T>, { working, done, failed, retryLabel? }) => string",
+      "notes": "useToast: runs the task and moves one toast from working to done (success tone) or failed (danger tone, stays until dismissed). Returns the toast id."
+    },
+    {
+      "name": "retryLabel",
+      "type": "string | null",
+      "default": "\"Try again\"",
+      "notes": "promise options: label of the failed toast's action that runs the task again in the same toast; null for none."
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "F6",
+      "action": "Moves focus into the notification region."
+    },
+    {
+      "keys": "Tab",
+      "action": "Moves between a toast's action and its dismiss button."
+    },
+    {
+      "keys": "Enter, Space",
+      "action": "Presses the focused action or dismiss button."
+    },
+    {
+      "keys": "Escape",
+      "action": "Closes the focused toast."
+    }
+  ],
+  "accessibility": [
+    "The region is a labelled live region; toasts are announced politely, urgent ones immediately.",
+    "Timers pause while a toast is hovered or focused so it can be read and used.",
+    "Never put the only copy of important information in a toast; it disappears.",
+    "The dismiss button has the accessible name from closeLabel.",
+    "A promise toast is announced once as it starts, again when it ends; a failure is announced urgently and stays until dismissed."
+  ],
+  "motion": "A toast rises by 4 times --merino-enter-y and fades in with --merino-spring-enter, then fades out over --merino-exit-fade. With reduced motion there is only a short fade. A promise toast swaps its content in place and stays a list: toasts never stack or fan out.",
+  "responsive": "Full width minus 1 rem of margin on narrow screens; a 24 rem column at the bottom end from 640 px.",
+  "notesForAI": [
+    "Mount ToastProvider once near the app root, then call useToast().add({ title, tone }) anywhere below it.",
+    "Set timeout to 0 only when the toast has an action or must be read.",
+    "Keep titles short and in sentence case; put detail in description.",
+    "Pass container when the provider sits inside a themed subtree.",
+    "For a task, call useToast().promise(() => save(), { working, done, failed }) instead of adding two toasts; the failed toast's Try again runs the task again in the same toast."
+  ],
+  "settings": [
+    {
+      "prop": "tone",
+      "label": "Colour",
+      "names": {
+        "neutral": "Grey"
+      },
+      "start": "success"
+    },
+    {
+      "prop": "shown",
+      "label": "Toast",
+      "madeOf": ["title"],
+      "options": [
+        {
+          "value": "hidden",
+          "label": "Hidden"
+        },
+        {
+          "value": "shown",
+          "label": "Shown"
+        }
+      ],
+      "code": false
+    }
+  ]
+}

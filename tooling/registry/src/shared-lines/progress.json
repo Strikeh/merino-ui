@@ -1,0 +1,5 @@
+[
+  "\"transition-[width] duration-(--merino-dur-base) ease-(--merino-ease-standard)\",",
+  "/** Visible name. Without one, pass aria-label or aria-labelledby. */",
+  "if (Number.isNaN(amount)) return 0;"
+]

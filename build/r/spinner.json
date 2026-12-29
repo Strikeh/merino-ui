@@ -1,0 +1,39 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "spinner",
+  "type": "registry:ui",
+  "title": "Spinner",
+  "description": "A turning arc for work of unknown length, named for screen readers and still under reduced motion.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://merino-ui.com/r/merino-ui-foundation.json",
+    "https://merino-ui.com/r/merino-ui-core.json"
+  ],
+  "files": [
+    {
+      "path": "spinner/spinner.tsx",
+      "type": "registry:ui",
+      "target": "components/merino-ui/spinner.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useState, type ComponentProps, type CSSProperties, type Ref } from \"react\";\nimport { cn, type ControlSize } from \"./core\";\n\nexport interface SpinnerProps extends Omit<\n  ComponentProps<\"span\">,\n  \"className\" | \"style\" | \"ref\" | \"children\"\n> {\n  /**\n   * What is loading, such as \"Loading invoices\". With a label the spinner is a polite status\n   * region; without one it is decoration and hidden from assistive technology.\n   */\n  label?: string;\n  /** Shows the label beside the spinner instead of only to screen readers. Defaults to false. */\n  showLabel?: boolean;\n  /** Milliseconds before the spinner shows, so quick work never flashes. Defaults to 0. */\n  delay?: number;\n  /** Diameter: sm 12 px, md 16 px, lg 24 px. Defaults to md. */\n  size?: ControlSize;\n  className?: string;\n  style?: CSSProperties;\n  ref?: Ref<HTMLSpanElement>;\n}\n\nconst sizeClass: Record<ControlSize, string> = {\n  sm: \"size-3\",\n  md: \"size-4\",\n  lg: \"size-6\",\n};\n\n/** A turning arc for work of unknown length. It stands still under reduced motion. */\nexport function Spinner({\n  label,\n  showLabel = false,\n  delay = 0,\n  size = \"md\",\n  className,\n  style,\n  ref,\n  ...props\n}: SpinnerProps) {\n  // Records which delay has run out, so a new delay starts hidden again without a reset in render.\n  const [elapsed, setElapsed] = useState<number | null>(null);\n\n  useEffect(() => {\n    if (delay <= 0) return;\n    const handle = window.setTimeout(() => setElapsed(delay), delay);\n    return () => window.clearTimeout(handle);\n  }, [delay]);\n\n  const shown = delay <= 0 || elapsed === delay;\n\n  const named = label !== undefined && label !== \"\";\n\n  // The status region stays mounted while the delay runs: a live region announces only content\n  // that appears inside it after it exists.\n  return (\n    <span\n      ref={ref}\n      data-slot=\"spinner\"\n      data-size={size}\n      data-state={shown ? \"visible\" : \"waiting\"}\n      role={named ? \"status\" : undefined}\n      aria-hidden={named ? undefined : true}\n      style={style}\n      className={cn(\n        \"inline-flex items-center gap-(--merino-gap-inline) text-ui-sm text-track-on\",\n        className,\n      )}\n      {...props}\n    >\n      {shown ? (\n        <>\n          <svg\n            data-slot=\"spinner-arc\"\n            aria-hidden=\"true\"\n            viewBox=\"0 0 16 16\"\n            fill=\"none\"\n            className={cn(\n              \"shrink-0 animate-spin [animation-duration:calc(var(--merino-dur-slow)*5)] motion-reduce:animate-none in-data-[motion=reduced]:animate-none\",\n              sizeClass[size],\n            )}\n          >\n            <circle\n              cx=\"8\"\n              cy=\"8\"\n              r=\"6\"\n              stroke=\"currentColor\"\n              strokeOpacity=\"0.25\"\n              strokeWidth=\"2\"\n            />\n            <path\n              d=\"M14 8a6 6 0 0 0-6-6\"\n              stroke=\"currentColor\"\n              strokeWidth=\"2\"\n              strokeLinecap=\"round\"\n            />\n          </svg>\n          {named ? (\n            <span data-slot=\"spinner-label\" className={showLabel ? \"text-fg-muted\" : \"sr-only\"}>\n              {label}\n            </span>\n          ) : null}\n        </>\n      ) : null}\n    </span>\n  );\n}\n"
+    }
+  ],
+  "categories": [
+    "feedback"
+  ],
+  "meta": {
+    "tier": "free",
+    "kind": "component",
+    "tags": [
+      "loading",
+      "status",
+      "feedback"
+    ],
+    "keywords": [
+      "spinner",
+      "loader",
+      "loading indicator",
+      "busy indicator",
+      "activity indicator"
+    ]
+  }
+}

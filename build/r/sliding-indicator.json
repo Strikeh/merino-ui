@@ -1,0 +1,45 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sliding-indicator",
+  "type": "registry:ui",
+  "title": "Sliding indicator",
+  "description": "A bar under the active tab or link glides to the next one instead of jumping.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://merino-ui.com/r/merino-ui-foundation.json"
+  ],
+  "files": [
+    {
+      "path": "sliding-indicator/sliding-indicator.css",
+      "type": "registry:ui",
+      "target": "components/merino-ui/motion/sliding-indicator.css",
+      "content": "/* The bar is one pixel wide and stretched with scale, so a width change is a transform, not a layout change. */\n[data-merino-indicator] {\n  position: relative;\n}\n\n[data-merino-indicator] > [data-part=\"indicator\"] {\n  position: absolute;\n  bottom: 0;\n  left: 0;\n  width: 1px;\n  height: 2px;\n  background-color: currentColor;\n  /* It lies over the item it marks, whose lowest pixels would otherwise not answer a press. */\n  pointer-events: none;\n  transform-origin: 0 50%;\n  transform: translateX(calc(var(--merino-indicator-x, 0) * 1px))\n    scaleX(var(--merino-indicator-w, 0));\n}\n\n[data-merino-indicator][data-ready=\"true\"] > [data-part=\"indicator\"] {\n  transition-property: var(--merino-indicator-props, transform);\n  transition-duration: var(--merino-dur-base);\n  transition-timing-function: var(--merino-ease-standard);\n}\n\n/* Reduced motion is set the way the foundation sets its tokens, as custom properties, so the nearest\n   data-motion switch wins, on the element itself or above it. \"initial\" restores full motion. */\n@media (prefers-reduced-motion: reduce) {\n  :root:not([data-motion]) {\n    --merino-indicator-props: none;\n  }\n}\n\n[data-motion=\"reduced\"] {\n  --merino-indicator-props: none;\n}\n\n[data-motion=\"full\"] {\n  --merino-indicator-props: initial;\n}\n"
+    },
+    {
+      "path": "sliding-indicator/sliding-indicator.ts",
+      "type": "registry:ui",
+      "target": "components/merino-ui/motion/sliding-indicator.ts",
+      "content": "\"use client\";\n\nimport { useLayoutEffect, type RefObject } from \"react\";\n\n/**\n * Measures the item marked data-active=\"true\" inside the container and writes its left offset and\n * width, in pixels, to --merino-indicator-x and --merino-indicator-w; with no active item it clears\n * them. Every item marked with a data-active attribute is observed, so a font loading or a sibling\n * growing re-measures. The first measure and every re-measure happen with data-ready off, so only a\n * change of active item slides.\n */\nexport function useSlidingIndicator(ref: RefObject<HTMLElement | null>, active: unknown): void {\n  useLayoutEffect(() => {\n    const root = ref.current;\n    if (!root) return;\n    const measure = (): void => {\n      const item = root.querySelector<HTMLElement>('[data-active=\"true\"]');\n      if (!item) {\n        root.style.removeProperty(\"--merino-indicator-x\");\n        root.style.removeProperty(\"--merino-indicator-w\");\n        return;\n      }\n      root.style.setProperty(\"--merino-indicator-x\", String(item.offsetLeft));\n      root.style.setProperty(\"--merino-indicator-w\", String(item.offsetWidth));\n    };\n    measure();\n    // Frame order matters: the browser must paint the first measure before data-ready turns the transition on.\n    let frame = requestAnimationFrame(() => root.setAttribute(\"data-ready\", \"true\"));\n    const observer =\n      typeof ResizeObserver === \"undefined\"\n        ? undefined\n        : new ResizeObserver(() => {\n            cancelAnimationFrame(frame);\n            root.removeAttribute(\"data-ready\");\n            measure();\n            frame = requestAnimationFrame(() => root.setAttribute(\"data-ready\", \"true\"));\n          });\n    observer?.observe(root);\n    for (const item of root.querySelectorAll(\"[data-active]\")) observer?.observe(item);\n    return () => {\n      cancelAnimationFrame(frame);\n      observer?.disconnect();\n    };\n    // The effect re-measures when the active item changes; the item itself is read from the DOM.\n  }, [ref, active]);\n}\n"
+    }
+  ],
+  "categories": [
+    "motion"
+  ],
+  "docs": "Import components/merino-ui/motion/sliding-indicator.css in your global stylesheet, after merino-ui.css.",
+  "meta": {
+    "tier": "free",
+    "kind": "motion",
+    "tags": [
+      "motion",
+      "tabs",
+      "indicator"
+    ],
+    "keywords": [
+      "tab underline",
+      "active indicator",
+      "sliding highlight",
+      "nav underline",
+      "segmented control"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "contract": 1,
+  "interactive": false,
+  "checks": {
+    "contract": "social-button.test.tsx",
+    "interaction": "social-button.test.tsx",
+    "keyboard": "social-button.test.tsx",
+    "axe": "social-button.test.tsx",
+    "themeOverride": "social-button.demo.tsx",
+    "keyboardPath": "social-button.demo.tsx",
+    "visual": "social-button.demo.tsx"
+  }
+}

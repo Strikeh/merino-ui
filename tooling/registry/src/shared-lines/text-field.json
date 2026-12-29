@@ -1,0 +1,6 @@
+[
+  "const { container } = render(<input />);",
+  "it(\"links the description to the input\", () => {",
+  "onValueChange={setEmail}",
+  "{ press: \"Tab\", expectFocus: 'input[type=\"email\"]' },"
+]

@@ -1,0 +1,90 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "icon-swap",
+  "title": "Icon swap",
+  "description": "Two icons share one spot and trade places with a quick scale, blur and fade.",
+  "tier": "free",
+  "kind": "motion",
+  "category": "motion",
+  "tags": ["motion", "icon", "crossfade"],
+  "keywords": ["icon morph", "toggle icon", "copy to check", "menu to close", "crossfade icon"],
+  "dependencies": [],
+  "registryDependencies": ["merino-ui-foundation"],
+  "files": [
+    {
+      "path": "icon-swap.css",
+      "target": "components/merino-ui/motion/icon-swap.css"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "A control whose icon changes with its state, such as copy and copied, or play and pause.",
+    "A menu icon that turns into a close icon."
+  ],
+  "whenNotToUse": [
+    "A text label that changes; use text-swap.",
+    "A status that draws a check; use check-draw."
+  ],
+  "examples": [
+    {
+      "title": "Menu and close",
+      "note": "A menu button's two bars swap with a close mark as the menu opens.",
+      "demo": "menu-close.example.tsx"
+    },
+    {
+      "title": "Play and pause",
+      "note": "The playback button swaps its icon and its accessible name together.",
+      "demo": "play-pause.example.tsx"
+    }
+  ],
+  "related": ["check-draw", "press", "text-swap"],
+  "props": [
+    {
+      "name": "data-merino-icon-swap",
+      "type": "attribute",
+      "notes": "Put it on the wrapper that holds both icons."
+    },
+    {
+      "name": "data-state",
+      "type": "\"a\" | \"b\"",
+      "default": "\"a\"",
+      "notes": "Which icon shows."
+    },
+    {
+      "name": "data-icon",
+      "type": "\"a\" | \"b\"",
+      "notes": "Put it on each of the two icons."
+    }
+  ],
+  "keyboard": [],
+  "accessibility": [
+    "Both icons are decoration. Name the state in the button's accessible label, and change that label with the state.",
+    "Put aria-hidden on the wrapper so the hidden icon is never announced."
+  ],
+  "motion": "The leaving icon shrinks, blurs and fades while the arriving one does the reverse, over --merino-dur-base with --merino-ease-standard. With reduced motion (system setting or data-motion=\"reduced\") the icons only cross-fade, with no scale or blur.",
+  "timeline": [
+    {
+      "property": "opacity",
+      "token": "--merino-dur-base",
+      "phase": "change"
+    },
+    {
+      "property": "scale",
+      "token": "--merino-dur-base",
+      "phase": "change"
+    },
+    {
+      "property": "filter",
+      "token": "--merino-dur-base",
+      "phase": "change"
+    }
+  ],
+  "motionGroup": "swap",
+  "responsive": "The wrapper is as large as the larger icon, so it keeps the button's size at any width.",
+  "notesForAI": [
+    "Stack two icons inside one wrapper with data-merino-icon-swap and give them data-icon=\"a\" and \"b\".",
+    "Switch data-state on the wrapper and update the button's aria-label to match."
+  ],
+  "postInstall": "Import components/merino-ui/motion/icon-swap.css in your global stylesheet, after merino-ui.css.",
+  "usedBy": ["copy-button", "theme-toggle", "password-field"]
+}

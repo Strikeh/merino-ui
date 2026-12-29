@@ -1,0 +1,28 @@
+@import "tailwindcss";
+@import "../../../registry/foundation/merino-ui-foundation/merino-ui.css";
+@import "../../../registry/foundation/merino-ui-foundation/merino-ui-tailwind.css";
+
+@source "../../../registry";
+@source "../../../packages/core/src";
+
+/* A phone draws no standing scrollbar, so the Phone frame shows none, on the page or on a scrolling
+   part of the demo. `scrollbar-width` does not inherit, hence every element; Safari before 18.2 only
+   knows the pseudo-element. */
+html[data-on-device],
+html[data-on-device] * {
+  scrollbar-width: none;
+}
+html[data-on-device]::-webkit-scrollbar,
+html[data-on-device] ::-webkit-scrollbar {
+  display: none;
+}
+
+body {
+  margin: 0;
+  background: var(--merino-bg);
+  color: var(--merino-fg);
+  font-family: var(--merino-font-sans);
+  font-size: var(--merino-text-base);
+  line-height: var(--merino-leading-body);
+  letter-spacing: var(--merino-tracking-body);
+}

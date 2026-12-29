@@ -1,0 +1,44 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toolbar",
+  "type": "registry:ui",
+  "title": "Toolbar",
+  "description": "A row of buttons, toggles, groups and links that is one Tab stop with arrow keys, inline or floating.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "https://merino-ui.com/r/merino-ui-foundation.json",
+    "https://merino-ui.com/r/merino-ui-core.json",
+    "https://merino-ui.com/r/button.json",
+    "https://merino-ui.com/r/toggle.json"
+  ],
+  "files": [
+    {
+      "path": "toolbar/toolbar.tsx",
+      "type": "registry:ui",
+      "target": "components/merino-ui/toolbar.tsx",
+      "content": "\"use client\";\n\nimport { createContext, useContext, type CSSProperties, type Ref } from \"react\";\nimport { DirectionProvider, useDirection } from \"@base-ui/react/direction-provider\";\nimport { Toolbar as BaseToolbar } from \"@base-ui/react/toolbar\";\nimport { cn, scrollToFocusedItem, useElementDirection, type ControlSize } from \"./core\";\nimport { Button, type ButtonVariant } from \"./button\";\nimport { Toggle, type ToggleProps } from \"./toggle\";\n\nexport type ToolbarLook = \"inline\" | \"floating\";\n\nconst ToolbarContext = createContext<{ size: ControlSize }>({ size: \"sm\" });\n\nexport interface ToolbarProps extends Omit<\n  BaseToolbar.Root.Props,\n  \"className\" | \"style\" | \"ref\" | \"aria-label\"\n> {\n  /** Names the toolbar for assistive technology, such as \"Text formatting\". */\n  \"aria-label\": string;\n  /** Inline sits in the page with a hairline; floating carries the raised shadow. Defaults to inline. */\n  look?: ToolbarLook;\n  /** Size of the items inside. Defaults to sm. */\n  size?: ControlSize;\n  className?: string;\n  style?: CSSProperties;\n  ref?: Ref<HTMLDivElement>;\n}\n\n/** A row of controls that is one Tab stop; arrow keys move between them. */\nexport function Toolbar({\n  look = \"inline\",\n  size = \"sm\",\n  orientation = \"horizontal\",\n  className,\n  onFocus,\n  ref,\n  ...props\n}: ToolbarProps) {\n  const [direction, directionRef] = useElementDirection(useDirection(), ref);\n  return (\n    <ToolbarContext value={{ size }}>\n      <DirectionProvider direction={direction}>\n        <BaseToolbar.Root\n          ref={directionRef}\n          data-slot=\"toolbar\"\n          data-look={look}\n          orientation={orientation}\n          onFocus={(event) => {\n            onFocus?.(event);\n            scrollToFocusedItem(event);\n          }}\n          className={cn(\n            \"inline-flex items-center gap-1 rounded-card border p-1\",\n            orientation === \"vertical\" && \"flex-col items-stretch\",\n            // The toolbar's own padding and border: room for the 4 px focus ring beside a scrolled-to\n            // item. More would nudge the scroller each time an end item of a sticky toolbar takes focus.\n            orientation === \"vertical\"\n              ? \"[&_:focus-visible]:scroll-my-[5px]\"\n              : \"[&_:focus-visible]:scroll-mx-[5px]\",\n            look === \"floating\"\n              ? \"border-(--merino-control-edge) bg-sheet shadow-(--merino-dialog-shadow)\"\n              : \"border-(--merino-control-edge) bg-fill\",\n            className,\n          )}\n          {...props}\n        />\n      </DirectionProvider>\n    </ToolbarContext>\n  );\n}\n\nexport interface ToolbarButtonProps extends Omit<\n  BaseToolbar.Button.Props,\n  \"className\" | \"style\" | \"ref\" | \"render\"\n> {\n  variant?: ButtonVariant;\n  /** Square control for an icon; it then needs an aria-label. */\n  iconOnly?: boolean;\n  className?: string;\n  style?: CSSProperties;\n  ref?: Ref<HTMLButtonElement>;\n}\n\n/** A button in the toolbar, in the ghost look unless you pick another. */\nexport function ToolbarButton({\n  variant = \"ghost\",\n  iconOnly,\n  className,\n  ref,\n  ...props\n}: ToolbarButtonProps) {\n  const { size } = useContext(ToolbarContext);\n  return (\n    <BaseToolbar.Button\n      ref={ref}\n      data-slot=\"toolbar-button\"\n      render={<Button variant={variant} size={size} iconOnly={iconOnly} />}\n      className={className}\n      {...props}\n    />\n  );\n}\n\nexport type ToolbarToggleProps = Omit<ToggleProps, \"size\" | \"render\">;\n\n/** A toggle in the toolbar: flat while off, tinted with a border while on. */\nexport function ToolbarToggle({ className, ...props }: ToolbarToggleProps) {\n  const { size } = useContext(ToolbarContext);\n  return (\n    <Toggle\n      data-slot=\"toolbar-toggle\"\n      size={size}\n      render={<BaseToolbar.Button />}\n      className={cn(\n        \"border-(--merino-control-edge) bg-transparent shadow-none hover:bg-fill-hover\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport interface ToolbarGroupProps extends Omit<\n  BaseToolbar.Group.Props,\n  \"className\" | \"style\" | \"ref\"\n> {\n  className?: string;\n  style?: CSSProperties;\n  ref?: Ref<HTMLDivElement>;\n}\n\n/** Items that belong together, such as bold, italic and underline. */\nexport function ToolbarGroup({ className, ref, ...props }: ToolbarGroupProps) {\n  return (\n    <BaseToolbar.Group\n      ref={ref}\n      data-slot=\"toolbar-group\"\n      className={cn(\"inline-flex items-center gap-0.5\", className)}\n      {...props}\n    />\n  );\n}\n\nexport interface ToolbarSeparatorProps extends Omit<\n  BaseToolbar.Separator.Props,\n  \"className\" | \"style\" | \"ref\"\n> {\n  className?: string;\n  style?: CSSProperties;\n  ref?: Ref<HTMLDivElement>;\n}\n\n/** A hairline between groups. */\nexport function ToolbarSeparator({ className, ref, ...props }: ToolbarSeparatorProps) {\n  return (\n    <BaseToolbar.Separator\n      ref={ref}\n      data-slot=\"toolbar-separator\"\n      className={cn(\n        \"mx-0.5 w-px self-stretch bg-hairline data-[orientation=horizontal]:mx-0 data-[orientation=horizontal]:my-0.5 data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-auto\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport interface ToolbarLinkProps extends Omit<\n  BaseToolbar.Link.Props,\n  \"className\" | \"style\" | \"ref\"\n> {\n  className?: string;\n  style?: CSSProperties;\n  ref?: Ref<HTMLAnchorElement>;\n}\n\n/** A link in the toolbar, reached with the arrow keys like the buttons. */\nexport function ToolbarLink({ className, ref, ...props }: ToolbarLinkProps) {\n  const { size } = useContext(ToolbarContext);\n  return (\n    <BaseToolbar.Link\n      ref={ref}\n      data-slot=\"toolbar-link\"\n      data-size={size}\n      className={cn(\n        \"inline-flex shrink-0 items-center rounded-button px-2 whitespace-nowrap text-accent-text underline decoration-accent-border underline-offset-4 hover:decoration-current\",\n        size === \"sm\"\n          ? \"h-(--merino-control-h-sm) text-ui-sm\"\n          : \"h-(--merino-control-h-md) text-ui-base\",\n        \"pointer-coarse:min-h-(--merino-hit-min)\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n"
+    }
+  ],
+  "categories": [
+    "actions"
+  ],
+  "meta": {
+    "tier": "free",
+    "kind": "component",
+    "tags": [
+      "toolbar",
+      "button",
+      "toggle",
+      "group"
+    ],
+    "keywords": [
+      "toolbar",
+      "formatting toolbar",
+      "floating toolbar",
+      "action bar",
+      "editor toolbar"
+    ]
+  }
+}

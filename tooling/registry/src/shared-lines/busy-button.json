@@ -1,0 +1,20 @@
+[
+  "await userEvent.click(button);",
+  "/* Reduced motion is set the way the foundation sets its tokens, as custom properties, so the nearest",
+  "data-motion switch wins, on the element itself or above it. \"initial\" restores full motion. */",
+  "@media (prefers-reduced-motion: reduce) {",
+  ":root:not([data-motion]) {",
+  "[data-motion=\"reduced\"] {",
+  "\"inline-flex h-8 items-center rounded-[7px] border border-border-control bg-surface px-3 text-ui-sm text-fg pointer-coarse:min-h-(--merino-hit-min)\";",
+  "describe(\"behavior\", () => {",
+  "const { container } = render(<Demo />);",
+  "it(\"renders the demo without axe violations\", async () => {",
+  "describe(\"reduced motion\", () => {",
+  "it(\"has a branch for the system setting and one for data-motion=reduced\", () => {",
+  "expect(reducedBranches(css)).toEqual({ systemSetting: true, attribute: true });",
+  "transition-duration: var(--merino-dur-base);",
+  "transition-timing-function: var(--merino-ease-standard);",
+  "const save = () => screen.getByRole(\"button\", { name: \"Save changes\" });",
+  "<span data-part=\"label\">",
+  "<span data-part=\"dot\" />"
+]

@@ -1,0 +1,184 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "indicator",
+  "title": "Indicator",
+  "description": "A count or dot pinned to a corner of an avatar, icon or button, with text for screen readers.",
+  "tier": "free",
+  "kind": "component",
+  "category": "data-display",
+  "tags": ["count", "badge", "notification", "unread"],
+  "keywords": ["notification badge", "unread count", "badge on avatar", "dot badge", "counter"],
+  "dependencies": ["@base-ui/react"],
+  "registryDependencies": ["merino-ui-foundation", "merino-ui-core"],
+  "files": [
+    {
+      "path": "indicator.tsx"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "Unread or waiting counts on an inbox, a bell or a person's avatar.",
+    "A dot that says something new is behind a control."
+  ],
+  "whenNotToUse": [
+    "A count inside a button's label; use the button's count prop.",
+    "A status beside text; use a badge or a status dot."
+  ],
+  "examples": [
+    {
+      "title": "Dot",
+      "note": "No count: a dot on a button, and on a round avatar's edge.",
+      "demo": "dot.example.tsx"
+    },
+    {
+      "title": "Counts on links",
+      "note": "Large counts cap at 99+, and a zero count hides the indicator.",
+      "demo": "counts.example.tsx"
+    },
+    {
+      "title": "On a tab",
+      "note": "A count beside a tab's label, read as part of the tab's name.",
+      "demo": "tab.example.tsx"
+    },
+    {
+      "title": "Cleared once read",
+      "note": "Opening the notifications sets the count to 0, which hides the indicator.",
+      "demo": "clears-on-read.example.tsx"
+    },
+    {
+      "title": "Tones and corners",
+      "note": "A count or a dot, in the corner and colour that fit what it marks.",
+      "demo": "tones.example.tsx"
+    }
+  ],
+  "related": ["avatar", "badge", "button"],
+  "props": [
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "notes": "The avatar, icon or button the indicator sits on. A single element receives aria-describedby."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "notes": "Required. What the indicator means for screen readers, such as \"3 unread\"."
+    },
+    {
+      "name": "count",
+      "type": "number",
+      "notes": "Number to show. Leave it out for a dot."
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "default": "99",
+      "notes": "Counts above it show as \"99+\"."
+    },
+    {
+      "name": "showZero",
+      "type": "boolean",
+      "default": "false",
+      "notes": "Shows a count of 0 instead of hiding the indicator and its label."
+    },
+    {
+      "name": "tone",
+      "type": "\"accent\" | \"danger\" | \"success\" | \"neutral\"",
+      "default": "\"accent\"",
+      "notes": "Fill colour."
+    },
+    {
+      "name": "placement",
+      "type": "\"top-end\" | \"top-start\" | \"bottom-end\" | \"bottom-start\"",
+      "default": "\"top-end\"",
+      "notes": "Corner, on logical sides, so end is the right in left-to-right text."
+    },
+    {
+      "name": "overlap",
+      "type": "\"rectangle\" | \"circle\"",
+      "default": "\"rectangle\"",
+      "notes": "Circle moves the indicator onto a round avatar's edge."
+    },
+    {
+      "name": "render",
+      "type": "ReactElement | ((props, state) => ReactElement)",
+      "notes": "Renders the root as another element, keeping its hooks."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "Merged last, so a Tailwind utility here overrides the default."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "notes": "Applied to the root element."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLElement>",
+      "notes": "React 19 ref prop; points at the root wrapper."
+    }
+  ],
+  "keyboard": [],
+  "accessibility": [
+    "The drawn count or dot is hidden from assistive technology; the label is in the page as visually hidden text.",
+    "The control it sits on is described by that label, so a focused button is heard as Inbox, 12 unread.",
+    "Colour is never the only signal: the label is required."
+  ],
+  "motion": "None.",
+  "responsive": "Sits on the corner of whatever it wraps; the count grows sideways from a 20 px circle.",
+  "notesForAI": [
+    "Write the label as words a person hears, such as \"12 unread\", not only the number.",
+    "Wrap one element, such as a button or an avatar, so it can receive the description.",
+    "For a count inside a button's label use the button's count prop instead."
+  ],
+  "settings": [
+    {
+      "prop": "count",
+      "label": "Count",
+      "start": 3,
+      "range": [0, 120]
+    },
+    {
+      "prop": "tone",
+      "label": "Colour",
+      "names": {
+        "neutral": "Grey"
+      }
+    },
+    {
+      "prop": "placement",
+      "label": "Placement",
+      "madeOf": ["placement"],
+      "options": [
+        {
+          "value": "top-end",
+          "label": "↗",
+          "name": "Top end"
+        },
+        {
+          "value": "top-start",
+          "label": "↖",
+          "name": "Top start"
+        },
+        {
+          "value": "bottom-end",
+          "label": "↘",
+          "name": "Bottom end"
+        },
+        {
+          "value": "bottom-start",
+          "label": "↙",
+          "name": "Bottom start"
+        }
+      ]
+    },
+    {
+      "prop": "overlap",
+      "label": "Overlap",
+      "names": {
+        "rectangle": "Box"
+      }
+    }
+  ]
+}

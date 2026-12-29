@@ -1,0 +1,156 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "back-to-top",
+  "title": "Back to top",
+  "description": "A round button that returns a page or a scroll container to its top; its edge is a ring that fills as you scroll and closes at the end.",
+  "tier": "free",
+  "kind": "component",
+  "category": "navigation",
+  "tags": ["scroll", "navigation", "progress"],
+  "keywords": [
+    "back to top",
+    "scroll to top",
+    "scroll progress",
+    "reading progress ring",
+    "floating button"
+  ],
+  "dependencies": [],
+  "registryDependencies": ["merino-ui-foundation", "merino-ui-core", "button", "tooltip"],
+  "files": [
+    {
+      "path": "back-to-top.tsx"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "Long pages, such as documentation or articles, where readers reach the end and want the top again.",
+    "A long scroll container, such as a feed or a log, that should show how far the reader has gone."
+  ],
+  "whenNotToUse": [
+    "Pages shorter than about two screens; the button would hardly show.",
+    "To report the progress of a task; use progress, which has a value assistive technology reads.",
+    "Jumping between sections; use an On this page list of links."
+  ],
+  "examples": [
+    {
+      "title": "Inside a scroll area",
+      "note": "target follows a scroll container instead of the page; the button sits sticky at its end.",
+      "demo": "inside-a-scroll-area.example.tsx"
+    },
+    {
+      "title": "Rests above the footer",
+      "note": "Sticky at the end of the content, it follows the view, then stops above the footer.",
+      "demo": "above-the-footer.example.tsx"
+    },
+    {
+      "title": "Ink ring",
+      "note": "tone=\"neutral\" fills the ring in the text colour, for chrome that keeps the accent for content.",
+      "demo": "ink-ring.example.tsx"
+    }
+  ],
+  "related": ["scroll-area", "progress", "icon-button"],
+  "props": [
+    {
+      "name": "target",
+      "type": "HTMLElement | RefObject<HTMLElement | null> | null",
+      "default": "null",
+      "notes": "The scroll container to follow and return to the top. null follows the page."
+    },
+    {
+      "name": "showAfter",
+      "type": "number",
+      "notes": "Pixels the scroller must move before the button shows. It then stays until the scroller is back at its top. Defaults to the scroller's own height, one screen for the page."
+    },
+    {
+      "name": "focusTarget",
+      "type": "HTMLElement | RefObject<HTMLElement | null> | null",
+      "notes": "Where focus goes on a press. Defaults to the scroller's first h1, else main for the page or the container itself."
+    },
+    {
+      "name": "tone",
+      "type": "\"accent\" | \"neutral\"",
+      "default": "\"accent\"",
+      "notes": "Colour of the ring's fill: the accent track, or the text colour."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "\"lg\"",
+      "notes": "The control heights; touch screens grow it to 44 px."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "\"Back to top\"",
+      "notes": "The accessible name and the tooltip text."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "notes": "Replaces the arrow-up icon. It is decorative, so label names the button."
+    },
+    {
+      "name": "container",
+      "type": "HTMLElement | ref",
+      "notes": "Mount point of the tooltip, to inherit a themed subtree."
+    },
+    {
+      "name": "render",
+      "type": "ReactElement | (props, state) => ReactElement",
+      "notes": "Renders another element with the button's props and ring."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "Merged last. Pass sticky placement classes here to rest it at the end of a layout instead of fixed in the corner."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "notes": "Applied to the root element after the show and hide styles."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLElement>",
+      "notes": "React 19 ref prop; points at the button."
+    }
+  ],
+  "settings": [
+    {
+      "prop": "tone",
+      "label": "Colour",
+      "names": {
+        "neutral": "Grey"
+      }
+    },
+    {
+      "prop": "size",
+      "label": "Size"
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "Enter, Space",
+      "action": "Moves focus to the focus target, then returns the scroller to its top."
+    },
+    {
+      "keys": "Tab",
+      "action": "Reaches the button only while it shows; hidden, it is inert and skipped. The tooltip opens on focus."
+    }
+  ],
+  "accessibility": [
+    "A button named by label, \"Back to top\" by default, with the same words in a tooltip that is not announced twice.",
+    "The ring is decorative and aria-hidden, not a progressbar: a role inside a button is not read, and a live value would speak on every scroll.",
+    "While hidden the button is inert, so it is out of the tab order and the accessibility tree.",
+    "A press moves focus to the page title (tabindex -1, without scrolling) before the return, so a keyboard user is not left on a button that hides.",
+    "Touch devices get a 44 px round target."
+  ],
+  "motion": "It enters on the rise-in recipe (a fade over --merino-enter-fade and an 8 px rise from --merino-enter-scale on --merino-spring-enter), leaves on the exit tokens (--merino-exit-fade, --merino-exit-y) and presses like the button (--merino-button-press-scale in --merino-button-press-in). The ring follows the scroll every frame, and content that grows or shrinks, with no transition. With reduced motion (system setting or data-motion=\"reduced\") it only fades in and out, does not shrink on press and returns to the top instantly instead of smoothly; the ring still follows, since it moves only when the reader scrolls or the content changes size.",
+  "responsive": "Fixed 24 px from the bottom right of the window by default, the same at every width. A 38 px circle (lg), 44 px on touch screens.",
+  "notesForAI": [
+    "Mount it once per scroller, at the end of the layout, not on every page component.",
+    "For a scroll container, pass target (a ref works) and sticky placement classes such as \"sticky right-auto bottom-3 ms-auto flex\" so it sits inside the container.",
+    "Keep an h1 in the page, or pass focusTarget, so focus has a sensible place to land.",
+    "Use tone=\"neutral\" when the surrounding chrome is monochrome; the default accent suits product screens."
+  ]
+}

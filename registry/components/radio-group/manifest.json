@@ -1,0 +1,175 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "radio-group",
+  "title": "Radio group",
+  "description": "A set of mutually exclusive options with a legend, optional descriptions, vertical or horizontal layout and arrow key navigation.",
+  "tier": "free",
+  "kind": "component",
+  "category": "forms",
+  "tags": ["radio", "form", "selection", "group"],
+  "keywords": ["radio buttons", "single choice", "option group", "plan picker", "exclusive choice"],
+  "dependencies": ["@base-ui/react"],
+  "registryDependencies": ["merino-ui-foundation", "merino-ui-core"],
+  "files": [
+    {
+      "path": "radio-group.tsx"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "Choosing exactly one option out of two to five, all visible at once.",
+    "Options that need a description each, such as plans."
+  ],
+  "whenNotToUse": [
+    "Many options; use a select or combobox.",
+    "Several choices at once; use checkboxes.",
+    "A setting that takes effect at once; use a switch."
+  ],
+  "examples": [
+    {
+      "title": "Controlled choice",
+      "note": "value and onValueChange drive a price summary that follows the selected option.",
+      "demo": "controlled-plan.example.tsx"
+    },
+    {
+      "title": "Native form submit",
+      "note": "The name prop submits the chosen value with the form in a horizontal group.",
+      "demo": "form-submit.example.tsx"
+    },
+    {
+      "title": "Required choice",
+      "note": "The group turns invalid and explains why when nothing was picked before submitting.",
+      "demo": "required-choice.example.tsx"
+    }
+  ],
+  "related": ["checkbox", "select", "switch"],
+  "props": [
+    {
+      "name": "legend",
+      "type": "ReactNode",
+      "notes": "Visible name of the group. Without one, pass aria-label."
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "notes": "Help text under the legend, linked with aria-describedby."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "notes": "Controlled value. Pair with onValueChange."
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "notes": "Initial value when uncontrolled."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: string) => void",
+      "notes": "Called with the chosen value."
+    },
+    {
+      "name": "orientation",
+      "type": "\"vertical\" | \"horizontal\"",
+      "default": "\"vertical\"",
+      "notes": "Layout of the options; defaults to vertical."
+    },
+    {
+      "name": "invalid",
+      "type": "boolean",
+      "notes": "Marks the group invalid."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "notes": "Disables every option."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "notes": "Submits the chosen value with a form."
+    },
+    {
+      "name": "Radio value",
+      "type": "string",
+      "notes": "Required. The value this option selects and submits."
+    },
+    {
+      "name": "Radio label / description",
+      "type": "ReactNode",
+      "notes": "Visible label and help text of one option."
+    },
+    {
+      "name": "Radio disabled",
+      "type": "boolean",
+      "notes": "Disables one option."
+    },
+    {
+      "name": "render",
+      "type": "ReactElement | (props, state) => ReactElement",
+      "notes": "Renders the root as another element."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "Merged last onto the radio group element."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "notes": "Applied to the radio group element."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLDivElement>",
+      "notes": "React 19 ref prop; points at the radio group element."
+    }
+  ],
+  "settings": [
+    {
+      "prop": "orientation",
+      "label": "Direction"
+    },
+    {
+      "prop": "invalid",
+      "label": "Invalid"
+    },
+    {
+      "prop": "disabled",
+      "label": "Disabled"
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "Tab",
+      "action": "Moves focus into the group onto the selected option, or the first; the group is one tab stop."
+    },
+    {
+      "keys": "Arrow Down / Arrow Right",
+      "action": "Moves to the next enabled option and selects it. In right-to-left pages Left and Right swap, as in the browser's own radio buttons."
+    },
+    {
+      "keys": "Arrow Up / Arrow Left",
+      "action": "Moves to the previous enabled option and selects it. Left and Right swap in right-to-left pages, as above."
+    },
+    {
+      "keys": "Space",
+      "action": "Selects the focused option."
+    }
+  ],
+  "accessibility": [
+    "Exposes role=radiogroup named by its legend, with role=radio and aria-checked on each option.",
+    "The group is one tab stop with a roving tab index, as in the WAI-ARIA radio group pattern.",
+    "Each option's description is linked with aria-describedby.",
+    "On touch devices each option's hit area grows to at least 44 px."
+  ],
+  "motion": "The dot scales in with --merino-spring-toggle and colours fade over --merino-dur-fast. With reduced motion the dot appears with no spring and the press does not scale.",
+  "responsive": "Vertical by default; the horizontal layout wraps onto further lines on narrow screens.",
+  "notesForAI": [
+    "Compose RadioGroup with Radio children and give every Radio a value.",
+    "Always give the group a legend or aria-label, and every Radio a label.",
+    "Use value with onValueChange for controlled use, defaultValue otherwise.",
+    "Keep to five options or fewer; use a select beyond that."
+  ]
+}

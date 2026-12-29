@@ -1,0 +1,39 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "grow-from-trigger",
+  "type": "registry:ui",
+  "title": "Grow from trigger",
+  "description": "A popup scales and fades out of the control that opened it, and back into it when it closes.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://merino-ui.com/r/merino-ui-foundation.json"
+  ],
+  "files": [
+    {
+      "path": "grow-from-trigger/grow-from-trigger.css",
+      "type": "registry:ui",
+      "target": "components/merino-ui/motion/grow-from-trigger.css",
+      "content": "/* The surface stays mounted: a state change, not a mount, runs the transition both ways. */\n[data-merino-grow] {\n  transform-origin: var(--merino-grow-origin, top left);\n  transition-property: opacity, transform;\n  transition-duration: var(--merino-dur-base);\n  transition-timing-function: var(--merino-ease-enter);\n}\n\n[data-merino-grow][data-state=\"open\"] {\n  opacity: 1;\n  transform: scale(1);\n}\n\n[data-merino-grow][data-state=\"closed\"] {\n  opacity: 0;\n  transform: scale(calc(var(--merino-enter-scale) - var(--merino-grow-shrink, 0.08)));\n  transition-timing-function: var(--merino-ease-exit);\n  pointer-events: none;\n}\n\n/* Reduced motion is set the way the foundation sets its tokens, as custom properties, so the nearest\n   data-motion switch wins, on the element itself or above it. \"initial\" restores full motion. */\n@media (prefers-reduced-motion: reduce) {\n  :root:not([data-motion]) {\n    --merino-grow-shrink: 0;\n  }\n}\n\n[data-motion=\"reduced\"] {\n  --merino-grow-shrink: 0;\n}\n\n[data-motion=\"full\"] {\n  --merino-grow-shrink: initial;\n}\n"
+    }
+  ],
+  "categories": [
+    "motion"
+  ],
+  "docs": "Import components/merino-ui/motion/grow-from-trigger.css in your global stylesheet, after merino-ui.css.",
+  "meta": {
+    "tier": "free",
+    "kind": "motion",
+    "tags": [
+      "motion",
+      "popover",
+      "origin"
+    ],
+    "keywords": [
+      "popover animation",
+      "menu open",
+      "scale from origin",
+      "transform origin",
+      "dropdown motion"
+    ]
+  }
+}

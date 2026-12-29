@@ -1,0 +1,232 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "dropdown-menu",
+  "title": "Dropdown menu",
+  "description": "A menu of commands opened from a button, with arrow-key navigation, typeahead, checkbox and radio items, nested menus and focus return, built from small parts you compose.",
+  "tier": "free",
+  "kind": "component",
+  "category": "overlays",
+  "tags": ["menu", "dropdown", "overlay", "commands"],
+  "keywords": [
+    "dropdown",
+    "menu",
+    "context actions",
+    "kebab menu",
+    "action menu",
+    "commands",
+    "submenu",
+    "more actions"
+  ],
+  "dependencies": ["@base-ui/react"],
+  "registryDependencies": ["merino-ui-foundation", "merino-ui-core", "kbd"],
+  "files": [
+    {
+      "path": "dropdown-menu.tsx"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "A list of commands or settings that belong to one button, such as row actions or a view menu.",
+    "Toggles and one-of-many choices that apply at once, using checkbox and radio items."
+  ],
+  "whenNotToUse": [
+    "Choosing a value for a form field; use the select.",
+    "Arbitrary content, such as a form; use a popover.",
+    "Navigation between pages that should stay visible; use links or tabs."
+  ],
+  "examples": [
+    {
+      "title": "Column toggles",
+      "note": "Checkbox items keep the menu open so several columns can be switched in one visit.",
+      "demo": "column-toggles.example.tsx"
+    },
+    {
+      "title": "Sort order",
+      "note": "A radio group inside the menu picks one value and the trigger label reflects it.",
+      "demo": "sort-order.example.tsx"
+    },
+    {
+      "title": "Danger and disabled items",
+      "note": "A danger tone marks a destructive command and a disabled item stays announced but inert.",
+      "demo": "danger-item.example.tsx"
+    }
+  ],
+  "related": ["popover", "select", "command-menu"],
+  "settings": [
+    {
+      "prop": "open",
+      "label": "Open",
+      "code": false
+    },
+    {
+      "prop": "side",
+      "label": "Side",
+      "part": "DropdownMenuContent"
+    },
+    {
+      "prop": "align",
+      "label": "Align",
+      "part": "DropdownMenuContent"
+    }
+  ],
+  "props": [
+    {
+      "name": "open",
+      "type": "boolean",
+      "notes": "DropdownMenu and DropdownMenuSub: controlled state. Pair with onOpenChange."
+    },
+    {
+      "name": "defaultOpen",
+      "type": "boolean",
+      "notes": "DropdownMenu and DropdownMenuSub: initial state when uncontrolled."
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "notes": "DropdownMenu and DropdownMenuSub: called when it should open or close."
+    },
+    {
+      "name": "modal",
+      "type": "boolean",
+      "default": "true",
+      "notes": "DropdownMenu: true blocks the page behind while open. Defaults to true."
+    },
+    {
+      "name": "side",
+      "type": "\"top\" | \"right\" | \"bottom\" | \"left\"",
+      "default": "\"bottom\"",
+      "notes": "DropdownMenuContent: preferred side; flips when there is no room. Defaults to bottom."
+    },
+    {
+      "name": "align",
+      "type": "\"start\" | \"center\" | \"end\"",
+      "default": "\"start\"",
+      "notes": "DropdownMenuContent: alignment along the trigger. Defaults to start."
+    },
+    {
+      "name": "sideOffset",
+      "type": "number",
+      "default": "4",
+      "notes": "DropdownMenuContent: gap to the trigger in px. Defaults to 4."
+    },
+    {
+      "name": "DropdownMenuSubContent: side",
+      "type": "\"top\" | \"right\" | \"bottom\" | \"left\"",
+      "default": "\"right\"",
+      "notes": "Preferred side of its trigger row. Defaults to right, and to left in right-to-left pages."
+    },
+    {
+      "name": "DropdownMenuSubContent: sideOffset",
+      "type": "number",
+      "default": "2",
+      "notes": "Gap to the trigger row in px. Defaults to 2."
+    },
+    {
+      "name": "container",
+      "type": "HTMLElement | ref",
+      "notes": "DropdownMenuContent: mount point. Use it to inherit a themed subtree."
+    },
+    {
+      "name": "tone",
+      "type": "\"default\" | \"danger\"",
+      "default": "\"default\"",
+      "notes": "DropdownMenuItem: danger marks a destructive command. Defaults to default."
+    },
+    {
+      "name": "icon",
+      "type": "ReactNode",
+      "notes": "DropdownMenuItem and DropdownMenuSubTrigger: decorative icon before the label."
+    },
+    {
+      "name": "shortcut",
+      "type": "string",
+      "notes": "DropdownMenuItem: shortcut hint at the end, such as \"Mod D\": ⌘D on a Mac and Ctrl D elsewhere. It documents a shortcut; it does not bind one."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "notes": "Items: not selectable; stays focusable so it is announced, but cannot be activated."
+    },
+    {
+      "name": "checked",
+      "type": "boolean",
+      "notes": "DropdownMenuCheckboxItem: controlled state. Pair with onCheckedChange; defaultChecked is the uncontrolled form."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "notes": "DropdownMenuRadioGroup: controlled value, with onValueChange and defaultValue; DropdownMenuRadioItem: its own value (required)."
+    },
+    {
+      "name": "closeOnClick",
+      "type": "boolean",
+      "notes": "Items: set false to keep the menu open after a press. Checkbox and radio items default to staying open."
+    },
+    {
+      "name": "render",
+      "type": "ReactElement | (props, state) => ReactElement",
+      "notes": "DropdownMenuTrigger and DropdownMenuItem: render your own button or link."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "Every part: merged last, so a Tailwind utility overrides the default."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "notes": "Every part: applied to its element."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLElement>",
+      "notes": "React 19 ref prop on every part; DropdownMenuContent's points at the menu element."
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "Enter, Space, ArrowDown",
+      "action": "Opens from the trigger and focuses the first item."
+    },
+    {
+      "keys": "ArrowUp, ArrowDown",
+      "action": "Moves between items, wrapping at the ends."
+    },
+    {
+      "keys": "Home, End",
+      "action": "Moves to the first or last item."
+    },
+    {
+      "keys": "Type a letter",
+      "action": "Typeahead: moves to the next item whose label starts with it."
+    },
+    {
+      "keys": "Enter, Space",
+      "action": "Activates the focused item; checkbox and radio items toggle."
+    },
+    {
+      "keys": "ArrowRight, ArrowLeft",
+      "action": "Opens a nested menu from its trigger; ArrowLeft closes it and returns to the trigger. The two swap in right-to-left pages, where it opens to the left."
+    },
+    {
+      "keys": "Escape",
+      "action": "Closes the menu and returns focus to the trigger."
+    }
+  ],
+  "accessibility": [
+    "The panel has role=menu and takes its name from the trigger; items are menuitem, menuitemcheckbox or menuitemradio.",
+    "Focus is managed with roving highlight: one item at a time, and Tab leaves the menu.",
+    "Focus returns to the trigger on close.",
+    "Disabled items stay focusable so they are announced, but cannot be activated.",
+    "Give an icon-only trigger an aria-label."
+  ],
+  "motion": "The panel fades over --merino-enter-fade and scales from --merino-enter-scale around the trigger with --merino-spring-enter, and leaves faster. Item highlight fades over --merino-dur-fast. With reduced motion there is no scale, only a short fade.",
+  "responsive": "The panel is at least 11 rem wide, capped to the viewport minus 0.5 rem, and flips and shifts to stay on screen, so it works at 360 px. Items reach 44 px on coarse pointers.",
+  "notesForAI": [
+    "Compose DropdownMenu, DropdownMenuTrigger, DropdownMenuContent and DropdownMenuItem; add DropdownMenuGroup with DropdownMenuLabel to name a section and DropdownMenuSeparator between sections.",
+    "Use render={<Button />} on DropdownMenuTrigger to reuse the button item.",
+    "Use tone=\"danger\" only for destructive commands, and place them last, after a separator.",
+    "Nest with DropdownMenuSub, DropdownMenuSubTrigger and DropdownMenuSubContent; keep to one level.",
+    "Pass container when the menu must follow a themed subtree: portalled content is outside it otherwise."
+  ]
+}

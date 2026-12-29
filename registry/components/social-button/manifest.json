@@ -1,0 +1,340 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "social-button",
+  "title": "Social button",
+  "description": "Sign-in buttons for Google, Apple, Facebook, Microsoft, GitHub, X and Dribbble, in the words, colours and marks each of them publishes.",
+  "tier": "free",
+  "kind": "component",
+  "category": "actions",
+  "tags": ["sign-in", "social", "auth"],
+  "keywords": [
+    "social login",
+    "sign in with google",
+    "sign in with apple",
+    "facebook login",
+    "sign in with microsoft",
+    "github login",
+    "sign in with x",
+    "twitter login",
+    "dribbble login",
+    "oauth",
+    "sso"
+  ],
+  "dependencies": [],
+  "registryDependencies": ["merino-ui-foundation", "merino-ui-core", "button"],
+  "files": [
+    {
+      "path": "social-button.tsx"
+    },
+    {
+      "path": "social-button-artwork.ts"
+    }
+  ],
+  "artwork": {
+    "files": ["social-button-artwork.ts"],
+    "note": "The names and marks belong to the providers. They are not under this library's MIT licence. Whoever shows a sign-in button must follow its provider's rules; read them before you publish, as a provider can change them. The points below are the ones that shaped this button.",
+    "owners": [
+      {
+        "name": "Google button",
+        "url": "https://developers.google.com/identity/branding-guidelines",
+        "rules": [
+          "Say Sign in, Sign up or Continue with Google; a translation is fine.",
+          "Show the G in its own colours on white, black or grey. A grey or one-colour G is not allowed.",
+          "Make the button at least as prominent as the other providers' buttons.",
+          "The label is set in Google Sans. Load it in your app; without it the label takes your app's font."
+        ]
+      },
+      {
+        "name": "Apple button",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/sign-in-with-apple",
+        "rules": [
+          "Say Sign in, Sign up or Continue with Apple.",
+          "Black or white only: black or outlined on a light page, white on a dark one.",
+          "Make it no smaller than the other sign-in buttons, and at least 140 by 30 px.",
+          "Apple asks for the logo file it gives to developers, which this library may not pass on. The mark drawn here is Simple Icons'; pass Apple's file as mark."
+        ]
+      },
+      {
+        "name": "Facebook button",
+        "url": "https://developers.facebook.com/documentation/facebook-login/userexperience",
+        "rules": [
+          "Say Continue or Log in with Facebook.",
+          "Keep the words beside the f logo; a button never carries the logo alone.",
+          "Facebook's blue and white, with the logo at least 16 px wide."
+        ]
+      },
+      {
+        "name": "Microsoft button",
+        "url": "https://learn.microsoft.com/entra/identity-platform/howto-add-branding-in-apps",
+        "rules": [
+          "Say Sign in with Microsoft, on a sign-up page too.",
+          "Keep the words beside the four squares, and the squares in their own colours."
+        ]
+      },
+      {
+        "name": "GitHub mark",
+        "url": "https://brand.github.com/foundations/logo",
+        "rules": [
+          "The mark is black or white here. Do not alter it or make it your app's own logo.",
+          "GitHub publishes no sign-in button. It asks for permission for uses its page does not name."
+        ]
+      },
+      {
+        "name": "X logo",
+        "url": "https://about.x.com/en/who-we-are/brand-toolkit",
+        "rules": [
+          "The logo is black or white, never grey or another colour.",
+          "X publishes no sign-in button; the label follows the other providers'."
+        ]
+      },
+      {
+        "name": "Dribbble mark",
+        "url": "https://dribbble.com/media-kit",
+        "rules": [
+          "Do not alter the mark. Its media kit has it in one dark colour, so it is never white, pink or grey here.",
+          "Dribbble publishes no sign-in button; the pink is its brand colour."
+        ]
+      }
+    ]
+  },
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "On a sign-in or sign-up page, for each account a person may use.",
+    "In a row of marks under a form, where the words around it say what the marks do."
+  ],
+  "whenNotToUse": [
+    "To share a page or link to a profile; use a button or a link with its own words.",
+    "For a provider you have not set up; each one asks you to follow its own guidelines and terms."
+  ],
+  "examples": [
+    {
+      "title": "Sign-in page",
+      "note": "Full width, one per line, all the same size: Google and Apple ask not to be smaller than the others.",
+      "demo": "sign-in.example.tsx"
+    },
+    {
+      "title": "Google",
+      "note": "Google's light, dark and neutral themes. The G always keeps its colours; a grey one is not allowed.",
+      "demo": "google.example.tsx"
+    },
+    {
+      "title": "X",
+      "note": "The mark is black or white, never grey.",
+      "demo": "x.example.tsx"
+    },
+    {
+      "title": "Dribbble",
+      "note": "The mark keeps the colour of Dribbble's media kit on pink, white and grey.",
+      "demo": "dribbble.example.tsx"
+    },
+    {
+      "title": "Marks only",
+      "note": "For the providers that allow it. The words stay as each button's accessible name.",
+      "demo": "icons.example.tsx"
+    },
+    {
+      "title": "Signing in",
+      "note": "The pressed button shows progress and the others wait.",
+      "demo": "signing-in.example.tsx"
+    }
+  ],
+  "related": ["button", "separator", "sign-in-form"],
+  "settings": [
+    {
+      "prop": "provider",
+      "label": "Provider",
+      "names": {
+        "github": "GitHub"
+      }
+    },
+    {
+      "prop": "variant",
+      "label": "Look",
+      "when": [
+        {
+          "prop": "provider",
+          "not": "apple"
+        },
+        {
+          "prop": "provider",
+          "not": "facebook"
+        },
+        {
+          "prop": "provider",
+          "not": "microsoft"
+        },
+        {
+          "prop": "provider",
+          "not": "x"
+        }
+      ]
+    },
+    {
+      "prop": "look",
+      "label": "Look",
+      "madeOf": ["variant"],
+      "options": [
+        {
+          "value": "outline",
+          "label": "Outline"
+        },
+        {
+          "value": "filled",
+          "label": "Filled"
+        }
+      ],
+      "when": [
+        {
+          "prop": "provider",
+          "not": "google"
+        },
+        {
+          "prop": "provider",
+          "not": "github"
+        },
+        {
+          "prop": "provider",
+          "not": "dribbble"
+        }
+      ]
+    },
+    {
+      "prop": "action",
+      "label": "Text",
+      "names": {
+        "sign-in": "Sign in",
+        "sign-up": "Sign up"
+      },
+      "when": [
+        {
+          "prop": "provider",
+          "not": "microsoft"
+        }
+      ]
+    },
+    {
+      "prop": "size",
+      "label": "Size"
+    },
+    {
+      "prop": "iconOnly",
+      "label": "Mark only",
+      "when": [
+        {
+          "prop": "provider",
+          "not": "facebook"
+        },
+        {
+          "prop": "provider",
+          "not": "microsoft"
+        }
+      ]
+    },
+    {
+      "prop": "loading",
+      "label": "Signing in"
+    },
+    {
+      "prop": "disabled",
+      "label": "Disabled"
+    }
+  ],
+  "props": [
+    {
+      "name": "provider",
+      "type": "\"google\" | \"apple\" | \"facebook\" | \"microsoft\" | \"github\" | \"x\" | \"dribbble\"",
+      "notes": "Whose account the person uses. It sets the mark, the colours and the words."
+    },
+    {
+      "name": "variant",
+      "type": "\"outline\" | \"filled\" | \"neutral\"",
+      "default": "\"outline\"",
+      "notes": "Outline is the provider's light button on a light page, filled its strongest one; both turn with the theme where the provider has a pair. Neutral, a grey button with the real mark, exists for Google, GitHub and Dribbble."
+    },
+    {
+      "name": "action",
+      "type": "\"sign-in\" | \"sign-up\" | \"continue\"",
+      "default": "\"sign-in\"",
+      "notes": "Which approved phrase the button says. Facebook says Log in or Continue; Microsoft always says Sign in with Microsoft."
+    },
+    {
+      "name": "size",
+      "type": "\"md\" | \"lg\"",
+      "default": "\"lg\"",
+      "notes": "The button's md and lg heights. There is no small one: Apple asks for at least 30 px."
+    },
+    {
+      "name": "iconOnly",
+      "type": "boolean",
+      "default": "false",
+      "notes": "The mark alone, with the words as its accessible name. Not for Facebook and Microsoft, whose marks go with their words."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "the provider's phrase for action",
+      "notes": "The phrase in another language. Use the provider's own translation where it publishes one."
+    },
+    {
+      "name": "mark",
+      "type": "ReactNode",
+      "notes": "Replaces the drawn mark, such as with the logo file Apple gives its developers."
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "default": "false",
+      "notes": "Ignores presses, sets aria-busy, keeps focus and width."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "notes": "Blocks presses and fades the whole button, so the mark is not recoloured."
+    },
+    {
+      "name": "render",
+      "type": "ReactElement | (props, state) => ReactElement",
+      "notes": "Renders another element, such as a link to your sign-in route."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "Merged last, so a Tailwind utility here overrides the default. Width and corners are yours; keep the colours."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "notes": "Applied to the root element."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLElement>",
+      "notes": "React 19 ref prop; points at the root element."
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "Enter, Space",
+      "action": "Presses the button; Enter alone follows a link."
+    },
+    {
+      "keys": "Tab",
+      "action": "Moves focus to the button; disabled buttons are skipped."
+    }
+  ],
+  "accessibility": [
+    "The mark is decoration; the phrase is the name, on a button that shows the mark alone too.",
+    "Every label has a contrast of at least 4.5 to 1 on its button. Dribbble's pink takes dark words, because white ones do not reach it.",
+    "Loading keeps the name and sets aria-busy, as on the button."
+  ],
+  "motion": "The press and the colour fade are the button's own. With reduced motion the button keeps its size when pressed, the spinner stands still, and only colours fade.",
+  "responsive": "Width follows the words, from 140 px, or the container with w-full. On touch devices the height grows to 44 px, and the words and the mark grow with it. In a place too narrow for them, the words take a second line inside the button.",
+  "notesForAI": [
+    "Follow Artwork rules: each provider sets the words, the colours and the use of its mark.",
+    "Do not recolour a mark or restyle the button's colours; className is for width and corners.",
+    "Pass Apple's own logo file as mark where the project has it.",
+    "Give every provider on a page the same size.",
+    "For a sign-in route on your server, use render={<a href=\"/auth/google\" />}."
+  ]
+}

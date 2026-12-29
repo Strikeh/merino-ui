@@ -1,0 +1,87 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "error-nudge",
+  "title": "Error nudge",
+  "description": "A field shakes sideways once when its entry is rejected, so a failure is noticed without a pop-up.",
+  "tier": "free",
+  "kind": "motion",
+  "category": "motion",
+  "tags": ["motion", "validation", "error"],
+  "keywords": ["shake on error", "invalid field shake", "rejection nudge", "nudge"],
+  "dependencies": [],
+  "registryDependencies": ["merino-ui-foundation"],
+  "files": [
+    {
+      "path": "error-nudge.css",
+      "target": "components/merino-ui/motion/error-nudge.css"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "A field whose entry is rejected and should be noticed at once.",
+    "A wrong code where the person should see the rejection."
+  ],
+  "whenNotToUse": [
+    "Validation while typing; a nudge on every key press is hostile.",
+    "As the only sign of an error; the message and aria-invalid carry the meaning."
+  ],
+  "examples": [
+    {
+      "title": "Wrong password",
+      "note": "A rejected password nudges the field and shows the reason.",
+      "demo": "wrong-password.example.tsx"
+    },
+    {
+      "title": "Invalid on load",
+      "note": "A field that is already invalid when it mounts nudges once and stays still.",
+      "demo": "invalid-on-load.example.tsx"
+    }
+  ],
+  "related": ["check-draw", "busy-button", "text-swap"],
+  "props": [
+    {
+      "name": "data-merino-nudge",
+      "type": "attribute",
+      "notes": "Put it on the field wrapper or input."
+    },
+    {
+      "name": "data-invalid",
+      "type": "\"true\"",
+      "notes": "Set it when validation fails. It plays when the attribute appears."
+    },
+    {
+      "name": "data-nudge-alt",
+      "type": "attribute",
+      "notes": "Toggle it on each further failure so the nudge plays again while the field stays invalid."
+    }
+  ],
+  "keyboard": [],
+  "accessibility": [
+    "Always set aria-invalid and show the error text; the nudge is an extra cue, not the message.",
+    "It plays once and never loops. With reduced motion it does not move, only dips in opacity."
+  ],
+  "motion": "Shifts sideways by a few token distances and back over --merino-dur-slow with --merino-ease-standard. With reduced motion (system setting or data-motion=\"reduced\") it does not move; the field dips in opacity once instead.",
+  "timeline": [
+    {
+      "property": "transform",
+      "token": "--merino-dur-slow",
+      "phase": "change"
+    }
+  ],
+  "motionGroup": "feedback",
+  "responsive": "The shift is a few pixels, so it never changes the layout at narrow widths.",
+  "notesForAI": [
+    "Set data-invalid=\"true\" together with aria-invalid when a submit fails, and show the error text.",
+    "To nudge again on a second failure while still invalid, toggle data-nudge-alt.",
+    "Do not nudge while someone types or on the first render; a blur check may."
+  ],
+  "postInstall": "Import components/merino-ui/motion/error-nudge.css in your global stylesheet, after merino-ui.css.",
+  "usedBy": [
+    "password-field",
+    "text-field",
+    "textarea",
+    "number-field",
+    "code-field",
+    "agent-steps"
+  ]
+}

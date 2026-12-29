@@ -1,0 +1,71 @@
+/* Two identical animations so a repeated failure can restart the nudge by switching names. */
+@keyframes merino-error-nudge {
+  20% {
+    transform: translateX(calc(var(--merino-enter-y) * -2));
+  }
+  40% {
+    transform: translateX(calc(var(--merino-enter-y) * 2));
+  }
+  60% {
+    transform: translateX(calc(var(--merino-enter-y) * -1));
+  }
+  80% {
+    transform: translateX(var(--merino-enter-y));
+  }
+}
+
+@keyframes merino-error-nudge-alt {
+  20% {
+    transform: translateX(calc(var(--merino-enter-y) * -2));
+  }
+  40% {
+    transform: translateX(calc(var(--merino-enter-y) * 2));
+  }
+  60% {
+    transform: translateX(calc(var(--merino-enter-y) * -1));
+  }
+  80% {
+    transform: translateX(var(--merino-enter-y));
+  }
+}
+
+@keyframes merino-error-dip {
+  50% {
+    opacity: 0.6;
+  }
+}
+
+@keyframes merino-error-dip-alt {
+  50% {
+    opacity: 0.6;
+  }
+}
+
+[data-merino-nudge][data-invalid="true"] {
+  animation-name: var(--merino-nudge-name, merino-error-nudge);
+  animation-duration: var(--merino-dur-slow);
+  animation-timing-function: var(--merino-ease-standard);
+}
+
+[data-merino-nudge][data-invalid="true"][data-nudge-alt] {
+  animation-name: var(--merino-nudge-alt-name, merino-error-nudge-alt);
+}
+
+/* Reduced motion is set the way the foundation sets its tokens, as custom properties, so the nearest
+   data-motion switch wins, on the element itself or above it. "initial" restores full motion. */
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion]) {
+    --merino-nudge-name: merino-error-dip;
+    --merino-nudge-alt-name: merino-error-dip-alt;
+  }
+}
+
+[data-motion="reduced"] {
+  --merino-nudge-name: merino-error-dip;
+  --merino-nudge-alt-name: merino-error-dip-alt;
+}
+
+[data-motion="full"] {
+  --merino-nudge-name: initial;
+  --merino-nudge-alt-name: initial;
+}

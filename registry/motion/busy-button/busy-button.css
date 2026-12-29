@@ -1,0 +1,81 @@
+/* The dots pulse only inside [aria-busy="true"]: the loop is tied to pending work, never to load. */
+@keyframes merino-busy-dot {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+[data-merino-busy] {
+  position: relative;
+}
+
+[data-merino-busy] > [data-part="label"] {
+  display: inline-block;
+  transition-property: var(--merino-busy-props, opacity, transform, filter);
+  transition-duration: var(--merino-dur-base);
+  transition-timing-function: var(--merino-ease-standard);
+}
+
+[data-merino-busy] > [data-part="dots"] {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25em;
+  opacity: 0;
+  transition-property: opacity;
+  transition-duration: var(--merino-dur-base);
+  transition-timing-function: var(--merino-ease-standard);
+}
+
+[data-merino-busy] [data-part="dot"] {
+  width: 0.35em;
+  height: 0.35em;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+[data-merino-busy][aria-busy="true"] > [data-part="label"] {
+  opacity: 0;
+  transform: translateY(calc(var(--merino-enter-y) * -1));
+  filter: blur(calc(var(--merino-enter-y) / 2));
+}
+
+[data-merino-busy][aria-busy="true"] > [data-part="dots"] {
+  opacity: 1;
+}
+
+[data-merino-busy][aria-busy="true"] [data-part="dot"] {
+  animation-name: var(--merino-busy-dots, merino-busy-dot);
+  animation-duration: calc(var(--merino-dur-slow) * 4);
+  animation-timing-function: var(--merino-ease-standard);
+  animation-iteration-count: infinite;
+}
+
+[data-merino-busy][aria-busy="true"] [data-part="dot"]:nth-child(2) {
+  animation-delay: var(--merino-dur-fast);
+}
+
+[data-merino-busy][aria-busy="true"] [data-part="dot"]:nth-child(3) {
+  animation-delay: calc(var(--merino-dur-fast) * 2);
+}
+
+/* Reduced motion is set the way the foundation sets its tokens, as custom properties, so the nearest
+   data-motion switch wins, on the element itself or above it. "initial" restores full motion. */
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion]) {
+    --merino-busy-props: opacity;
+    --merino-busy-dots: none;
+  }
+}
+
+[data-motion="reduced"] {
+  --merino-busy-props: opacity;
+  --merino-busy-dots: none;
+}
+
+[data-motion="full"] {
+  --merino-busy-props: initial;
+  --merino-busy-dots: initial;
+}

@@ -1,0 +1,96 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "slide-from-edge",
+  "title": "Slide from edge",
+  "description": "A panel slides in from the left, right, top or bottom edge and back out the same way.",
+  "tier": "free",
+  "kind": "motion",
+  "category": "motion",
+  "tags": ["motion", "drawer", "edge"],
+  "keywords": ["drawer animation", "sheet slide", "side panel", "bottom sheet", "off-canvas"],
+  "dependencies": [],
+  "registryDependencies": ["merino-ui-foundation"],
+  "files": [
+    {
+      "path": "slide-from-edge.css",
+      "target": "components/merino-ui/motion/slide-from-edge.css"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "A side panel, drawer or bottom sheet anchored to one edge of its container.",
+    "A toolbar or banner that enters from the top or bottom edge."
+  ],
+  "whenNotToUse": [
+    "A popup next to a trigger; use grow-from-trigger.",
+    "Content that should push its neighbours; use fold-open."
+  ],
+  "examples": [
+    {
+      "title": "Bottom sheet",
+      "note": "A sheet pinned to the bottom edge slides up and down.",
+      "demo": "bottom-sheet.example.tsx"
+    },
+    {
+      "title": "Left navigation",
+      "note": "A navigation panel slides in from the left edge.",
+      "demo": "left-navigation.example.tsx"
+    }
+  ],
+  "related": ["grow-from-trigger", "fold-open", "rise-in"],
+  "usedBy": ["drawer"],
+  "props": [
+    {
+      "name": "data-merino-slide",
+      "type": "attribute",
+      "notes": "Put it on the panel. The panel is positioned by your own classes."
+    },
+    {
+      "name": "data-edge",
+      "type": "\"left\" | \"right\" | \"top\" | \"bottom\"",
+      "default": "\"right\"",
+      "notes": "The edge it slides from. Without it the panel only fades."
+    },
+    {
+      "name": "data-state",
+      "type": "\"open\" | \"closed\"",
+      "notes": "Drives the transition. Keep the panel mounted so the exit can play."
+    }
+  ],
+  "keyboard": [],
+  "accessibility": [
+    "Set inert on the panel while it is closed so its controls are not reachable off screen.",
+    "A modal panel still needs focus trapping and a labelled dialog role; this recipe only moves it."
+  ],
+  "motion": "Slides its own width or height over --merino-dur-slow with --merino-ease-enter, and out over --merino-dur-base with --merino-ease-exit, fading with it. With reduced motion (system setting or data-motion=\"reduced\") it only fades, with no slide.",
+  "timeline": [
+    {
+      "property": "opacity",
+      "token": "--merino-dur-slow",
+      "phase": "enter"
+    },
+    {
+      "property": "transform",
+      "token": "--merino-dur-slow",
+      "phase": "enter"
+    },
+    {
+      "property": "opacity",
+      "token": "--merino-dur-base",
+      "phase": "exit"
+    },
+    {
+      "property": "transform",
+      "token": "--merino-dur-base",
+      "phase": "exit"
+    }
+  ],
+  "motionGroup": "enter-exit",
+  "responsive": "The slide is a percentage of the panel's own size, so it works at any width. Clip the container with overflow-hidden when the panel sits inside a card.",
+  "notesForAI": [
+    "Keep the panel mounted; toggle data-state and add inert when closed.",
+    "Choose the edge with data-edge; the panel's position classes should match that edge.",
+    "Merino UI drawer already includes this motion; use the recipe for custom panels."
+  ],
+  "postInstall": "Import components/merino-ui/motion/slide-from-edge.css in your global stylesheet, after merino-ui.css."
+}

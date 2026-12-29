@@ -1,0 +1,228 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "calendar",
+  "title": "Calendar",
+  "description": "A month grid for picking one date, with arrow, Page Up, Page Down, Home and End keys, min, max and disabled days, and month names, digits and week start from the locale.",
+  "tier": "free",
+  "kind": "component",
+  "category": "forms",
+  "tags": ["calendar", "date", "month", "form"],
+  "keywords": [
+    "calendar",
+    "month view",
+    "date grid",
+    "delivery date",
+    "booking days",
+    "date selection"
+  ],
+  "dependencies": ["@base-ui/react"],
+  "registryDependencies": ["merino-ui-foundation", "merino-ui-core"],
+  "files": [
+    {
+      "path": "calendar.tsx"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "Picking one day with the month always in view: an agenda, a booking panel, a delivery day.",
+    "The month grid inside your own popover or panel; Date picker already pairs it with a text field.",
+    "Days that must be limited by a first day, a last day or a rule such as no weekends."
+  ],
+  "whenNotToUse": [
+    "A date a person knows by heart, such as a birth date; use Date picker, which also accepts typing.",
+    "A start and an end date; use Date range picker.",
+    "Times of day; use Time field."
+  ],
+  "examples": [
+    {
+      "title": "Controlled",
+      "note": "Holds the chosen day in state and reads it back as an ISO date; null means no choice.",
+      "demo": "controlled.example.tsx"
+    },
+    {
+      "title": "Booking days",
+      "note": "Two months, a first and last bookable day, and weekends switched off with isDateDisabled.",
+      "demo": "booking-days.example.tsx"
+    },
+    {
+      "title": "Locale",
+      "note": "Month names, digits and the first day of the week follow the locale, here Dutch and Arabic.",
+      "demo": "locale.example.tsx"
+    }
+  ],
+  "related": ["date-picker", "popover", "time-field"],
+  "props": [
+    {
+      "name": "value",
+      "type": "string | null",
+      "notes": "Controlled date as an ISO string, YYYY-MM-DD. Pair with onValueChange. null means none."
+    },
+    {
+      "name": "defaultValue",
+      "type": "string | null",
+      "default": "null",
+      "notes": "Initial date when uncontrolled."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: string) => void",
+      "notes": "Called with the ISO date a person chooses."
+    },
+    {
+      "name": "onDayActivate",
+      "type": "(iso: string) => void",
+      "notes": "Called each time a person activates an available day, including the day already chosen, which onValueChange skips."
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "default": "the runtime's locale",
+      "notes": "BCP 47 tag for month names, weekdays, digits and the first day of the week."
+    },
+    {
+      "name": "weekStartsOn",
+      "type": "number",
+      "default": "0",
+      "notes": "0 Sunday to 6 Saturday. Used only where the runtime has no week data for the locale."
+    },
+    {
+      "name": "min / max",
+      "type": "string",
+      "notes": "Earliest and latest ISO date that can be chosen. The arrows stop at their months."
+    },
+    {
+      "name": "isDateDisabled",
+      "type": "(iso: string) => boolean",
+      "notes": "Marks single days as unavailable."
+    },
+    {
+      "name": "today",
+      "type": "string",
+      "default": "the machine's date",
+      "notes": "Today as an ISO date. Pass it for server rendering and tests."
+    },
+    {
+      "name": "months",
+      "type": "number",
+      "default": "1",
+      "notes": "How many months sit side by side. The arrows sit at the outer edges."
+    },
+    {
+      "name": "defaultFocusedDate",
+      "type": "string",
+      "default": "the chosen date, or today",
+      "notes": "The day that holds focus and decides the first month shown while nothing is chosen."
+    },
+    {
+      "name": "range",
+      "type": "{ start: string; end: string } | null",
+      "default": "null",
+      "notes": "Draws a band from one date to another, for a host that chooses ranges. It chooses nothing by itself."
+    },
+    {
+      "name": "marked",
+      "type": "Array<string | null>",
+      "notes": "Dates drawn as chosen besides the value, for a host that chooses ranges."
+    },
+    {
+      "name": "onDayPreview",
+      "type": "(iso: string | null) => void",
+      "notes": "Called with the day the pointer or focus is on, and with null when the pointer leaves."
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "default": "\"Calendar\"",
+      "notes": "Names the group. Name it after what is chosen, such as Delivery day."
+    },
+    {
+      "name": "render",
+      "type": "ReactElement | (props, state) => ReactElement",
+      "notes": "Renders the root as another element."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "Merged last onto the root element."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "notes": "Applied to the root element."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLDivElement>",
+      "notes": "React 19 ref prop; points at the root element."
+    }
+  ],
+  "settings": [
+    {
+      "prop": "months",
+      "label": "Months",
+      "range": [1, 2]
+    },
+    {
+      "prop": "weekStart",
+      "label": "First day",
+      "madeOf": ["locale"],
+      "options": [
+        {
+          "value": "en-GB",
+          "label": "Mon",
+          "name": "Monday"
+        },
+        {
+          "value": "en-US",
+          "label": "Sun",
+          "name": "Sunday"
+        },
+        {
+          "value": "en-EG",
+          "label": "Sat",
+          "name": "Saturday"
+        }
+      ]
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "Tab",
+      "action": "Moves through the arrows, then into the grid, which is one tab stop on the focused day."
+    },
+    {
+      "keys": "Arrow keys",
+      "action": "Move the focused day by one day or one week; Left and Right swap in right-to-left pages."
+    },
+    {
+      "keys": "Home / End",
+      "action": "Jump to the first or last day of the week in the locale."
+    },
+    {
+      "keys": "Page Up / Page Down",
+      "action": "Move one month; with Shift, one year."
+    },
+    {
+      "keys": "Enter / Space",
+      "action": "Chooses the focused day."
+    }
+  ],
+  "accessibility": [
+    "The root is a group named by aria-label; each month is a grid labelled by its heading.",
+    "The focused day is the only tab stop and every day has a full-date accessible name.",
+    "Each column heading carries the full weekday in abbr, also while it shows a narrow name.",
+    "Today has aria-current=date; the chosen day has aria-selected; unavailable days have aria-disabled and stay focusable so the keys can pass over them.",
+    "The month heading is a polite live region, so changing months is announced.",
+    "Layout uses logical properties and the arrows mirror in right-to-left pages."
+  ],
+  "motion": "Days change colour with --merino-dur-fast. Nothing else moves, so reduced motion changes nothing.",
+  "responsive": "One month is about 14 rem wide, and 308 px on a touch screen, where a day is 44 by 44 px. In a narrower column the days narrow with it and stay 44 px tall, so the whole week stays in view. Where the short weekday names of the locale have no room, such as those of Swahili on a phone, the week is written in its narrow names until they do. Pass months={2} only where the container has room for two: those days keep their width.",
+  "notesForAI": [
+    "Dates in and out are ISO strings (YYYY-MM-DD), never Date objects, so no time zone can shift a day.",
+    "Pass aria-label that says what the date is for.",
+    "Use value with onValueChange for controlled use, defaultValue otherwise. onValueChange fires only for a chosen day, never with null.",
+    "Pass today when rendering on a server so the output is deterministic.",
+    "For a field with a typed date and a popover, use Date picker, which is built on this item.",
+    "range, marked and onDayPreview exist so Date range picker can draw a range; do not use them for a single date."
+  ]
+}

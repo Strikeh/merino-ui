@@ -1,0 +1,171 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "badge",
+  "title": "Badge",
+  "description": "A small label for a status, category or count, with eight statuses that carry their own icon, nine label colours and three weights, that can render as a link.",
+  "tier": "free",
+  "kind": "component",
+  "category": "feedback",
+  "tags": ["badge", "label", "status", "count"],
+  "keywords": [
+    "tag",
+    "chip",
+    "pill",
+    "status label",
+    "status icon",
+    "label colour",
+    "counter",
+    "lozenge"
+  ],
+  "dependencies": ["@base-ui/react"],
+  "registryDependencies": ["merino-ui-foundation", "merino-ui-core"],
+  "files": [
+    {
+      "path": "badge.tsx"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "A short status, category or count next to a name or heading.",
+    "A row whose state differs from the usual one, such as invited, overdue or failed.",
+    "A label that links somewhere, such as a changelog entry."
+  ],
+  "whenNotToUse": [
+    "A status shown by colour alone with no text; use status-dot with a label, or write the text.",
+    "A count pinned to the corner of a button or avatar; use indicator.",
+    "A label the person can remove; use tag.",
+    "An action the person triggers; use a button.",
+    "A message that needs reading; use an alert or a toast."
+  ],
+  "examples": [
+    {
+      "title": "Status in a list",
+      "note": "Each order's status has its own icon, so it does not rely on colour alone.",
+      "demo": "status-list.example.tsx"
+    },
+    {
+      "title": "Counts on buttons and corners",
+      "note": "Small badges beside a name, the button's own count, and indicator for a corner.",
+      "demo": "count.example.tsx"
+    },
+    {
+      "title": "Label colours",
+      "note": "A hue names a category, such as a team, and says nothing about its state.",
+      "demo": "labels.example.tsx"
+    },
+    {
+      "title": "Badge as a link",
+      "note": "The render prop turns the badge into an anchor and keeps its look.",
+      "demo": "link.example.tsx"
+    },
+    {
+      "title": "Tones, variants and sizes",
+      "note": "Every tone in the three variants, then the small size.",
+      "demo": "tones.example.tsx"
+    }
+  ],
+  "related": ["indicator", "tag", "status-dot"],
+  "props": [
+    {
+      "name": "tone",
+      "type": "\"neutral\" | \"accent\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
+      "default": "\"neutral\"",
+      "notes": "Status colour. Defaults to neutral, or to the status's tone; set it to override that."
+    },
+    {
+      "name": "variant",
+      "type": "\"subtle\" | \"solid\" | \"outline\"",
+      "default": "\"subtle\"",
+      "notes": "Visual weight. Defaults to subtle; use solid for the one badge that must stand out."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\"",
+      "default": "\"md\"",
+      "notes": "Defaults to md."
+    },
+    {
+      "name": "status",
+      "type": "\"draft\" | \"review\" | \"running\" | \"pending\" | \"done\" | \"paused\" | \"attention\" | \"failed\"",
+      "notes": "Sets the tone and icon of a state: draft and paused are neutral, review info, running accent, pending and attention warning, done success, failed danger. The running ring stands still; for live work pass <Spinner size=\"sm\" /> as icon."
+    },
+    {
+      "name": "hue",
+      "type": "\"azure\" | \"glacier\" | \"cobalt\" | \"iris\" | \"heather\" | \"rose\" | \"ember\" | \"meadow\" | \"jade\"",
+      "notes": "A label colour from the accent presets. It sets data-accent and wins over tone; do not combine it with status."
+    },
+    {
+      "name": "dot",
+      "type": "boolean",
+      "default": "false",
+      "notes": "Shows a small dot before the text, in the badge's colour. With a status it replaces the status's icon."
+    },
+    {
+      "name": "icon",
+      "type": "ReactNode",
+      "notes": "Content before the text, drawn at 14 px in md and 12 px in sm. Replaces a status's icon; null hides it. Hidden from assistive technology."
+    },
+    {
+      "name": "render",
+      "type": "ReactElement | (props, state) => ReactElement",
+      "notes": "Render another element, such as <a href>, keeping the badge's hooks and classes."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "Merged last, so a Tailwind utility here overrides the default."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "notes": "Applied to the badge."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLElement>",
+      "notes": "React 19 ref prop; points at the badge element."
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "Tab, Enter",
+      "action": "Only when rendered as a link: Tab focuses it and Enter follows it. A plain badge is not a tab stop."
+    }
+  ],
+  "accessibility": [
+    "A plain badge is text in a span; its words carry the meaning, never its colour alone.",
+    "The dot and the icon are hidden from assistive technology.",
+    "Rendered as a link, it keeps link semantics and a visible focus ring from the foundation."
+  ],
+  "motion": "Colour changes over --merino-dur-fast. With reduced motion the change is a short fade.",
+  "responsive": "Sizes itself to its text and never wraps; the height follows the size prop. Links get a 44 px touch target on coarse pointers.",
+  "notesForAI": [
+    "Always put text in the badge; use the dot or icon as an addition.",
+    "Use status for a state it names; otherwise choose the tone by meaning: success, warning, danger and info for status, accent for new or featured, neutral for the rest.",
+    "Use hue only for categories such as teams or plans, never together with status.",
+    "For a count beside a name, pass the number as children; inside a button use its count, and on a corner use indicator.",
+    "To make it a link use render={<a href=\"…\" />}."
+  ],
+  "settings": [
+    {
+      "prop": "tone",
+      "label": "Colour",
+      "names": {
+        "neutral": "Grey"
+      },
+      "start": "success"
+    },
+    {
+      "prop": "variant",
+      "label": "Look"
+    },
+    {
+      "prop": "size",
+      "label": "Size"
+    },
+    {
+      "prop": "dot",
+      "label": "Dot"
+    }
+  ]
+}

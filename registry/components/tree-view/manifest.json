@@ -1,0 +1,173 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "tree-view",
+  "title": "Tree view",
+  "description": "Nested rows, such as folders and files, that open and close; one row can be current.",
+  "tier": "free",
+  "kind": "component",
+  "category": "data-display",
+  "tags": ["tree", "folders", "nested", "navigation"],
+  "keywords": ["tree view", "file tree", "folder tree", "nested list", "hierarchy", "outline"],
+  "dependencies": ["@base-ui/react"],
+  "registryDependencies": ["merino-ui-foundation", "merino-ui-core"],
+  "files": [
+    {
+      "path": "tree-view.tsx"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "Folders and files, or any hierarchy a few levels deep, where a person opens what they need.",
+    "Side navigation for a handbook or documentation with nested sections."
+  ],
+  "whenNotToUse": [
+    "A flat list; use a list.",
+    "Hundreds of rows a person moves through quickly by keyboard; rows are tab stops, so long trees mean many presses.",
+    "Content panels that open under headings; use an accordion."
+  ],
+  "examples": [
+    {
+      "title": "Handbook navigation",
+      "note": "Link rows inside a nav; the current link is marked as the current page.",
+      "demo": "navigation.example.tsx"
+    },
+    {
+      "title": "Controlled",
+      "note": "The parent owns the current file and one branch's open state.",
+      "demo": "controlled.example.tsx"
+    },
+    {
+      "title": "A folder without access",
+      "note": "disabled keeps a locked folder in view but closed.",
+      "demo": "locked.example.tsx"
+    },
+    {
+      "title": "Loaded on open",
+      "note": "The first opening of a folder shows a spinner until its files arrive.",
+      "demo": "lazy.example.tsx"
+    }
+  ],
+  "related": ["collapsible", "siderail", "app-sidebar"],
+  "props": [
+    {
+      "name": "value",
+      "type": "string | null",
+      "notes": "The current row's value; null marks no row. Pair with onValueChange."
+    },
+    {
+      "name": "defaultValue",
+      "type": "string | null",
+      "default": "null",
+      "notes": "The current row when uncontrolled."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: string) => void",
+      "notes": "Called with a row's value when a person picks it."
+    },
+    {
+      "name": "TreeItem label",
+      "type": "ReactNode",
+      "notes": "Required. The row's text and its accessible name."
+    },
+    {
+      "name": "TreeItem icon",
+      "type": "ReactNode",
+      "notes": "A 16 px icon before the label, hidden from assistive technology."
+    },
+    {
+      "name": "TreeItem value",
+      "type": "string",
+      "notes": "Identifies a row without children that can be current."
+    },
+    {
+      "name": "TreeItem children",
+      "type": "ReactNode",
+      "notes": "Nested TreeItem rows; a row with children opens and closes."
+    },
+    {
+      "name": "TreeItem open",
+      "type": "boolean",
+      "notes": "Controlled open state of a row with children. Pair with onOpenChange."
+    },
+    {
+      "name": "TreeItem defaultOpen",
+      "type": "boolean",
+      "default": "false",
+      "notes": "Open state when uncontrolled."
+    },
+    {
+      "name": "TreeItem onOpenChange",
+      "type": "(open: boolean) => void",
+      "notes": "Called when the row opens or closes."
+    },
+    {
+      "name": "TreeItem disabled",
+      "type": "boolean",
+      "default": "false",
+      "notes": "Dims the row and takes it out of the tab order."
+    },
+    {
+      "name": "TreeItem render",
+      "type": "ReactElement",
+      "notes": "Renders a row without children as another element, such as a link."
+    },
+    {
+      "name": "render",
+      "type": "ReactElement | ((props, state) => ReactElement)",
+      "notes": "Renders the root list as another element, keeping its hooks."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "Merged last, so a Tailwind utility here overrides the default."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "notes": "Applied to the root ul."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLElement>",
+      "notes": "React 19 ref prop; points at the root ul."
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "Tab, Shift+Tab",
+      "action": "Moves between visible rows; rows inside a closed branch are skipped."
+    },
+    {
+      "keys": "Enter, Space",
+      "action": "Opens or closes a branch row, or makes a row current."
+    }
+  ],
+  "accessibility": [
+    "Branch rows are Base UI Collapsible triggers with aria-expanded; closed groups stay in the page but inert.",
+    "Rows are nested lists of buttons, not role=\"tree\": a tree role promises arrow-key movement, which this item does not hand-write.",
+    "The current row carries aria-current=\"true\", or \"page\" when it is a link.",
+    "Focus draws inside the row, because a folding group clips anything outside it."
+  ],
+  "motion": "Groups fold open with the fold-open recipe, rows growing from 0fr to 1fr with a fade, and the chevron turns on the toggle spring. With reduced motion only the fade remains.",
+  "responsive": "Fills its container; each level indents by 1.25rem and long labels truncate.",
+  "notesForAI": [
+    "Give every row that can be current a unique value; rows with children only open and close.",
+    "Open the branches that hold the current row with defaultOpen, so it is visible on load.",
+    "Wrap it in a nav with an aria-label when it is navigation, and render rows as links."
+  ],
+  "settings": [
+    {
+      "prop": "open",
+      "label": "Open",
+      "part": "TreeItem",
+      "start": true,
+      "code": false
+    },
+    {
+      "prop": "disabled",
+      "label": "Disabled",
+      "part": "TreeItem"
+    }
+  ]
+}

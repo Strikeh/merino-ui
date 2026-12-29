@@ -1,0 +1,203 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "short-read",
+  "title": "Short read",
+  "description": "Text as long as the reader's time: a slider shows the marked sentences that fit, and the words that stay glide to their new place.",
+  "tier": "free",
+  "kind": "component",
+  "category": "signature",
+  "tags": ["reading", "text", "slider", "content", "article"],
+  "keywords": [
+    "short read",
+    "reading time",
+    "adjustable text length",
+    "summary slider",
+    "stretch text",
+    "tl;dr",
+    "expandable article"
+  ],
+  "dependencies": ["@base-ui/react"],
+  "registryDependencies": ["merino-ui-foundation", "merino-ui-core", "button", "slider"],
+  "files": [
+    {
+      "path": "short-read.tsx"
+    },
+    {
+      "path": "short-read-model.ts"
+    },
+    {
+      "path": "short-read-text.ts"
+    },
+    {
+      "path": "short-read-motion.ts"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "Articles, release notes, guides and help pages whose readers have more or less time.",
+    "Content from a CMS or MDX where a writer can mark what matters most, without a second version of the text."
+  ],
+  "whenNotToUse": [
+    "Terms, safety, medical or legal text, where a reader must see every sentence.",
+    "One extra detail behind one link or heading; use collapsible or accordion.",
+    "Summaries that need new wording; the piece only leaves sentences out and never rewrites."
+  ],
+  "examples": [
+    {
+      "title": "Release note with code",
+      "note": "A code block and numbered steps: each list keeps its numbers while items are left out.",
+      "demo": "release-note.example.tsx"
+    },
+    {
+      "title": "CMS text with a start time",
+      "note": "Plain HTML with data-read attributes, opening at 15 seconds.",
+      "demo": "cms-start-time.example.tsx"
+    },
+    {
+      "title": "A page that remembers the time",
+      "note": "Controlled, with the reader's time kept in localStorage.",
+      "demo": "remembered-time.example.tsx"
+    }
+  ],
+  "related": ["collapsible", "accordion", "slider"],
+  "props": [
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "notes": "The whole text: JSX, MDX or CMS HTML. Mark parts with data-read=\"1\", \"2\" or \"3\", or with Read. Headings always stay."
+    },
+    {
+      "name": "value",
+      "type": "number | \"all\"",
+      "notes": "The reader's time in seconds, or the whole text. Pair with onValueChange. The piece saves nothing itself."
+    },
+    {
+      "name": "defaultValue",
+      "type": "number | \"all\"",
+      "default": "\"all\"",
+      "notes": "The time at first. A number shortens the text once the page runs, so the page moves then."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: number | \"all\") => void",
+      "notes": "Called when the slider or a button changes the time."
+    },
+    {
+      "name": "wordsPerMinute",
+      "type": "number",
+      "notes": "Reading speed. Left out, it follows the language: 236 for English, 181 for Arabic, 230 where unknown."
+    },
+    {
+      "name": "labels",
+      "type": "Partial<ShortReadLabels>",
+      "notes": "Every word the piece writes itself: have, slider, all, point, whole, left, show and value. English by default."
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "notes": "The language of the text, for its speed, its word count and the times. Left out, the nearest lang attribute, else English."
+    },
+    {
+      "name": "Read: level",
+      "type": "1 | 2 | 3",
+      "notes": "Required. 1 always shows; 2 comes with more time, then 3. Unmarked paragraphs, items, pictures, code blocks, tables and quotes come last."
+    },
+    {
+      "name": "Read: seconds",
+      "type": "number",
+      "notes": "How long the part takes, where counting words would be wrong, such as a diagram to study."
+    },
+    {
+      "name": "Read: render",
+      "type": "ReactElement",
+      "notes": "Renders the mark on another element, such as <li />. A span by default."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "Merged last onto the root element."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "notes": "Applied to the root element."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLDivElement>",
+      "notes": "React 19 ref prop; points at the root element, which also takes other attributes."
+    }
+  ],
+  "settings": [
+    {
+      "prop": "start",
+      "label": "Start with",
+      "madeOf": ["defaultValue"],
+      "options": [
+        {
+          "value": "all",
+          "label": "All"
+        },
+        {
+          "value": "5",
+          "label": "5 s",
+          "name": "5 seconds"
+        },
+        {
+          "value": "15",
+          "label": "15 s",
+          "name": "15 seconds"
+        }
+      ]
+    },
+    {
+      "prop": "wordsPerMinute",
+      "label": "Words a minute",
+      "start": 230,
+      "range": [150, 350]
+    }
+  ],
+  "phoneHeight": 600,
+  "keyboard": [
+    {
+      "keys": "Tab",
+      "action": "Moves to the slider, the button beside it, then each mark of left-out parts and each link in the text that shows."
+    },
+    {
+      "keys": "Arrow Right, Arrow Up",
+      "action": "More time. Left and Right swap in right-to-left pages."
+    },
+    {
+      "keys": "Arrow Left, Arrow Down",
+      "action": "Less time."
+    },
+    {
+      "keys": "Home",
+      "action": "Just the point: the 1s alone."
+    },
+    {
+      "keys": "End",
+      "action": "The whole text."
+    },
+    {
+      "keys": "Enter, Space",
+      "action": "On a mark, opens its parts and moves the focus to the first one."
+    }
+  ],
+  "accessibility": [
+    "The server sends the whole text. Left-out parts stay in the page with hidden=until-found, so a link or the browser's find in page opens them; browsers without it get plain hidden, and links still open the part.",
+    "Left-out text is out of the tab order and out of the accessibility tree until it shows.",
+    "The slider is named The time you have and says the time and how many parts show.",
+    "Each mark is a button that says how many parts it opens; dots, a map in thick and thin lines and an end line say what is missing, never colour alone.",
+    "Printing shows the whole text without the controls."
+  ],
+  "motion": "Words that leave fade, words that stay glide to their new place on --merino-spring-layout, and new words fade in after them; only what is near the screen moves. With reduced motion nothing travels: the text fades in over --merino-dur-fast.",
+  "responsive": "Fills its column. Below 480 px wide the slider takes a row of its own. The bar sticks to the top while the text scrolls; --merino-short-read-top moves it under a fixed header and --merino-short-read-bg sets its ground.",
+  "notesForAI": [
+    "Mark the sentences that carry the point with data-read=\"1\"; without a 1 the shortest time shows nothing.",
+    "Write every marked sentence so it reads well with its unmarked and higher neighbours left out. The piece never rewrites.",
+    "Inside a paragraph with marked sentences, mark all of them: loose text always shows.",
+    "Do not use it for terms, safety or medical text.",
+    "Give labels and locale together for another language."
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "switch",
+  "title": "Switch",
+  "description": "An on and off control for a setting that applies at once, with optional label and description.",
+  "tier": "free",
+  "kind": "component",
+  "category": "forms",
+  "tags": ["switch", "toggle", "form", "setting"],
+  "keywords": ["toggle", "on off", "switch", "setting", "preference"],
+  "dependencies": ["@base-ui/react"],
+  "registryDependencies": ["merino-ui-foundation", "merino-ui-core"],
+  "files": [
+    {
+      "path": "switch.tsx"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "A setting that takes effect immediately: notifications, dark mode, feature flags.",
+    "A binary choice inside a settings list."
+  ],
+  "whenNotToUse": [
+    "A choice that only applies after a submit button; use a checkbox.",
+    "More than two options; use a radio group or select."
+  ],
+  "examples": [
+    {
+      "title": "Controlled switch",
+      "note": "State lives in the parent, which also reads it to update a message.",
+      "demo": "controlled.example.tsx"
+    },
+    {
+      "title": "Inside a form",
+      "note": "A name makes the switch submit as a form value read with FormData.",
+      "demo": "settings-form.example.tsx"
+    },
+    {
+      "title": "Settings list",
+      "note": "Rows with the switch at the end, each named by its title and note.",
+      "demo": "settings-list.example.tsx"
+    },
+    {
+      "title": "Waits for the server",
+      "note": "The switch moves once the save is accepted, and says why when it is not.",
+      "demo": "server.example.tsx"
+    },
+    {
+      "title": "Locked",
+      "note": "A disabled switch shows whether the setting is off or on.",
+      "demo": "locked.example.tsx"
+    }
+  ],
+  "related": ["checkbox", "radio-group"],
+  "props": [
+    {
+      "name": "label",
+      "type": "ReactNode",
+      "notes": "Visible label. Without one, pass aria-label."
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "notes": "Help text linked with aria-describedby."
+    },
+    {
+      "name": "checked",
+      "type": "boolean",
+      "notes": "Controlled state. Pair with onCheckedChange."
+    },
+    {
+      "name": "defaultChecked",
+      "type": "boolean",
+      "notes": "Initial state when uncontrolled."
+    },
+    {
+      "name": "onCheckedChange",
+      "type": "(checked: boolean) => void",
+      "notes": "Called with the new state."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "notes": "Blocks changes and removes the switch from the tab order."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "notes": "Submits the value with a form when on."
+    },
+    {
+      "name": "render",
+      "type": "ReactElement | (props, state) => ReactElement",
+      "notes": "Renders the control as another element."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "Merged last onto the switch control."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "notes": "Applied to the switch control."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLElement>",
+      "notes": "React 19 ref prop; points at the switch control."
+    }
+  ],
+  "settings": [
+    {
+      "prop": "checked",
+      "label": "On",
+      "start": true
+    },
+    {
+      "prop": "disabled",
+      "label": "Disabled"
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "Space",
+      "action": "Toggles the switch."
+    },
+    {
+      "keys": "Tab",
+      "action": "Moves focus to the switch; a disabled switch is skipped."
+    }
+  ],
+  "accessibility": [
+    "Exposes role=switch with aria-checked.",
+    "Needs a visible label or an aria-label; the label text also toggles it.",
+    "Description is linked with aria-describedby.",
+    "On touch devices the hit area grows to at least 44 px without changing the layout."
+  ],
+  "motion": "The thumb moves with --merino-spring-toggle, grows from a dot into a full thumb as the switch turns on and widens by --merino-thumb-stretch while pressed; the track colour fades over --merino-dur-fast. With reduced motion the thumb jumps with no spring and does not widen.",
+  "responsive": "Fixed control size from the --merino-switch-w and --merino-switch-h tokens; the label wraps.",
+  "notesForAI": [
+    "Use checked with onCheckedChange for controlled use, defaultChecked otherwise.",
+    "Always give the switch a name: label or aria-label.",
+    "Do not use a switch for choices that need a submit button."
+  ]
+}

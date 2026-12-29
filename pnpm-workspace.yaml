@@ -1,0 +1,9 @@
+packages:
+  - packages/*
+  - tooling/*
+  - apps/*
+  - registry
+onlyBuiltDependencies:
+  - esbuild
+  - workerd
+  - sharp

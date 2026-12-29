@@ -1,0 +1,13 @@
+{
+  "contract": 1,
+  "interactive": false,
+  "checks": {
+    "contract": "async-button.test.tsx",
+    "interaction": "async-button.test.tsx",
+    "keyboard": "async-button.test.tsx",
+    "axe": "async-button.test.tsx",
+    "themeOverride": "async-button.demo.tsx",
+    "keyboardPath": "async-button.demo.tsx",
+    "visual": "async-button.demo.tsx"
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "prompt-field",
+  "title": "Prompt field",
+  "description": "A text box for asking an AI: grows as you type, holds attached files and tools, and turns Send into Stop.",
+  "tier": "free",
+  "kind": "component",
+  "category": "ai",
+  "tags": ["ai", "chat", "form", "input"],
+  "keywords": [
+    "prompt input",
+    "chat input",
+    "message composer",
+    "ask box",
+    "ai input",
+    "stop generating"
+  ],
+  "dependencies": ["@base-ui/react"],
+  "registryDependencies": [
+    "merino-ui-foundation",
+    "merino-ui-core",
+    "icon-button",
+    "tag",
+    "icon-swap"
+  ],
+  "files": [
+    {
+      "path": "prompt-field.tsx"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "The box a person writes a request to a model in.",
+    "A message composer where an answer can be stopped."
+  ],
+  "whenNotToUse": [
+    "A form field with a visible label and validation; use a textarea.",
+    "A one-line search; use a search field."
+  ],
+  "examples": [
+    {
+      "title": "Model picker in the tools slot",
+      "note": "The tools slot takes any control; here the person picks a model before asking.",
+      "demo": "model-tools.example.tsx"
+    },
+    {
+      "title": "Stopping an answer",
+      "note": "While busy, the Stop button or Escape calls onStop.",
+      "demo": "stop.example.tsx"
+    }
+  ],
+  "related": ["streaming-answer", "model-picker", "textarea"],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "default": "\"Message\"",
+      "notes": "Names the text box for assistive technology."
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "default": "\"Ask anything\"",
+      "notes": "Shown while the text box is empty."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "notes": "Controlled text. Pair with onValueChange."
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "default": "\"\"",
+      "notes": "Initial text when uncontrolled."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: string) => void",
+      "notes": "Called as the text changes."
+    },
+    {
+      "name": "onSubmit",
+      "type": "(value: string, files: PromptFile[]) => void",
+      "notes": "Called on send; an uncontrolled field then empties."
+    },
+    {
+      "name": "busy",
+      "type": "boolean",
+      "default": "false",
+      "notes": "An answer is running: Send turns into Stop and Enter does not send."
+    },
+    {
+      "name": "onStop",
+      "type": "() => void",
+      "notes": "Called by Stop and by Escape while busy."
+    },
+    {
+      "name": "files",
+      "type": "Array<{ id, name }>",
+      "default": "[]",
+      "notes": "Attached files, drawn as chips. The caller owns the list."
+    },
+    {
+      "name": "onRemoveFile",
+      "type": "(id: string) => void",
+      "notes": "Called by a chip's remove button; without it chips cannot be removed."
+    },
+    {
+      "name": "tools",
+      "type": "ReactNode",
+      "notes": "Controls beside Send, such as an attach button or a model picker."
+    },
+    {
+      "name": "maxRows",
+      "type": "number",
+      "default": "8",
+      "notes": "The text box grows to this many lines, then scrolls."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "notes": "Blocks typing and sending."
+    },
+    {
+      "name": "textareaRef",
+      "type": "Ref<HTMLTextAreaElement>",
+      "notes": "Ref to the text box."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "Merged last onto the root element."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "notes": "Applied to the root element."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLDivElement>",
+      "notes": "React 19 ref prop; points at the root element."
+    },
+    {
+      "name": "render",
+      "type": "ReactElement | (props) => ReactElement",
+      "notes": "Renders the root as another element."
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "Enter",
+      "action": "Sends, unless an input method is composing or an answer is running."
+    },
+    {
+      "keys": "Shift + Enter",
+      "action": "Breaks the line."
+    },
+    {
+      "keys": "Escape",
+      "action": "Stops the answer while busy."
+    },
+    {
+      "keys": "Tab",
+      "action": "Moves through file chips, the text box, the tools and Send or Stop."
+    }
+  ],
+  "accessibility": [
+    "The text box is named by label; placeholder text is not its name.",
+    "Each chip's button is named for its file, and focus moves to the next chip or the text box after a removal.",
+    "Send and Stop are one button, so focus stays on it; with nothing to send it stays focusable and says it is disabled.",
+    "An Enter that confirms a word in an input method never sends."
+  ],
+  "motion": "Send and Stop swap with the icon-swap recipe: scale, blur and fade from motion tokens. With reduced motion the two only cross-fade.",
+  "responsive": "Fills its container. Chips and tools wrap; Send stays at the end. A browser without field-sizing keeps one line and scrolls.",
+  "notesForAI": [
+    "Set busy while your stream runs and stop it in onStop.",
+    "Handle onSubmit; do not add your own Enter handler.",
+    "Keep File objects on your side and pass only id and name in files.",
+    "It calls no model and needs no AI SDK."
+  ]
+}

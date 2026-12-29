@@ -1,0 +1,65 @@
+/* One animation per direction; the panel is keyed per step, so mounting plays it. */
+@keyframes merino-step-forward {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--merino-enter-y) * 4 * var(--merino-step-way, 1)));
+    filter: blur(calc(var(--merino-enter-y) / 2));
+  }
+}
+
+@keyframes merino-step-back {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--merino-enter-y) * -4 * var(--merino-step-way, 1)));
+    filter: blur(calc(var(--merino-enter-y) / 2));
+  }
+}
+
+@keyframes merino-step-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+[data-merino-step][data-direction] {
+  animation-duration: var(--merino-dur-base);
+  animation-timing-function: var(--merino-ease-enter);
+  animation-fill-mode: both;
+}
+
+[data-merino-step][data-direction="forward"] {
+  animation-name: var(--merino-step-forward-name, merino-step-forward);
+}
+
+[data-merino-step][data-direction="back"] {
+  animation-name: var(--merino-step-back-name, merino-step-back);
+}
+
+/* translateX counts from the left on every page. A custom property goes by the nearest dir, so a
+   left-to-right part of a right-to-left page keeps its own way. */
+[dir="rtl"] {
+  --merino-step-way: -1;
+}
+
+[dir="ltr"] {
+  --merino-step-way: 1;
+}
+
+/* Reduced motion is set the way the foundation sets its tokens, as custom properties, so the nearest
+   data-motion switch wins, on the element itself or above it. "initial" restores full motion. */
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion]) {
+    --merino-step-forward-name: merino-step-fade;
+    --merino-step-back-name: merino-step-fade;
+  }
+}
+
+[data-motion="reduced"] {
+  --merino-step-forward-name: merino-step-fade;
+  --merino-step-back-name: merino-step-fade;
+}
+
+[data-motion="full"] {
+  --merino-step-forward-name: initial;
+  --merino-step-back-name: initial;
+}

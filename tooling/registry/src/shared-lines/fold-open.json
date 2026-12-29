@@ -1,0 +1,5 @@
+[
+  "await userEvent.click(trigger);",
+  "expect(trigger.getAttribute(\"aria-expanded\")).toBe(\"false\");",
+  "onClick={() => setOpen(!open)}"
+]

@@ -1,0 +1,171 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "field",
+  "title": "Field",
+  "description": "Gives any control or group of controls a label, a hint and an error, built on Base UI Field and Fieldset.",
+  "tier": "free",
+  "kind": "component",
+  "category": "forms",
+  "tags": ["form", "label", "validation", "fieldset"],
+  "keywords": [
+    "form field",
+    "label",
+    "error message",
+    "fieldset",
+    "legend",
+    "hint",
+    "form group",
+    "validation message"
+  ],
+  "dependencies": ["@base-ui/react"],
+  "registryDependencies": ["merino-ui-foundation", "merino-ui-core"],
+  "files": [
+    {
+      "path": "field.tsx"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "A custom control or a set of checkboxes or radios that needs a label, a hint and an error.",
+    "A native input, date input or slider that none of the ready-made fields covers."
+  ],
+  "whenNotToUse": [
+    "A plain text input; the text field already has all three.",
+    "A control that brings its own label, such as a switch row."
+  ],
+  "examples": [
+    {
+      "title": "Group with an error",
+      "note": "A set of checkboxes under one legend; the error asks for at least one.",
+      "demo": "group.example.tsx"
+    },
+    {
+      "title": "Custom control",
+      "note": "FieldControl joins a native date input to the label, hint and error.",
+      "demo": "custom-control.example.tsx"
+    },
+    {
+      "title": "Character count",
+      "note": "The hint counts as you type and the error says how much to remove.",
+      "demo": "character-count.example.tsx"
+    },
+    {
+      "title": "Optional mark",
+      "note": "Mark the field people may skip in its label, beside a required one.",
+      "demo": "optional-mark.example.tsx"
+    },
+    {
+      "title": "Locked",
+      "note": "disabled on the field reaches the control inside, and the hint says why.",
+      "demo": "locked.example.tsx"
+    }
+  ],
+  "related": ["text-field", "checkbox", "radio-group"],
+  "props": [
+    {
+      "name": "label",
+      "type": "ReactNode",
+      "notes": "Required. The label of one control, or the legend of a group."
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "notes": "Hint under the control, linked with aria-describedby."
+    },
+    {
+      "name": "error",
+      "type": "ReactNode",
+      "notes": "Error message, such as \"Pick at least one.\". Marks the field invalid and links the message."
+    },
+    {
+      "name": "invalid",
+      "type": "boolean",
+      "notes": "Invalid state without a message."
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "default": "false",
+      "notes": "Draws a required mark after the label; set required on the control itself too."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "notes": "Disables the controls inside."
+    },
+    {
+      "name": "group",
+      "type": "boolean",
+      "default": "false",
+      "notes": "Renders a fieldset with the label as its legend, for checkboxes, radios and other sets."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "notes": "Form name of a single control; a group's controls carry their own names."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "notes": "The control or the controls of a group."
+    },
+    {
+      "name": "render",
+      "type": "ReactElement",
+      "notes": "Renders the root as another element, keeping its hooks."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "Merged last onto the root element."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "notes": "Applied to the root element."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLElement>",
+      "notes": "React 19 ref prop; the root div, or the fieldset with group."
+    }
+  ],
+  "settings": [
+    {
+      "prop": "required",
+      "label": "Required"
+    },
+    {
+      "prop": "invalid",
+      "label": "Invalid"
+    },
+    {
+      "prop": "disabled",
+      "label": "Disabled"
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "Click on the label",
+      "action": "Moves focus to the single control it names."
+    },
+    {
+      "keys": "Tab",
+      "action": "Follows the controls inside; the field adds no tab stop."
+    }
+  ],
+  "accessibility": [
+    "A single control is named by a real label element; a group is a fieldset named by its legend.",
+    "The hint and the error are linked to the control, or to the fieldset, with aria-describedby.",
+    "The required mark is hidden from assistive technology; the control's own required state carries the meaning.",
+    "A disabled field disables a fieldset's controls natively."
+  ],
+  "motion": "The error fades in over the enter-fade token for a single control; a group's error appears with no motion. With reduced motion the fade is short and nothing moves.",
+  "responsive": "Fills the width of its container.",
+  "notesForAI": [
+    "Use the text field for text inputs; reach for Field only when the control has no label of its own.",
+    "Set group on a set of checkboxes or radios so the label becomes a legend.",
+    "Wrap a custom element in FieldControl through render so it takes the label, hint and error."
+  ]
+}

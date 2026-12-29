@@ -1,0 +1,95 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "busy-button",
+  "title": "Busy button",
+  "description": "A submit control swaps its label for three pulsing dots while work runs, without changing its width.",
+  "tier": "free",
+  "kind": "motion",
+  "category": "motion",
+  "tags": ["motion", "loading", "pending"],
+  "keywords": ["loading control", "submit spinner", "pending state", "aria-busy", "progress dots"],
+  "dependencies": [],
+  "registryDependencies": ["merino-ui-foundation"],
+  "files": [
+    {
+      "path": "busy-button.css",
+      "target": "components/merino-ui/motion/busy-button.css"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "A submit control for a request that takes a moment.",
+    "Any action whose result arrives after the person pressed."
+  ],
+  "whenNotToUse": [
+    "Work whose progress is known; use a progress bar.",
+    "Page loads; use skeleton-reveal."
+  ],
+  "examples": [
+    {
+      "title": "Submit that waits",
+      "note": "The form button turns busy for the length of the request.",
+      "demo": "submit.example.tsx"
+    },
+    {
+      "title": "Idle button",
+      "note": "Without aria-busy the button shows its label and the dots stay hidden.",
+      "demo": "idle.example.tsx"
+    }
+  ],
+  "related": ["check-draw", "press", "error-nudge"],
+  "props": [
+    {
+      "name": "data-merino-busy",
+      "type": "attribute",
+      "notes": "Put it on the button."
+    },
+    {
+      "name": "aria-busy",
+      "type": "\"true\"",
+      "notes": "Set it while work runs. It drives the swap, and the dots pulse only while it is set."
+    },
+    {
+      "name": "data-part",
+      "type": "\"label\" | \"dots\" | \"dot\"",
+      "notes": "The label, the dots wrapper and each of three dots."
+    }
+  ],
+  "keyboard": [],
+  "accessibility": [
+    "Keep the label in the DOM; it is the accessible name. Set aria-busy and also disabled or aria-disabled so a second press does nothing.",
+    "Announce the result of the work yourself, in a live region."
+  ],
+  "motion": "The label fades and lifts out over --merino-dur-base while the dots fade in; the dots pulse in opacity while busy only, never on load. With reduced motion (system setting or data-motion=\"reduced\") the label and dots only cross-fade, and the dots stay still.",
+  "timeline": [
+    {
+      "property": "opacity",
+      "token": "--merino-dur-base",
+      "phase": "change"
+    },
+    {
+      "property": "transform",
+      "token": "--merino-dur-base",
+      "phase": "change"
+    },
+    {
+      "property": "filter",
+      "token": "--merino-dur-base",
+      "phase": "change"
+    },
+    {
+      "property": "opacity",
+      "token": "--merino-dur-slow",
+      "phase": "loop",
+      "factor": 4
+    }
+  ],
+  "motionGroup": "feedback",
+  "responsive": "The label keeps its space, so the button never changes width. The dots sit centred over it.",
+  "notesForAI": [
+    "Markup: a button with data-merino-busy holding a span data-part=\"label\" and a span data-part=\"dots\" with three data-part=\"dot\" children, all dots aria-hidden.",
+    "Toggle aria-busy and disabled together. Do not start the pulse until the work begins."
+  ],
+  "postInstall": "Import components/merino-ui/motion/busy-button.css in your global stylesheet, after merino-ui.css.",
+  "usedBy": ["async-button", "confirm-button", "agent-steps"]
+}

@@ -1,0 +1,190 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "hover-card",
+  "title": "Hover card",
+  "description": "A small card that previews what a link points to. It opens when the link is hovered for a moment or focused, and closes when the pointer or focus leaves.",
+  "tier": "free",
+  "kind": "component",
+  "category": "overlays",
+  "tags": ["hover-card", "preview", "link", "overlay"],
+  "keywords": ["link preview", "profile card", "user card", "mention preview", "peek"],
+  "dependencies": ["@base-ui/react"],
+  "registryDependencies": ["merino-ui-foundation", "merino-ui-core"],
+  "files": [
+    {
+      "path": "hover-card.tsx"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "Extra detail about a link, such as a person's role or a page's summary, that is nice to have without leaving the page.",
+    "A mention in running text that should say who or what it is."
+  ],
+  "whenNotToUse": [
+    "Anything a person needs to complete a task: touch screens and screen readers do not get the card; put it on the page.",
+    "A label for a control; use a tooltip.",
+    "Content with buttons or fields; use a popover."
+  ],
+  "examples": [
+    {
+      "title": "Profile in a sentence",
+      "note": "A person's name in running text opens a card with their role and a short line, with an arrow.",
+      "demo": "profile.example.tsx"
+    },
+    {
+      "title": "Issue reference",
+      "note": "An issue number in mono type previews its title, a status dot and who owns it, aligned to the start of the link.",
+      "demo": "issue-reference.example.tsx"
+    },
+    {
+      "title": "Team avatars",
+      "note": "Each avatar is a link named for the person, and its small card gives their role and city.",
+      "demo": "team-avatars.example.tsx"
+    },
+    {
+      "title": "Faster link preview",
+      "note": "delay and closeDelay on the trigger shorten the wait to 200 ms and the grace period to 100 ms; the card opens above.",
+      "demo": "link-preview.example.tsx"
+    }
+  ],
+  "related": ["tooltip", "popover", "dialog"],
+  "settings": [
+    {
+      "prop": "open",
+      "label": "Open",
+      "code": false
+    },
+    {
+      "prop": "side",
+      "label": "Side",
+      "part": "HoverCardContent"
+    },
+    {
+      "prop": "size",
+      "label": "Size",
+      "part": "HoverCardContent"
+    },
+    {
+      "prop": "arrow",
+      "label": "Arrow",
+      "part": "HoverCardContent"
+    }
+  ],
+  "props": [
+    {
+      "name": "open",
+      "type": "boolean",
+      "notes": "HoverCard: controlled state. Pair with onOpenChange."
+    },
+    {
+      "name": "defaultOpen",
+      "type": "boolean",
+      "notes": "HoverCard: initial state when uncontrolled."
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "notes": "HoverCard: called when it should open or close."
+    },
+    {
+      "name": "delay",
+      "type": "number",
+      "default": "600",
+      "notes": "HoverCardTrigger: milliseconds of hover before the card opens. Focus opens it without this wait."
+    },
+    {
+      "name": "closeDelay",
+      "type": "number",
+      "default": "300",
+      "notes": "HoverCardTrigger: milliseconds after the pointer leaves before the card closes, so it can be reached."
+    },
+    {
+      "name": "href",
+      "type": "string",
+      "notes": "HoverCardTrigger: where the link goes. The trigger is an a element."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "\"md\"",
+      "notes": "HoverCardContent: width of 15, 18 or 24 rem."
+    },
+    {
+      "name": "side",
+      "type": "\"top\" | \"right\" | \"bottom\" | \"left\"",
+      "default": "\"bottom\"",
+      "notes": "HoverCardContent: preferred side of the trigger. Flips when there is no room."
+    },
+    {
+      "name": "align",
+      "type": "\"start\" | \"center\" | \"end\"",
+      "default": "\"center\"",
+      "notes": "HoverCardContent: alignment against the trigger."
+    },
+    {
+      "name": "sideOffset",
+      "type": "number",
+      "default": "8",
+      "notes": "HoverCardContent: gap to the trigger in px."
+    },
+    {
+      "name": "arrow",
+      "type": "boolean",
+      "default": "false",
+      "notes": "HoverCardContent: shows a small arrow pointing at the trigger."
+    },
+    {
+      "name": "container",
+      "type": "HTMLElement | ref",
+      "notes": "HoverCardContent: mount point. Use it to inherit a themed subtree."
+    },
+    {
+      "name": "render",
+      "type": "ReactElement | (props, state) => ReactElement",
+      "notes": "HoverCardTrigger: render your own link, such as your router's Link."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "Every part: merged last, so a Tailwind utility overrides the default."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "notes": "Every part: applied to its element."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLElement>",
+      "notes": "React 19 ref prop on every part; HoverCardContent's points at the card element."
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "Tab, Shift+Tab",
+      "action": "Moves focus to the trigger link, which opens the card; moving away closes it."
+    },
+    {
+      "keys": "Escape",
+      "action": "Closes the card; focus stays on the link."
+    },
+    {
+      "keys": "Enter",
+      "action": "Follows the link."
+    }
+  ],
+  "accessibility": [
+    "The trigger is a real link with its own name; the card is an extra for people who can hover or focus.",
+    "Screen readers and touch screens do not announce the card, so never put information in it that is needed elsewhere.",
+    "The card is not focusable and holds no controls; use a popover for content a person interacts with.",
+    "Opens on keyboard focus as well as hover, and Escape closes it."
+  ],
+  "motion": "The card scales from --merino-enter-scale and fades in over --merino-enter-fade with --merino-spring-enter, and leaves faster. With reduced motion there is no scale, only a short fade.",
+  "responsive": "The card is as wide as its size, capped at the viewport width less 1 rem, and flips sides to stay inside the viewport. Touch screens have no hover, so the link simply navigates.",
+  "notesForAI": [
+    "Compose HoverCard, HoverCardTrigger and HoverCardContent; the trigger renders a link, so give it an href.",
+    "Never put the only copy of something in a hover card.",
+    "Use delay and closeDelay on HoverCardTrigger to change timing, not on HoverCard.",
+    "Use render={<Link href=... />} on HoverCardTrigger to use your router's link."
+  ]
+}

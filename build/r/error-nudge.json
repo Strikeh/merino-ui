@@ -1,0 +1,38 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "error-nudge",
+  "type": "registry:ui",
+  "title": "Error nudge",
+  "description": "A field shakes sideways once when its entry is rejected, so a failure is noticed without a pop-up.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://merino-ui.com/r/merino-ui-foundation.json"
+  ],
+  "files": [
+    {
+      "path": "error-nudge/error-nudge.css",
+      "type": "registry:ui",
+      "target": "components/merino-ui/motion/error-nudge.css",
+      "content": "/* Two identical animations so a repeated failure can restart the nudge by switching names. */\n@keyframes merino-error-nudge {\n  20% {\n    transform: translateX(calc(var(--merino-enter-y) * -2));\n  }\n  40% {\n    transform: translateX(calc(var(--merino-enter-y) * 2));\n  }\n  60% {\n    transform: translateX(calc(var(--merino-enter-y) * -1));\n  }\n  80% {\n    transform: translateX(var(--merino-enter-y));\n  }\n}\n\n@keyframes merino-error-nudge-alt {\n  20% {\n    transform: translateX(calc(var(--merino-enter-y) * -2));\n  }\n  40% {\n    transform: translateX(calc(var(--merino-enter-y) * 2));\n  }\n  60% {\n    transform: translateX(calc(var(--merino-enter-y) * -1));\n  }\n  80% {\n    transform: translateX(var(--merino-enter-y));\n  }\n}\n\n@keyframes merino-error-dip {\n  50% {\n    opacity: 0.6;\n  }\n}\n\n@keyframes merino-error-dip-alt {\n  50% {\n    opacity: 0.6;\n  }\n}\n\n[data-merino-nudge][data-invalid=\"true\"] {\n  animation-name: var(--merino-nudge-name, merino-error-nudge);\n  animation-duration: var(--merino-dur-slow);\n  animation-timing-function: var(--merino-ease-standard);\n}\n\n[data-merino-nudge][data-invalid=\"true\"][data-nudge-alt] {\n  animation-name: var(--merino-nudge-alt-name, merino-error-nudge-alt);\n}\n\n/* Reduced motion is set the way the foundation sets its tokens, as custom properties, so the nearest\n   data-motion switch wins, on the element itself or above it. \"initial\" restores full motion. */\n@media (prefers-reduced-motion: reduce) {\n  :root:not([data-motion]) {\n    --merino-nudge-name: merino-error-dip;\n    --merino-nudge-alt-name: merino-error-dip-alt;\n  }\n}\n\n[data-motion=\"reduced\"] {\n  --merino-nudge-name: merino-error-dip;\n  --merino-nudge-alt-name: merino-error-dip-alt;\n}\n\n[data-motion=\"full\"] {\n  --merino-nudge-name: initial;\n  --merino-nudge-alt-name: initial;\n}\n"
+    }
+  ],
+  "categories": [
+    "motion"
+  ],
+  "docs": "Import components/merino-ui/motion/error-nudge.css in your global stylesheet, after merino-ui.css.",
+  "meta": {
+    "tier": "free",
+    "kind": "motion",
+    "tags": [
+      "motion",
+      "validation",
+      "error"
+    ],
+    "keywords": [
+      "shake on error",
+      "invalid field shake",
+      "rejection nudge",
+      "nudge"
+    ]
+  }
+}

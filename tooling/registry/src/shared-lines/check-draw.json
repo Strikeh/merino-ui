@@ -1,0 +1,4 @@
+[
+  "transition-duration: var(--merino-dur-fast);",
+  "transition-timing-function: var(--merino-ease-enter);"
+]

@@ -1,0 +1,93 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "press",
+  "title": "Press",
+  "description": "Any pressable surface scales down slightly while held and springs back on release.",
+  "tier": "free",
+  "kind": "motion",
+  "category": "motion",
+  "tags": ["motion", "press", "feedback"],
+  "keywords": ["tap feedback", "active scale", "pressed state", "touch feedback"],
+  "dependencies": [],
+  "registryDependencies": ["merino-ui-foundation"],
+  "files": [
+    {
+      "path": "press.css",
+      "target": "components/merino-ui/motion/press.css"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "A card, tile or custom control that is clickable and should feel physical.",
+    "Any element that should dip under a finger or cursor."
+  ],
+  "whenNotToUse": [
+    "The Merino UI action control, which already presses.",
+    "Text links and rows in dense tables, where movement is distracting."
+  ],
+  "examples": [
+    {
+      "title": "Pressable tile",
+      "note": "A whole tile is the button, so the whole tile presses.",
+      "demo": "tile.example.tsx"
+    },
+    {
+      "title": "Link that presses",
+      "note": "A link styled as a button presses the same way.",
+      "demo": "link.example.tsx"
+    }
+  ],
+  "related": ["busy-button", "icon-swap", "check-draw"],
+  "usedBy": [
+    "button",
+    "async-button",
+    "button-group",
+    "copy-button",
+    "icon-button",
+    "social-button",
+    "split-button",
+    "theme-toggle",
+    "toggle",
+    "toolbar",
+    "confirm-button",
+    "selection-bar",
+    "back-to-top"
+  ],
+  "props": [
+    {
+      "name": "data-merino-press",
+      "type": "attribute",
+      "notes": "Put it on the pressable element."
+    },
+    {
+      "name": "aria-disabled / disabled",
+      "type": "attribute",
+      "notes": "A disabled element does not press."
+    }
+  ],
+  "keyboard": [],
+  "accessibility": [
+    "The press changes only the scale; focus rings, labels and hit areas are untouched.",
+    "Do not use press as the only sign that something happened; confirm with state or text."
+  ],
+  "motion": "Scales to --merino-button-press-scale over --merino-button-press-in with --merino-button-press-ease while pressed, the same 0.97 over 120 ms ease-out a Button uses, and returns over --merino-dur-fast. With reduced motion (system setting or data-motion=\"reduced\") it does not move at all.",
+  "timeline": [
+    {
+      "property": "transform",
+      "token": "--merino-button-press-in",
+      "phase": "enter"
+    },
+    {
+      "property": "transform",
+      "token": "--merino-dur-fast",
+      "phase": "exit"
+    }
+  ],
+  "motionGroup": "feedback",
+  "responsive": "Independent of width. The scale is a ratio, so large cards press by a larger distance than small buttons.",
+  "notesForAI": [
+    "Add data-merino-press to buttons, links and cards that are pressable. Do not add it to a Merino UI Button.",
+    "Keep touch targets at least 24 by 24 CSS pixels; the press never shrinks the hit area."
+  ],
+  "postInstall": "Import components/merino-ui/motion/press.css in your global stylesheet, after merino-ui.css."
+}

@@ -1,0 +1,7 @@
+[
+  "\"size-2 shrink-0 rounded-full\",",
+  "aria-relevant=\"additions\"",
+  "onRetry={() => undefined}",
+  ".filter((part) => part.trim() !== \"\")",
+  "<p key={index} className=\"whitespace-pre-wrap\">"
+]

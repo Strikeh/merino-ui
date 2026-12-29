@@ -1,0 +1,42 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "scroll-area",
+  "type": "registry:ui",
+  "title": "Scroll area",
+  "description": "A region that scrolls natively, with a thin scrollbar that appears on use and faded edges where there is more to see.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "https://merino-ui.com/r/merino-ui-foundation.json",
+    "https://merino-ui.com/r/merino-ui-core.json"
+  ],
+  "files": [
+    {
+      "path": "scroll-area/scroll-area.tsx",
+      "type": "registry:ui",
+      "target": "components/merino-ui/scroll-area.tsx",
+      "content": "\"use client\";\n\nimport type { CSSProperties, Ref } from \"react\";\nimport { DirectionProvider, useDirection } from \"@base-ui/react/direction-provider\";\nimport { ScrollArea as BaseScrollArea } from \"@base-ui/react/scroll-area\";\nimport { cn, useElementDirection } from \"./core\";\n\nexport type ScrollAreaOrientation = \"vertical\" | \"horizontal\" | \"both\";\n\nexport interface ScrollAreaProps extends Omit<\n  BaseScrollArea.Root.Props,\n  \"className\" | \"style\" | \"ref\" | \"children\"\n> {\n  /** Which directions scroll. Defaults to vertical. */\n  orientation?: ScrollAreaOrientation;\n  /** Fades the content out at an edge that has more to scroll to. Defaults to true. */\n  fade?: boolean;\n  /** Names the scrolling region for assistive technology. Pass it whenever the content scrolls. */\n  \"aria-label\"?: string;\n  \"aria-labelledby\"?: string;\n  children?: React.ReactNode;\n  /** Classes for the scrolling viewport, such as padding. */\n  viewportClassName?: string;\n  className?: string;\n  style?: CSSProperties;\n  ref?: Ref<HTMLDivElement>;\n}\n\n/*\n * The focus ring sits on the root, because the viewport's mask would clip a ring drawn on it.\n * The edge fade is a mask, so it works on any background. Only the mask's alpha is read, so its\n * stops are not colours. Base UI sets --scroll-area-overflow-* to the distance still hidden on each\n * side; the fade is that distance up to 24px, which makes it grow in as you scroll away from an end.\n * A gradient knows no start side, so the sideways one is told where the content starts.\n */\nconst fadeMask =\n  \"[mask-image:linear-gradient(to_bottom,transparent,black_min(var(--scroll-area-overflow-y-start,0px),24px),black_calc(100%-min(var(--scroll-area-overflow-y-end,0px),24px)),transparent),linear-gradient(var(--merino-scroll-area-inline),transparent,black_min(var(--scroll-area-overflow-x-start,0px),24px),black_calc(100%-min(var(--scroll-area-overflow-x-end,0px),24px)),transparent)] [mask-composite:intersect]\";\n\nconst fadeAlong = {\n  ltr: \"[--merino-scroll-area-inline:to_right]\",\n  rtl: \"[--merino-scroll-area-inline:to_left]\",\n};\n\n/* keepMounted: Base UI otherwise mounts a scrollbar only once content overflows, which no unit test can\n   lay out. It then gives a thumb with nothing to scroll its smallest length, so the bar hides itself. */\nconst scrollbar =\n  \"group/scrollbar flex touch-none p-0.5 opacity-0 transition-opacity duration-(--merino-dur-fast) ease-(--merino-ease-standard) select-none data-hovering:opacity-100 data-scrolling:opacity-100 pointer-coarse:opacity-100\";\n\n/* The size and colours of the foundation's native bar, so both kinds look the same side by side. */\nconst thumb =\n  \"rounded-full bg-(--merino-scrollbar-thumb) duration-(--merino-dur-fast) ease-(--merino-ease-standard) group-hover/scrollbar:bg-(--merino-scrollbar-thumb-hover) group-active/scrollbar:bg-(--merino-scrollbar-thumb-hover)\";\n\n/* Only the thickness moves: Base UI sets the length and measures it while dragging, so a length still\n   on its way would put the thumb beside the pointer. */\nconst thickness = {\n  vertical:\n    \"w-1 transition-[width,background-color] group-hover/scrollbar:w-1.5 group-active/scrollbar:w-1.5\",\n  horizontal:\n    \"h-1 transition-[height,background-color] group-hover/scrollbar:h-1.5 group-active/scrollbar:h-1.5\",\n};\n\nexport function ScrollArea({\n  orientation = \"vertical\",\n  fade = true,\n  viewportClassName,\n  className,\n  children,\n  ref,\n  \"aria-label\": ariaLabel,\n  \"aria-labelledby\": ariaLabelledby,\n  ...props\n}: ScrollAreaProps) {\n  const vertical = orientation !== \"horizontal\";\n  const horizontal = orientation !== \"vertical\";\n  const inherited = useDirection();\n  const [direction, directionRef] = useElementDirection(inherited, ref);\n  return (\n    <DirectionProvider direction={direction}>\n      <BaseScrollArea.Root\n        ref={directionRef}\n        data-slot=\"scroll-area\"\n        data-orientation={orientation}\n        className={cn(\n          \"relative min-h-0 min-w-0 has-focus-visible:shadow-(--merino-focus-ring)\",\n          className,\n        )}\n        {...props}\n      >\n        <BaseScrollArea.Viewport\n          data-slot=\"scroll-area-viewport\"\n          aria-label={ariaLabel}\n          aria-labelledby={ariaLabelledby}\n          className={({ hasOverflowX, hasOverflowY }) =>\n            cn(\n              \"size-full rounded-[inherit] focus-visible:shadow-none!\",\n              // Only a direction with something to scroll keeps its scrolls to itself: Chromium and WebKit\n              // let overscroll-behavior swallow a swipe or a wheel turn even where nothing can move, and\n              // the page then stands still under the finger. Classes from the state, not data-* variants,\n              // which would outrank an overscroll utility in viewportClassName.\n              hasOverflowX && \"overscroll-x-contain\",\n              vertical && hasOverflowY && \"overscroll-y-contain\",\n              fade && [fadeMask, fadeAlong[direction]],\n              viewportClassName,\n            )\n          }\n        >\n          <BaseScrollArea.Content data-slot=\"scroll-area-content\">\n            {/* The content is the app's own and can hold parts that run the other way. */}\n            <DirectionProvider direction={inherited}>{children}</DirectionProvider>\n          </BaseScrollArea.Content>\n        </BaseScrollArea.Viewport>\n        {vertical ? (\n          <BaseScrollArea.Scrollbar\n            orientation=\"vertical\"\n            keepMounted\n            data-slot=\"scroll-area-scrollbar\"\n            className={cn(scrollbar, \"w-2.5 justify-center not-data-has-overflow-y:invisible\")}\n          >\n            <BaseScrollArea.Thumb\n              data-slot=\"scroll-area-thumb\"\n              className={cn(thumb, thickness.vertical)}\n            />\n          </BaseScrollArea.Scrollbar>\n        ) : null}\n        {horizontal ? (\n          <BaseScrollArea.Scrollbar\n            orientation=\"horizontal\"\n            keepMounted\n            data-slot=\"scroll-area-scrollbar\"\n            className={cn(scrollbar, \"h-2.5 items-center not-data-has-overflow-x:invisible\")}\n          >\n            <BaseScrollArea.Thumb\n              data-slot=\"scroll-area-thumb\"\n              className={cn(thumb, thickness.horizontal)}\n            />\n          </BaseScrollArea.Scrollbar>\n        ) : null}\n      </BaseScrollArea.Root>\n    </DirectionProvider>\n  );\n}\n"
+    }
+  ],
+  "categories": [
+    "layout"
+  ],
+  "meta": {
+    "tier": "free",
+    "kind": "component",
+    "tags": [
+      "scroll",
+      "scrollbar",
+      "overflow",
+      "layout"
+    ],
+    "keywords": [
+      "scrollable region",
+      "custom scrollbar",
+      "overflow",
+      "fade edges",
+      "scroll container"
+    ]
+  }
+}

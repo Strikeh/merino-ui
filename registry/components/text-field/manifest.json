@@ -1,0 +1,179 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "text-field",
+  "title": "Text field",
+  "description": "A single-line text input with label, help text, error message, adornments and three sizes, wired for assistive technology.",
+  "tier": "free",
+  "kind": "component",
+  "category": "forms",
+  "tags": ["input", "form", "text", "validation"],
+  "keywords": [
+    "text input",
+    "input field",
+    "form field",
+    "text box",
+    "email field",
+    "search field"
+  ],
+  "dependencies": ["@base-ui/react"],
+  "registryDependencies": ["merino-ui-foundation", "merino-ui-core"],
+  "files": [
+    {
+      "path": "text-field.tsx"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "A single line of free text: names, email, search, codes.",
+    "Any input that needs a visible label, help text or an error message."
+  ],
+  "whenNotToUse": [
+    "Long text; use a text area.",
+    "A choice from a fixed list; use a select, radio group or switch."
+  ],
+  "examples": [
+    {
+      "title": "Sizes",
+      "note": "Small for dense rows and filters, large where the field is the main thing to do.",
+      "demo": "sizes.example.tsx"
+    },
+    {
+      "title": "Live validation",
+      "note": "A controlled value drives the error message as the person types.",
+      "demo": "validation.example.tsx"
+    },
+    {
+      "title": "Prefix and suffix",
+      "note": "leading and trailing hold units or domains inside the field border.",
+      "demo": "adornments.example.tsx"
+    },
+    {
+      "title": "Read only with copy",
+      "note": "A link to hand on, with a Copy button beside it.",
+      "demo": "copy-action.example.tsx"
+    },
+    {
+      "title": "Checked by the server",
+      "note": "A submit asks whether the name is free; a taken one nudges the field.",
+      "demo": "server-check.example.tsx"
+    },
+    {
+      "title": "Locked",
+      "note": "A disabled field keeps its value, and the description says who can change it.",
+      "demo": "locked.example.tsx"
+    }
+  ],
+  "related": ["textarea", "select", "combobox"],
+  "props": [
+    {
+      "name": "label",
+      "type": "ReactNode",
+      "notes": "Required. Visible label that names the input."
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "notes": "Help text, linked with aria-describedby."
+    },
+    {
+      "name": "error",
+      "type": "ReactNode",
+      "notes": "Error message. Marks the field invalid and is announced."
+    },
+    {
+      "name": "invalid",
+      "type": "boolean",
+      "notes": "Invalid state without a message."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "\"md\"",
+      "notes": "Defaults to md."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "notes": "Controlled value. Pair with onValueChange."
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "notes": "Initial value when uncontrolled."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: string) => void",
+      "notes": "Called with the new value on every change."
+    },
+    {
+      "name": "leading",
+      "type": "ReactNode",
+      "notes": "Decorative icon or text before the value."
+    },
+    {
+      "name": "trailing",
+      "type": "ReactNode",
+      "notes": "Decorative icon or text after the value."
+    },
+    {
+      "name": "inputRef",
+      "type": "Ref<HTMLInputElement>",
+      "notes": "Ref to the input element."
+    },
+    {
+      "name": "render",
+      "type": "ReactElement | (props, state) => ReactElement",
+      "notes": "Renders the root as another element."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "Merged last onto the root element."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "notes": "Applied to the root element."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLDivElement>",
+      "notes": "React 19 ref prop; points at the root element, not the input."
+    }
+  ],
+  "settings": [
+    {
+      "prop": "size",
+      "label": "Size"
+    },
+    {
+      "prop": "invalid",
+      "label": "Invalid"
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "Tab",
+      "action": "Moves focus into and out of the input; a disabled field is skipped."
+    },
+    {
+      "keys": "Click on the label",
+      "action": "Moves focus to the input."
+    }
+  ],
+  "accessibility": [
+    "The label is a real label element tied to the input.",
+    "Description and error are linked with aria-describedby; an invalid field sets aria-invalid.",
+    "Adornments are decorative and hidden from assistive technology.",
+    "Touch devices get a 44 px minimum hit area."
+  ],
+  "motion": "Border and shadow change over --merino-dur-fast; the error fades in over --merino-enter-fade. With reduced motion durations are short and linear and nothing else moves. When a field that was fine is found wrong after the first render, the control nudges once, as the error-nudge recipe does; never while typing, and with reduced motion only the message appears.",
+  "responsive": "Fills the width of its container; place it in a grid or flex item to size it.",
+  "notesForAI": [
+    "Always pass label; never use placeholder as the label.",
+    "Pass error as a string to show a message and mark the field invalid.",
+    "Use value with onValueChange for controlled use, defaultValue otherwise.",
+    "ref points at the root; use inputRef to focus the input."
+  ]
+}

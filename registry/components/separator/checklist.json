@@ -1,0 +1,13 @@
+{
+  "contract": 1,
+  "interactive": false,
+  "checks": {
+    "contract": "separator.test.tsx",
+    "interaction": "separator.test.tsx",
+    "keyboard": "separator.test.tsx",
+    "axe": "separator.test.tsx",
+    "themeOverride": "separator.demo.tsx",
+    "keyboardPath": "separator.demo.tsx",
+    "visual": "separator.demo.tsx"
+  }
+}

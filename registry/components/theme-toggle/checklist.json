@@ -1,0 +1,13 @@
+{
+  "contract": 1,
+  "interactive": false,
+  "checks": {
+    "contract": "theme-toggle.test.tsx",
+    "interaction": "theme-toggle.test.tsx",
+    "keyboard": "theme-toggle.test.tsx",
+    "axe": "theme-toggle.test.tsx",
+    "themeOverride": "theme-toggle.demo.tsx",
+    "keyboardPath": "theme-toggle.demo.tsx",
+    "visual": "theme-toggle.demo.tsx"
+  }
+}

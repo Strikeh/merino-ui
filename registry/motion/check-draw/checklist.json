@@ -1,0 +1,8 @@
+{
+  "contract": 1,
+  "checks": {
+    "behavior": "check-draw.test.tsx",
+    "reducedMotion": "check-draw.test.tsx",
+    "demo": "check-draw.demo.tsx"
+  }
+}

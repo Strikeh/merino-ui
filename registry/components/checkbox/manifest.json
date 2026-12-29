@@ -1,0 +1,170 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "checkbox",
+  "title": "Checkbox",
+  "description": "A box that is checked, unchecked or mixed, with optional label and description, plus a group that collects a list of values.",
+  "tier": "free",
+  "kind": "component",
+  "category": "forms",
+  "tags": ["checkbox", "form", "selection", "group"],
+  "keywords": ["check box", "tick box", "multi select", "terms", "select all", "indeterminate"],
+  "dependencies": ["@base-ui/react"],
+  "registryDependencies": ["merino-ui-foundation", "merino-ui-core"],
+  "files": [
+    {
+      "path": "checkbox.tsx"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "A yes or no choice that applies when the form is submitted.",
+    "Choosing several options from a short list, with CheckboxGroup.",
+    "A select-all control, using indeterminate."
+  ],
+  "whenNotToUse": [
+    "A setting that takes effect at once; use a switch.",
+    "Choosing one option out of several; use a radio group."
+  ],
+  "examples": [
+    {
+      "title": "Select all",
+      "note": "A parent checkbox shows the indeterminate state while only some files are selected.",
+      "demo": "select-all.example.tsx"
+    },
+    {
+      "title": "Required consent",
+      "note": "invalid marks the box until the terms are accepted, with a description that changes.",
+      "demo": "invalid.example.tsx"
+    },
+    {
+      "title": "Group in a form",
+      "note": "Checkboxes sharing a name submit their values; a disabled option stays visible.",
+      "demo": "form-field.example.tsx"
+    }
+  ],
+  "related": ["switch", "radio-group", "multi-select"],
+  "props": [
+    {
+      "name": "label",
+      "type": "ReactNode",
+      "notes": "Visible label. Without one, pass aria-label."
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "notes": "Help text linked with aria-describedby."
+    },
+    {
+      "name": "checked",
+      "type": "boolean",
+      "notes": "Controlled state. Pair with onCheckedChange."
+    },
+    {
+      "name": "defaultChecked",
+      "type": "boolean",
+      "notes": "Initial state when uncontrolled."
+    },
+    {
+      "name": "onCheckedChange",
+      "type": "(checked: boolean) => void",
+      "notes": "Called with the new state."
+    },
+    {
+      "name": "indeterminate",
+      "type": "boolean",
+      "notes": "Shows the mixed state; aria-checked becomes mixed."
+    },
+    {
+      "name": "invalid",
+      "type": "boolean",
+      "notes": "Marks the checkbox invalid."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "notes": "Blocks changes and removes the checkbox from the tab order."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "notes": "Submits the value with a form when checked."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "notes": "The value submitted, and the key inside a CheckboxGroup."
+    },
+    {
+      "name": "render",
+      "type": "ReactElement | (props, state) => ReactElement",
+      "notes": "Renders the control as another element."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "Merged last onto the checkbox control."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "notes": "Applied to the checkbox control."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLElement>",
+      "notes": "React 19 ref prop; points at the checkbox control."
+    },
+    {
+      "name": "CheckboxGroup legend",
+      "type": "ReactNode",
+      "notes": "Visible name of the group."
+    },
+    {
+      "name": "CheckboxGroup value / defaultValue / onValueChange",
+      "type": "string[] / (value: string[]) => void",
+      "notes": "The checked values of a group, controlled or not."
+    }
+  ],
+  "settings": [
+    {
+      "prop": "checked",
+      "label": "Checked"
+    },
+    {
+      "prop": "indeterminate",
+      "label": "Partly checked"
+    },
+    {
+      "prop": "invalid",
+      "label": "Invalid"
+    },
+    {
+      "prop": "disabled",
+      "label": "Disabled"
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "Space",
+      "action": "Toggles the checkbox."
+    },
+    {
+      "keys": "Tab",
+      "action": "Moves focus to the next checkbox; a disabled one is skipped."
+    }
+  ],
+  "accessibility": [
+    "Exposes role=checkbox with aria-checked true, false or mixed.",
+    "Needs a visible label or an aria-label; the label text also toggles it.",
+    "A group is named by its legend through aria-labelledby.",
+    "On touch devices the hit area grows to at least 44 px without changing the layout."
+  ],
+  "motion": "The check scales in with --merino-spring-toggle and colours fade over --merino-dur-fast; a press scales to --merino-press-scale. With reduced motion the check appears with no spring and the press does not scale.",
+  "responsive": "Fixed 18 px box; the label wraps beside it.",
+  "notesForAI": [
+    "Use checked with onCheckedChange for controlled use, defaultChecked otherwise.",
+    "Always give the checkbox a name: label or aria-label.",
+    "Wrap related checkboxes in CheckboxGroup and give each a value.",
+    "Use indeterminate for a parent of partly selected children, never as a third saved state."
+  ]
+}

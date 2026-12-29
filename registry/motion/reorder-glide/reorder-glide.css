@@ -1,0 +1,22 @@
+/* The hook sets an inverse transform, then data-gliding turns the transition on and clears it. */
+[data-merino-glide] > [data-glide-key][data-gliding] {
+  transition-property: var(--merino-glide-props, transform);
+  transition-duration: var(--merino-dur-slow);
+  transition-timing-function: var(--merino-ease-standard);
+}
+
+/* Reduced motion is set the way the foundation sets its tokens, as custom properties, so the nearest
+   data-motion switch wins, on the element itself or above it. "initial" restores full motion. */
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion]) {
+    --merino-glide-props: none;
+  }
+}
+
+[data-motion="reduced"] {
+  --merino-glide-props: none;
+}
+
+[data-motion="full"] {
+  --merino-glide-props: initial;
+}

@@ -1,0 +1,494 @@
+# Merino UI
+
+> A React component library with a free MIT set and paid Pro items. Components use Base UI, Tailwind v4 and design tokens, and install with the shadcn CLI.
+
+Install an item with `npx shadcn@latest add @merino-ui/<item>` after adding `"registries": { "@merino-ui": "https://merino-ui.com/r/{name}.json" }` to `components.json`, or with `npx shadcn@latest add <item-url>`. The foundation and shared code install once, in `components/merino-ui/`.
+
+## Foundation
+
+- [Merino UI core](https://merino-ui.com/merino-ui-core/markdown): Shared code every Merino UI item imports: the cn class merger, UiProvider for swapping the link and image components, FigureText for figures with rolling digits, SkipLink for the first stop of a page, the key names of a shortcut, and list-detail, controllable-state, reduced-motion, error-nudge and direction hooks.
+- [Merino UI foundation](https://merino-ui.com/merino-ui-foundation/markdown): Design tokens every Merino UI item reads: OKLCH colour scales, light and dark semantic roles, accent presets, radius, density, type, depth and motion, with the Tailwind v4 mapping.
+- [Merino UI agent skill](https://merino-ui.com/merino-ui-skill/markdown): Agent skill for building with Merino UI: a workflow over the MCP tools or the site's text catalog, a page guide, rules for design, motion, accessibility, composition and look, a review checklist, and a short instruction block for AGENTS.md or CLAUDE.md.
+
+## Components
+
+- [Accordion](https://merino-ui.com/accordion/markdown): A stack of headings that each reveal a panel, one at a time or several together, with a smooth height animation.
+  - Examples: Long answer with a list and a link (A panel holds paragraphs, a list and a link, so a help answer reads in full without leaving the page.); Controlled (Keeps the open item in state and reads it back, to sync with a form or the URL.); Card variant, several open (Each item is its own bordered surface and more than one can stay open.); Headings with an icon and a summary (A trigger can hold an icon and a muted line that sums up the closed section, as settings groups do.); Disabled item (A disabled item cannot be opened; keepMounted leaves closed panels in the page.); Found by page search (hiddenUntilFound keeps closed answers in the page, so the browser's find opens the one that matches.)
+  - Defaults: variant="divided"; multiple=false; keepMounted=false; hiddenUntilFound=false
+  - Related: tabs, card, dialog
+- [Alert](https://merino-ui.com/alert/markdown): An inline message with a tone, an icon, a title, a description and optional actions, shown in the flow of the page.
+  - Examples: With an action (AlertActions puts the next step under the text: a link to fix the cause and a button that puts the message off.); Dismissible (onDismiss adds a close button with its own accessible name; the parent removes the alert.); Error summary (A danger alert above a form lists each problem as a link to its field, so people fix them in order.); Shown after a failed save (Insert the alert when the save fails so screen readers announce it; an alert already on the page at load is not read.); Tones and the outline (Five tones, and the outline variant that keeps the page surface.); Custom or no icon (Replace the tone icon with your own, or pass null to hide it.)
+  - Defaults: tone="neutral"; variant="subtle"; dismissLabel="Dismiss"
+  - Related: toast, dialog
+- [Alert dialog](https://merino-ui.com/alert-dialog/markdown): A modal that asks one question before an action goes ahead. Focus starts on Cancel, the confirming button names the action in Button's destructive look, and only a button or Escape closes it.
+  - Examples: Delete a project (A destructive confirmation with a danger icon tile, whose button reads Delete project and whose description gives the project's size.); Discard a draft (The cancel button says Keep editing, and the description quotes the draft that would be lost.); Wait for the action (The confirming button shows Button's loading state and the dialog stays open until the request ends; Cancel and Escape wait too.); Controlled (Open state lives in your component, so any control can ask the question.)
+  - Defaults: size="sm"; initialFocus=the Cancel button; tone="danger"
+  - Related: dialog, popover, drawer
+- [Async button](https://merino-ui.com/async-button/markdown): Runs a task and shows working, done or failed on the button itself, at a fixed width.
+  - Examples: Save (A primary button with its own pending and done labels.); Retry (A failed task shows Try again and keeps focus on the button.); In a form (Enter or the button saves a name; an empty one fails and the field says why.); Progress in the label (pendingLabel follows the upload, so the button says how far it is.)
+  - Defaults: pendingLabel="Working"; successLabel="Done"; failedLabel="Try again"; variant="secondary"; size="md"; disabled=false
+  - Related: button, copy-button, toast
+- [Avatar](https://merino-ui.com/avatar/markdown): A person's picture with an initials fallback, optional presence dot, five sizes and an overlapping group with a +N count.
+  - Examples: Sizes and square shape (Five sizes from xs to xl, as circles and as rounded squares. The people are invented and the pictures are made with AI.); Presence status (A status dot on the corner, named for assistive technology through statusLabel.); Group with overflow (AvatarGroup stacks avatars and collapses those beyond max into a +N count.); Initials in a group (Without pictures, the initials move aside for the next avatar, so each stays readable at all five sizes.)
+  - Defaults: size="md"; shape="circle"; max=4
+  - Related: badge, card
+- [Back to top](https://merino-ui.com/back-to-top/markdown): A round button that returns a page or a scroll container to its top; its edge is a ring that fills as you scroll and closes at the end.
+  - Examples: Inside a scroll area (target follows a scroll container instead of the page; the button sits sticky at its end.); Rests above the footer (Sticky at the end of the content, it follows the view, then stops above the footer.); Ink ring (tone="neutral" fills the ring in the text colour, for chrome that keeps the accent for content.)
+  - Defaults: target=null; tone="accent"; size="lg"; label="Back to top"
+  - Related: scroll-area, progress, icon-button
+- [Badge](https://merino-ui.com/badge/markdown): A small label for a status, category or count, with eight statuses that carry their own icon, nine label colours and three weights, that can render as a link.
+  - Examples: Status in a list (Each order's status has its own icon, so it does not rely on colour alone.); Counts on buttons and corners (Small badges beside a name, the button's own count, and indicator for a corner.); Label colours (A hue names a category, such as a team, and says nothing about its state.); Badge as a link (The render prop turns the badge into an anchor and keeps its look.); Tones, variants and sizes (Every tone in the three variants, then the small size.)
+  - Defaults: tone="neutral"; variant="subtle"; size="md"; dot=false
+  - Related: indicator, tag, status-dot
+- [Banner](https://merino-ui.com/banner/markdown): A notice across the full width of the top of a page, with a tone, an optional action and a close button whose memory the caller decides.
+  - Examples: Remembered close (onOpenChange stores the close in localStorage, so the banner stays away after a reload.); Cannot be closed (A failed payment keeps its banner until the card is updated: closable is false.); Above the app header (First in the page, so it spans the width over the product's own navigation.); Shown while offline (open follows the connection, and the action retries; the banner leaves once it is back.); Tones (One tone for each kind of announcement.)
+  - Defaults: tone="info"; defaultOpen=true; closable=true; closeLabel="Dismiss"; label="Announcement"
+  - Related: alert, toast, empty-state
+- [Breadcrumb](https://merino-ui.com/breadcrumb/markdown): Shows where the current page sits in a hierarchy as a trail of links, and folds the middle of a long trail into a menu.
+  - Examples: Folded trail (A trail longer than maxItems keeps the first step and the last ones, and holds the rest in a menu.); Custom separator (The separator prop replaces the chevron; it stays hidden from assistive technology.); Translated labels (The labels prop replaces the landmark name and the menu button name for another language.)
+  - Defaults: maxItems=4; labels={ nav: "Breadcrumb", more: "Show 3 more steps" }
+  - Related: navigation-menu, tabs, pagination
+- [Button](https://merino-ui.com/button/markdown): The action control: six looks, three sizes, a loading state that keeps the layout, and a render prop to turn it into a link.
+  - Examples: Looks and sizes (Primary is the one main action of a view. Small is for dense rows, large for the main action of a page.); Icons (Before the label, after it, or alone; an icon-only button needs an aria-label.); Loading state (A primary button that keeps its width and ignores presses while a request runs.); Link that looks like a button (The render prop swaps the root element for an anchor and keeps the button styling.); Full width on a phone (w-full below sm stacks the buttons with the main action last, nearest the thumb; from sm up they sit at the end.); Social sign-in (The Social button builds on this one and adds each provider's mark, colours and words.)
+  - Defaults: variant="secondary"; size="md"; iconOnly=false; loading=false; countTone="neutral"; disabled=false
+  - Related: icon-button, button-group, split-button
+- [Button group](https://merino-ui.com/button-group/markdown): Buttons joined under one frame with hairline dividers, across or down, with an optional text part.
+  - Examples: Time range (Three joined buttons under one name.); Pager (Previous and next around a text part in tabular figures.); Stacked and detached (A vertical group and a detached group with an 8 px gap.); Review decision (A quiet action joined to the main one.)
+  - Defaults: orientation="horizontal"; attached=true
+  - Related: button, toggle, split-button
+- [Calendar](https://merino-ui.com/calendar/markdown): A month grid for picking one date, with arrow, Page Up, Page Down, Home and End keys, min, max and disabled days, and month names, digits and week start from the locale.
+  - Examples: Controlled (Holds the chosen day in state and reads it back as an ISO date; null means no choice.); Booking days (Two months, a first and last bookable day, and weekends switched off with isDateDisabled.); Locale (Month names, digits and the first day of the week follow the locale, here Dutch and Arabic.)
+  - Defaults: defaultValue=null; locale=the runtime's locale; weekStartsOn=0; today=the machine's date; months=1; defaultFocusedDate=the chosen date, or today; range=null; aria-label="Calendar"
+  - Related: date-picker, popover, time-field
+- [Card](https://merino-ui.com/card/markdown): A surface that groups related content: header, photo, content and footer parts, words and chips on a photo, facts, progress, three looks, link or button behaviour and a link that the whole card follows.
+  - Examples: Looks (Outline by default, raised for the card that matters, ghost inside another surface, and a card that is one link.); Morning round (The photo fills the card: chips on top, words, facts and a button on it.); Gate cottage (A framed photo with tags and a rating, then title, price and a button that keeps its own press.); Throw a bowl (Melt, the default ground, blurs the photo into its own colour under the words. ground="shade" keeps it sharp.); Birds by ear (Progress as a line with dots to come, and a row of facts.); North pasture (A small framed place: the card follows its title, and Directions stays a button of its own.)
+  - Defaults: variant="outline"; padding="md"; interactive=false; layout="stack"; frame="edge"; side="bottom"; ground="melt" at the bottom, "none" at the top; as="h3"
+  - Related: badge, dialog, empty-state
+- [Checkbox](https://merino-ui.com/checkbox/markdown): A box that is checked, unchecked or mixed, with optional label and description, plus a group that collects a list of values.
+  - Examples: Select all (A parent checkbox shows the indeterminate state while only some files are selected.); Required consent (invalid marks the box until the terms are accepted, with a description that changes.); Group in a form (Checkboxes sharing a name submit their values; a disabled option stays visible.)
+  - Related: switch, radio-group, multi-select
+- [Choice cards](https://merino-ui.com/choice-cards/markdown): A radio or checkbox group drawn as cards, each with a title, a hint and an optional price.
+  - Examples: Plan picker (Radio cards with a hint and price, controlled by the parent.); Add-ons (Checkbox cards; an empty selection shows the error.); Required in a form (name submits the choice; sending with none shows the error.); Saves on choice (The choice shows at once while a pretend server saves it.); Three in a row (Three columns from the sm breakpoint, with one option that is no longer sold.)
+  - Defaults: type="radio"; columns=1; disabled=false; ChoiceCard disabled=false
+  - Related: radio-group, checkbox, field
+- [Code block](https://merino-ui.com/code-block/markdown): Code with a file name, line numbers, marked lines and a Copy button; colours come from your own highlighter.
+  - Examples: With your highlighter (Lines coloured by the caller, mapped to theme tokens; Copy still copies plain text.); Excerpt (Numbered from line 41, with two lines marked.); A diff (Removed and added lines coloured through lines, with their signs kept.); A command per package manager (Tabs switch between install commands, each with its own Copy button.)
+  - Defaults: lineNumbers=true; startLine=1; highlightLines=[]; copyable=true; label="Code"
+  - Related: copy-button, scroll-area, kbd
+- [Code field](https://merino-ui.com/code-field/markdown): A one-time code input with one box per character; pasting a whole code fills every box. Built on Base UI OTP Field.
+  - Examples: Sizes (Small, medium and large boxes.); Verify a phone (onComplete checks the code the moment the last box is filled.); Invite code (Letters and digits, upper-cased as they are typed.); Sends the form when full (autoSubmit submits the owning form at the last digit; name carries the code.); Set a PIN (Masked boxes, typed twice; a mismatch is named when you save.); Expired and locked codes (error says why a code was refused; disabled keeps an old one in view.)
+  - Defaults: length=6; size="md"; validationType="numeric"; dir="ltr"; mask=false; autoSubmit=false
+  - Related: text-field, number-field, field
+- [Collapsible](https://merino-ui.com/collapsible/markdown): One trigger that folds a single region open and closed, using the fold-open motion recipe.
+  - Examples: Extra filters (A trigger reveals two more checkboxes under a filter bar.); Show more text (clampLines keeps three lines in view; a link-look Button unfolds the rest and folds it back.); Controlled (Keeps the open state in the page and reads it back.); Found by page search (hiddenUntilFound lets the browser's find-in-page open the closed panel.)
+  - Defaults: defaultOpen=false; disabled=false; hiddenUntilFound=false
+  - Related: accordion, tabs, card
+- [Combobox](https://merino-ui.com/combobox/markdown): A text input that filters a list of options as you type and lets you pick one, with label, empty state, help text and error message.
+  - Examples: Sizes (Small for dense rows and filters, large where the field is the main thing to do.); Controlled (Holds the chosen value in state and reads it back; null means no choice.); Validation message (An error string marks the field invalid and links the message to the input.); Field in a form (A named, required, large field with a disabled option that cannot be chosen.); Locked (A disabled combobox keeps its value in view.)
+  - Defaults: emptyMessage="No results found."; size="md"; defaultOpen=false
+  - Related: select, multi-select, command-menu
+- [Context menu](https://merino-ui.com/context-menu/markdown): A menu of commands for one area, opened with a right click, a long press or the keyboard's context-menu key, with the same item parts as the dropdown menu.
+  - Examples: File list (Each row has its own menu with a shortcut hint and a danger item.); Text editing (Cut, Copy, Paste and Select all with key hints; Paste stays disabled until something is cut or copied.); Move a card (A Move to submenu holds a radio group for the card's column, beside a plain item and a danger item.); Canvas options (Checkbox and radio items with group labels toggle what the canvas shows.)
+  - Defaults: ContextMenuContent: side="bottom"; ContextMenuSubContent: side="right"; align="start"; sideOffset=2; tone="default"
+  - Related: dropdown-menu, command-menu, popover
+- [Copy button](https://merino-ui.com/copy-button/markdown): Copies a value, says Copied for 2 seconds, and says plainly when the clipboard refuses.
+  - Examples: Invite link (A labelled copy button beside the link it copies.); Icon only (The same button as an icon with a tooltip inside a code block.); Computed value (A function that returns the text at the moment of the press.); Nothing to copy (Disabled while there is no text to copy yet.)
+  - Defaults: copyLabel="Copy"; copiedLabel="Copied"; failedLabel="Could not copy"; iconOnly=false; variant="secondary"; size="md"
+  - Related: icon-button, button, async-button
+- [Credit card](https://merino-ui.com/credit-card/markdown): A payment card's face with the company, contactless waves, number, holder, expiry date and network mark. Six looks, two-tone bands, a masked number and one width that keeps the proportions.
+  - Examples: Looks (Brand and soft take the accent, or the hue you give one card. Gradient mixes the accent with soft colours; light and dark stay neutral.); Two-tone (A band in a second colour runs along the bottom or down the side.); Glass over colour (The glass look blurs and calms what lies behind it, so the words stay readable on any picture.); Sizes (Set only the width: the height and every word follow in proportion.); Show and hide the number (Masked shows dots for all but the last four digits and keeps the others out of the page.); Fills in while you type (The card repeats the fields beside it, so it is hidden from screen readers here.)
+  - Defaults: variant="brand"; band="none"; width=340; masked=false; contactless=true; mark="orbit"
+  - Related: card, choice-cards, description-list
+- [Date picker](https://merino-ui.com/date-picker/markdown): A text field that reads a date typed in the locale's order, with a calendar button that opens Calendar in a popover and optional quick chips such as Today and Next Monday.
+  - Examples: Sizes (Small for dense rows and filters, large where the field is the main thing to do.); Quick picks (Chips for Today, Tomorrow and Next Monday, each a function of today's date.); Locale and limits (Dutch order and month names, a first and last day, and Sundays switched off.); Form validation (A name submits the ISO date, and error shows until a date is chosen.); Locked (A disabled field keeps its date in view and opens no calendar.)
+  - Defaults: defaultValue=null; defaultOpen=false; locale=the runtime's locale; weekStartsOn=0; quickPicks=none; today=the machine's date; placeholder=the locale's pattern, such as dd/mm/yyyy; size="md"
+  - Related: calendar, time-field, text-field
+- [Description list](https://merino-ui.com/description-list/markdown): Label and value pairs, such as the facts of an invoice, in one or two columns, as a dl.
+  - Examples: Profile in two columns (Stacked pairs with hairlines, two to a row from 768 px up.); Links and long values (A value can hold a link or a paragraph; long words wrap.); In a card (The facts of a subscription under a card title and its action.); While loading (Labels show at once and each value holds its place with a skeleton.)
+  - Defaults: layout="inline"; columns=1; dividers=false
+  - Related: card, table, list
+- [Dialog](https://merino-ui.com/dialog/markdown): A modal dialog with focus trap, scroll lock, Escape to close and focus return, built from small parts you compose.
+  - Examples: Controlled (Open state lives in your component, so any element can open or close the dialog.); Form in a dialog (A large dialog with a labelled input and a submit button tied to the form by id.); No corner close button (showClose false hides the corner button, so the footer actions are the visible way out; Escape still closes.)
+  - Defaults: modal=true; size="md"; showClose=true
+  - Related: drawer, popover, alert
+- [Drawer](https://merino-ui.com/drawer/markdown): A panel that slides in from the edge of the screen, modal with focus trap, scroll lock, Escape and swipe to dismiss, built from small parts you compose. A bottom sheet can rest at snap points such as part and full height.
+  - Examples: Left, non-modal (A navigation panel from the left that leaves the page behind it usable.); Bottom sheet (Slides up from the bottom without a corner button; the footer copies a sample link or closes it.); Controlled (Open state lives in your component, so any control can open the large drawer.); Snap points (A bottom sheet that rests at part height and opens to full height by dragging or by a button, with the snap point held in your state.)
+  - Defaults: modal=true; side="right"; defaultSnapPoint=snapPoints[0]; size="md"; showClose=true
+  - Related: dialog, popover, app-sidebar
+- [Dropdown menu](https://merino-ui.com/dropdown-menu/markdown): A menu of commands opened from a button, with arrow-key navigation, typeahead, checkbox and radio items, nested menus and focus return, built from small parts you compose.
+  - Examples: Column toggles (Checkbox items keep the menu open so several columns can be switched in one visit.); Sort order (A radio group inside the menu picks one value and the trigger label reflects it.); Danger and disabled items (A danger tone marks a destructive command and a disabled item stays announced but inert.)
+  - Defaults: modal=true; side="bottom"; align="start"; sideOffset=4; DropdownMenuSubContent: side="right"; DropdownMenuSubContent: sideOffset=2; tone="default"
+  - Related: popover, select, command-menu
+- [Empty state](https://merino-ui.com/empty-state/markdown): A placeholder for a list, table or page with nothing to show: an icon, a title, a short explanation and the next step.
+  - Examples: Load error with retry (A large section-level empty state that explains a failure and offers a retry action.); Empty search results (A compact start-aligned state that replaces a list when the typed query matches nothing.); All caught up (A positive empty state with an icon and no actions, for a finished queue.); Sizes and alignment (Small to large, centred or aligned to the start.)
+  - Defaults: size="md"; align="center"; as="h3"
+  - Related: skeleton, alert, table
+- [Field](https://merino-ui.com/field/markdown): Gives any control or group of controls a label, a hint and an error, built on Base UI Field and Fieldset.
+  - Examples: Group with an error (A set of checkboxes under one legend; the error asks for at least one.); Custom control (FieldControl joins a native date input to the label, hint and error.); Character count (The hint counts as you type and the error says how much to remove.); Optional mark (Mark the field people may skip in its label, beside a required one.); Locked (disabled on the field reaches the control inside, and the hint says why.)
+  - Defaults: required=false; disabled=false; group=false
+  - Related: text-field, checkbox, radio-group
+- [Hover card](https://merino-ui.com/hover-card/markdown): A small card that previews what a link points to. It opens when the link is hovered for a moment or focused, and closes when the pointer or focus leaves.
+  - Examples: Profile in a sentence (A person's name in running text opens a card with their role and a short line, with an arrow.); Issue reference (An issue number in mono type previews its title, a status dot and who owns it, aligned to the start of the link.); Team avatars (Each avatar is a link named for the person, and its small card gives their role and city.); Faster link preview (delay and closeDelay on the trigger shorten the wait to 200 ms and the grace period to 100 ms; the card opens above.)
+  - Defaults: delay=600; closeDelay=300; size="md"; side="bottom"; align="center"; sideOffset=8; arrow=false
+  - Related: tooltip, popover, dialog
+- [Icon button](https://merino-ui.com/icon-button/markdown): A square button for one icon: the label names it and fills a tooltip, with an optional key hint.
+  - Examples: Row actions (Icon buttons with a label each, one with a key hint in its tooltip.); Without a tooltip (tooltip={false} hides only the tooltip; the label still names the button.); Pressed favourite (A Base UI toggle keeps the star on or off under the same name.); With a count (An Indicator pins the unread count to the button and describes it.)
+  - Defaults: tooltip=true; tooltipSide="top"; variant="ghost"; size="md"; disabled=false
+  - Related: button, tooltip, toolbar
+- [Indicator](https://merino-ui.com/indicator/markdown): A count or dot pinned to a corner of an avatar, icon or button, with text for screen readers.
+  - Examples: Dot (No count: a dot on a button, and on a round avatar's edge.); Counts on links (Large counts cap at 99+, and a zero count hides the indicator.); On a tab (A count beside a tab's label, read as part of the tab's name.); Cleared once read (Opening the notifications sets the count to 0, which hides the indicator.); Tones and corners (A count or a dot, in the corner and colour that fit what it marks.)
+  - Defaults: max=99; showZero=false; tone="accent"; placement="top-end"; overlap="rectangle"
+  - Related: avatar, badge, button
+- [Kbd](https://merino-ui.com/kbd/markdown): A key cap for a keyboard shortcut, alone or as a combination: Ctrl K on Windows and ⌘ K on a Mac, picked for the person reading.
+  - Examples: Shortcut list (Actions beside their combinations; Mod draws Ctrl, or ⌘ on a Mac.); Mac and Windows side by side (A help page names both: platform draws the keys of one, whoever reads it.); Keys in a sentence (Single caps sit on the text line and take its size.); Hint in a search field (The shortcut that reaches the field sits at its end.); Keys pressed in turn (Single caps joined by then, for a sequence rather than a combination.)
+  - Defaults: platform="auto"; variant="cap"
+  - Related: button, command-menu, tooltip
+- [List](https://merino-ui.com/list/markdown): Rows with a leading avatar or icon, a title, a description and trailing actions.
+  - Examples: Files with links (Icons, a title link and a download action per row.); Plain (No card edge, only hairlines between rows, under a heading.); Settings menu (Each row is one link to a settings page, with a chevron at the end.); Loading and empty (Placeholder rows while the list loads, and an empty state when there is nothing.); People with actions (A picture, a role and a menu on each row.)
+  - Defaults: variant="outline"
+  - Related: table, avatar, description-list
+- [Meter](https://merino-ui.com/meter/markdown): A level within a known range, such as storage used, with a label, value text and optional named segments.
+  - Examples: Storage by type (Segments split 7.2 of 10 GB into files, photos and backups, with a legend.); Tone from a level (The caller turns the tone to warning as seats run out.); In a table cell (One small meter per row, named for its team, turning to warning from 8 GB.); Money against a budget (format writes the value as euros, and locale keeps it the same everywhere.); Sizes (Small in dense rows, large where the level is the point.)
+  - Defaults: min=0; max=100; showValue=false; size="md"; tone="accent"
+  - Related: progress, status-dot, badge
+- [Mobile app store button](https://merino-ui.com/mobile-app-store-button/markdown): A link to your app in Google Play, the App Store or the Galaxy Store, drawn as that store's own badge: filled or outline, 40 or 48 px high.
+  - Examples: All three stores (The App Store first, all at one height, with 12 px between them: more than the quarter of the height the stores ask for.); Two sizes (Large for the main step of a download page, medium for a footer. Keep one size within a row.); Outline for one store (The white badge is lighter on a quiet card. Apple allows it where no other store's badge stands beside it.); On a dark section (The filled badges bring their own grey edge, so they stand off a dark ground without a change.); Stacked on a phone (One under the other in the large size, 16 px apart, centred where the thumb reaches.)
+  - Defaults: variant="filled"; size="md"
+  - Related: button, button-group
+- [Navigation menu](https://merino-ui.com/navigation-menu/markdown): A row of links and buttons for a site's main navigation, where a button opens a panel of links that each carry a short description.
+  - Examples: Two columns (columns={2} lays a longer panel out in two columns on a wide screen.); Controlled (value and onValueChange make the open panel state, so other UI can follow it.); One wide panel (A lead link beside a list in one panel; on a phone the lead sits above.); New and beta labels (A panel link's title holds a badge.)
+  - Defaults: defaultValue=null; delay=50; closeDelay=50; columns=1; active=false
+  - Related: breadcrumb, dropdown-menu, tabs
+- [Number field](https://merino-ui.com/number-field/markdown): A number input with minus and plus buttons, an optional unit after the value, min, max and step, built on Base UI Number Field.
+  - Examples: Sizes (Small for dense rows and filters, large where the field is the main thing to do.); Unit and step (A unit after the value and a step larger than one.); Currency (A controlled value with Intl currency formatting; null is the empty field.); In a table row (A small stepper per row, with its label kept for screen readers.); Percentage (A percent format, the price it gives and a limit the error explains.); Locked (A disabled field keeps its number, and the description says who set it.)
+  - Defaults: size="md"; step=1; smallStep=0.1; largeStep=10; decrementLabel="Decrease"; incrementLabel="Increase"
+  - Related: text-field, slider, number-scrubber
+- [On this page](https://merino-ui.com/on-this-page/markdown): A list of a page's headings that marks the section in view and glides a 2 px bar to it as the page scrolls.
+  - Examples: Section in view (onValueChange reports the id of the section in view as the page scrolls.); Sub-headings and a heading (level 2 indents a sub-heading, and heading replaces the title above the list.); In a phone header (The list folds under the header, which names the current section; value marks it.)
+  - Defaults: defaultValue=items[0]?.id; offset=96; heading="On this page"; aria-label="On this page"
+  - Related: tabs, breadcrumb, navigation-menu
+- [Pagination](https://merino-ui.com/pagination/markdown): Page navigation with previous and next, numbered pages and ellipses that keep the same width while you page. Pages are buttons, or links when you give it addresses. An optional select sets how many rows a page holds.
+  - Examples: Slicing a list (Controlled page state decides which rows of a customer list are shown.); Wide page range (siblingCount and boundaryCount keep more pages visible around the current one and at the edges.); Translated labels (The labels prop replaces the visible and spoken words for another language.); Page size (A rows per page select; choosing a size returns to page 1 and the parent recomputes the page count.); Sizes (Small for a dense table, large where the pages are the main way through.); Pages as links (With getHref every page is an anchor with its own address.)
+  - Defaults: defaultPage=1; siblingCount=1; boundaryCount=1; defaultPageSize=pageSizeOptions?.[0]; variant="ghost"; size="md"; aria-label="Pagination"
+  - Related: table, data-table, tabs
+- [Password field](https://merino-ui.com/password-field/markdown): A password input with a reveal toggle, and opt-in live rules, a four-step strength meter with a next step, and Suggest one with Copy.
+  - Examples: Sizes (Small for dense rows and filters, large where the field is the main thing to do.); Change password card (Rules, meter and Suggest one feed an Async button; a refused save shows the reason and nudges the field.); Sign in (The plain field: show and hide only, with current-password autofill.); Your own rules (createPasswordRules with 10 characters, and every string translated through messages.); Refused and locked (error names a wrong password; a disabled field says who can change it.)
+  - Defaults: invalid=false; size="md"; defaultValue=""; defaultRevealed=false; rules=false; minLength=12; strength=false; context=[]; score=estimateStrength; suggest=false
+  - Related: text-field, async-button, copy-button
+- [Popover](https://merino-ui.com/popover/markdown): A floating panel anchored to a trigger, with collision-aware placement, Escape and outside-click dismissal and focus return, built from small parts you compose.
+  - Examples: Controlled rename form (open and onOpenChange let a form inside the popover close it after saving.); Modal confirmation (modal traps focus and blocks the page while a destructive choice is pending.); Hint with an arrow (A large popover opening above its trigger with an arrow, used for short help text.); Info tip (A small info icon beside a field label opens short help on hover or press.)
+  - Defaults: modal=false; size="md"; side="bottom"; align="center"; sideOffset=8; arrow=false
+  - Related: dropdown-menu, tooltip, dialog
+- [Progress](https://merino-ui.com/progress/markdown): Progress for work with a known or unknown length, as a horizontal bar or a ring, with an optional label and value.
+  - Examples: Custom range and format (max and format show a value as gigabytes or euros instead of a percentage.); Tone from a threshold (The tone switches from accent to warning to danger as a quota fills up.); Indeterminate to done (A null value shows unknown length, then a number and a success tone once the work finishes.); Ring (shape="ring" draws the same progress as a circle with the percentage inside, for a card or a file row.); Tones and sizes (The tone says how the work goes; bars and rings come in three sizes.)
+  - Defaults: min=0; max=100; shape="bar"; size="md"; tone="accent"; showValue=false
+  - Related: skeleton, status-dot, toast
+- [Radio group](https://merino-ui.com/radio-group/markdown): A set of mutually exclusive options with a legend, optional descriptions, vertical or horizontal layout and arrow key navigation.
+  - Examples: Controlled choice (value and onValueChange drive a price summary that follows the selected option.); Native form submit (The name prop submits the chosen value with the form in a horizontal group.); Required choice (The group turns invalid and explains why when nothing was picked before submitting.)
+  - Defaults: orientation="vertical"
+  - Related: checkbox, select, switch
+- [Rating badge](https://merino-ui.com/rating-badge/markdown): An award badge: stars, a title and a review count between two laurel branches, plain or in a card, in three sizes.
+  - Examples: Above a headline (The small badge over a landing page's title and its main button.); A row of awards (Grey laurels keep three badges quiet, and the row wraps on a phone.); A link to the reviews (render makes the whole raised card one link; its title is underlined under the pointer.); Colours (tone colours the stars and laurelTone the branches.); Without laurels (Stars and text in a small outlined card, for a sidebar or a footer.); Right to left (In Arabic half a star fills from the right, and the branches still bow around the text.)
+  - Defaults: rating=5; variant="plain"; size="md"; tone="gold"; laurels=true; laurelTone="gold"
+  - Related: rating-stars, badge, stat
+- [Rating stars](https://merino-ui.com/rating-stars/markdown): A rating from 0 to 5 as five soft stars, half stars included, in three sizes and colours, read out as one sentence.
+  - Examples: Score and review count (showValue writes the number, and a link leads to the reviews it comes from.); Reviews (The small size beside each name, with half a star where someone gave one.); Rating breakdown (The average beside a meter for each number of stars.); Half or exact (4.7 fills to the nearest half, or with precision="exact" to seven tenths of the last star.); Another language (label and locale translate the sentence and the number; in Arabic the stars fill from the right.); Sizes and colours (Three sizes, the three tones, and a text colour class for any other colour.)
+  - Defaults: precision="half"; size="md"; tone="gold"; showValue=false; locale="en"
+  - Related: rating-badge, meter, stat
+- [Resizable panels](https://merino-ui.com/resizable-panels/markdown): Two or more panels side by side or stacked, with handles you drag or move with the arrow keys. The caller can keep the sizes.
+  - Examples: Remember the sizes (Saves the sizes when a drag or key press ends and starts from them next time.); Controlled sizes (Keeps the sizes in state, reads them back and resets them with a button.); Stacked panels (Three panels from top to bottom; the Up and Down arrows move a handle.); Three panes (Two handles, each with the least width its panels keep.)
+  - Defaults: orientation="horizontal"; step=1; minSize=10
+  - Related: slider, app-sidebar, tabs
+- [Scroll area](https://merino-ui.com/scroll-area/markdown): A region that scrolls natively, with a thin scrollbar that appears on use and faded edges where there is more to see.
+  - Examples: Long list (A fixed-height list of orders that scrolls vertically.); Both directions (A wide table scrolls sideways and down inside a small box.); Without edge fade (fade={false} keeps the text at full strength up to the edge.); Sideways (A single row that scrolls left and right and fades at the edges.)
+  - Defaults: orientation="vertical"; fade=true
+  - Related: table, tabs, card
+- [Search field](https://merino-ui.com/search-field/markdown): A search input with a search icon, a clear button and an optional key hint that focuses it from anywhere on the page.
+  - Examples: Sizes (Small for dense rows and filters, large where the field is the main thing to do.); Filter a list (A controlled value narrows a list as the person types.); Slash to search (The shortcut prop shows a key hint and focuses the field from anywhere on the page.); Search on submit (Enter or the button sends the query; clearing forgets it.); While loading (A spinner stands in while a pretend server answers.); Locked (A disabled search says why in its placeholder.)
+  - Defaults: showLabel=false; size="md"; clearLabel="Clear search"; defaultValue=""
+  - Related: text-field, combobox, command-menu
+- [Select](https://merino-ui.com/select/markdown): A dropdown for choosing one option from a list, with label, groups, placeholder, help text and error message.
+  - Examples: Controlled with clear (value and onValueChange keep the choice in state, and setting null empties the field.); Required field validation (The error prop marks the select invalid after a submit with nothing chosen.); Grouped options in a form (Option groups with headings and a name so the value submits with a form.); Unavailable options (A disabled option stays in the list so people see what a higher plan adds; the arrow keys skip it.); Filters above a list (Three small selects sit in a row above a table and stack when their container is narrower than 32rem, each with a visible label.); Locked with a reason (A disabled select keeps its value in view, and the description says who can change it.)
+  - Defaults: placeholder="Select an option"; size="md"; defaultOpen=false
+  - Related: combobox, radio-group, multi-select
+- [Separator](https://merino-ui.com/separator/markdown): A hairline that divides content, horizontal or vertical, with an optional label such as "or continue with email".
+  - Examples: Sign-in divider (A labelled line between a provider button and an email field.); Toolbar groups (A vertical line splits two groups of tools in one toolbar.); Section break (A plain horizontal line between two sections of one card.)
+  - Defaults: orientation="horizontal"
+  - Related: card, accordion, tabs
+- [Short read](https://merino-ui.com/short-read/markdown): Text as long as the reader's time: a slider shows the marked sentences that fit, and the words that stay glide to their new place.
+  - Examples: Release note with code (A code block and numbered steps: each list keeps its numbers while items are left out.); CMS text with a start time (Plain HTML with data-read attributes, opening at 15 seconds.); A page that remembers the time (Controlled, with the reader's time kept in localStorage.)
+  - Defaults: defaultValue="all"
+  - Related: collapsible, accordion, slider
+- [Skeleton](https://merino-ui.com/skeleton/markdown): A quiet placeholder block, text lines or circle that holds the shape of content while it loads.
+  - Examples: Swap on load (A busy status region shows placeholders, then the real profile once loading ends.); Table rows (Text-shaped skeletons of different widths stand in for the cells of a list.); Static card (animated={false} keeps the placeholders still, for pages with many blocks.); A loading card (A circle, a box and lines of text stand where the content will be.)
+  - Defaults: shape="rect"; animated=true; lines=3
+  - Related: progress, empty-state, card
+- [Slider](https://merino-ui.com/slider/markdown): A precise slider for one value or a range, with a value readout, three sizes, vertical orientation and full keyboard control.
+  - Examples: Sizes (The track and the thumb grow together.); Controlled with currency format (A stepped slider holds its value in state and shows it as euros through format.); Range committed on release (Two thumbs with a minimum gap; onValueCommitted fires once when a drag ends.); Submitting with a form (The name prop adds a hidden input so the value is part of the form data.); Vertical and locked (A vertical slider fills the height of its parent; a disabled one only shows its value.)
+  - Defaults: min=0; max=100; step=1; largeStep=10; size="md"; orientation="horizontal"; showValue=false
+  - Related: number-scrubber, progress, switch
+- [Social button](https://merino-ui.com/social-button/markdown): Sign-in buttons for Google, Apple, Facebook, Microsoft, GitHub, X and Dribbble, in the words, colours and marks each of them publishes.
+  - Examples: Sign-in page (Full width, one per line, all the same size: Google and Apple ask not to be smaller than the others.); Google (Google's light, dark and neutral themes. The G always keeps its colours; a grey one is not allowed.); X (The mark is black or white, never grey.); Dribbble (The mark keeps the colour of Dribbble's media kit on pink, white and grey.); Marks only (For the providers that allow it. The words stay as each button's accessible name.); Signing in (The pressed button shows progress and the others wait.)
+  - Defaults: variant="outline"; action="sign-in"; size="lg"; iconOnly=false; label=the provider's phrase for action; loading=false; disabled=false
+  - Related: button, separator, sign-in-form
+- [Spinner](https://merino-ui.com/spinner/markdown): A turning arc for work of unknown length, named for screen readers and still under reduced motion.
+  - Examples: Named for screen readers (A visible label beside the spinner, read once by a polite status region.); Delayed for quick work (delay keeps the spinner hidden for 300 ms, so a fast answer never flashes it.); In place of an icon (An icon button swaps its icon for the spinner in the same box, so nothing shifts.); Over a panel (A cover with the spinner hides the old totals while new ones load, at the same height.); Sizes (Three sizes, the largest for a whole panel.)
+  - Defaults: showLabel=false; delay=0; size="md"
+  - Related: async-button, progress, skeleton
+- [Split button](https://merino-ui.com/split-button/markdown): A main action beside a menu of related actions, as two Tab stops, built on the dropdown menu.
+  - Examples: Publish (A primary split button whose menu holds variations and a danger item.); Copy formats (A secondary split button with a renamed menu trigger.); Remembers the choice (The menu picks how to merge, and the main button takes that name.); Full width on a phone (The main action fills a narrow screen and the menu keeps its square.)
+  - Defaults: menuLabel="More options"; variant="secondary"; size="md"; menuSide="bottom"; menuAlign="end"; defaultMenuOpen=false; disabled=false
+  - Related: button, dropdown-menu, button-group
+- [Stat](https://merino-ui.com/stat/markdown): A labelled figure with an optional change that can mark a rise as bad news, a comparison note, a definition tooltip and a loading state; StatGroup lines several up between hairlines.
+  - Examples: A rise that is bad news (Churn went up 0.6%, so the change is drawn in the danger tone while it still points up.); Loading row (The group keeps every label and holds the figures' places until the data arrives.); Raised with a definition (A raised stat whose info button explains how the figure is counted.); A count that falls (Closing a ticket rolls the figure down and the change beside it follows. Fewer is better here, so the drop is drawn in the success tone.); A row of figures (A group splits one row with hairlines and stacks when narrow.)
+  - Defaults: StatGroup: loading=false; variant="plain"
+  - Related: stats-overview, badge, card
+- [Status dot](https://merino-ui.com/status-dot/markdown): A small coloured dot with an accessible label that shows a status at a glance.
+  - Examples: Service status list (Each tone paired with a visible state name and last-check time.); Custom size (The dot takes a className, so presence indicators can be larger or smaller.); In a table row (The word beside the dot says the state, so the dot is hidden from screen readers.); A state that changes (A live region announces the new connection state as the dot changes colour.)
+  - Defaults: tone="neutral"
+  - Related: badge, avatar
+- [Steps](https://merino-ui.com/steps/markdown): Numbered steps that say where a person is in a flow: done, current and next, with links back to done steps.
+  - Examples: Vertical with descriptions (A column of steps for a side panel, each with a line of detail, the first two linking back.); Driven by Back and Continue (The flow's own buttons move current; the steps only show where the person is.); A step with an error (The flow stays on the failed step, says why under its label and explains in an alert.); A column when narrow (orientation follows the width of the box: a row from 448 px, a column below.)
+  - Defaults: orientation="horizontal"; label="Progress"; doneLabel="done"
+  - Related: progress, tabs, pagination
+- [Switch](https://merino-ui.com/switch/markdown): An on and off control for a setting that applies at once, with optional label and description.
+  - Examples: Controlled switch (State lives in the parent, which also reads it to update a message.); Inside a form (A name makes the switch submit as a form value read with FormData.); Settings list (Rows with the switch at the end, each named by its title and note.); Waits for the server (The switch moves once the save is accepted, and says why when it is not.); Locked (A disabled switch shows whether the setting is off or on.)
+  - Defaults: disabled=false
+  - Related: checkbox, radio-group
+- [Table](https://merino-ui.com/table/markdown): A basic styled table with a focusable scroll area, sticky header, striped rows and numeric columns. It keeps no state: sorting, selection and paging are built on top.
+  - Examples: Row density (Compact and comfortable rows set explicitly instead of following the page.); Sticky header (The header stays visible while a long list scrolls inside its box.); Actions per row (A menu at the end of each row, named for the row it acts on.); Loading and empty (Placeholder rows while the data loads, then an empty state across the columns.); Caption, total and selected row (A named table with a selected row and a total under it.)
+  - Defaults: striped=false; stickyHeader=false; selected=false; align="start"; numeric=false; scope="col"
+  - Related: data-table, pagination
+- [Tabs](https://merino-ui.com/tabs/markdown): Switches between related panels of content with an underline or pill list, a sliding indicator, arrow key navigation, horizontal or vertical layout and an optional More menu that holds the tabs without room.
+  - Examples: Controlled tabs (The selected tab is state, so a button elsewhere can switch it.); Keep a panel mounted (keepMounted preserves what someone typed when they switch away and back.); More menu (With more, the tabs that do not fit move into a More menu that shows how many are folded.); Looks (An underline for the sections of a page, a filled pill for a short switch inside it. A disabled tab stays in the list.); Vertical (The list stands beside its panel, and the arrow keys move up and down.)
+  - Defaults: variant="line"; size="md"; orientation="horizontal"; more=false; moreLabel="More"; keepMounted=false
+  - Related: accordion, select
+- [Tag](https://merino-ui.com/tag/markdown): A label for a topic, person or filter, with an optional colour dot and a remove button named for it.
+  - Examples: Active filters (Small tags that each remove one filter, in a labelled list.); Tones (The dot carries the colour; the label always says the state.); Addresses in a field (Enter adds a tag under the field; removing one returns focus to the input.); Topics that link (render turns each tag into a link to its topic.); Small and disabled (The small size, and a tag that cannot be removed now.)
+  - Defaults: tone="neutral"; dot=false; size="md"; disabled=false
+  - Related: badge, multi-select, status-dot
+- [Text field](https://merino-ui.com/text-field/markdown): A single-line text input with label, help text, error message, adornments and three sizes, wired for assistive technology.
+  - Examples: Sizes (Small for dense rows and filters, large where the field is the main thing to do.); Live validation (A controlled value drives the error message as the person types.); Prefix and suffix (leading and trailing hold units or domains inside the field border.); Read only with copy (A link to hand on, with a Copy button beside it.); Checked by the server (A submit asks whether the name is free; a taken one nudges the field.); Locked (A disabled field keeps its value, and the description says who can change it.)
+  - Defaults: size="md"
+  - Related: textarea, select, combobox
+- [Textarea](https://merino-ui.com/textarea/markdown): A multi-line text input with label, help text, error message, optional live character count and automatic growth.
+  - Examples: Sizes (Small for dense rows and filters, large where the field is the main thing to do.); Character counter (A controlled textarea with maxLength and a live count.); Auto-resize (The field grows with its content instead of scrolling.); Send with a shortcut (Ctrl or Command with Enter submits the form; Enter alone starts a line.); Read only (readOnly keeps the text selectable until Edit unlocks it.); Locked (A disabled textarea keeps its text in view.)
+  - Defaults: size="md"; defaultValue=""; rows=3
+  - Related: text-field, inline-edit
+- [Theme toggle](https://merino-ui.com/theme-toggle/markdown): Chooses system, light or dark in three looks, remembers the choice and sets data-theme.
+  - Examples: Segmented (Three labelled segments with an icon each.); Cycle (One icon button that steps through system, light and dark.); Scoped preview (A controlled toggle that themes one panel, not the page.)
+  - Defaults: look="segmented"; defaultValue="system"; storageKey="merino-theme"; size="md"
+  - Related: toggle, icon-button, switch
+- [Time field](https://merino-ui.com/time-field/markdown): A time of day you can type or pick: 930 becomes 09:30, the list steps by 15 minutes unless you set step, and the clock is 12-hour or 24-hour by locale.
+  - Examples: Sizes (Small for dense rows and filters, large where the field is the main thing to do.); Controlled (Holds the time in state as 24-hour HH:mm text; null means no choice.); Half hours (step 30 and a 12-hour clock; any typed minute is still accepted.); Form validation (A name submits the HH:mm value, and error shows until a time is chosen.); Locked (A disabled field keeps its time and opens no list.)
+  - Defaults: defaultValue=null; step=15; locale=the runtime's locale; hourCycle=the locale's clock; defaultOpen=false; size="md"
+  - Related: date-picker, combobox, select
+- [Timeline](https://merino-ui.com/timeline/markdown): Events in order, each with a time and a state dot, joined by a rail.
+  - Examples: Releases (Every tone, each with a title that says the state, and short bodies.); Under a heading (A contract's history with dates in time elements.); With people (Each comment leads with its author's avatar and name.); Details that open (An event keeps its long explanation in a collapsible, open for the failure.)
+  - Defaults: TimelineItem tone="neutral"
+  - Related: list, status-dot, activity-feed
+- [Toast](https://merino-ui.com/toast/markdown): Short, non-blocking notifications with five tones, an optional action, timeouts, a limit, swipe to dismiss and a promise call that follows one task from working to done or failed, announced politely to screen readers.
+  - Examples: Undo action (A toast with an action button that reverses the last change.); Stays until dismissed (An urgent error with timeout 0, plus a button that closes every toast.); Follows a promise (One toast moves from Saving invoice to Invoice saved, or to Could not save with Try again.); Tones (A button for each tone; a danger toast is announced at once.)
+  - Defaults: limit=3; timeout=5000; label="Notifications"; closeLabel="Dismiss notification"; tone="neutral"; retryLabel="Try again"
+  - Related: alert, dialog, async-button
+- [Toggle](https://merino-ui.com/toggle/markdown): A button that stays on until pressed again, alone or in a group where one or several stay on.
+  - Examples: Follow (A toggle that changes its label while pressed.); View (A controlled group where one view stays on.); Text style (A multiple group where several styles stay on.)
+  - Defaults: defaultPressed=false; iconOnly=false; size="md"; multiple=false; orientation="horizontal"; disabled=false
+  - Related: switch, button-group, toolbar
+- [Toolbar](https://merino-ui.com/toolbar/markdown): A row of buttons, toggles, groups and links that is one Tab stop with arrow keys, inline or floating.
+  - Examples: Formatting (Buttons, a separator and a group of toggles.); Over a selection (The floating look placed by the caller over selected text.); Vertical tools (orientation="vertical" stacks the tools and moves with Up and Down.); Beside a search field (A search and a toolbar narrow one list from the same row.)
+  - Defaults: look="inline"; size="sm"; ToolbarButton: variant="ghost"; orientation="horizontal"; loopFocus=true
+  - Related: button-group, toggle, icon-button
+- [Tooltip](https://merino-ui.com/tooltip/markdown): A short label that appears when a control is hovered or focused, positioned beside it and never taking focus.
+  - Examples: Icon buttons (Tooltips name icon-only triggers; the trigger keeps its own aria-label.); Controlled open state (open and onOpenChange let the parent read or drive the tooltip.); Truncated names (A cut file name shows in full on hover and focus.); Why a button is disabled (The disabled button stays focusable, so its tooltip can give the reason.)
+  - Defaults: defaultOpen=false; disabled=false; delay=400; closeDelay=0; timeout=400; side="top"; align="center"; sideOffset=8; arrow=false
+  - Related: popover, dropdown-menu
+- [Tree view](https://merino-ui.com/tree-view/markdown): Nested rows, such as folders and files, that open and close; one row can be current.
+  - Examples: Handbook navigation (Link rows inside a nav; the current link is marked as the current page.); Controlled (The parent owns the current file and one branch's open state.); A folder without access (disabled keeps a locked folder in view but closed.); Loaded on open (The first opening of a folder shows a spinner until its files arrive.)
+  - Defaults: defaultValue=null; TreeItem defaultOpen=false; TreeItem disabled=false
+  - Related: collapsible, siderail, app-sidebar
+
+## AI
+
+- [Answer feedback](https://merino-ui.com/answer-feedback/markdown): Thumbs up or down for an answer; thumbs down asks what was wrong.
+  - Examples: Your own reasons (Pass reasons that fit what was generated, and read them in onSubmit.); Controlled rating (Keep the rating in your state, such as to restore a saved one.)
+  - Defaults: defaultValue=null; reasons=["Wrong facts", "Missed the question", "Too long", "Too vague"]; label="Rate this answer"; thanks="Thanks for the feedback"
+  - Related: streaming-answer, toggle, textarea
+- [Model picker](https://merino-ui.com/model-picker/markdown): Choose a model from a list with a short note each, and how much effort it should use.
+  - Examples: Controlled with effort (The model and the effort live in your state and go into the request.); A model that is locked (A disabled model stays listed so people see what an upgrade adds.)
+  - Defaults: defaultValue=the first model's id; defaultEffort="medium"; label="Model"; effortLabel="Effort"; disabled=false
+  - Related: prompt-field, select, radio-group
+- [Prompt field](https://merino-ui.com/prompt-field/markdown): A text box for asking an AI: grows as you type, holds attached files and tools, and turns Send into Stop.
+  - Examples: Model picker in the tools slot (The tools slot takes any control; here the person picks a model before asking.); Stopping an answer (While busy, the Stop button or Escape calls onStop.)
+  - Defaults: label="Message"; placeholder="Ask anything"; defaultValue=""; busy=false; files=[]; maxRows=8; disabled=false
+  - Related: streaming-answer, model-picker, textarea
+- [Streaming answer](https://merino-ui.com/streaming-answer/markdown): An answer that arrives piece by piece, with its status, a calm caret, and Copy and Try again.
+  - Examples: Conversation (Prompt field, Model picker and this answer joined with a stand-in stream you replace with your own.); Your own Markdown (renderText draws the text with the renderer you already use.); With feedback (Answer feedback sits under a finished answer.)
+  - Defaults: renderText=plain paragraphs
+  - Related: prompt-field, answer-feedback, copy-button
+
+## Motion recipes
+
+17 free motion recipes. Each installs one stylesheet (and a small hook or component where it needs one) into `components/merino-ui/motion/`; they read the foundation's motion tokens.
+
+- [Busy button](https://merino-ui.com/busy-button/markdown): A submit control swaps its label for three pulsing dots while work runs, without changing its width.
+  - Examples: Submit that waits (The form button turns busy for the length of the request.); Idle button (Without aria-busy the button shows its label and the dots stay hidden.)
+  - Related: check-draw, press, error-nudge
+- [Check draw](https://merino-ui.com/check-draw/markdown): A check mark draws itself in two strokes when something is confirmed.
+  - Examples: Completed step (A step in a checklist draws its check once it is done.); Toggle with text (Pressing the button draws or clears the check beside the status text.)
+  - Related: icon-swap, busy-button, error-nudge
+- [Drag and glide](https://merino-ui.com/drag-glide/markdown): Content is dragged with a mouse or pen, then glides to rest or to a snap point without overshooting.
+  - Examples: Drag a scrolling row (A native scroller keeps touch and trackpad; a mouse can drag it too.); Move a canvas (Both directions, inside bounds, resting where the flick ends.)
+  - Defaults: axis="x"; touch=false
+  - Related: slide-from-edge, reorder-glide, sliding-indicator
+- [Error nudge](https://merino-ui.com/error-nudge/markdown): A field shakes sideways once when its entry is rejected, so a failure is noticed without a pop-up.
+  - Examples: Wrong password (A rejected password nudges the field and shows the reason.); Invalid on load (A field that is already invalid when it mounts nudges once and stays still.)
+  - Related: check-draw, busy-button, text-swap
+- [Fold open](https://merino-ui.com/fold-open/markdown): A region unfolds to its natural height and folds back, pushing what is below it.
+  - Examples: FAQ rows (Two questions each fold open on their own.); Option reveals a field (Choosing the checkbox unfolds an extra field under it.)
+  - Related: list-enter-leave, grow-from-trigger, slide-from-edge
+- [Grow from trigger](https://merino-ui.com/grow-from-trigger/markdown): A popup scales and fades out of the control that opened it, and back into it when it closes.
+  - Examples: Origin at the right edge (A trigger on the right sets the origin to the top right corner.); Closed by default (The surface starts closed and inert, then grows when the button is pressed.)
+  - Defaults: --merino-grow-origin=top left
+  - Related: slide-from-edge, fold-open, rise-in
+- [Icon swap](https://merino-ui.com/icon-swap/markdown): Two icons share one spot and trade places with a quick scale, blur and fade.
+  - Examples: Menu and close (A menu button's two bars swap with a close mark as the menu opens.); Play and pause (The playback button swaps its icon and its accessible name together.)
+  - Defaults: data-state="a"
+  - Related: check-draw, press, text-swap
+- [List enter and leave](https://merino-ui.com/list-enter-leave/markdown): Rows grow in when added and shrink out when removed, so the rows around them glide instead of jump.
+  - Examples: Tags that leave (Removing a tag folds it out before it is deleted.); Rows that arrive (Rows grow in as they are added to the end of the list.)
+  - Related: fold-open, reorder-glide, rise-in
+- [Number tick](https://merino-ui.com/number-tick/markdown): Each digit of a number rolls to its new value, so a changing count reads as a change and not a flicker.
+  - Examples: Price (A price with a decimal separator keeps its separator still while the digits roll.); Static count (A number that never changes renders as plain digits with no motion.)
+  - Defaults: locale="en-US"
+  - Related: text-swap, rise-in, sliding-indicator
+- [Press](https://merino-ui.com/press/markdown): Any pressable surface scales down slightly while held and springs back on release.
+  - Examples: Pressable tile (A whole tile is the button, so the whole tile presses.); Link that presses (A link styled as a button presses the same way.)
+  - Related: busy-button, icon-swap, check-draw
+- [Reorder glide](https://merino-ui.com/reorder-glide/markdown): Items that change place glide to their new position instead of teleporting.
+  - Examples: Sort by name (A button sorts the rows and each row glides to its new place.); Wrapping tiles (Tiles in a wrapping row glide in two directions when they are shuffled.)
+  - Related: list-enter-leave, sliding-indicator, fold-open
+- [Rise in](https://merino-ui.com/rise-in/markdown): Content fades up into place on the enter spring when it mounts, optionally staggered by an index, and leaves faster.
+  - Examples: Staggered list (Each row sets its index, so the rows arrive one after another.); Single panel (One panel rises in once, with no index.)
+  - Defaults: --merino-rise-index=0
+  - Related: grow-from-trigger, list-enter-leave, step-forward-back
+- [Skeleton reveal](https://merino-ui.com/skeleton-reveal/markdown): Placeholders fade out while the real content fades in over them, in the same space.
+  - Examples: Card that loads (A card shows two placeholder lines and reveals its text once the data is ready.); Already loaded (A region that is ready on first render shows its content with the placeholder hidden.)
+  - Related: skeleton, rise-in, busy-button
+- [Slide from edge](https://merino-ui.com/slide-from-edge/markdown): A panel slides in from the left, right, top or bottom edge and back out the same way.
+  - Examples: Bottom sheet (A sheet pinned to the bottom edge slides up and down.); Left navigation (A navigation panel slides in from the left edge.)
+  - Defaults: data-edge="right"
+  - Related: grow-from-trigger, fold-open, rise-in
+- [Sliding indicator](https://merino-ui.com/sliding-indicator/markdown): A bar under the active tab or link glides to the next one instead of jumping.
+  - Examples: Navigation links (Links mark the current page with aria-current while the bar follows it.); Segmented control (Two options share one bar that moves between them.)
+  - Related: step-forward-back, reorder-glide, press
+- [Step forward and back](https://merino-ui.com/step-forward-back/markdown): A multi-step flow slides the next step in from the right and the previous one in from the left.
+  - Examples: Two-step form (Next slides the second step in from the right; Back returns from the left.); First step on load (With no direction set, the first step appears without moving.)
+  - Related: sliding-indicator, rise-in, text-swap
+- [Text swap](https://merino-ui.com/text-swap/markdown): Changing text fades and blurs out while the new text fades in over it, in the same spot.
+  - Examples: Status line (A status line announces each change politely while the text swaps.); Heading that follows a tab (A heading swaps its words when another option is chosen.)
+  - Related: icon-swap, number-tick, error-nudge
+
+## Pro
+
+Listed in the catalog only; the source needs a Pro licence.
+
+- Activity heatmap: A year of activity with one square per day, shaded by how much happened, with a year switch, a tooltip that follows the pointer or the arrow keys, a legend that filters the days by shade, and a bar that reads the chosen day. On a phone the year folds into two halves instead of scrolling.
+- Agent steps: An agent's run, step by step: status, input and output, approvals and Try again.
+- App sidebar: A vertical navigation panel with labelled groups, active state, badges and folding groups that collapses to an icon rail with tooltips.
+- Bar chart: A bar chart drawn in plain SVG for one or several named series, side by side or stacked, with a Checkbox legend and a column highlight that follows the mouse and that arrow keys step from category to category, reading every shown value aloud and on screen.
+- Code steps: A snippet that changes step by step: words that stay glide to their new place, changed lines are marked with a bar in the margin, and a note beside the code says why.
+- Command menu: A keyboard-first command palette in a dialog: search, groups, nested pages, recent items, async results, per-item shortcuts and a global open shortcut.
+- Confirm button: Asks before a destructive action, in place, by press and hold or in a dialog, then shows working and done and can offer Undo.
+- Cover flow: Pictures of any shape stand on one floor under one light. Throw the rail and each cover turns to face you as it passes, over its own shadow and reflection.
+- Data table: A data table on the free table with sorting, global and per-column filters, column visibility, resizing and pinning, row selection with shift-range, a sticky header and windowed rows that stay smooth at 10,000 rows.
+- Date range picker: A field that opens two months side by side to choose a start and end date, with presets, full keyboard support, locale-aware names and week start, and min, max and disabled days.
+- Deconstructed carousel: A row of cards whose layers stand apart while they travel, join in the middle, and can be taken apart into named parts.
+- Delivery route: Shows where an order, a repair or an application is: a pointer draws the route from stop to stop, dots show the way that is left, and the expected time rolls along.
+- Domino: Before a delete, the thing and its linked items stand as domino tiles: push the first one and everything that goes with it falls, what stays keeps standing.
+- Donut chart: A donut chart drawn in plain SVG with a legend and a slider that arrow keys step from segment to segment, reading each amount and share; pointing at a segment or its legend row picks it too.
+- Draggable gallery: An endless wall of pictures dragged in any direction, that trails behind the grab, settles on a picture, zooms and opens a picture where it stands.
+- Fair hour: Finds an hour for people in different cities. One frame runs through everyone's day, and marks beside each name count who met outside working hours before, so people take turns.
+- Fan deck: Leaves on one rivet that fan out widest under the pointer: leaf through a small set of paints, finishes, colours, photos or files and choose one.
+- File dropzone: A drop area with a browse button that checks type, size and count, lists the chosen files with remove buttons and shows per-file upload progress and errors.
+- Guided tour: Walks a person through a page: each step rings one element, dims the rest and takes focus, with Back, Next and Skip tour.
+- Inline edit: Text that turns into a field on press and back into text when saved: Enter saves, Escape cancels, with validation and async saving.
+- Line chart: A line chart drawn in plain SVG for one or several named series and an optional dashed previous period, with a Checkbox legend and a crosshair that follows the mouse and that arrow keys step from point to point, reading every shown value aloud and on screen.
+- Loupe: A square loupe that rests on a picture, map or drawing, is carried over it by hand or keyboard, and measures what it shows along its frame.
+- Marbles: A vote with a budget: everyone spends the same number of marbles over ideas, one glass tube each, so a result shows how much people want something.
+- Multi-select: A searchable field that chooses several options as removable tags, with async search, creating new options, an overflow count and a selection limit.
+- Number scrubber: A numeric field whose label is a drag handle: scrub sideways to change the value, or type, use the arrow keys or the plus and minus buttons.
+- Parcel: A box people pull to size on a measured floor, with its price or size class changing along and a familiar object beside it for scale.
+- Peg board: A grid of yes or no choices that one drag sets: every hole it passes gets a peg, and a link joins the pegs beside each other so each row shows its pattern.
+- Photo strip: A few photos of one thing inside one card: swiped through in place, with two arrows, arrow keys and a dot for each photo.
+- Pivot table: A pivot table that people set up themselves: drag a field down or across and it adds up again, with a line along every row that steps up and down with the figures.
+- Quiet hours: Sets when messages may reach a person, drawn against the messages of the last day. Pull the hours along the line: messages inside sink and gather at the end, so people see what would have waited.
+- Request trace: Shows what one request waited for. Pull the end of a step to see whether the answer would come sooner, and which step holds it up then.
+- Seesaw: Two linked numbers on one plank, such as months and the payment a month: pull one end down and the other rises, with what the choice costs in the foot.
+- Selection bar: Rises in once rows are picked, with the count, the bulk actions and a clear button in one toolbar; Escape clears.
+- Siderail: A floating side menu with pages inside sections, an unread count, an icon rail that still shows where you are and a second column for folders.
+- Signature seal: A field to sign on by finger, pen or mouse. The line swells and thins like ink, a typed name writes itself, and signing bends the signature round into a seal of its own.
+- Sleep goal: A 24-hour dial for a night's sleep: drag bedtime, the time to wake up or the whole night, and watch the moon grow full as the hours reach the goal.
+- Sortable list: A list a person puts in order by dragging the grip, or from the grip's menu; a screen reader hears the new position.
+- Sources: Numbered citations in an answer that light their source cards and preview the passage.
+- Span slider: A price, date, size or time range between two grips on an axis: pull a grip to make it wider, carry the whole range by the grip on its measuring line, and read its width there.
+- Sparkline: A small trend line with no axes, drawn in plain SVG in a token colour, for a table cell, a metric card or a line of text.
+- True size: A product shown at its real size. A person holds a bank card or coin to the screen once and pulls a line until it touches; from then on products are drawn in true millimetres.
+- Unsaved changes bar: Shows while a form has changes, with the count, Discard and Save changes; it saves on Ctrl S and asks before the page is left.
+- Voice line: One line that shows what a voice feature is doing: a row of dots while waiting, a swing with a voice, a ring while thinking and slow waves while speaking.
+- Activity feed: A feed of who did what and when, grouped by day, with optional quoted detail and a button for older events.
+- API keys: A list of API keys, where a new key is shown once with a copy button and a warning.
+- Billing overview: The current plan, how much of each limit is used and when the next charge is.
+- FAQ: A heading and an optional contact line beside a list of questions that open into answers.
+- Feature grid: A section heading over a grid of features: an icon, a title, a sentence and an optional link each.
+- Feature voting: A card of requests people vote on, with a segmented stage filter, an arrow and a rolling count on each vote, a Suggest dialog and a sign-in popover.
+- Header and hero: A site header on the navigation menu, then a headline with a line of text and two actions.
+- Import bench: Brings a list of customers, products or orders into an app: lines link the file's columns to your fields, and wrong cells are fixed in the same view.
+- Invite people: Invite several people at once: email addresses as tags, one role and the seats left.
+- Logos and quotes: A row of customer logos over one to three quotes with the person's name, role and photo.
+- Month planner: A month of events in which every week stays folded and one opens in place, its thin bands growing into blocks on the hours of the day.
+- Notification center: Recent notifications with unread rows marked and a Mark all read button.
+- Onboarding checklist: A getting-started list with a progress bar, ticked steps and the next step opened with its action.
+- Page header: The top of a list page: breadcrumb, title with count, actions and a bar of removable filter chips.
+- Pricing table: Plan cards with a monthly and yearly switch, a recommended plan, feature lists and a button each.
+- Reset password: The page behind a reset link: a new password with live rules, typed twice, then saved.
+- Schedule: Work on a calendar as bars in rows, tied by lines that show one dot for each spare day and run full in the accent when there is none.
+- Settings sections: A settings page body of stacked sections split by hairlines, each saving on its own with a toast: profile, preferences, notifications and a danger zone that deletes the workspace once its name is typed.
+- Sign-in form: An email and password form with provider buttons, field checks, a pending state and failure messages.
+- Sign-up form: A work email and a password with live rules, provider buttons, a pending state and failure messages.
+- Footer: A page footer that opens with a call to action, then the brand, columns of links and a legal line.
+- Stats overview: A responsive row of key metrics, each with a headline number, a signed change, an optional trend line and an optional link.
+- Team members: A list of workspace members with a role picker and a remove action on each row, and an invite button.
+- Trend card: A card that frames a trend: a headline figure whose digits roll, its change against the previous period, a 7 days, 30 days or 12 months switch on Tabs and a Line chart of this period over the last one, dashed, that redraws when the range changes.
+- Verify code: The emailed-code step: one box per digit, sending on its own when full, and a timed resend.
+- Kanban board: A kanban board: cards dragged to any place in any column, the same moves from each card's menu, a details panel and one column at a time on a phone.
+- Dashboard screen: A dashboard page: app sidebar, key metrics, recent activity and a getting-started card.
+- Error screen: A full page for a missing address or a server fault, with a way back, other places to go and a reference to copy.
+- Feature voting screen: A public roadmap page: a stage strip that reads from idea to shipped with big counts, a list people vote on, and a rail with how voting works and what shipped lately.
+- Inbox screen: A list of mail beside a reading pane with a reply field.
+- Landing screen: A whole landing page from the marketing blocks: header and hero, customers, features, plans, questions and footer.
+- Order screen: The page of one order around its route: pull the grip back and the time that was promised, the order, the address and the last message are what was known at that moment.
+- Planner screen: A planning page around a month: loose jobs wait beside the calendar, and a job held over a day shows how much room that day would have left.
+- Records screen: A page of clients, orders or tickets: a list with a search field and a panel with the open record.
+- Roadmap screen: A roadmap of numbered phases down a timeline, each with its milestones: solid up to where the work is and dashed ahead, in columns or as cards on alternating sides.
+- Roles screen: A page on which an owner decides what each role may do, with a small live copy of the app beside the board: take a right away and that part leaves the copy, save when it looks right.
+- Settings screen: A settings page with tabs for the profile form, the team members, notification switches, billing and API keys.
+- Sign-in screen: A full-page sign-in with its code and new-password steps, with a brand panel and a customer quote beside it on wide screens.
+- Sign screen: A page to read and sign a document. Every place that asks for something has a mark on the page's edge, and a seal closes part by part as the places are done.
+- Sign-up screen: A full-page sign-up: the sign-up form, with the steps that follow it beside it on wide screens.
+- Card to detail: A card opens into its detail view and closes back into the card, so the two read as one thing.
+- Command morph: The command menu opens out of the control that opened it, closes back into it, and its rows arrive in sequence.
+- Dashboard cascade: A dashboard arrives as one sequence: the sidebar, the title row, each stat, then the feed and the checklist.
+- Drag reorder: A vertical list is reordered by hand: the row follows the pointer, the others step aside, and the row settles into the gap.
+- Drag to dismiss: Rows follow the pointer sideways, then spring back or fly out when released past a threshold.
+- Range sweep: When both ends of a date range are chosen, the days between them arrive in order from the start.
+- Save flow: A save from press to answer: fields settle, the button settles on success, the form nudges on failure, a status line rises in.
+- Sidebar fold: Folding the sidebar to its rail and back moves what is inside it: labels slide out row by row, icons settle in.
+
+## Optional
+
+- [Catalog](https://merino-ui.com/catalog.json): every item's metadata
+- [Full documentation](https://merino-ui.com/llms-full.txt): every free item's page in one file
+- [Changelog](https://merino-ui.com/docs/changelog/markdown): every release of the free set, newest first
+- [Roadmap](https://merino-ui.com/roadmap): what is planned and being built, what shipped, and a place to vote or suggest an idea
+- [Articles](https://merino-ui.com/articles.txt): guides, and comparisons with other libraries that name a source and a checked date for every fact

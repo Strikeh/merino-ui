@@ -1,0 +1,188 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "avatar",
+  "title": "Avatar",
+  "description": "A person's picture with an initials fallback, optional presence dot, five sizes and an overlapping group with a +N count.",
+  "tier": "free",
+  "kind": "component",
+  "category": "data-display",
+  "tags": ["avatar", "profile", "user"],
+  "keywords": [
+    "profile picture",
+    "initials",
+    "user image",
+    "presence",
+    "member stack",
+    "avatar group"
+  ],
+  "dependencies": ["@base-ui/react"],
+  "registryDependencies": ["merino-ui-foundation", "merino-ui-core"],
+  "files": [
+    {
+      "path": "avatar.tsx"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "Showing who owns, wrote or belongs to something.",
+    "A compact list of members, with AvatarGroup."
+  ],
+  "whenNotToUse": [
+    "A logo or product image; use a plain image.",
+    "A status without a person; use a status dot."
+  ],
+  "examples": [
+    {
+      "title": "Sizes and square shape",
+      "note": "Five sizes from xs to xl, as circles and as rounded squares. The people are invented and the pictures are made with AI.",
+      "demo": "sizes-shapes.example.tsx"
+    },
+    {
+      "title": "Presence status",
+      "note": "A status dot on the corner, named for assistive technology through statusLabel.",
+      "demo": "presence.example.tsx"
+    },
+    {
+      "title": "Group with overflow",
+      "note": "AvatarGroup stacks avatars and collapses those beyond max into a +N count.",
+      "demo": "group-overflow.example.tsx"
+    },
+    {
+      "title": "Initials in a group",
+      "note": "Without pictures, the initials move aside for the next avatar, so each stays readable at all five sizes.",
+      "demo": "initials-group.example.tsx"
+    }
+  ],
+  "related": ["badge", "card"],
+  "props": [
+    {
+      "name": "size",
+      "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
+      "default": "\"md\"",
+      "notes": "Avatar and AvatarGroup: defaults to md."
+    },
+    {
+      "name": "shape",
+      "type": "\"circle\" | \"square\"",
+      "default": "\"circle\"",
+      "notes": "Avatar: defaults to circle."
+    },
+    {
+      "name": "status",
+      "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\"",
+      "notes": "Avatar: shows a presence dot. Pair it with statusLabel."
+    },
+    {
+      "name": "statusLabel",
+      "type": "string",
+      "notes": "Avatar: accessible name of the status dot, such as Online."
+    },
+    {
+      "name": "src",
+      "type": "string",
+      "notes": "AvatarImage: picture address. It renders through the image component of UiProvider."
+    },
+    {
+      "name": "alt",
+      "type": "string",
+      "notes": "AvatarImage: required. Use the person's name, or an empty string when the name is written beside it."
+    },
+    {
+      "name": "delay",
+      "type": "number",
+      "notes": "AvatarFallback: milliseconds to wait before showing the fallback, to avoid a flash on fast loads."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "notes": "AvatarGroup: required. Names the group for assistive technology."
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "default": "4",
+      "notes": "AvatarGroup: avatars shown before the rest collapse into +N. Defaults to 4."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "Every part: merged last, so a Tailwind utility overrides the default."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "notes": "Avatar and AvatarGroup: applied to the root."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLElement>",
+      "notes": "React 19 ref prop on every part; Avatar's points at the root span."
+    }
+  ],
+  "keyboard": [],
+  "accessibility": [
+    "The picture needs alt text; the initials fallback is real text.",
+    "The status dot is role=img named by statusLabel; colour is never the only signal.",
+    "AvatarGroup is role=group with a required label; the +N count reads as 'N more'.",
+    "Not focusable; wrap it in a button or link when it is an action."
+  ],
+  "motion": "None.",
+  "responsive": "Fixed sizes from 1.25 rem to 4 rem; the group overlaps by 2 to 14 px, more at larger sizes, at every width. Initials move to the middle of the part the next avatar leaves free, and are slightly smaller at xs and sm.",
+  "notesForAI": [
+    "Compose Avatar with AvatarImage and AvatarFallback; always include a fallback with initials.",
+    "Put several Avatar children in AvatarGroup instead of styling the overlap yourself.",
+    "Set statusLabel whenever status is set.",
+    "Status dots are hidden inside AvatarGroup."
+  ],
+  "settings": [
+    {
+      "prop": "src",
+      "label": "Picture",
+      "on": "/mara-jensen.webp",
+      "start": true,
+      "code": false
+    },
+    {
+      "prop": "size",
+      "label": "Size",
+      "names": {
+        "xs": "Extra small",
+        "sm": "Small",
+        "md": "Medium",
+        "lg": "Large",
+        "xl": "Extra large"
+      }
+    },
+    {
+      "prop": "shape",
+      "label": "Shape"
+    },
+    {
+      "prop": "status",
+      "label": "Status",
+      "madeOf": ["status", "statusLabel"],
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "success",
+          "label": "Online"
+        },
+        {
+          "value": "warning",
+          "label": "Away"
+        },
+        {
+          "value": "danger",
+          "label": "Busy"
+        },
+        {
+          "value": "neutral",
+          "label": "Offline"
+        }
+      ]
+    }
+  ]
+}

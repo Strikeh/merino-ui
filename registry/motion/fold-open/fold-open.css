@@ -1,0 +1,35 @@
+/* Animating grid rows from 0fr to 1fr reaches the content's natural height without measuring it. */
+[data-merino-fold] {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition-property: var(--merino-fold-props, grid-template-rows, opacity);
+  transition-duration: var(--merino-dur-base);
+  transition-timing-function: var(--merino-ease-standard);
+}
+
+[data-merino-fold][data-state="open"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+[data-merino-fold] > [data-merino-fold-content] {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Reduced motion is set the way the foundation sets its tokens, as custom properties, so the nearest
+   data-motion switch wins, on the element itself or above it. "initial" restores full motion. */
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion]) {
+    --merino-fold-props: opacity;
+  }
+}
+
+[data-motion="reduced"] {
+  --merino-fold-props: opacity;
+}
+
+[data-motion="full"] {
+  --merino-fold-props: initial;
+}

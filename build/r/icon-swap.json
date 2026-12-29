@@ -1,0 +1,39 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-swap",
+  "type": "registry:ui",
+  "title": "Icon swap",
+  "description": "Two icons share one spot and trade places with a quick scale, blur and fade.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://merino-ui.com/r/merino-ui-foundation.json"
+  ],
+  "files": [
+    {
+      "path": "icon-swap/icon-swap.css",
+      "type": "registry:ui",
+      "target": "components/merino-ui/motion/icon-swap.css",
+      "content": "/* The blur and the shrink are derived from the enter tokens and a shrink factor, so reduced motion removes them. */\n[data-merino-icon-swap] {\n  display: inline-grid;\n}\n\n[data-merino-icon-swap] > [data-icon] {\n  grid-area: 1 / 1;\n  opacity: 0;\n  scale: calc(var(--merino-enter-scale) - var(--merino-icon-shrink, 0.4));\n  filter: blur(calc(var(--merino-enter-y) / 2));\n  transition-property: opacity, scale, filter;\n  transition-duration: var(--merino-dur-base);\n  transition-timing-function: var(--merino-ease-standard);\n}\n\n[data-merino-icon-swap]:not([data-state=\"b\"]) > [data-icon=\"a\"],\n[data-merino-icon-swap][data-state=\"b\"] > [data-icon=\"b\"] {\n  opacity: 1;\n  scale: 1;\n  filter: blur(0);\n}\n\n/* Reduced motion is set the way the foundation sets its tokens, as custom properties, so the nearest\n   data-motion switch wins, on the element itself or above it. \"initial\" restores full motion. */\n@media (prefers-reduced-motion: reduce) {\n  :root:not([data-motion]) {\n    --merino-icon-shrink: 0;\n  }\n}\n\n[data-motion=\"reduced\"] {\n  --merino-icon-shrink: 0;\n}\n\n[data-motion=\"full\"] {\n  --merino-icon-shrink: initial;\n}\n"
+    }
+  ],
+  "categories": [
+    "motion"
+  ],
+  "docs": "Import components/merino-ui/motion/icon-swap.css in your global stylesheet, after merino-ui.css.",
+  "meta": {
+    "tier": "free",
+    "kind": "motion",
+    "tags": [
+      "motion",
+      "icon",
+      "crossfade"
+    ],
+    "keywords": [
+      "icon morph",
+      "toggle icon",
+      "copy to check",
+      "menu to close",
+      "crossfade icon"
+    ]
+  }
+}

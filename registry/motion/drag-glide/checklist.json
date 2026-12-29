@@ -1,0 +1,8 @@
+{
+  "contract": 1,
+  "checks": {
+    "behavior": "drag-glide.test.tsx",
+    "reducedMotion": "drag-glide.test.tsx",
+    "demo": "drag-glide.demo.tsx"
+  }
+}

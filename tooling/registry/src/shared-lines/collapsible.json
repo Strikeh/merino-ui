@@ -1,0 +1,10 @@
+[
+  "\"data-disabled:cursor-not-allowed data-disabled:text-fg-disabled\",",
+  "<button type=\"button\" onClick={() => setOpen(true)}>",
+  "onOpenChange={(open) => onChange(\"open\", open)}",
+  "open={values.open === true}",
+  "<path d=\"m6 4 4 4-4 4\" />",
+  "// Turned, not mirrored: a mirrored arrow would point up once the panel is open.",
+  "<BaseCollapsible.Trigger",
+  "</BaseCollapsible.Trigger>"
+]

@@ -1,0 +1,13 @@
+{
+  "contract": 1,
+  "interactive": true,
+  "checks": {
+    "contract": "model-picker.test.tsx",
+    "interaction": "model-picker.test.tsx",
+    "keyboard": "model-picker.test.tsx",
+    "axe": "model-picker.test.tsx",
+    "themeOverride": "model-picker.demo.tsx",
+    "keyboardPath": "model-picker.demo.tsx",
+    "visual": "model-picker.demo.tsx"
+  }
+}

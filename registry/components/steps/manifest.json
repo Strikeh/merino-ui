@@ -1,0 +1,136 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "steps",
+  "title": "Steps",
+  "description": "Numbered steps that say where a person is in a flow: done, current and next, with links back to done steps.",
+  "tier": "free",
+  "kind": "component",
+  "category": "feedback",
+  "tags": ["steps", "progress", "navigation", "wizard"],
+  "keywords": ["stepper", "steps", "wizard progress", "checkout steps", "onboarding steps"],
+  "dependencies": ["@base-ui/react"],
+  "registryDependencies": ["merino-ui-foundation", "merino-ui-core"],
+  "files": [
+    {
+      "path": "steps.tsx"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "A flow of three to six steps, such as onboarding, checkout or a new invoice, where knowing what comes next helps.",
+    "When a person may go back to a finished step: give done steps an href."
+  ],
+  "whenNotToUse": [
+    "A single long form; use sections with headings.",
+    "Moving between peer views in any order; use tabs.",
+    "Showing how much of a task has run; use a progress bar."
+  ],
+  "examples": [
+    {
+      "title": "Vertical with descriptions",
+      "note": "A column of steps for a side panel, each with a line of detail, the first two linking back.",
+      "demo": "vertical.example.tsx"
+    },
+    {
+      "title": "Driven by Back and Continue",
+      "note": "The flow's own buttons move current; the steps only show where the person is.",
+      "demo": "with-buttons.example.tsx"
+    },
+    {
+      "title": "A step with an error",
+      "note": "The flow stays on the failed step, says why under its label and explains in an alert.",
+      "demo": "with-error.example.tsx"
+    },
+    {
+      "title": "A column when narrow",
+      "note": "orientation follows the width of the box: a row from 448 px, a column below.",
+      "demo": "responsive.example.tsx"
+    }
+  ],
+  "related": ["progress", "tabs", "pagination"],
+  "props": [
+    {
+      "name": "steps",
+      "type": "{ label: ReactNode; description?: ReactNode; href?: string }[]",
+      "notes": "Required. The steps in order. href links a done step back to its page."
+    },
+    {
+      "name": "current",
+      "type": "number",
+      "notes": "Required. Index of the current step, from 0. Earlier steps are done, later ones next."
+    },
+    {
+      "name": "orientation",
+      "type": "\"horizontal\" | \"vertical\"",
+      "default": "\"horizontal\"",
+      "notes": "A row with labels under the numbers, or a column with labels beside them."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "\"Progress\"",
+      "notes": "Accessible name of the steps navigation."
+    },
+    {
+      "name": "doneLabel",
+      "type": "string",
+      "default": "\"done\"",
+      "notes": "Read by screen readers after a done step's label."
+    },
+    {
+      "name": "render",
+      "type": "ReactElement | (props) => ReactElement",
+      "notes": "Renders another element in place of the root nav."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "Merged last on the root, so a Tailwind utility overrides the default."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "notes": "Applied to the root."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLElement>",
+      "notes": "React 19 ref prop; points at the root element."
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "Tab",
+      "action": "Moves through the links of done steps; the current and next steps are not tab stops."
+    },
+    {
+      "keys": "Enter",
+      "action": "Follows a done step's link back to it."
+    }
+  ],
+  "accessibility": [
+    "The root is a navigation landmark named by label, holding an ordered list, so the count and position are read.",
+    "The current step carries aria-current=\"step\"; done steps add a hidden \"done\" after their label.",
+    "Numbers and the check mark are hidden from assistive technology; the list position says the same.",
+    "On touch devices a done step's link has a hit area of at least 44 px without changing the layout."
+  ],
+  "motion": "When current moves, the markers change colour over --merino-dur-base. Nothing moves, so reduced motion keeps only that colour fade. To slide a step's content, use the step-forward-back recipe in the flow itself.",
+  "responsive": "Fills its container. In a row, labels wrap under their numbers on narrow screens and stay at least 12 px apart, since no step gets narrower than its longest word; use the vertical orientation in panels narrower than about 320 px or for more than four steps.",
+  "notesForAI": [
+    "Keep labels to one or two words; put detail in description.",
+    "Only done steps become links. Do not link next steps; the flow decides when a person can go on.",
+    "The Steps item shows position only; the flow's own buttons change current."
+  ],
+  "settings": [
+    {
+      "prop": "current",
+      "label": "Current step",
+      "start": 1,
+      "range": [0, 3]
+    },
+    {
+      "prop": "orientation",
+      "label": "Direction"
+    }
+  ]
+}

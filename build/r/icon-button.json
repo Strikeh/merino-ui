@@ -1,0 +1,43 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-button",
+  "type": "registry:ui",
+  "title": "Icon button",
+  "description": "A square button for one icon: the label names it and fills a tooltip, with an optional key hint.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "https://merino-ui.com/r/merino-ui-foundation.json",
+    "https://merino-ui.com/r/merino-ui-core.json",
+    "https://merino-ui.com/r/button.json",
+    "https://merino-ui.com/r/tooltip.json"
+  ],
+  "files": [
+    {
+      "path": "icon-button/icon-button.tsx",
+      "type": "registry:ui",
+      "target": "components/merino-ui/icon-button.tsx",
+      "content": "\"use client\";\n\nimport type { ReactNode, Ref } from \"react\";\nimport { cn } from \"./core\";\nimport { Button, type ButtonProps } from \"./button\";\nimport {\n  Tooltip,\n  TooltipContent,\n  TooltipShortcut,\n  TooltipTrigger,\n  type TooltipContentProps,\n  type TooltipSide,\n} from \"./tooltip\";\n\nexport interface IconButtonProps extends Omit<\n  ButtonProps,\n  \"iconOnly\" | \"count\" | \"children\" | \"aria-label\" | \"aria-labelledby\" | \"ref\"\n> {\n  /** The accessible name and the tooltip text. Required: an icon alone names nothing. */\n  label: string;\n  /** The icon. It is decorative, so the label names the button. */\n  children: ReactNode;\n  /** Set false to hide only the tooltip; the label still names the button. Defaults to true. */\n  tooltip?: boolean;\n  /** Side of the tooltip. Defaults to top. */\n  tooltipSide?: TooltipSide;\n  /** Where the tooltip mounts. Pass an element inside a themed subtree to inherit its theme. */\n  container?: TooltipContentProps[\"container\"];\n  ref?: Ref<HTMLElement>;\n}\n\n/** A square button for one icon, named by its label, which also fills a tooltip. */\nexport function IconButton({\n  label,\n  children,\n  shortcut,\n  tooltip = true,\n  tooltipSide = \"top\",\n  container,\n  variant = \"ghost\",\n  className,\n  ref,\n  ...props\n}: IconButtonProps) {\n  const control = (\n    <Button\n      ref={ref}\n      data-slot=\"icon-button\"\n      variant={variant}\n      iconOnly\n      className={cn(\"shrink-0\", className)}\n      aria-label={label}\n      shortcut={shortcut}\n      {...props}\n    >\n      {children}\n    </Button>\n  );\n  if (!tooltip) return control;\n  return (\n    <Tooltip>\n      <TooltipTrigger\n        data-slot=\"icon-button\"\n        // The tooltip repeats the button's name, so describing the button by it would read it twice.\n        aria-describedby={undefined}\n        render={control}\n      />\n      <TooltipContent side={tooltipSide} container={container}>\n        {label}\n        {shortcut ? <TooltipShortcut keys={shortcut} /> : null}\n      </TooltipContent>\n    </Tooltip>\n  );\n}\n"
+    }
+  ],
+  "categories": [
+    "actions"
+  ],
+  "meta": {
+    "tier": "free",
+    "kind": "component",
+    "tags": [
+      "icon",
+      "tooltip",
+      "action"
+    ],
+    "keywords": [
+      "icon button",
+      "toolbar button",
+      "square button",
+      "icon only button",
+      "button with tooltip"
+    ]
+  }
+}

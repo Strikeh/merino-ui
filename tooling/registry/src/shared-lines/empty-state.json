@@ -1,0 +1,5 @@
+[
+  "</EmptyStateDescription>",
+  "const [query, setQuery] = useState(\"\");",
+  "it(\"hides the icon from assistive technology\", () => {"
+]

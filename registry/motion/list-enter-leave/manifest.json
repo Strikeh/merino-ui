@@ -1,0 +1,94 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "list-enter-leave",
+  "title": "List enter and leave",
+  "description": "Rows grow in when added and shrink out when removed, so the rows around them glide instead of jump.",
+  "tier": "free",
+  "kind": "motion",
+  "category": "motion",
+  "tags": ["motion", "list", "height"],
+  "keywords": ["add item animation", "remove item", "list transition", "collapse row", "todo list"],
+  "dependencies": [],
+  "registryDependencies": ["merino-ui-foundation"],
+  "files": [
+    {
+      "path": "list-enter-leave.css",
+      "target": "components/merino-ui/motion/list-enter-leave.css"
+    },
+    {
+      "path": "list-enter-leave.ts",
+      "target": "components/merino-ui/motion/list-enter-leave.ts"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "A to-do list, notification list or tag list where the person adds and removes rows.",
+    "Rows that appear because of a live update."
+  ],
+  "whenNotToUse": [
+    "A list that only changes order; use reorder-glide.",
+    "A whole page or section that appears once; use rise-in."
+  ],
+  "examples": [
+    {
+      "title": "Tags that leave",
+      "note": "Removing a tag folds it out before it is deleted.",
+      "demo": "tags.example.tsx"
+    },
+    {
+      "title": "Rows that arrive",
+      "note": "Rows grow in as they are added to the end of the list.",
+      "demo": "arrivals.example.tsx"
+    }
+  ],
+  "related": ["fold-open", "reorder-glide", "rise-in"],
+  "props": [
+    {
+      "name": "data-merino-list-item",
+      "type": "attribute",
+      "notes": "Put it on each row wrapper. The wrapper's single child holds the row."
+    },
+    {
+      "name": "data-state",
+      "type": "\"leaving\"",
+      "notes": "Set it when a row is removed. Delete the row from the list when useLeaving calls back, not on animationend: that event never fires if the exit is off or cancelled."
+    }
+  ],
+  "keyboard": [],
+  "accessibility": [
+    "Remove the row's controls from the tab order as soon as it starts leaving, for example by also setting inert.",
+    "Announce the removal through your own live region if it matters; the recipe adds no announcements."
+  ],
+  "motion": "A new row grows from zero height and fades in over --merino-dur-base with --merino-ease-enter; a leaving row folds to zero height and fades out over --merino-dur-fast with --merino-ease-exit. This is one of two recipes that animate height. With reduced motion (system setting or data-motion=\"reduced\") rows only fade, and the list rearranges at once.",
+  "timeline": [
+    {
+      "property": "grid-template-rows",
+      "token": "--merino-dur-base",
+      "phase": "enter"
+    },
+    {
+      "property": "opacity",
+      "token": "--merino-dur-base",
+      "phase": "enter"
+    },
+    {
+      "property": "grid-template-rows",
+      "token": "--merino-dur-fast",
+      "phase": "exit"
+    },
+    {
+      "property": "opacity",
+      "token": "--merino-dur-fast",
+      "phase": "exit"
+    }
+  ],
+  "motionGroup": "enter-exit",
+  "responsive": "Row height follows the content, so wrapping text at narrow widths needs no change.",
+  "notesForAI": [
+    "Wrap each row in an element with data-merino-list-item and put the row inside one child.",
+    "On remove, set data-state=\"leaving\" and inert, and delete the row when useLeaving calls back: it fires when the exit ends, is cancelled, or never runs.",
+    "The row's child is clipped with overflow hidden while it animates; keep focus rings inside the row's padding."
+  ],
+  "postInstall": "Import components/merino-ui/motion/list-enter-leave.css in your global stylesheet, after merino-ui.css.",
+  "usedBy": ["activity-feed"]
+}

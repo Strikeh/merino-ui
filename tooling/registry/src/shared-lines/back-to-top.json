@@ -1,0 +1,12 @@
+[
+  "// eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex",
+  "expect(onClick).toHaveBeenCalledTimes(1);",
+  "hook: \"--merino-track-on\",",
+  "const element = resolve(target);",
+  "type TooltipContentProps,",
+  "} from \"../tooltip/tooltip\";",
+  "container?: TooltipContentProps[\"container\"];",
+  "expect(themeOf(await screen.findByRole(\"tooltip\"))).toBe(\"dark\");",
+  "const scroller = useRef<HTMLDivElement>(null);",
+  "const schedule = () => {"
+]

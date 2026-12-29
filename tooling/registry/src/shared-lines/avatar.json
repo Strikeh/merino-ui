@@ -1,0 +1,8 @@
+[
+  "const { rerender } = render(",
+  "hook: \"--merino-surface-active\",",
+  "{people.map((person) => (",
+  "\"model\": \"text2image_soul_v2\",",
+  "<Avatar key={person.name} size=\"sm\">",
+  "const { Image } = useUiComponents();"
+]

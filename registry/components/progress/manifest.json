@@ -1,0 +1,162 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "progress",
+  "title": "Progress",
+  "description": "Progress for work with a known or unknown length, as a horizontal bar or a ring, with an optional label and value.",
+  "tier": "free",
+  "kind": "component",
+  "category": "feedback",
+  "tags": ["progress", "loading", "status"],
+  "keywords": [
+    "progress bar",
+    "upload",
+    "loading bar",
+    "completion",
+    "indeterminate",
+    "progress ring"
+  ],
+  "dependencies": ["@base-ui/react"],
+  "registryDependencies": ["merino-ui-foundation", "merino-ui-core"],
+  "files": [
+    {
+      "path": "progress.tsx"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "Showing how far an upload, import or multi-step task has got.",
+    "Showing that work is running when its length is unknown: pass value={null}."
+  ],
+  "whenNotToUse": [
+    "A value inside a known range that is not task progress, such as disk usage; use a meter.",
+    "Loading content of a known shape; use a skeleton."
+  ],
+  "examples": [
+    {
+      "title": "Custom range and format",
+      "note": "max and format show a value as gigabytes or euros instead of a percentage.",
+      "demo": "custom-range.example.tsx"
+    },
+    {
+      "title": "Tone from a threshold",
+      "note": "The tone switches from accent to warning to danger as a quota fills up.",
+      "demo": "threshold-tone.example.tsx"
+    },
+    {
+      "title": "Indeterminate to done",
+      "note": "A null value shows unknown length, then a number and a success tone once the work finishes.",
+      "demo": "indeterminate-to-done.example.tsx"
+    },
+    {
+      "title": "Ring",
+      "note": "shape=\"ring\" draws the same progress as a circle with the percentage inside, for a card or a file row.",
+      "demo": "ring.example.tsx"
+    },
+    {
+      "title": "Tones and sizes",
+      "note": "The tone says how the work goes; bars and rings come in three sizes.",
+      "demo": "tones.example.tsx"
+    }
+  ],
+  "related": ["skeleton", "status-dot", "toast"],
+  "props": [
+    {
+      "name": "value",
+      "type": "number | null",
+      "notes": "Required. Current value; null is indeterminate."
+    },
+    {
+      "name": "min",
+      "type": "number",
+      "default": "0",
+      "notes": "Defaults to 0."
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "default": "100",
+      "notes": "Defaults to 100."
+    },
+    {
+      "name": "shape",
+      "type": "\"bar\" | \"ring\"",
+      "default": "\"bar\"",
+      "notes": "A horizontal bar, or a ring with the value inside and the label beside it."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "\"md\"",
+      "notes": "Bar height, or ring diameter (32, 48 or 64 px). Defaults to md."
+    },
+    {
+      "name": "tone",
+      "type": "\"accent\" | \"success\" | \"warning\" | \"danger\"",
+      "default": "\"accent\"",
+      "notes": "Colour of the filled part. Defaults to accent."
+    },
+    {
+      "name": "label",
+      "type": "ReactNode",
+      "notes": "Visible name above the bar; also the accessible name."
+    },
+    {
+      "name": "showValue",
+      "type": "boolean",
+      "default": "false",
+      "notes": "Shows the formatted value beside the label, or inside a md or lg ring. Hidden while indeterminate."
+    },
+    {
+      "name": "format",
+      "type": "Intl.NumberFormatOptions",
+      "notes": "How the value is formatted for display and for assistive technology."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "Merged last on the root, so a Tailwind utility overrides the default."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "notes": "Applied to the root."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLDivElement>",
+      "notes": "React 19 ref prop; points at the root element."
+    }
+  ],
+  "keyboard": [],
+  "accessibility": [
+    "The root has role=progressbar with aria-valuenow, aria-valuemin and aria-valuemax; indeterminate omits aria-valuenow.",
+    "It needs an accessible name: pass label, aria-label or aria-labelledby.",
+    "Colour is not the only signal: show the value or a label for anything important."
+  ],
+  "motion": "The fill eases over --merino-dur-base: the bar's width, the ring's arc. Indeterminate slides a bar across the track, or turns a quarter arc around the ring, on a loop. With reduced motion the loop stops: the bar is a static, dimmed full track and the ring's arc stands still.",
+  "responsive": "The bar fills the width of its container; the header wraps no further than one line of label and value. The ring keeps its size and its label sits beside it.",
+  "notesForAI": [
+    "Always give it a name with label or aria-label.",
+    "Pass value={null} when the length is unknown, a number from min to max otherwise.",
+    "Use tone=\"success\" once complete or tone=\"danger\" after a failure; the bar itself does not change tone."
+  ],
+  "settings": [
+    {
+      "prop": "shape",
+      "label": "Shape"
+    },
+    {
+      "prop": "tone",
+      "label": "Colour"
+    },
+    {
+      "prop": "size",
+      "label": "Size"
+    },
+    {
+      "prop": "showValue",
+      "label": "Show value",
+      "start": true
+    }
+  ]
+}

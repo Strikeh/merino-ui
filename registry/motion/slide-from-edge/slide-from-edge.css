@@ -1,0 +1,56 @@
+/* The distance is the panel's own size, a ratio rather than a length, so no token applies. The travel
+   factor is 1 in full motion and 0 in reduced motion, which leaves the panel in place and fades it. */
+[data-merino-slide] {
+  --merino-slide-t: var(--merino-slide-travel, 1);
+  transition-property: var(--merino-slide-props, opacity, transform);
+  transition-duration: var(--merino-dur-slow);
+  transition-timing-function: var(--merino-ease-enter);
+}
+
+[data-merino-slide][data-state="open"] {
+  opacity: 1;
+  transform: translate(0%, 0%);
+}
+
+[data-merino-slide][data-state="closed"] {
+  opacity: 0;
+  transition-duration: var(--merino-dur-base);
+  transition-timing-function: var(--merino-ease-exit);
+  pointer-events: none;
+}
+
+[data-merino-slide][data-edge="left"][data-state="closed"] {
+  transform: translate(calc(-100% * var(--merino-slide-t)), 0%);
+}
+
+[data-merino-slide][data-edge="right"][data-state="closed"],
+[data-merino-slide]:not([data-edge])[data-state="closed"] {
+  transform: translate(calc(100% * var(--merino-slide-t)), 0%);
+}
+
+[data-merino-slide][data-edge="top"][data-state="closed"] {
+  transform: translate(0%, calc(-100% * var(--merino-slide-t)));
+}
+
+[data-merino-slide][data-edge="bottom"][data-state="closed"] {
+  transform: translate(0%, calc(100% * var(--merino-slide-t)));
+}
+
+/* Reduced motion is set the way the foundation sets its tokens, as custom properties, so the nearest
+   data-motion switch wins, on the element itself or above it. "initial" restores full motion. */
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion]) {
+    --merino-slide-travel: 0;
+    --merino-slide-props: opacity;
+  }
+}
+
+[data-motion="reduced"] {
+  --merino-slide-travel: 0;
+  --merino-slide-props: opacity;
+}
+
+[data-motion="full"] {
+  --merino-slide-travel: initial;
+  --merino-slide-props: initial;
+}

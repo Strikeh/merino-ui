@@ -1,0 +1,223 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "code-field",
+  "title": "Code field",
+  "description": "A one-time code input with one box per character; pasting a whole code fills every box. Built on Base UI OTP Field.",
+  "tier": "free",
+  "kind": "component",
+  "category": "forms",
+  "tags": ["input", "otp", "code", "verification", "form"],
+  "keywords": [
+    "otp input",
+    "verification code",
+    "one time code",
+    "pin input",
+    "sms code",
+    "pin field",
+    "passcode"
+  ],
+  "dependencies": ["@base-ui/react"],
+  "registryDependencies": ["merino-ui-foundation", "merino-ui-core"],
+  "files": [
+    {
+      "path": "code-field.tsx"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "A short code sent to a person: a text message code, an email code, a PIN.",
+    "An invite or backup code of a known length."
+  ],
+  "whenNotToUse": [
+    "A password or a long secret; use a password field.",
+    "A code of unknown length; use the text field."
+  ],
+  "examples": [
+    {
+      "title": "Sizes",
+      "note": "Small, medium and large boxes.",
+      "demo": "sizes.example.tsx"
+    },
+    {
+      "title": "Verify a phone",
+      "note": "onComplete checks the code the moment the last box is filled.",
+      "demo": "verify-phone.example.tsx"
+    },
+    {
+      "title": "Invite code",
+      "note": "Letters and digits, upper-cased as they are typed.",
+      "demo": "invite-code.example.tsx"
+    },
+    {
+      "title": "Sends the form when full",
+      "note": "autoSubmit submits the owning form at the last digit; name carries the code.",
+      "demo": "auto-submit.example.tsx"
+    },
+    {
+      "title": "Set a PIN",
+      "note": "Masked boxes, typed twice; a mismatch is named when you save.",
+      "demo": "set-a-pin.example.tsx"
+    },
+    {
+      "title": "Expired and locked codes",
+      "note": "error says why a code was refused; disabled keeps an old one in view.",
+      "demo": "expired-and-locked.example.tsx"
+    }
+  ],
+  "related": ["text-field", "number-field", "field"],
+  "props": [
+    {
+      "name": "label",
+      "type": "ReactNode",
+      "notes": "Required. Names the whole code; the boxes are grouped under it."
+    },
+    {
+      "name": "length",
+      "type": "number",
+      "default": "6",
+      "notes": "Number of characters, one box each."
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "notes": "Help text, linked with aria-describedby."
+    },
+    {
+      "name": "error",
+      "type": "ReactNode",
+      "notes": "Error message. Marks the field invalid and links the message."
+    },
+    {
+      "name": "invalid",
+      "type": "boolean",
+      "notes": "Invalid state without a message."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "\"md\"",
+      "notes": "Box size."
+    },
+    {
+      "name": "validationType",
+      "type": "\"numeric\" | \"alpha\" | \"alphanumeric\" | \"none\"",
+      "default": "\"numeric\"",
+      "notes": "Which characters the boxes accept."
+    },
+    {
+      "name": "dir",
+      "type": "\"ltr\" | \"rtl\"",
+      "default": "\"ltr\"",
+      "notes": "Which way the boxes run. They stay left to right on a right-to-left page, as digits do in Arabic and Hebrew. Pass rtl for a code in Arabic or Hebrew letters, with validationType none. The label and the messages follow the page."
+    },
+    {
+      "name": "mask",
+      "type": "boolean",
+      "default": "false",
+      "notes": "Hides the characters, for a PIN."
+    },
+    {
+      "name": "normalizeValue",
+      "type": "(value: string) => string",
+      "notes": "Rewrites typed or pasted text, such as upper-casing it."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "notes": "Controlled code. Pair with onValueChange."
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "notes": "Initial code when uncontrolled."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: string) => void",
+      "notes": "Called with the whole code on every change."
+    },
+    {
+      "name": "onComplete",
+      "type": "(value: string) => void",
+      "notes": "Called when every box is filled, by typing or by pasting the whole code."
+    },
+    {
+      "name": "autoSubmit",
+      "type": "boolean",
+      "default": "false",
+      "notes": "Submits the owning form when the code is complete."
+    },
+    {
+      "name": "render",
+      "type": "ReactElement | ((props, state) => ReactElement)",
+      "notes": "Renders the root as another element, keeping its hooks."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "Merged last onto the root element, so a Tailwind utility here overrides the default."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "notes": "Applied to the root element."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLDivElement>",
+      "notes": "React 19 ref prop; points at the root element."
+    }
+  ],
+  "settings": [
+    {
+      "prop": "size",
+      "label": "Size"
+    },
+    {
+      "prop": "length",
+      "label": "Boxes",
+      "range": [4, 8]
+    },
+    {
+      "prop": "mask",
+      "label": "Hide characters"
+    },
+    {
+      "prop": "invalid",
+      "label": "Invalid"
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "Tab",
+      "action": "The boxes are one tab stop; Tab moves on to the next control."
+    },
+    {
+      "keys": "ArrowLeft, ArrowRight",
+      "action": "Moves to the box on that side, in right-to-left pages too."
+    },
+    {
+      "keys": "Backspace",
+      "action": "Clears the box and steps back."
+    },
+    {
+      "keys": "Paste",
+      "action": "Spreads a pasted code across the boxes."
+    }
+  ],
+  "accessibility": [
+    "The boxes form a group named by the label; the description and error are linked to the group with aria-describedby.",
+    "The first box asks for autofill with autocomplete one-time-code, so a phone offers the code it received.",
+    "The boxes show a numeric keyboard on touch screens for a numeric code.",
+    "Touch devices get a 44 px minimum height."
+  ],
+  "motion": "Border and shadow change over the fast duration token. Nothing else moves; with reduced motion the changes are short. When a field that was fine is found wrong after the first render, the control nudges once, as the error-nudge recipe does; never while typing, and with reduced motion only the message appears.",
+  "responsive": "The boxes keep their size and sit in a row; six medium boxes fit a 360 px screen.",
+  "notesForAI": [
+    "Always pass label.",
+    "Use onComplete to verify; it fires when the last box is filled or a full code is pasted.",
+    "Keep length equal to the length of the code you send.",
+    "Leave dir out on a right-to-left page: a code in digits or Latin letters reads left to right there too.",
+    "Use mask for a PIN; do not use it for a code sent by text, since it blocks reading what you typed."
+  ]
+}

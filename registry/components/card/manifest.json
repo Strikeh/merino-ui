@@ -1,0 +1,239 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "card",
+  "title": "Card",
+  "description": "A surface that groups related content: header, photo, content and footer parts, words and chips on a photo, facts, progress, three looks, link or button behaviour and a link that the whole card follows.",
+  "tier": "free",
+  "kind": "component",
+  "category": "layout",
+  "tags": ["card", "surface", "container", "panel"],
+  "keywords": [
+    "tile",
+    "panel",
+    "box",
+    "container",
+    "teaser",
+    "product card",
+    "link card",
+    "image card",
+    "photo card",
+    "overlay card",
+    "horizontal card",
+    "progress card"
+  ],
+  "dependencies": ["@base-ui/react"],
+  "registryDependencies": ["merino-ui-foundation", "merino-ui-core"],
+  "files": [
+    {
+      "path": "card.tsx"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "Grouping related content, such as a plan, a project or a summary, on its own surface.",
+    "A teaser for a place, a course or a product, with its photo above, below, beside or behind the words.",
+    "A clickable teaser that leads to a page: put a CardLink in its title."
+  ],
+  "whenNotToUse": [
+    "A whole page section; use plain layout with headings.",
+    "Content that must interrupt the person; use a dialog or an alert.",
+    "A card inside a card; flatten it with the ghost variant or a divider."
+  ],
+  "examples": [
+    {
+      "title": "Looks",
+      "note": "Outline by default, raised for the card that matters, ghost inside another surface, and a card that is one link.",
+      "demo": "looks.example.tsx"
+    },
+    {
+      "title": "Morning round",
+      "note": "The photo fills the card: chips on top, words, facts and a button on it.",
+      "demo": "morning-round.example.tsx"
+    },
+    {
+      "title": "Gate cottage",
+      "note": "A framed photo with tags and a rating, then title, price and a button that keeps its own press.",
+      "demo": "gate-cottage.example.tsx"
+    },
+    {
+      "title": "Throw a bowl",
+      "note": "Melt, the default ground, blurs the photo into its own colour under the words. ground=\"shade\" keeps it sharp.",
+      "demo": "throw-a-bowl.example.tsx"
+    },
+    {
+      "title": "Birds by ear",
+      "note": "Progress as a line with dots to come, and a row of facts.",
+      "demo": "birds-by-ear.example.tsx"
+    },
+    {
+      "title": "North pasture",
+      "note": "A small framed place: the card follows its title, and Directions stays a button of its own.",
+      "demo": "north-pasture.example.tsx"
+    }
+  ],
+  "related": ["badge", "dialog", "empty-state"],
+  "props": [
+    {
+      "name": "variant",
+      "type": "\"outline\" | \"raised\" | \"ghost\"",
+      "default": "\"outline\"",
+      "notes": "Card: hairline, shadow, or neither. Defaults to outline."
+    },
+    {
+      "name": "padding",
+      "type": "\"none\" | \"sm\" | \"md\" | \"lg\"",
+      "default": "\"md\"",
+      "notes": "Card: inner space scaled from --merino-card-pad. Defaults to md."
+    },
+    {
+      "name": "interactive",
+      "type": "boolean",
+      "default": "false",
+      "notes": "Card: adds hover and press states. Pair it with a CardLink, or with render={<a href=\"…\" />} on a card without controls."
+    },
+    {
+      "name": "layout",
+      "type": "\"stack\" | \"side\"",
+      "default": "\"stack\"",
+      "notes": "Card: side puts CardMedia beside the other parts, first child at the start and last child at the end, and stacks them under 420 px of the card's own width."
+    },
+    {
+      "name": "frame",
+      "type": "\"edge\" | \"inset\"",
+      "default": "\"edge\"",
+      "notes": "CardMedia: edge runs to the border; inset stands 6 px inside it with a corner 6 px smaller."
+    },
+    {
+      "name": "ratio",
+      "type": "number | string",
+      "notes": "CardMedia: width over height, such as 1 or \"16/10\". The picture fills the box, which grows with the words on it."
+    },
+    {
+      "name": "side",
+      "type": "\"bottom\" | \"top\"",
+      "default": "\"bottom\"",
+      "notes": "CardOverlay: the edge of the photo it lies on; bottom for words, top for chips and buttons."
+    },
+    {
+      "name": "ground",
+      "type": "\"melt\" | \"shade\" | \"none\"",
+      "default": "\"melt\" at the bottom, \"none\" at the top",
+      "notes": "CardOverlay: melt blurs and darkens the photo under the words, shade darkens it, none leaves it bare."
+    },
+    {
+      "name": "items",
+      "type": "{ label: string; value: ReactNode }[]",
+      "notes": "CardFacts: the values, each over its label."
+    },
+    {
+      "name": "value",
+      "type": "number",
+      "notes": "CardProgress: how many are done."
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "notes": "CardProgress: how many there are; more than 20 are drawn in proportion."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "notes": "CardProgress: the spoken text, such as \"6 of 9 parts read\". Defaults to \"6 of 9\"."
+    },
+    {
+      "name": "as",
+      "type": "\"h2\" | \"h3\" | \"h4\"",
+      "default": "\"h3\"",
+      "notes": "CardTitle: heading level. Defaults to h3."
+    },
+    {
+      "name": "render",
+      "type": "ReactElement | (props, state) => ReactElement",
+      "notes": "Card and CardLink: render as a link or another element, such as the router's Link; their hooks are kept."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "Every part: merged last, so a Tailwind utility overrides the default."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "notes": "Card: applied to the root element."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLElement>",
+      "notes": "React 19 ref prop on every part; Card's points at the root."
+    }
+  ],
+  "settings": [
+    {
+      "prop": "variant",
+      "label": "Look"
+    },
+    {
+      "prop": "layout",
+      "label": "Layout",
+      "names": {
+        "stack": "Stacked",
+        "side": "Beside"
+      }
+    },
+    {
+      "prop": "frame",
+      "label": "Photo frame",
+      "part": "CardMedia",
+      "start": "inset",
+      "names": {
+        "edge": "Edge",
+        "inset": "Framed"
+      }
+    },
+    {
+      "prop": "padding",
+      "label": "Padding",
+      "names": {
+        "none": "None",
+        "sm": "S",
+        "md": "M",
+        "lg": "L"
+      }
+    },
+    {
+      "prop": "interactive",
+      "label": "Clickable"
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "Tab, Shift+Tab",
+      "action": "A plain card is not a tab stop. A link or button card, a CardLink and each control on the card are."
+    },
+    {
+      "keys": "Enter",
+      "action": "Follows a link card or a CardLink; Space or Enter presses a button."
+    }
+  ],
+  "accessibility": [
+    "A plain card has no role; give CardTitle a heading level that fits the page outline.",
+    "A CardLink is named by its own text, and its press area covers the card. A button beside it is a separate control with its own press.",
+    "A card rendered as a link is one link: keep its text short and put no links or buttons inside.",
+    "Words on a CardOverlay keep 4.5:1 and marks 3:1 over any photo with melt or shade; the ground turns solid for reduced transparency, more contrast and forced colours. With ground=\"none\", put only chips and buttons there: they bring their own fill.",
+    "CardFacts is a description list that reads each label before its value. CardProgress is an image named by label.",
+    "Give a photo that says something an alt text, and an empty one if the words already say it.",
+    "Focus shows on :focus-visible through the foundation's [data-slot] rule; coarse pointers get 44 px targets."
+  ],
+  "motion": "Interactive cards fade their background and border over --merino-dur-fast and scale down to --merino-press-scale while pressed. A photo with a ratio or words on it zooms to --merino-photo-zoom while the pointer is on the card. With reduced motion both scales are 1 and only colour changes.",
+  "responsive": "A card fills its container. layout=\"side\" stacks under 420 px of the card's own width. Header actions stay in the right column; footers and facts wrap; words on a photo make the photo taller instead of being cut.",
+  "notesForAI": [
+    "Compose Card with CardHeader (CardTitle, CardDescription, CardAction), CardMedia, CardContent and CardFooter; every part is optional. CardOverlay goes inside CardMedia; CardFacts, CardProgress and CardLink go anywhere in the card.",
+    "For a clickable card put <CardLink href=\"/path\"> inside CardTitle, and add interactive for the hover states. Buttons on the card keep their own press.",
+    "Words on a photo: <CardMedia ratio=\"4/5\"><img … /><CardOverlay>…</CardOverlay></CardMedia>. Make that media the card's only child and it fills the card.",
+    "Keep the default ground for words; use ground=\"shade\" when the lower part of the photo must stay sharp. Button and Badge inside an overlay need no colour classes.",
+    "CardMedia cancels the card's padding; put it first or last. Without a ratio or an overlay, give the image an explicit height or aspect ratio.",
+    "layout=\"side\" needs a width from its container; do not place it in a shrink-to-fit box.",
+    "The photo values are foundation tokens (--merino-photo-*); override them there, not per card."
+  ],
+  "phoneHeight": 600
+}

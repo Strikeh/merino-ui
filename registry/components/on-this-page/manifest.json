@@ -1,0 +1,140 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "on-this-page",
+  "title": "On this page",
+  "description": "A list of a page's headings that marks the section in view and glides a 2 px bar to it as the page scrolls.",
+  "tier": "free",
+  "kind": "component",
+  "category": "navigation",
+  "tags": ["navigation", "table-of-contents", "scroll", "headings"],
+  "keywords": [
+    "toc",
+    "contents",
+    "scrollspy",
+    "in this article",
+    "jump links",
+    "section list",
+    "outline"
+  ],
+  "dependencies": ["@base-ui/react"],
+  "registryDependencies": ["merino-ui-foundation", "merino-ui-core"],
+  "files": [
+    {
+      "path": "on-this-page.tsx"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "A long article, guide or documentation page with three or more headings.",
+    "A page where people jump between sections and need to see where they are."
+  ],
+  "whenNotToUse": [
+    "A short page that fits one screen.",
+    "Moving between pages; use a navigation menu or breadcrumb.",
+    "Switching between views that are not all on one page; use tabs."
+  ],
+  "examples": [
+    {
+      "title": "Section in view",
+      "note": "onValueChange reports the id of the section in view as the page scrolls.",
+      "demo": "section-in-view.example.tsx"
+    },
+    {
+      "title": "Sub-headings and a heading",
+      "note": "level 2 indents a sub-heading, and heading replaces the title above the list.",
+      "demo": "sub-headings.example.tsx"
+    },
+    {
+      "title": "In a phone header",
+      "note": "The list folds under the header, which names the current section; value marks it.",
+      "demo": "phone-header.example.tsx"
+    }
+  ],
+  "related": ["tabs", "breadcrumb", "navigation-menu"],
+  "props": [
+    {
+      "name": "items",
+      "type": "{ id: string; label: ReactNode; level?: 1 | 2 }[]",
+      "notes": "Required. The page's headings in page order. Each id must match the id of a heading on the page; level 2 indents a sub-heading."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "notes": "Controlled id of the section in view. Pair with onValueChange."
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "default": "items[0]?.id",
+      "notes": "Initial section when uncontrolled, before the page has been measured."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(id: string) => void",
+      "notes": "Called with the id of the section that comes into view as the page scrolls."
+    },
+    {
+      "name": "offset",
+      "type": "number",
+      "default": "96",
+      "notes": "Pixels from the top of the window a heading must pass before its section counts as in view."
+    },
+    {
+      "name": "heading",
+      "type": "ReactNode",
+      "default": "\"On this page\"",
+      "notes": "The visible heading above the list. Pass null to show none."
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "default": "\"On this page\"",
+      "notes": "The name of the navigation landmark."
+    },
+    {
+      "name": "render",
+      "type": "ReactElement | (props, state) => ReactElement",
+      "notes": "Render your own element for the nav, keeping hooks."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "Merged last, so a Tailwind utility overrides the default."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "notes": "Applied to the root."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLElement>",
+      "notes": "React 19 ref prop; points at the root nav element."
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "Tab, Shift+Tab",
+      "action": "Moves between the links; each is a native link."
+    },
+    {
+      "keys": "Enter",
+      "action": "Jumps to the heading, as any link to an id on the page does."
+    }
+  ],
+  "accessibility": [
+    "A nav landmark named On this page, holding a list of links to the headings.",
+    "The link of the section in view has aria-current=\"location\"; the bar beside it is decoration and hidden from assistive technology.",
+    "The current section is also shown by a darker link, never by the bar alone.",
+    "Links are plain anchors to the heading ids, so the address, the back button and the browser's own jump behaviour work.",
+    "Targets reach 44 px on coarse pointers."
+  ],
+  "motion": "The bar glides to the section in view over --merino-dur-base with --merino-ease-standard, the same motion as the sliding indicator recipe, on transform. It does not move on first paint. With reduced motion (system setting or data-motion=\"reduced\") it jumps.",
+  "responsive": "The list is as wide as its container; place it in a sticky column beside the article on a wide screen and in a disclosure under the title on a narrow one.",
+  "notesForAI": [
+    "Give every heading in items an id on the page; items and ids are matched in the order of items.",
+    "Add scroll-margin-top to the headings equal to any sticky header, and set offset to the same distance plus a margin.",
+    "Place the component in a sticky column; it does not position itself.",
+    "The section in view is measured from the window's scroll position, and a scroll inside any container is followed too."
+  ]
+}

@@ -1,0 +1,228 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "number-field",
+  "title": "Number field",
+  "description": "A number input with minus and plus buttons, an optional unit after the value, min, max and step, built on Base UI Number Field.",
+  "tier": "free",
+  "kind": "component",
+  "category": "forms",
+  "tags": ["input", "number", "stepper", "form"],
+  "keywords": [
+    "number input",
+    "stepper",
+    "quantity",
+    "spin button",
+    "increment",
+    "seat count",
+    "numeric field"
+  ],
+  "dependencies": ["@base-ui/react"],
+  "registryDependencies": ["merino-ui-foundation", "merino-ui-core"],
+  "files": [
+    {
+      "path": "number-field.tsx"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "A count or amount a person nudges by a step: seats, quantity, nights.",
+    "A number with a unit that reads as part of the value, such as 12 seats."
+  ],
+  "whenNotToUse": [
+    "A value picked from a wide range by feel; use a slider.",
+    "A number with no arithmetic, such as a phone or card number; use the text field."
+  ],
+  "examples": [
+    {
+      "title": "Sizes",
+      "note": "Small for dense rows and filters, large where the field is the main thing to do.",
+      "demo": "sizes.example.tsx"
+    },
+    {
+      "title": "Unit and step",
+      "note": "A unit after the value and a step larger than one.",
+      "demo": "unit-and-step.example.tsx"
+    },
+    {
+      "title": "Currency",
+      "note": "A controlled value with Intl currency formatting; null is the empty field.",
+      "demo": "price.example.tsx"
+    },
+    {
+      "title": "In a table row",
+      "note": "A small stepper per row, with its label kept for screen readers.",
+      "demo": "in-a-table.example.tsx"
+    },
+    {
+      "title": "Percentage",
+      "note": "A percent format, the price it gives and a limit the error explains.",
+      "demo": "percentage.example.tsx"
+    },
+    {
+      "title": "Locked",
+      "note": "A disabled field keeps its number, and the description says who set it.",
+      "demo": "locked.example.tsx"
+    }
+  ],
+  "related": ["text-field", "slider", "number-scrubber"],
+  "props": [
+    {
+      "name": "label",
+      "type": "ReactNode",
+      "notes": "Required. Visible label that names the input."
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "notes": "Help text, linked with aria-describedby."
+    },
+    {
+      "name": "error",
+      "type": "ReactNode",
+      "notes": "Error message. Marks the field invalid and links the message."
+    },
+    {
+      "name": "invalid",
+      "type": "boolean",
+      "notes": "Invalid state without a message."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "\"md\"",
+      "notes": "Control height."
+    },
+    {
+      "name": "unit",
+      "type": "ReactNode",
+      "notes": "Text after the value, such as \"seats\"; read with the value."
+    },
+    {
+      "name": "min",
+      "type": "number",
+      "notes": "Lowest value; the minus button disables there."
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "notes": "Highest value; the plus button disables there."
+    },
+    {
+      "name": "step",
+      "type": "number | \"any\"",
+      "default": "1",
+      "notes": "Amount of one press of a button or an arrow key."
+    },
+    {
+      "name": "smallStep",
+      "type": "number",
+      "default": "0.1",
+      "notes": "Amount while Alt is held."
+    },
+    {
+      "name": "largeStep",
+      "type": "number",
+      "default": "10",
+      "notes": "Amount while Shift is held."
+    },
+    {
+      "name": "format",
+      "type": "Intl.NumberFormatOptions",
+      "notes": "How the value is written, such as a currency."
+    },
+    {
+      "name": "decrementLabel",
+      "type": "string",
+      "default": "\"Decrease\"",
+      "notes": "Name of the minus button."
+    },
+    {
+      "name": "incrementLabel",
+      "type": "string",
+      "default": "\"Increase\"",
+      "notes": "Name of the plus button."
+    },
+    {
+      "name": "value",
+      "type": "number | null",
+      "notes": "Controlled value; null is empty. Pair with onValueChange."
+    },
+    {
+      "name": "defaultValue",
+      "type": "number",
+      "notes": "Initial value when uncontrolled."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: number | null) => void",
+      "notes": "Called with the new number, or null when the field is emptied."
+    },
+    {
+      "name": "inputRef",
+      "type": "Ref<HTMLInputElement>",
+      "notes": "Ref to the input element."
+    },
+    {
+      "name": "render",
+      "type": "ReactElement | ((props, state) => ReactElement)",
+      "notes": "Renders the root as another element, keeping its hooks."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "Merged last onto the root element, so a Tailwind utility here overrides the default."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "notes": "Applied to the root element."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLDivElement>",
+      "notes": "React 19 ref prop; points at the root element."
+    }
+  ],
+  "settings": [
+    {
+      "prop": "size",
+      "label": "Size"
+    },
+    {
+      "prop": "invalid",
+      "label": "Invalid"
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "ArrowUp, ArrowDown",
+      "action": "Raises or lowers the value by step."
+    },
+    {
+      "keys": "Shift + ArrowUp, Shift + ArrowDown",
+      "action": "Moves by the large step."
+    },
+    {
+      "keys": "Home, End",
+      "action": "Sets the lowest or highest allowed value, when min or max is given."
+    },
+    {
+      "keys": "Tab",
+      "action": "Moves focus to the input; the buttons are pointer targets and are not tab stops."
+    }
+  ],
+  "accessibility": [
+    "The input is a Base UI spin button named by the label; min, max and the value reach assistive technology.",
+    "The unit is linked to the input with aria-describedby, with the description and error.",
+    "The plus and minus buttons have names and are not tab stops, as the arrow keys do the same.",
+    "Touch devices get a 44 px minimum hit area on the buttons."
+  ],
+  "motion": "Hover and press colours fade over the fast duration token. Nothing else moves; with reduced motion the fades are short. When a field that was fine is found wrong after the first render, the control nudges once, as the error-nudge recipe does; never while typing, and with reduced motion only the message appears.",
+  "responsive": "Fills the width of its container and narrows with it; the number sits between the buttons. On a touch screen the two buttons take 44 px each, so leave about 120 px for them and two digits, and more for a longer number or a unit.",
+  "notesForAI": [
+    "Always pass label.",
+    "Set min and max so the buttons disable at the ends.",
+    "value is number | null: null means the person cleared the field.",
+    "Pass unit as plain text; it is read after the value."
+  ]
+}
