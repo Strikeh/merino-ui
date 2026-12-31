@@ -37,6 +37,8 @@
   <a href="#install"><b>Install</b></a>
   &nbsp;&nbsp;&nbsp;
   <a href="https://merino-ui.com/items?tier=pro"><b>Pro</b></a>
+  &nbsp;&nbsp;&nbsp;
+  <a href="https://x.com/merino_ui"><b>@merino_ui on X</b></a>
 </p>
 
 **Merino UI is a library of React components for people who build with an AI agent and for people who
