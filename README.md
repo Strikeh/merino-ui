@@ -23,7 +23,7 @@
   <a href="#install"><img alt="shadcn registry @merino-ui" src="https://img.shields.io/badge/shadcn-%40merino--ui-017f93?style=flat-square" /></a>
   <img alt="React 19" src="https://img.shields.io/badge/React-19-017f93?style=flat-square" />
   <img alt="Tailwind CSS v4" src="https://img.shields.io/badge/Tailwind_CSS-v4-017f93?style=flat-square" />
-  <a href="#components"><img alt="79 free components" src="https://img.shields.io/badge/free_components-79-017f93?style=flat-square" /></a>
+  <a href="#components"><img alt="80 free components" src="https://img.shields.io/badge/free_components-80-017f93?style=flat-square" /></a>
   <a href="https://github.com/Strikeh/merino-ui/actions/workflows/ci.yml"><img alt="Checks on main" src="https://img.shields.io/github/actions/workflow/status/Strikeh/merino-ui/ci.yml?branch=main&style=flat-square&label=checks" /></a>
 </p>
 
@@ -40,7 +40,7 @@
 </p>
 
 **Merino UI is a library of React components for people who build with an AI agent and for people who
-type every line themselves.** 79 components and 17 motion recipes are free
+type every line themselves.** 80 components and 17 motion recipes are free
 under the MIT licence. They are built on [Base UI](https://base-ui.com) and Tailwind CSS v4, come in
 light and dark, and share one set of spacing, states and motion, so a page made from ten of them
 looks like one design. The shadcn CLI copies the source into your project.
@@ -285,7 +285,7 @@ CLI and OpenCode look for skills. Any other agent can read the same facts from p
 
 ## Components
 
-79 free components and 17 motion recipes. Install one by its name:
+80 free components and 17 motion recipes. Install one by its name:
 `npx shadcn@latest add @merino-ui/<name>`.
 
 <details>
@@ -372,7 +372,7 @@ CLI and OpenCode look for skills. Any other agent can read the same facts from p
 </details>
 
 <details>
-<summary><b>Forms</b> (17)</summary>
+<summary><b>Forms</b> (18)</summary>
 <br>
 <table>
 <tr><th align="left">Name</th><th align="left">What it is</th><th align="left">Install name</th></tr>
@@ -385,6 +385,7 @@ CLI and OpenCode look for skills. Any other agent can read the same facts from p
 <tr><td><a href="https://merino-ui.com/field"><b>Field</b></a></td><td>Gives any control or group of controls a label, a hint and an error, built on Base UI Field and Fieldset</td><td><code>@merino-ui/field</code></td></tr>
 <tr><td><a href="https://merino-ui.com/number-field"><b>Number field</b></a></td><td>A number input with minus and plus buttons, an optional unit after the value, min, max and step, built on Base UI Number Field</td><td><code>@merino-ui/number-field</code></td></tr>
 <tr><td><a href="https://merino-ui.com/password-field"><b>Password field</b></a></td><td>A password input with a reveal toggle, and opt-in live rules, a four-step strength meter with a next step, and Suggest one with Copy</td><td><code>@merino-ui/password-field</code></td></tr>
+<tr><td><a href="https://merino-ui.com/photo-cropper"><b>Photo cropper</b></a></td><td>Move, zoom, turn and straighten a photo inside a round or square frame, or press both eyes and let it level, centre and size itself</td><td><code>@merino-ui/photo-cropper</code></td></tr>
 <tr><td><a href="https://merino-ui.com/radio-group"><b>Radio group</b></a></td><td>A set of mutually exclusive options with a legend, optional descriptions, vertical or horizontal layout and arrow key navigation</td><td><code>@merino-ui/radio-group</code></td></tr>
 <tr><td><a href="https://merino-ui.com/search-field"><b>Search field</b></a></td><td>A search input with a search icon, a clear button and an optional key hint that focuses it from anywhere on the page</td><td><code>@merino-ui/search-field</code></td></tr>
 <tr><td><a href="https://merino-ui.com/select"><b>Select</b></a></td><td>A dropdown for choosing one option from a list, with label, groups, placeholder, help text and error message</td><td><code>@merino-ui/select</code></td></tr>
@@ -474,7 +475,7 @@ CLI and OpenCode look for skills. Any other agent can read the same facts from p
 
 ## Merino UI Pro
 
-54 more components, 27 blocks, 16 whole screens and 8 motion
+59 more components, 27 blocks, 16 whole screens and 8 motion
 recipes, among them the pieces marked Pro above. Each has a page with a
 [live preview](https://merino-ui.com/items?tier=pro). Pro has its [own licence](https://merino-ui.com/licence), and its source
 is not in this repository.
