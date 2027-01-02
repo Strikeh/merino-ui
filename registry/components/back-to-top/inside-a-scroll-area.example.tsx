@@ -3,7 +3,7 @@
 import { useLayoutEffect, useRef } from "react";
 import { BackToTop } from "./back-to-top";
 
-const orders = Array.from({ length: 14 }, (_, index) => `Order ${4821 + index} · ready to ship`);
+const orders = Array.from({ length: 14 }, (_, index) => `Order ${4821 + index}, ready to ship`);
 
 export function Example() {
   const list = useRef<HTMLDivElement>(null);
@@ -20,9 +20,9 @@ export function Example() {
       // A scrolling region must be reachable by keyboard, so it can scroll without a mouse.
       // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
       tabIndex={0}
-      className="h-56 w-72 overflow-y-auto rounded-card border border-border bg-surface"
+      className="h-56 w-72 overflow-y-auto rounded-card border border-hairline bg-surface"
     >
-      <ul className="divide-y divide-border text-ui-sm">
+      <ul className="divide-y divide-hairline text-ui-sm">
         {orders.map((order) => (
           <li key={order} className="px-3 py-2">
             {order}

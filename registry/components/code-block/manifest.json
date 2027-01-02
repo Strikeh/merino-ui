@@ -6,6 +6,7 @@
   "tier": "free",
   "kind": "component",
   "category": "data-display",
+  "buildsFor": [],
   "tags": ["code", "snippet", "copy", "syntax"],
   "keywords": [
     "code block",
@@ -29,7 +30,7 @@
   ],
   "whenNotToUse": [
     "A word or name of code inside a sentence; use a code element.",
-    "Code a person edits; use a code editor."
+    "Code a person edits; use Code editor."
   ],
   "examples": [
     {
@@ -53,7 +54,7 @@
       "demo": "package-managers.example.tsx"
     }
   ],
-  "related": ["copy-button", "scroll-area", "kbd"],
+  "related": ["code-editor", "copy-button", "scroll-area"],
   "props": [
     {
       "name": "code",
@@ -98,6 +99,24 @@
       "type": "boolean",
       "default": "true",
       "notes": "Shows the Copy button."
+    },
+    {
+      "name": "copyLabel",
+      "type": "string",
+      "default": "\"Copy\"",
+      "notes": "Label of the Copy button."
+    },
+    {
+      "name": "copiedLabel",
+      "type": "string",
+      "default": "\"Copied\"",
+      "notes": "Its label for the two seconds after a copy."
+    },
+    {
+      "name": "failedLabel",
+      "type": "string",
+      "default": "\"Could not copy\"",
+      "notes": "Its label when the clipboard refuses the write."
     },
     {
       "name": "label",

@@ -6,6 +6,7 @@
   "tier": "free",
   "kind": "component",
   "category": "actions",
+  "buildsFor": ["marketing-site"],
   "tags": ["link", "mobile", "app-store"],
   "keywords": [
     "app store badge",

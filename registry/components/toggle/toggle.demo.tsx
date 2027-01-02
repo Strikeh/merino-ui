@@ -21,7 +21,7 @@ export function Demo() {
         <Toggle defaultPressed pressedLabel="Muted">
           Mute
         </Toggle>
-        <Toggle>Follow</Toggle>
+        <Toggle>Mute</Toggle>
         <Toggle disabled>Unavailable</Toggle>
         <Toggle iconOnly aria-label="Bold" defaultPressed>
           <svg {...stroke}>

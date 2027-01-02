@@ -32,10 +32,10 @@ export interface TagProps extends Omit<
 const dotClass: Record<TagTone, string> = {
   neutral: "bg-fg-subtle",
   accent: "bg-track-on",
-  success: "bg-success",
-  warning: "bg-warning",
-  danger: "bg-danger",
-  info: "bg-info",
+  success: "bg-(--merino-success-mark,var(--merino-success))",
+  warning: "bg-(--merino-warning-mark,var(--merino-warning))",
+  danger: "bg-(--merino-danger-mark,var(--merino-danger))",
+  info: "bg-(--merino-info-mark,var(--merino-info))",
 };
 
 const sizeClass: Record<TagSize, string> = {
@@ -96,7 +96,7 @@ export function Tag({
         ...hooks,
         style,
         className: cn(
-          "inline-flex w-fit max-w-full shrink-0 items-center rounded-button border border-border bg-surface font-(--merino-label-weight) whitespace-nowrap text-fg",
+          "inline-flex w-fit max-w-full shrink-0 items-center rounded-[min(var(--merino-radius-button),var(--merino-radius-round))] border border-(--merino-control-edge) bg-fill font-(--merino-label-weight) whitespace-nowrap text-fg",
           sizeClass[size],
           removable ? "pe-0.5" : size === "sm" ? "pe-2" : "pe-2.5",
           // Disabled dims to muted text, not the disabled colour, so the label stays readable.

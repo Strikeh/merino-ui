@@ -2,7 +2,7 @@
 
 > A region unfolds to its natural height and folds back, pushing what is below it.
 
-Item `fold-open` · motion · category `motion` · free (MIT)
+Item `fold-open`, kind motion, category `motion`, free (MIT).
 
 ## When to use
 
@@ -58,7 +58,9 @@ export function Disclosure() {
         More
       </button>
       <div id={panelId} data-merino-fold data-state={open ? "open" : "closed"} inert={!open}>
-        <div data-merino-fold-content>Extra details.</div>
+        <div data-merino-fold-content>
+          <div>Extra details.</div>
+        </div>
       </div>
     </>
   );
@@ -92,9 +94,9 @@ function Row({ question, answer }: { question: string; answer: string }) {
         {question}
       </button>
       <div id={id} data-merino-fold data-state={open ? "open" : "closed"} inert={!open}>
-        <p data-merino-fold-content className="text-ui-sm text-fg-muted">
-          {answer}
-        </p>
+        <div data-merino-fold-content>
+          <p className="text-ui-sm text-fg-muted">{answer}</p>
+        </div>
       </div>
     </div>
   );
@@ -132,7 +134,7 @@ export function Example() {
         <div data-merino-fold-content>
           <label className="flex flex-col gap-1">
             Message
-            <input className="h-8 rounded-[7px] border border-border-control bg-surface px-2 pointer-coarse:min-h-(--merino-hit-min)" />
+            <input className="h-8 rounded-control border border-(--merino-field-border) bg-(--merino-field-bg) shadow-(--merino-field-shadow) px-2 pointer-coarse:min-h-(--merino-hit-min)" />
           </label>
         </div>
       </div>
@@ -145,8 +147,8 @@ export function Example() {
 
 | Name | Type | Notes |
 | --- | --- | --- |
-| `data-merino-fold` | `attribute` | Put it on the wrapper. Its single child with data-merino-fold-content holds the content. |
-| `data-merino-fold-content` | `attribute` | Put it on the one child that holds the content. |
+| `data-merino-fold` | `attribute` | Put it on the wrapper. Its single child with data-merino-fold-content clips; the content goes in an element inside that one. |
+| `data-merino-fold-content` | `attribute` | Put it on the one child that clips. It stays where it is; what it holds moves, so plain text goes in an element of its own. |
 | `data-state` | `"open" \| "closed"` | Drives the transition. |
 
 ## Keyboard
@@ -160,7 +162,7 @@ Not interactive: no keyboard behaviour.
 
 ## Motion
 
-Animates height (the grid row going from 0fr to 1fr) and opacity over --merino-dur-base with --merino-ease-standard. This is one of two recipes that animate height. With reduced motion (system setting or data-motion="reduced") the height changes at once and only the opacity fades.
+The region opens over --merino-open-fold-time (the grid row going from 0fr to 1fr) while its content fades in over the first part of that time and moves down into place, and closes faster over --merino-close-fold-time. A press halfway turns back from where it is, and nothing moves on first render. This is one of two recipes that animate height. With reduced motion (system setting or data-motion="reduced") the content fades in with the height already there, and the region closes at once.
 
 ## Responsive
 
@@ -168,7 +170,7 @@ Natural height follows the content at any width, with no fixed pixel value.
 
 ## Notes for AI
 
-- Wrap the content in a child with data-merino-fold-content; the wrapper needs no height.
+- Wrap the content in a child with data-merino-fold-content and put an element, not bare text, inside it; the wrapper needs no height.
 - Toggle data-state and add inert when closed. The height animates by design here; do not copy it to other recipes.
 
 ## Related

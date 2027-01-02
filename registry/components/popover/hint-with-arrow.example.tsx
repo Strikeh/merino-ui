@@ -12,7 +12,7 @@ export function Example() {
       <Popover>
         <PopoverTrigger
           aria-label="About the billing cycle"
-          className="inline-flex h-9 items-center justify-center rounded-button border border-border bg-surface px-3 text-ui-base text-fg hover:bg-surface-hover pointer-coarse:size-(--merino-hit-min)"
+          className="inline-flex h-9 items-center justify-center rounded-button border border-(--merino-control-edge) bg-fill px-3 text-ui-base text-fg hover:bg-fill-hover pointer-coarse:size-(--merino-hit-min)"
         >
           ?
         </PopoverTrigger>

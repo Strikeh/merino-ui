@@ -98,6 +98,30 @@ describe("interaction", () => {
   });
 });
 
+// The showcase plan's ask: an optional slot for the send button, such as Send and close.
+describe("own send control", () => {
+  const own = <button type="button">Send and close</button>;
+
+  it("stands where Send was", () => {
+    render(<PromptField send={own} />);
+    expect(screen.getByRole("button", { name: "Send and close" })).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Send" })).toBeNull();
+  });
+
+  it("leaves Enter sending through onSubmit", async () => {
+    const send = vi.fn();
+    render(<PromptField send={own} onSubmit={send} />);
+    await userEvent.type(box(), "Hello{Enter}");
+    expect(send).toHaveBeenCalledWith("Hello", []);
+  });
+
+  it("keeps the text on Enter when nothing takes a submit, and breaks the line", async () => {
+    render(<PromptField send={own} />);
+    await userEvent.type(box(), "One{Enter}Two");
+    expect(box().value).toBe("One\nTwo");
+  });
+});
+
 describe("keyboard", () => {
   // The plan's ask: "Escape stops".
   it("stops with Escape from the text box and from the Stop button, only while busy", async () => {

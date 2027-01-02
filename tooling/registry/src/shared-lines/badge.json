@@ -1,5 +1,11 @@
 [
   "\"transition-colors duration-(--merino-dur-fast) ease-(--merino-ease-standard)\",",
+  "<button type=\"button\">After</button>",
+  "expect(document.activeElement).toBe(screen.getByRole(\"button\", { name: \"After\" }));",
   "hook: \"--merino-success-text\",",
-  "expect((await axeViolations(container)).join()).toContain(\"link-name\");"
+  "expect((await axeViolations(container)).join()).toContain(\"link-name\");",
+  "<button type=\"button\">After</button>",
+  "<span className=\"text-fg-muted\">",
+  "props: mergeProps<\"span\">(",
+  "<div className=\"grid gap-2\">"
 ]

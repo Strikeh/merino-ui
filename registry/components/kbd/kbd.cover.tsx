@@ -8,6 +8,7 @@ const shortcuts = [
 ];
 
 export const coverWidth = 280;
+export const drawingPart = '[data-slot="kbd-key"]';
 
 export function Cover() {
   return (

@@ -6,23 +6,24 @@ every pull request. Blocks and screens follow it with the changes described in [
 
 ## The rules
 
-| Rule             | What it means                                                                                                                                                                                                                                                                                                                                                               |
-| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Behaviour        | Interactive behaviour comes from a [Base UI](https://base-ui.com) primitive. Focus, keyboard and ARIA are never re-implemented by hand. (Checked: an interactive item imports `@base-ui/react`.)                                                                                                                                                                            |
-| Names            | `variant` for visual weight, `size` (`sm`, `md`, `lg`, see `ControlSize` in `@merino-ui/core`) for the control height tokens, `tone` for status colour. State is `checked`/`defaultChecked`/`onCheckedChange`, `value`/`defaultValue`/`onValueChange`, `open`/`defaultOpen`/`onOpenChange`.                                                                                 |
-| ref as a prop    | React 19: `ref` is a plain prop that points at the root element (the element that carries `data-slot`). `forwardRef` fails the check. An inner element gets its own `…Ref` prop, such as `inputRef`.                                                                                                                                                                        |
-| className, style | `className?: string` merges last through `cn(...)`, so a Tailwind utility from the caller wins over the default. `style` lands on the root. Other attributes go to the element a person interacts with.                                                                                                                                                                     |
-| Hooks            | Every element carries `data-slot="<item>"` or `"<item>-<part>"`. Items that own a state expose `data-state` (button `loading`/`idle`, text field `invalid`/`default`, toast `open`/`closed`); Base UI parts keep their own `data-open`, `data-closed`, `data-checked`, `data-disabled` and `data-starting-style`. Sizes and variants are `data-size`, `data-variant`.       |
-| Controlled use   | Every stateful item works controlled (`value` plus `onValueChange`, or the matching `checked` or `open` pair) and uncontrolled (`defaultValue`). A controlled item stays on the parent's value until the parent changes it.                                                                                                                                                 |
-| Composition      | A part that renders one element accepts `render` (an element or a function), merges its props and hooks onto it, and keeps `data-slot`. A dialog's popup is the exception: it must stay a dialog.                                                                                                                                                                           |
-| Tokens only      | Colour, radius, height, shadow and type come from the foundation: token utilities (`bg-surface`, `rounded-button`) or hooks (`bg-(--merino-button-primary-bg)`). A raw colour fails the check (another company's artwork aside, see Artwork of others), so a theme, dark mode and every accent apply with no code change.                                                   |
-| Edges            | A control without an outline still has `border border-(--merino-control-edge)`, or `border-transparent` where more contrast must not outline it. Forced colours paint it, and `prefers-contrast: more` turns the edge on. Only a checkbox and a radio button, alone or in a choice card, draw `border-border-control`.                                                      |
-| Motion           | Durations, easings, distances and scales come from the motion tokens (`duration-(--merino-dur-fast)`, `scale-(--merino-press-scale)`, `[transition:translate_var(--merino-spring-toggle)]`). The tokens carry the reduced-motion branch. A raw value fails the check; JS motion must use `usePrefersReducedMotion`; the manifest `motion` text names the reduced behaviour. |
-| Copy             | Sentence case everywhere: "Save changes", "Delete project". Labels are verbs or nouns, never "Click here". A reviewer checks this; it cannot be linted.                                                                                                                                                                                                                     |
-| Accessibility    | The WAI-ARIA Authoring Practices pattern for the role: switch, dialog (modal), button, status and alert regions. A control has an accessible name; touch targets reach 44 px (`pointer-coarse:`), except in width a day of Calendar where seven do not fit; focus shows on `:focus-visible` through the foundation's `[data-slot]` rule.                                    |
-| Shortcuts        | Every shortcut a person reads is drawn by Kbd, or by the part that uses it (the `shortcut` of a button or a menu item, `TooltipShortcut`), and is written `Mod K`: Mod is ⌘ on a Mac and Ctrl elsewhere, and `Ctrl` is the Control key on both. `aria-keyshortcuts` comes from `ariaKeyShortcuts` in `@merino-ui/core`.                                                     |
-| Portals          | Overlays render in `<body>`, outside a themed subtree. They take a `container` prop so a subtree theme reaches them; an item built from one takes it too and hands it on. Theme switches on `<html>` always do.                                                                                                                                                             |
-| Self-contained   | An item imports only its own files, `@merino-ui/core` and its declared packages. `@merino-ui/core` is the workspace name of the `merino-ui-core` item; list `merino-ui-core` in `registryDependencies` and the registry build rewrites the import to a relative path (see `docs/registry.md`).                                                                              |
+| Rule             | What it means                                                                                                                                                                                                                                                                                                                                                                                                     |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Behaviour        | Interactive behaviour comes from a [Base UI](https://base-ui.com) primitive. Focus, keyboard and ARIA are never re-implemented by hand. (Checked: an interactive item imports `@base-ui/react`.)                                                                                                                                                                                                                  |
+| Names            | `variant` for visual weight, `size` (`sm`, `md`, `lg`, see `ControlSize` in `@merino-ui/core`) for the control height tokens, `tone` for status colour. State is `checked`/`defaultChecked`/`onCheckedChange`, `value`/`defaultValue`/`onValueChange`, `open`/`defaultOpen`/`onOpenChange`.                                                                                                                       |
+| ref as a prop    | React 19: `ref` is a plain prop that points at the root element (the element that carries `data-slot`). `forwardRef` fails the check. An inner element gets its own `…Ref` prop, such as `inputRef`.                                                                                                                                                                                                              |
+| className, style | `className?: string` merges last through `cn(...)`, so a Tailwind utility from the caller wins over the default. `style` lands on the root. Other attributes go to the element a person interacts with.                                                                                                                                                                                                           |
+| Hooks            | Every element carries `data-slot="<item>"` or `"<item>-<part>"`. Items that own a state expose `data-state` (button `loading`/`idle`, text field `invalid`/`default`, toast `open`/`closed`); Base UI parts keep their own `data-open`, `data-closed`, `data-checked`, `data-disabled` and `data-starting-style`. Sizes and variants are `data-size`, `data-variant`.                                             |
+| Controlled use   | Every stateful item works controlled (`value` plus `onValueChange`, or the matching `checked` or `open` pair) and uncontrolled (`defaultValue`). A controlled item stays on the parent's value until the parent changes it.                                                                                                                                                                                       |
+| Composition      | A part that renders one element accepts `render` (an element or a function), merges its props and hooks onto it, and keeps `data-slot`. A dialog's popup is the exception: it must stay a dialog.                                                                                                                                                                                                                 |
+| Tokens only      | Styling takes colour, radius, height, shadow and type from the foundation: token utilities (`bg-surface`, `rounded-button`) or hooks (`bg-(--merino-button-primary-bg)`), so themes, dark mode and accents apply with no code change. Raw colours are reserved for [colour data](#colour-data) and [third-party artwork](#artwork-of-others).                                                                     |
+| Edges            | A control or surface without an outline still has `border border-(--merino-control-edge)`, or `border-transparent` where more contrast must not outline it. Forced colours paint it; `prefers-contrast: more` turns it on. Only a checkbox and a radio, also in a choice card, draw `border-border-control`, a field `border-(--merino-field-border)` and a card its own line; what floats has `shadow-ui-float`. |
+| Motion           | Durations, easings, distances and scales come from the motion tokens (`duration-(--merino-dur-fast)`, `scale-(--merino-press-scale)`, `[transition:translate_var(--merino-spring-toggle)]`). The tokens carry the reduced-motion branch. A raw value fails the check; JS motion must use `usePrefersReducedMotion`; the manifest `motion` text names the reduced behaviour.                                       |
+| Copy             | Sentence case everywhere: "Save changes", "Delete project". Labels are verbs or nouns, never "Click here". A reviewer checks this; it cannot be linted.                                                                                                                                                                                                                                                           |
+| Words            | Every word an item shows or says by itself, also one only a screen reader hears, is a prop with the English word as its default. (Checked: `registry:check` names each fixed word; see [Words](#words).)                                                                                                                                                                                                          |
+| Accessibility    | The WAI-ARIA Authoring Practices pattern for the role: switch, dialog (modal), button, status and alert regions. A control has an accessible name; touch targets reach 44 px (`pointer-coarse:`), except in width a day of Calendar where seven do not fit; focus shows on `:focus-visible` through the foundation's `[data-slot]` rule.                                                                          |
+| Shortcuts        | Every shortcut a person reads is drawn by Kbd, or by the part that uses it (the `shortcut` of a button or a menu item, `TooltipShortcut`), and is written `Mod K`: Mod is ⌘ on a Mac and Ctrl elsewhere, and `Ctrl` is the Control key on both. `aria-keyshortcuts` comes from `ariaKeyShortcuts` in `@merino-ui/core`.                                                                                           |
+| Portals          | Overlays render in `<body>`, outside a themed subtree. They take a `container` prop so a subtree theme reaches them; an item built from one takes it too and hands it on. Theme switches on `<html>` always do. The element a popup mounts in its portal has `ref={takeOpenerSurface}`, so it takes its opener's surface (docs/tokens.md, Glass).                                                                 |
+| Self-contained   | An item imports only its own files, `@merino-ui/core` and its declared packages. `@merino-ui/core` is the workspace name of the `merino-ui-core` item; list `merino-ui-core` in `registryDependencies` and the registry build rewrites the import to a relative path (see `docs/registry.md`).                                                                                                                    |
 
 ## Definition of done
 
@@ -70,13 +71,14 @@ centre: two boxes of different heights, centred, stand a fraction of a pixel apa
 `e2e/rolling-digits.spec.ts` and `e2e/rolling-digits-pro.spec.ts` read the drawn order in both directions, and
 whether the digits stay on one line wherever the page puts them. Give a new item its row there.
 
-A line an item writes itself is English until a caller translates it. On a right-to-left page a digit that opens
-such a line and a full stop that closes it move to the other end. Put a line no caller can replace in a `<bdi>`,
-with `dir="ltr"` when it opens with a name somebody typed, which may be in any script. Put a line a caller can
-replace in a `<span>` with the `dir` that `lineDirection` from `@merino-ui/core` gives: a `<bdi>` goes by the first
-letter, and would turn a Hebrew or Arabic line that opens with a unit or a product's name. A `dir` on the line's
-own block would move the line. Where a caller may pass any element, such as `empty` in Activity feed, put only the
-item's own words in the `<bdi>`: around a caller's block it would turn that block's layout too.
+A line an item writes itself is English until the app translates it (see [Words](#words)). On a right-to-left page a
+digit that opens such a line and a full stop that closes it move to the other end. Put the line in a `<span>` with
+the `dir` that `lineDirection` from `@merino-ui/core` gives: a `<bdi>` goes by the first letter, and would turn a
+Hebrew or Arabic line that opens with a unit or a product's name. Where the line holds a name somebody typed, which
+may be in any script, ask `lineDirection` about the line without that name, as File dropzone does with the reason it
+refused a file. A `dir` on the line's own block would move the line. Where a caller may pass any element, such as
+`empty` in Activity feed, put only the item's own words in a `<bdi>`: around a caller's block it would turn that
+block's layout too.
 `e2e/right-to-left-lines.spec.ts` and `e2e/right-to-left-lines-pro.spec.ts` read the drawn order. Give a new
 item's line its row there. A line its demo never shows gets a check in the item's own test instead, with
 `keepsItsOrder` from `registry/contract/line-direction.ts`.
@@ -145,9 +147,25 @@ folded answer too. The documentation site's `preview.spec.ts` does so for the pa
 
 A skipped, `.only` or `.todo` test in a checklist file fails the check.
 
+## Words
+
+An app in another language sets every word an item writes itself. One or two words get a prop each, such as
+`closeLabel` on Dialog. More go in `labels`, a `Partial` of the item's exported labels type laid over the English
+ones, where a line with a name or a number in it is a function: `removeFile: (name) => ...`. The key names that Kbd
+draws come from `keyNames` on `UiProvider`. The names of months and days, and the "and" in a list, follow a `locale` prop.
+
+An item built from others hands their words on from its own props, since an app cannot reach them there. Its labels
+type extends theirs, as Date picker's does Calendar's, or it takes their `labels` under a name of its own.
+
+`registry:check` follows each string in an item's files to where it ends. It names a word a person sees or hears that
+no prop sets, a default the manifest's `props` leaves out, a date or a list that is always written in English, and an
+item inside another whose words are not handed on.
+What only a developer reads, such as an error in the console, stays English. So do the names in a file the manifest
+lists under `sampleData`: an invented town or person for demos and tests.
+
 ## Settings
 
-A Free component's item page shows one part, centred, and a settings panel that changes it. Two things make
+A component's item page shows one part, centred, and a settings panel that changes it. Two things make
 that, both in the item folder:
 
 - `settings` in `manifest.json`, one entry per control in the panel's order: the `prop` it sets, a plain
@@ -191,11 +209,35 @@ specs read.
 
 An item that shows other companies' marks, such as a sign-in button, follows their published rules
 before the theme: they set the colours, the words and how a mark may be used. Its marks and colours lie
-as data in one `.ts` file, such as `social-button-artwork.ts`. The manifest's `artwork` names that file,
-the only place outside the foundation where a raw colour passes, and lists each owner with a link to its
-rules and the ones that shaped the item; the item page prints them under Artwork rules. Take a mark from
-its owner's own files where the terms allow it, never redraw or recolour it, and offer only the looks
-the rules allow.
+as data in one `.ts` file, such as `social-button-artwork.ts`. The manifest's `artwork` names that file
+and lists each owner with a link to its rules and the ones that shaped the item; the item page prints
+them under Artwork rules. Take a mark from its owner's own files where the terms allow it, never
+redraw or recolour it, and offer only the looks the rules allow.
+
+## Colour data
+
+When the colour is the value being shown or edited, render that value rather than a theme token. A
+colour picker uses it for the hue spectrum, the colour area, swatches and contrast references. Check
+user input before applying it as a colour. Keep the surrounding controls, surfaces, borders, labels
+and focus rings on tokens.
+
+In a shipped `.ts` or `.tsx` file, put `/* merino-colour-data */` directly before the colour literal
+in a `const` initializer or a direct element of its array. Mark each value separately. The check
+accepts standalone hex colours (including alpha) and numeric `rgb()`, `rgba()`, `hsl()` and `hsla()`
+values, including templates that interpolate channels. Build gradients from those values rather than
+marking a whole gradient. Name a constant for its role, such as `contrastReference`: the check reads
+`backgroundColor: white` as a named colour even when `white` is a constant. The marker does not exempt
+an inline style, a Tailwind class or the rest of its line or file. Use it only for colour data, not to
+move styling into a constant.
+
+```tsx
+const presets = [/* merino-colour-data */ "#386cb0cc"];
+
+function hueColour(hue: number) {
+  const colour = /* merino-colour-data */ `hsl(${hue} 100% 50%)`;
+  return colour;
+}
+```
 
 ## Adding a component
 
@@ -203,7 +245,10 @@ the rules allow.
    `text-field` for a form control, `toast` for a provider.
 2. Fill `manifest.json` and write `<id>.tsx`, `<id>.test.tsx`, `<id>.demo.tsx`, `<id>.cover.tsx` (the
    scene its tile on the docs overview shows), `<id>.play.tsx` and `checklist.json`; the manifest's
-   `settings` and the play file are the panel on its item page.
+   `settings` and the play file are the panel on its item page. A component, block or screen also
+   names `buildsFor`, the products under What are you building? on All components it is made for:
+   `ai-product`, `online-shop`, `admin-panel`, `team-planner`, `marketing-site`, or `[]` for a
+   general part.
 3. `pnpm --filter @merino-ui/playground e2e:update` writes the baselines; look at every picture before committing them.
 4. `pnpm verify`, then `pnpm e2e`.
 

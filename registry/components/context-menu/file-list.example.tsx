@@ -17,7 +17,7 @@ export function Example() {
     <div className="grid w-72 gap-2">
       {files.map((file) => (
         <ContextMenu key={file}>
-          <ContextMenuTrigger className="rounded-control border border-border bg-surface px-3 py-2 text-ui-base text-fg pointer-coarse:py-3">
+          <ContextMenuTrigger className="rounded-control border border-(--merino-control-edge) bg-fill px-3 py-2 text-ui-base text-fg pointer-coarse:py-3">
             {file}
           </ContextMenuTrigger>
           <ContextMenuContent>

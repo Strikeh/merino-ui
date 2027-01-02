@@ -1,0 +1,13 @@
+{
+  "contract": 1,
+  "interactive": true,
+  "checks": {
+    "contract": "beam.test.tsx",
+    "interaction": "beam.test.tsx",
+    "keyboard": "beam.test.tsx",
+    "axe": "beam.test.tsx",
+    "themeOverride": "beam.demo.tsx",
+    "keyboardPath": "beam.demo.tsx",
+    "visual": "beam.demo.tsx"
+  }
+}

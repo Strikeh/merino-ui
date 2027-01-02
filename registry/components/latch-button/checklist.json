@@ -1,0 +1,13 @@
+{
+  "contract": 1,
+  "interactive": false,
+  "checks": {
+    "contract": "latch-button.test.tsx",
+    "interaction": "latch-button.test.tsx",
+    "keyboard": "latch-button.test.tsx",
+    "axe": "latch-button.test.tsx",
+    "themeOverride": "latch-button.demo.tsx",
+    "keyboardPath": "latch-button.demo.tsx",
+    "visual": "latch-button.demo.tsx"
+  }
+}

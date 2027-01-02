@@ -7,5 +7,7 @@
   "\"type\": \"\\\"sm\\\" | \\\"md\\\" | \\\"lg\\\"\",",
   "await Promise.resolve();",
   "let resolve!: () => void;",
-  "return { promise, resolve, reject };"
+  "return { promise, resolve, reject };",
+  "new Promise((resolve) =>",
+  "const region = screen.getByRole(\"status\");"
 ]

@@ -6,6 +6,7 @@
   "tier": "free",
   "kind": "component",
   "category": "navigation",
+  "buildsFor": ["marketing-site"],
   "tags": ["navigation", "menu", "header", "links", "panel"],
   "keywords": ["mega menu", "site navigation", "header menu", "nav bar", "flyout", "hover menu"],
   "dependencies": ["@base-ui/react"],
@@ -47,7 +48,7 @@
       "demo": "badges.example.tsx"
     }
   ],
-  "related": ["breadcrumb", "dropdown-menu", "tabs"],
+  "related": ["carafe", "dropdown-menu", "tabs"],
   "props": [
     {
       "name": "value",

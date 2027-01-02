@@ -2,7 +2,7 @@
 
 > A row of buttons, toggles, groups and links that is one Tab stop with arrow keys, inline or floating.
 
-Item `toolbar` · component · category `actions` · free (MIT)
+Item `toolbar`, kind component, category `actions`, free (MIT).
 
 ## When to use
 
@@ -87,7 +87,7 @@ import { Toolbar, ToolbarButton, ToolbarSeparator, ToolbarToggle } from "@/compo
 // The toolbar does not position itself: place it with your own layout or a popover over the selection.
 export function Example() {
   return (
-    <div className="relative min-h-24 rounded-card border border-border p-4 text-ui-base">
+    <div className="relative min-h-24 rounded-card border border-hairline p-4 text-ui-base">
       <p>
         Select <mark className="bg-accent-subtle text-accent-text">this sentence</mark> to format
         it.

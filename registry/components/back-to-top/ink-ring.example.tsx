@@ -15,7 +15,7 @@ export function Example() {
       // A scrolling region must be reachable by keyboard, so it can scroll without a mouse.
       // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
       tabIndex={0}
-      className="h-56 w-72 overflow-y-auto rounded-card border border-border bg-surface"
+      className="h-56 w-72 overflow-y-auto rounded-card border border-hairline bg-surface"
     >
       <ul className="grid gap-2 p-3 text-ui-sm">
         {entries.map((entry) => (

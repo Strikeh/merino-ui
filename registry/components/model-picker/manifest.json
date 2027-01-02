@@ -6,6 +6,7 @@
   "tier": "free",
   "kind": "component",
   "category": "ai",
+  "buildsFor": ["ai-product"],
   "tags": ["ai", "select", "chat"],
   "keywords": [
     "model selector",
@@ -92,6 +93,11 @@
       "type": "string",
       "default": "\"Effort\"",
       "notes": "Names the effort control."
+    },
+    {
+      "name": "effortLabels",
+      "type": "{ low?: string; medium?: string; high?: string }",
+      "notes": "The three efforts, for another language. Left out, an effort is English: \"Low\", \"Medium\" or \"High\"."
     },
     {
       "name": "disabled",

@@ -6,6 +6,7 @@
   "tier": "free",
   "kind": "component",
   "category": "actions",
+  "buildsFor": [],
   "tags": ["button", "menu", "split", "dropdown"],
   "keywords": [
     "split button",

@@ -2,7 +2,7 @@
 
 > A single-line text input with label, help text, error message, adornments and three sizes, wired for assistive technology.
 
-Item `text-field` · component · category `forms` · free (MIT)
+Item `text-field`, kind component, category `forms`, free (MIT).
 
 ## When to use
 

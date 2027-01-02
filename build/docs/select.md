@@ -2,7 +2,7 @@
 
 > A dropdown for choosing one option from a list, with label, groups, placeholder, help text and error message.
 
-Item `select` · component · category `forms` · free (MIT)
+Item `select`, kind component, category `forms`, free (MIT).
 
 ## When to use
 

@@ -10,7 +10,7 @@ export function Cover() {
     <div className="grid justify-items-start gap-2">
       <Button aria-expanded>Options</Button>
       <div className="relative">
-        <div className="grid w-[196px] gap-0.5 rounded-[12px] border border-border bg-surface-raised p-1.5 shadow-ui-lg">
+        <div className="grid w-[196px] gap-0.5 rounded-[12px] border border-hairline bg-surface-raised p-1.5 shadow-ui-lg">
           {(["edit", "copy", "archive"] as const).map((icon, n) => (
             <span key={icon} className="flex items-center gap-2.5 px-2.5 py-1.5">
               <Icon name={icon} />

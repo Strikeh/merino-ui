@@ -10,6 +10,7 @@ import {
   packageNameOf,
 } from "./analyse.js";
 import { findRawColours, isStyleSource } from "./lint-colors.js";
+import { checkWords } from "./lint-words.js";
 import { buildRegistry, type Output } from "./build.js";
 import type { Item } from "./load.js";
 import { coverFile, manifestJsonSchema, MAX_EXAMPLES, MAX_RELATED } from "./schema.js";
@@ -135,10 +136,6 @@ function checkRegistryDependencies(items: Item[]): string[] {
   return errors;
 }
 
-/**
- * A raw colour may appear in two places only: the foundation, which defines the tokens, and a file
- * that holds someone else's artwork, whose owner forbids another colour.
- */
 function checkRawColours(items: Item[]): string[] {
   return items
     .filter((item) => item.manifest.kind !== "foundation")
@@ -147,7 +144,7 @@ function checkRawColours(items: Item[]): string[] {
         .filter((file) => isStyleSource(file.path))
         .filter((file) => !item.manifest.artwork?.files.includes(file.path))
         .flatMap((file) =>
-          findRawColours(file.content).map(
+          findRawColours(file.content, file.path).map(
             (v) =>
               `${item.manifest.id}/${file.path}:${v.line}: raw colour (${v.why}) "${v.text}"; use a token`,
           ),
@@ -157,9 +154,16 @@ function checkRawColours(items: Item[]): string[] {
 
 function checkArtworkFiles(items: Item[]): string[] {
   return items.flatMap(({ manifest }) =>
-    (manifest.artwork?.files ?? [])
-      .filter((name) => !manifest.files.some((file) => file.path === name))
-      .map((name) => `${manifest.id}: artwork file "${name}" is not one of the item's files`),
+    (
+      [
+        ["artwork", manifest.artwork?.files],
+        ["sample data", manifest.sampleData],
+      ] as const
+    ).flatMap(([kind, names]) =>
+      (names ?? [])
+        .filter((name) => !manifest.files.some((file) => file.path === name))
+        .map((name) => `${manifest.id}: ${kind} file "${name}" is not one of the item's files`),
+    ),
   );
 }
 
@@ -442,9 +446,10 @@ const trimmedLines = (content: string): Set<string> =>
       .filter((l) => l.length >= MIN_LEAK_LINE),
   );
 
-/** Lines without logic: an import, its last line or a re-export names a module; a cover's width is one number. */
+/** Lines without logic: an import, its last line or a re-export names a module; a cover's width is one number, and the
+ * lines that open its drawing's settings are fixed. */
 const PLAIN_LINE =
-  /^(?:import\b|export\b[^=(]*\bfrom\b|\} from "|export const coverWidth = \d+;$|["']use client["'];?$)/;
+  /^(?:import\b|export\b[^=(]*\bfrom\b|\} from "|export const coverWidth = \d+;$|export const drawingPart = .*;$|export function Drawing\(\) \{$|["']use client["'];?$)/;
 
 const SHARED_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "shared-lines");
 
@@ -549,6 +554,7 @@ export async function checkRegistry(options: CheckOptions): Promise<string[]> {
     ...checkSettings(items),
     ...checkRawColours(items),
     ...checkArtworkFiles(items),
+    ...checkWords(items),
     ...checkMotionItems(items, options.publicProIds),
     ...findProLeaks(items, built.public),
     ...diffOutput("dist/registry/public", built.public, options.disk.public),

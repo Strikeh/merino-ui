@@ -29,6 +29,39 @@
       "type": "string",
       "pattern": "^#(?:[\\da-fA-F]{3}){1,2}$"
     },
+    "tint": {
+      "type": "object",
+      "properties": {
+        "hue": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "exclusiveMaximum": 360
+            },
+            {
+              "type": "string",
+              "const": "accent"
+            }
+          ]
+        },
+        "strength": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "fallbackHue": {
+          "type": "number",
+          "minimum": 0,
+          "exclusiveMaximum": 360
+        }
+      },
+      "required": [
+        "hue",
+        "strength"
+      ],
+      "additionalProperties": false
+    },
     "radius": {
       "type": "integer",
       "minimum": 0,

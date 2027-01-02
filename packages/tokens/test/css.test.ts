@@ -139,7 +139,7 @@ describe("generated foundation CSS (the snapshot is the file components install)
       "[data-slot]:focus-visible {\n  outline: none;\n  box-shadow: var(--merino-focus-ring);",
     );
     expect(css).toContain(
-      '[data-slot="field"]:focus-visible {\n  border-color: var(--merino-ring);\n  background-color: transparent;\n  box-shadow: var(--merino-focus-ring-field);',
+      '[data-slot="field"]:focus-visible {\n  border-color: var(--merino-ring);\n  box-shadow: var(--merino-focus-ring-field);',
     );
   });
 

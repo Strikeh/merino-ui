@@ -1,7 +1,7 @@
 import type { ComponentProps, CSSProperties, ReactNode, Ref } from "react";
 import { Field } from "@base-ui/react/field";
 import { Select as BaseSelect } from "@base-ui/react/select";
-import { cn, type ControlSize } from "@merino-ui/core";
+import { cn, type ControlSize, takeOpenerSurface } from "@merino-ui/core";
 
 export interface SelectOption {
   value: string;
@@ -86,7 +86,7 @@ function Option({ option }: { option: SelectOption }) {
       data-slot="select-item"
       className={cn(
         "grid cursor-default grid-cols-[1rem_1fr] items-center gap-2 rounded-menu-item py-2 pe-3 ps-2 text-ui-base text-fg outline-none select-none focus-visible:shadow-none!",
-        "data-highlighted:bg-fill data-highlighted:hover:bg-(--merino-menu-item-hover) data-disabled:text-fg-disabled",
+        "data-highlighted:bg-fill data-highlighted:hover:bg-(--merino-menu-item-hover) forced-colors:data-highlighted:outline-2 forced-colors:data-highlighted:outline-solid forced-colors:data-highlighted:-outline-offset-2 forced-colors:data-highlighted:outline-[Highlight] data-disabled:text-fg-disabled",
         "pointer-coarse:min-h-(--merino-hit-min)",
       )}
     >
@@ -154,7 +154,7 @@ export function Select({
     >
       <Field.Label
         data-slot="select-label"
-        className="text-(length:--merino-label-size) font-(--merino-label-weight) text-fg data-disabled:text-fg-disabled"
+        className="text-(length:--merino-label-size) font-(--merino-label-weight) text-fg data-disabled:text-fg-disabled font-(family-name:--merino-label-font) [text-transform:var(--merino-label-case)] tracking-(--merino-label-tracking)"
       >
         {label}
       </Field.Label>
@@ -175,9 +175,9 @@ export function Select({
           data-slot="select-trigger"
           data-size={size}
           className={cn(
-            "flex w-full min-w-0 cursor-pointer items-center justify-between gap-2 rounded-control border border-(--merino-control-edge) bg-(--merino-field-bg) text-start text-(length:--merino-field-font-size) text-fg shadow-(--merino-field-shadow)",
+            "flex w-full min-w-0 cursor-pointer items-center justify-between gap-2 rounded-control border border-(--merino-field-border) bg-(--merino-field-bg) text-start text-(length:--merino-field-font-size) text-fg shadow-(--merino-field-shadow)",
             "transition-[border-color,box-shadow,background-color] duration-(--merino-dur-fast) ease-(--merino-ease-standard)",
-            "hover:bg-fill-hover data-popup-open:bg-fill-hover data-invalid:border-danger data-invalid:[--merino-field-shadow:none] data-invalid:hover:border-danger",
+            "hover:[--merino-field-border:var(--merino-border-control)] data-popup-open:[--merino-field-border:var(--merino-border-control)] data-invalid:border-(--merino-danger-mark,var(--merino-danger))",
             "data-disabled:cursor-not-allowed data-disabled:border-(--merino-control-edge) data-disabled:bg-fill data-disabled:shadow-none data-disabled:text-fg-disabled",
             "pointer-coarse:min-h-(--merino-hit-min)",
             sizeClass[size],
@@ -195,6 +195,7 @@ export function Select({
         </BaseSelect.Trigger>
         <BaseSelect.Portal container={container}>
           <BaseSelect.Positioner
+            ref={takeOpenerSurface}
             sideOffset={6}
             alignItemWithTrigger={false}
             className="z-50 outline-none"

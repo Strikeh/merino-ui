@@ -2,7 +2,7 @@
 
 > Gives any control or group of controls a label, a hint and an error, built on Base UI Field and Fieldset.
 
-Item `field` · component · category `forms` · free (MIT)
+Item `field`, kind component, category `forms`, free (MIT).
 
 ## When to use
 
@@ -105,7 +105,7 @@ export function Example() {
       >
         <FieldControl
           render={<input type="date" defaultValue="2026-12-01" />}
-          className="h-(--merino-control-h-md) rounded-control border border-(--merino-control-edge) bg-(--merino-field-bg) px-(--merino-control-px-md) text-fg shadow-(--merino-field-shadow) data-invalid:border-danger data-invalid:[--merino-field-shadow:none] pointer-coarse:min-h-(--merino-hit-min)"
+          className="h-(--merino-control-h-md) rounded-control border border-(--merino-field-border) bg-(--merino-field-bg) px-(--merino-control-px-md) text-fg shadow-(--merino-field-shadow) data-invalid:border-(--merino-danger-mark,var(--merino-danger)) pointer-coarse:min-h-(--merino-hit-min)"
         />
       </Field>
     </div>
@@ -142,7 +142,7 @@ export function Example() {
         <FieldControl
           value={headline}
           onValueChange={setHeadline}
-          className="h-(--merino-control-h-md) w-full rounded-control border border-(--merino-control-edge) bg-(--merino-field-bg) px-(--merino-control-px-md) text-fg shadow-(--merino-field-shadow) data-invalid:border-danger data-invalid:[--merino-field-shadow:none] pointer-coarse:min-h-(--merino-hit-min)"
+          className="h-(--merino-control-h-md) w-full rounded-control border border-(--merino-field-border) bg-(--merino-field-bg) px-(--merino-control-px-md) text-fg shadow-(--merino-field-shadow) data-invalid:border-(--merino-danger-mark,var(--merino-danger)) pointer-coarse:min-h-(--merino-hit-min)"
         />
       </Field>
     </div>
@@ -158,7 +158,7 @@ Mark the field people may skip in its label, beside a required one.
 import { Field, FieldControl } from "@/components/merino-ui/field";
 
 const input =
-  "h-(--merino-control-h-md) w-full rounded-control border border-(--merino-control-edge) bg-(--merino-field-bg) px-(--merino-control-px-md) text-fg shadow-(--merino-field-shadow) data-invalid:border-danger data-invalid:[--merino-field-shadow:none] pointer-coarse:min-h-(--merino-hit-min)";
+  "h-(--merino-control-h-md) w-full rounded-control border border-(--merino-field-border) bg-(--merino-field-bg) px-(--merino-control-px-md) text-fg shadow-(--merino-field-shadow) data-invalid:border-(--merino-danger-mark,var(--merino-danger)) pointer-coarse:min-h-(--merino-hit-min)";
 
 export function Example() {
   return (
@@ -198,7 +198,7 @@ export function Example() {
     >
       <FieldControl
         render={<input defaultValue="W-2048" />}
-        className="h-(--merino-control-h-md) rounded-control border border-border bg-surface-sunken px-(--merino-control-px-md) text-fg-disabled pointer-coarse:min-h-(--merino-hit-min)"
+        className="h-(--merino-control-h-md) rounded-control border border-(--merino-control-edge) bg-fill px-(--merino-control-px-md) text-fg-disabled pointer-coarse:min-h-(--merino-hit-min)"
       />
     </Field>
   );

@@ -2,7 +2,7 @@
 
 > Rows with a leading avatar or icon, a title, a description and trailing actions.
 
-Item `list` · component · category `data-display` · free (MIT)
+Item `list`, kind component, category `data-display`, free (MIT).
 
 ## When to use
 
@@ -76,9 +76,9 @@ function FileIcon() {
 }
 
 const files = [
-  { name: "INV-0142.pdf", note: "Sent to Acme Studio · 182 KB" },
-  { name: "INV-0139.pdf", note: "Paid in full · 176 KB" },
-  { name: "Quote Bolt renovation.pdf", note: "Draft · 94 KB" },
+  { name: "INV-0142.pdf", note: "Sent to Acme Studio, 182 KB" },
+  { name: "INV-0139.pdf", note: "Paid in full, 176 KB" },
+  { name: "Quote Bolt renovation.pdf", note: "Draft, 94 KB" },
 ];
 
 export function Example() {
@@ -128,9 +128,9 @@ export function Example() {
     <section className="max-w-md">
       <h3 className="text-ui-sm font-(--merino-weight-medium) text-fg-muted">This week</h3>
       <List variant="plain" aria-label="This week">
-        <ListItem title="Send the Q1 launch plan" description="Due Monday · Design" />
-        <ListItem title="Review the Benelux price list" description="Due Wednesday · Sales" />
-        <ListItem title="Close November's books" description="Due Friday · Finance" />
+        <ListItem title="Send the Q1 launch plan" description="Design team, due Monday" />
+        <ListItem title="Review the Benelux price list" description="Sales team, due Wednesday" />
+        <ListItem title="Close November's books" description="Finance team, due Friday" />
       </List>
     </section>
   );
@@ -217,14 +217,14 @@ export function Example() {
           ))}
         </List>
       ) : (
-        <EmptyState size="sm" className="rounded-card border border-border bg-surface">
+        <EmptyState size="sm" className="rounded-card border border-hairline bg-surface">
           <EmptyStateTitle>No shared files</EmptyStateTitle>
           <EmptyStateDescription>Files a teammate shares with you show here.</EmptyStateDescription>
         </EmptyState>
       )}
       <button
         type="button"
-        className="inline-flex h-9 w-fit items-center rounded-button border border-border bg-surface px-3 text-ui-base text-fg hover:bg-surface-hover pointer-coarse:min-h-(--merino-hit-min)"
+        className="inline-flex h-9 w-fit items-center rounded-button border border-(--merino-control-edge) bg-fill px-3 text-ui-base text-fg hover:bg-fill-hover pointer-coarse:min-h-(--merino-hit-min)"
         onClick={() => setWaiting((value) => !value)}
       >
         {waiting ? "Finish loading" : "Load again"}

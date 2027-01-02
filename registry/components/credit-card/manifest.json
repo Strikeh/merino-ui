@@ -6,6 +6,7 @@
   "tier": "free",
   "kind": "component",
   "category": "data-display",
+  "buildsFor": ["online-shop"],
   "tags": ["payment", "card", "billing"],
   "keywords": [
     "bank card",

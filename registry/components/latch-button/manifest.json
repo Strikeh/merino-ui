@@ -1,0 +1,280 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "latch-button",
+  "title": "Latch button",
+  "description": "A button that clicks in and stays in, such as Follow, Add or Invite. It saves the change, can take it back first, and keeps one width.",
+  "tier": "free",
+  "kind": "component",
+  "category": "actions",
+  "buildsFor": [],
+  "tags": ["toggle", "async", "undo"],
+  "keywords": [
+    "follow button",
+    "action swap",
+    "subscribe button",
+    "invite button",
+    "add to list button",
+    "undo button",
+    "optimistic button"
+  ],
+  "dependencies": [],
+  "registryDependencies": ["merino-ui-foundation", "merino-ui-core", "button", "icon-button"],
+  "files": [
+    {
+      "path": "latch-button.tsx"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "A change that stays on and is saved elsewhere, such as Follow, Add or Invite.",
+    "When a mistake should be taken back before anyone hears of it.",
+    "Rows of the same action, where a width that changes would move the row."
+  ],
+  "whenNotToUse": [
+    "A state that only changes the screen, such as Bold or Mute; use Toggle.",
+    "A task that runs once and returns to rest, such as Save; use Async button."
+  ],
+  "examples": [
+    {
+      "title": "Follow a person",
+      "note": "Rows that keep one width while each follow is saved and can be taken back.",
+      "demo": "follow.example.tsx"
+    },
+    {
+      "title": "Add to a plan",
+      "note": "A controlled button, with the primary look while off.",
+      "demo": "add-to-plan.example.tsx"
+    },
+    {
+      "title": "Invite, sent after 5 s",
+      "note": "The press waits before it is sent, and an invited person stays invited.",
+      "demo": "invite.example.tsx"
+    },
+    {
+      "title": "Failed and tried again",
+      "note": "A first try that fails shows Try again; Escape puts the saved state back.",
+      "demo": "failed.example.tsx"
+    },
+    {
+      "title": "Icon only",
+      "note": "Saves an article; the label and subject name the button and its tooltip.",
+      "demo": "icon-only.example.tsx"
+    }
+  ],
+  "related": ["toggle", "async-button", "copy-button"],
+  "settings": [
+    {
+      "prop": "variant",
+      "label": "Look",
+      "names": {
+        "secondary": "Quiet",
+        "primary": "Strong"
+      }
+    },
+    {
+      "prop": "size",
+      "label": "Size"
+    },
+    {
+      "prop": "undo",
+      "label": "Undo when",
+      "names": {
+        "release": "Turning off",
+        "press": "Turning on",
+        "both": "Both",
+        "none": "Never"
+      }
+    },
+    {
+      "prop": "undoFor",
+      "label": "Time to undo (ms)",
+      "range": [3000, 10000],
+      "step": 1000
+    },
+    {
+      "prop": "online",
+      "label": "Online",
+      "start": true
+    },
+    {
+      "prop": "iconOnly",
+      "label": "Icon only"
+    },
+    {
+      "prop": "disabled",
+      "label": "Disabled"
+    }
+  ],
+  "props": [
+    {
+      "name": "onAction",
+      "type": "(next: boolean) => Promise<unknown>",
+      "notes": "Required. Saves the change. Resolved is saved, rejected is failed."
+    },
+    {
+      "name": "children",
+      "type": "string",
+      "notes": "The label while off, such as \"Follow\"."
+    },
+    {
+      "name": "pressedLabel",
+      "type": "string",
+      "notes": "Required. The label while on, such as \"Following\"."
+    },
+    {
+      "name": "releaseLabel",
+      "type": "string",
+      "notes": "The label while on under a returning pointer or focus, such as \"Unfollow\". Without it the on label stays."
+    },
+    {
+      "name": "pressed",
+      "type": "boolean",
+      "notes": "The saved state, controlled. Pair with onPressedChange."
+    },
+    {
+      "name": "defaultPressed",
+      "type": "boolean",
+      "default": "false",
+      "notes": "The saved state at first, when uncontrolled."
+    },
+    {
+      "name": "onPressedChange",
+      "type": "(pressed: boolean) => void",
+      "notes": "Called after onAction resolved, never at the press."
+    },
+    {
+      "name": "subject",
+      "type": "string",
+      "default": "\"\"",
+      "notes": "Who or what it is about. Screen readers hear it after the label; it is not shown."
+    },
+    {
+      "name": "undo",
+      "type": "\"release\" | \"press\" | \"both\" | \"none\"",
+      "default": "\"release\"",
+      "notes": "Which change waits before it is sent: turning off, turning on, both or neither."
+    },
+    {
+      "name": "undoFor",
+      "type": "number",
+      "default": "5000",
+      "notes": "How long it waits, in milliseconds."
+    },
+    {
+      "name": "final",
+      "type": "boolean",
+      "default": "false",
+      "notes": "Once on, it stays on. It keeps its place in the tab order with aria-disabled."
+    },
+    {
+      "name": "online",
+      "type": "boolean",
+      "notes": "For an app that knows its own connection. Without it the browser's online and offline events count."
+    },
+    {
+      "name": "variant",
+      "type": "\"secondary\" | \"primary\"",
+      "default": "\"secondary\"",
+      "notes": "The look while off. On, it lies flat in the soft look."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "\"md\"",
+      "notes": "Same sizes as the button."
+    },
+    {
+      "name": "iconOnly",
+      "type": "boolean",
+      "default": "false",
+      "notes": "Shows only the icon; the label and subject become the name and the tooltip."
+    },
+    {
+      "name": "icon",
+      "type": "ReactNode",
+      "notes": "Icon while off. A plus by default."
+    },
+    {
+      "name": "pressedIcon",
+      "type": "ReactNode",
+      "notes": "Icon while on, in place of the drawn check."
+    },
+    {
+      "name": "undoLabel",
+      "type": "string",
+      "default": "\"Undo\"",
+      "notes": "Label while the change waits out the undo time."
+    },
+    {
+      "name": "waitingLabel",
+      "type": "string",
+      "default": "\"Waiting\"",
+      "notes": "Label while it waits for a connection."
+    },
+    {
+      "name": "failedLabel",
+      "type": "string",
+      "default": "\"Try again\"",
+      "notes": "Label after a change failed."
+    },
+    {
+      "name": "messages",
+      "type": "LatchMessages",
+      "notes": "Every sentence a screen reader hears, as functions of subject, for other wording or languages."
+    },
+    {
+      "name": "container",
+      "type": "HTMLElement",
+      "notes": "Where the tooltip of an icon-only button mounts."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "notes": "Blocks presses and removes the button from the tab order."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "Merged last, so a Tailwind utility here overrides the default."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "notes": "Applied to the root element."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLElement>",
+      "notes": "React 19 ref prop; points at the root element."
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "Enter, Space",
+      "action": "Presses the button: saves, takes a held change back or tries again. Ignored while it saves."
+    },
+    {
+      "keys": "Escape",
+      "action": "After a failure, puts the saved state back."
+    },
+    {
+      "keys": "Tab",
+      "action": "Moves focus to the button; focus stays on it through every state."
+    }
+  ],
+  "accessibility": [
+    "The name is the visible label followed by subject. There is no aria-pressed, since the label already changes with the state.",
+    "A polite live region says each result once, with the subject.",
+    "While saving, aria-busy and aria-disabled are set and focus stays on the button.",
+    "The label, the icon and the height all change with the state, never colour alone."
+  ],
+  "motion": "The new label rises in when the button turns on and comes down when it turns off, the icons trade places as in the icon-swap recipe, the icon and label glide to stay centred, and the check draws itself. With reduced motion only fades remain: nothing rises, glides or spins, and the tint that runs out during Undo becomes a number that counts down.",
+  "responsive": "Width is the longest label the button can show, so it never changes. The height grows to the 44 px hit target on touch devices.",
+  "notesForAI": [
+    "onAction gets the new state and must return a promise; reject it to show Try again.",
+    "Do not set pressed at the press; set it from onPressedChange, which runs once the change is saved.",
+    "Give every button in a list a subject, and the same min-w so the rows line up.",
+    "An Undo held when the page is left or the button unmounts is sent at once; one waiting for a connection is dropped."
+  ]
+}

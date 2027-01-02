@@ -46,7 +46,12 @@
     {
       "name": "data-merino-list-item",
       "type": "attribute",
-      "notes": "Put it on each row wrapper. The wrapper's single child holds the row."
+      "notes": "Put it on each row wrapper. Its single child clips; the row goes in an element inside that one."
+    },
+    {
+      "name": "data-merino-list-still",
+      "type": "attribute",
+      "notes": "Put it on the rows that are there on the first render, so they stand still. A row added later has none and unfolds."
     },
     {
       "name": "data-state",
@@ -59,36 +64,49 @@
     "Remove the row's controls from the tab order as soon as it starts leaving, for example by also setting inert.",
     "Announce the removal through your own live region if it matters; the recipe adds no announcements."
   ],
-  "motion": "A new row grows from zero height and fades in over --merino-dur-base with --merino-ease-enter; a leaving row folds to zero height and fades out over --merino-dur-fast with --merino-ease-exit. This is one of two recipes that animate height. With reduced motion (system setting or data-motion=\"reduced\") rows only fade, and the list rearranges at once.",
+  "motion": "A new row grows from zero height over --merino-open-fold-time while what it holds fades in and moves down into place; a leaving row folds to zero height and fades out faster, over --merino-close-fold-time. This is one of two recipes that animate height. With reduced motion (system setting or data-motion=\"reduced\") a new row only fades in and a removed row goes at once.",
   "timeline": [
     {
       "property": "grid-template-rows",
-      "token": "--merino-dur-base",
+      "token": "--merino-open-fold-time",
       "phase": "enter"
     },
     {
       "property": "opacity",
-      "token": "--merino-dur-base",
+      "token": "--merino-open-fold-time",
+      "phase": "enter",
+      "factor": 0.6,
+      "delayToken": "--merino-fold-delay"
+    },
+    {
+      "property": "translate",
+      "token": "--merino-open-fold-time",
       "phase": "enter"
     },
     {
       "property": "grid-template-rows",
-      "token": "--merino-dur-fast",
+      "token": "--merino-close-fold-time",
       "phase": "exit"
     },
     {
       "property": "opacity",
-      "token": "--merino-dur-fast",
+      "token": "--merino-close-fold-time",
+      "phase": "exit",
+      "factor": 0.6
+    },
+    {
+      "property": "translate",
+      "token": "--merino-close-fold-time",
       "phase": "exit"
     }
   ],
   "motionGroup": "enter-exit",
   "responsive": "Row height follows the content, so wrapping text at narrow widths needs no change.",
   "notesForAI": [
-    "Wrap each row in an element with data-merino-list-item and put the row inside one child.",
+    "Wrap each row in an element with data-merino-list-item, give it one child that clips and put the row in an element inside that child. Mark the rows of the first render with data-merino-list-still.",
     "On remove, set data-state=\"leaving\" and inert, and delete the row when useLeaving calls back: it fires when the exit ends, is cancelled, or never runs.",
     "The row's child is clipped with overflow hidden while it animates; keep focus rings inside the row's padding."
   ],
   "postInstall": "Import components/merino-ui/motion/list-enter-leave.css in your global stylesheet, after merino-ui.css.",
-  "usedBy": ["activity-feed"]
+  "usedBy": ["activity-feed", "logbook"]
 }

@@ -3,7 +3,7 @@
 import { useSyncExternalStore, type CSSProperties, type ReactNode, type Ref } from "react";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
-import { cn, shortcutKeys } from "@merino-ui/core";
+import { cn, shortcutKeys, useKeyNames } from "@merino-ui/core";
 
 export type KbdPlatform = "auto" | "mac" | "windows";
 export type KbdVariant = "cap" | "plain";
@@ -39,6 +39,8 @@ interface KeyName {
   /** What a screen reader says for the Mac symbol. */
   spoken: string;
 }
+
+type Written = (key: string) => string;
 
 const control: KeyName = { windows: "Ctrl", mac: "⌃", spoken: "Control" };
 const option: KeyName = { windows: "Alt", mac: "⌥", spoken: "Option" };
@@ -103,34 +105,50 @@ function Keys({
   );
 }
 
-function CapLabel({ name, platform }: { name: string; platform: Found | undefined }) {
+function CapLabel({
+  name,
+  platform,
+  written,
+}: {
+  name: string;
+  platform: Found | undefined;
+  written: Written;
+}) {
   const key = keyName(name);
-  if (!key) return name;
+  if (!key) return written(name);
   return (
     <Keys
       platform={platform}
-      windows={key.windows}
-      mac={<MacKeys symbols={<MacSymbol>{key.mac}</MacSymbol>} spoken={key.spoken} />}
+      windows={written(key.windows)}
+      mac={<MacKeys symbols={<MacSymbol>{key.mac}</MacSymbol>} spoken={written(key.spoken)} />}
     />
   );
 }
 
-function PlainLabel({ names, platform }: { names: string[]; platform: Found | undefined }) {
-  if (!names.some(keyName)) return names.join(" ");
+function PlainLabel({
+  names,
+  platform,
+  written,
+}: {
+  names: string[];
+  platform: Found | undefined;
+  written: Written;
+}) {
+  if (!names.some(keyName)) return names.map(written).join(" ");
   // A Mac writes its symbols against the key they go with: ⌘K, and ⇧⌘P.
   const symbols = names.map((name, index) => {
     const symbol = keyName(name)?.mac;
     if (symbol) return <MacSymbol key={`${name}-${index}`}>{symbol}</MacSymbol>;
-    return index < names.length - 1 ? `${name} ` : name;
+    return index < names.length - 1 ? `${written(name)} ` : written(name);
   });
   return (
     <Keys
       platform={platform}
-      windows={names.map((name) => keyName(name)?.windows ?? name).join(" ")}
+      windows={names.map((name) => written(keyName(name)?.windows ?? name)).join(" ")}
       mac={
         <MacKeys
           symbols={symbols}
-          spoken={names.map((name) => keyName(name)?.spoken ?? name).join(" ")}
+          spoken={names.map((name) => written(keyName(name)?.spoken ?? name)).join(" ")}
         />
       }
     />
@@ -149,6 +167,8 @@ export function Kbd({
   ref,
   ...props
 }: KbdProps) {
+  const keyNames = useKeyNames();
+  const written: Written = (key) => keyNames[key.toLowerCase()] ?? key;
   const device = useSyncExternalStore<Found | undefined>(subscribe, readPlatform, () => undefined);
   const drawn = platform === "auto" ? device : platform;
   const names = keys === undefined ? undefined : shortcutKeys(keys);
@@ -166,12 +186,12 @@ export function Kbd({
   if (names)
     content =
       variant === "plain" ? (
-        <PlainLabel names={names} platform={drawn} />
+        <PlainLabel names={names} platform={drawn} written={written} />
       ) : (
         names.map((name, index) => (
           // A nested kbd per key is how HTML marks a combination of keys pressed together.
           <kbd key={`${name}-${index}`} data-slot="kbd-key" className={capClass}>
-            <CapLabel name={name} platform={drawn} />
+            <CapLabel name={name} platform={drawn} written={written} />
           </kbd>
         ))
       );
@@ -185,7 +205,7 @@ export function Kbd({
         style,
         // Relative keeps the words for a screen reader inside the key, so they never widen a page or a
         // scroller the key sits in.
-        className: cn("relative", look, className),
+        className: cn("relative select-none", look, className),
         children: content,
       },
       props,

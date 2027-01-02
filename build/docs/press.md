@@ -2,7 +2,7 @@
 
 > Any pressable surface scales down slightly while held and springs back on release.
 
-Item `press` · motion · category `motion` · free (MIT)
+Item `press`, kind motion, category `motion`, free (MIT).
 
 ## When to use
 
@@ -66,7 +66,7 @@ export function Example() {
     <button
       type="button"
       data-merino-press
-      className="w-48 rounded-card border border-border bg-surface p-4 text-left text-ui-sm"
+      className="w-48 rounded-card border border-hairline bg-surface p-4 text-left text-ui-sm"
     >
       Open the project
     </button>
@@ -86,7 +86,7 @@ export function Example() {
     <a
       href="#start"
       data-merino-press
-      className="inline-flex h-8 items-center rounded-[7px] border border-border-control bg-surface px-3 text-ui-sm pointer-coarse:min-h-(--merino-hit-min)"
+      className="inline-flex h-8 items-center rounded-button border border-(--merino-control-edge) bg-fill px-3 text-ui-sm pointer-coarse:min-h-(--merino-hit-min)"
     >
       Get started
     </a>

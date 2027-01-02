@@ -14,6 +14,7 @@ export default tseslint.config(
       "**/.open-next/**",
       "apps/docs/src/generated/**",
       "apps/docs/next-env.d.ts",
+      "apps/docs/public/vendor/**",
       "registry/manifest.schema.json",
     ],
   },
@@ -52,6 +53,20 @@ export default tseslint.config(
     files: ["**/*.tsx", "**/*.ts"],
     plugins: { "react-hooks": reactHooks },
     rules: reactHooks.configs.recommended.rules,
+  },
+  {
+    // A busy page hands over several entries of one element in one batch, the oldest first.
+    rules: {
+      "no-restricted-syntax": [
+        "error",
+        {
+          selector:
+            ':matches(NewExpression[callee.name="IntersectionObserver"], NewExpression[callee.property.name="IntersectionObserver"]) > :function:matches(:has(> ArrayPattern.params), :has(MemberExpression[object.name="entries"][property.value=0]))',
+          message:
+            "The first entry of a batch may be out of date. Read the newest one: entries.at(-1).",
+        },
+      ],
+    },
   },
   { files: ["**/*.js", "**/*.mjs"], ...tseslint.configs.disableTypeChecked },
 );

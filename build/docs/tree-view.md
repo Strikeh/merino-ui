@@ -2,7 +2,7 @@
 
 > Nested rows, such as folders and files, that open and close; one row can be current.
 
-Item `tree-view` · component · category `data-display` · free (MIT)
+Item `tree-view`, kind component, category `data-display`, free (MIT).
 
 ## When to use
 
@@ -113,7 +113,7 @@ export function Example() {
         </TreeItem>
       </TreeView>
       <p className="text-ui-sm text-fg-muted">
-        Open: {file ? names[file] : "nothing"} · Archive {archiveOpen ? "open" : "closed"}
+        Open: {file ? names[file] : "nothing"}. Archive is {archiveOpen ? "open" : "closed"}.
       </p>
     </div>
   );
@@ -236,7 +236,7 @@ export function Example() {
 
 ## Motion
 
-Groups fold open with the fold-open recipe, rows growing from 0fr to 1fr with a fade, and the chevron turns on the toggle spring. With reduced motion only the fade remains.
+Groups open over the opening time, longer for a long one, while their rows fade in and move down into place, and the chevron turns with them; they close faster. With reduced motion the rows fade in with the height already there, and a group closes at once.
 
 ## Responsive
 

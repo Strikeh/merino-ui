@@ -6,6 +6,7 @@
   "tier": "free",
   "kind": "component",
   "category": "data-display",
+  "buildsFor": [],
   "tags": ["count", "badge", "notification", "unread"],
   "keywords": ["notification badge", "unread count", "badge on avatar", "dot badge", "counter"],
   "dependencies": ["@base-ui/react"],

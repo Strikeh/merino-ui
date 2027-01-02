@@ -2,7 +2,7 @@
 
 > Two or more panels side by side or stacked, with handles you drag or move with the arrow keys. The caller can keep the sizes.
 
-Item `resizable-panels` · component · category `layout` · free (MIT)
+Item `resizable-panels`, kind component, category `layout`, free (MIT).
 
 ## When to use
 
@@ -43,7 +43,7 @@ import { ResizablePanel, ResizablePanels } from "@/components/merino-ui/resizabl
 
 export function FilesAndEditor() {
   return (
-    <div className="h-72 rounded-card border border-border">
+    <div className="h-72 rounded-card border border-hairline">
       <ResizablePanels defaultSizes={[30, 70]}>
         <ResizablePanel label="Files" minSize={15} className="p-4">
           Files
@@ -84,7 +84,7 @@ function readSizes(): number[] {
 export function Example() {
   const [sizes] = useState(readSizes);
   return (
-    <div className="h-48 max-w-xl overflow-hidden rounded-card border border-border text-ui-sm">
+    <div className="h-48 max-w-xl overflow-hidden rounded-card border border-hairline text-ui-sm">
       <ResizablePanels
         defaultSizes={sizes}
         onSizesCommit={(next) => window.localStorage.setItem(key, JSON.stringify(next))}
@@ -115,7 +115,7 @@ export function Example() {
   const [sizes, setSizes] = useState<number[]>([50, 50]);
   return (
     <div className="grid max-w-xl gap-3 text-ui-sm">
-      <div className="h-40 overflow-hidden rounded-card border border-border">
+      <div className="h-40 overflow-hidden rounded-card border border-hairline">
         <ResizablePanels sizes={sizes} onSizesChange={setSizes}>
           <ResizablePanel label="Original" minSize={20} className="p-3">
             Original
@@ -128,7 +128,7 @@ export function Example() {
       <div className="flex gap-2">
         <button
           type="button"
-          className="h-8 rounded-button border border-border px-3 pointer-coarse:min-h-(--merino-hit-min)"
+          className="h-8 rounded-button border border-(--merino-control-edge) bg-fill px-3 pointer-coarse:min-h-(--merino-hit-min)"
           onClick={() => setSizes([50, 50])}
         >
           Reset to half and half
@@ -151,7 +151,7 @@ import { ResizablePanel, ResizablePanels } from "@/components/merino-ui/resizabl
 
 export function Example() {
   return (
-    <div className="h-64 max-w-md overflow-hidden rounded-card border border-border text-ui-sm">
+    <div className="h-64 max-w-md overflow-hidden rounded-card border border-hairline text-ui-sm">
       <ResizablePanels orientation="vertical" defaultSizes={[55, 25, 20]}>
         <ResizablePanel label="Query" minSize={15} className="p-3">
           select * from orders
@@ -177,7 +177,7 @@ import { ResizablePanel, ResizablePanels } from "@/components/merino-ui/resizabl
 
 export function Example() {
   return (
-    <div className="h-56 w-full overflow-hidden rounded-card border border-border bg-surface text-ui-sm">
+    <div className="h-56 w-full overflow-hidden rounded-card border border-hairline bg-surface text-ui-sm">
       <ResizablePanels defaultSizes={[25, 45, 30]} aria-label="Mailbox">
         <ResizablePanel label="Folders" minSize={15} className="p-3">
           <p className="font-(--merino-weight-medium)">Folders</p>
@@ -207,6 +207,7 @@ export function Example() {
 | `onSizesChange` | `(sizes: number[]) => void` |  | ResizablePanels: called on every step of a drag or key press. |
 | `onSizesCommit` | `(sizes: number[]) => void` |  | ResizablePanels: called once when a drag or key press ends. Save the sizes here. |
 | `step` | `number` | `1` | ResizablePanels: percent moved by an arrow key. Page Up and Page Down move ten times as much. |
+| `handleLabel` | `(before?: string, after?: string) => string` | `"Resize Files and Preview", or "Resize panels" without labels` | ResizablePanels: names each handle by the labels of the panels beside it, for another language. |
 | `minSize` | `number` | `10` | ResizablePanel: smallest size in percent the panel can be dragged to. |
 | `label` | `string` |  | ResizablePanel: names the panel and its handles, as in "Resize Files and Editor". |
 | `className` | `string` |  | Every part: merged last, so a Tailwind utility overrides the default. |

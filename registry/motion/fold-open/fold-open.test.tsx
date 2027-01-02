@@ -39,7 +39,7 @@ describe("reduced motion", () => {
     expect(reducedBranches(css)).toEqual({ systemSetting: true, attribute: true });
   });
 
-  it("moves only grid-template-rows, opacity", () => {
-    expect(animatedProperties(css)).toEqual(["grid-template-rows", "opacity"]);
+  it("moves only grid-template-rows, opacity and translate", () => {
+    expect(animatedProperties(css)).toEqual(["grid-template-rows", "opacity", "translate"]);
   });
 });

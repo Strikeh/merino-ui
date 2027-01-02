@@ -6,6 +6,7 @@
   "tier": "free",
   "kind": "component",
   "category": "data-display",
+  "buildsFor": [],
   "tags": ["avatar", "profile", "user"],
   "keywords": [
     "profile picture",
@@ -102,6 +103,12 @@
       "type": "number",
       "default": "4",
       "notes": "AvatarGroup: avatars shown before the rest collapse into +N. Defaults to 4."
+    },
+    {
+      "name": "moreLabel",
+      "type": "(hidden: number) => string",
+      "default": "(hidden) => `${hidden} more`",
+      "notes": "AvatarGroup: what a screen reader says for the +N count, for another language."
     },
     {
       "name": "className",

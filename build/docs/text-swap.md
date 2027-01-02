@@ -2,7 +2,7 @@
 
 > Changing text fades and blurs out while the new text fades in over it, in the same spot.
 
-Item `text-swap` · motion · category `motion` · free (MIT)
+Item `text-swap`, kind motion, category `motion`, free (MIT).
 
 ## When to use
 
@@ -71,7 +71,7 @@ export function Example() {
     <div className="flex items-center gap-3 text-ui-sm">
       <button
         type="button"
-        className="h-8 rounded-[7px] border border-border-control bg-surface px-3 pointer-coarse:min-h-(--merino-hit-min)"
+        className="h-8 rounded-button border border-(--merino-control-edge) bg-fill px-3 pointer-coarse:min-h-(--merino-hit-min)"
         onClick={() => setStep((n) => (n + 1) % labels.length)}
       >
         Next status
@@ -105,7 +105,7 @@ export function Example() {
             key={name}
             type="button"
             aria-pressed={plan === name}
-            className="h-8 rounded-[7px] border border-border-control bg-surface px-3 pointer-coarse:min-h-(--merino-hit-min)"
+            className="h-8 rounded-button border border-(--merino-control-edge) bg-fill px-3 pointer-coarse:min-h-(--merino-hit-min)"
             onClick={() => setPlan(name)}
           >
             {name}
@@ -165,3 +165,4 @@ Items whose own motion follows this recipe. A link only: the recipe is not part 
 - [Async button](https://merino-ui.com/async-button/markdown) (`async-button`)
 - [Copy button](https://merino-ui.com/copy-button/markdown) (`copy-button`)
 - [Password field](https://merino-ui.com/password-field/markdown) (`password-field`)
+- [Latch button](https://merino-ui.com/latch-button/markdown) (`latch-button`)

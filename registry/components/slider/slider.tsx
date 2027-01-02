@@ -110,7 +110,7 @@ export function Slider({
           {label !== undefined ? (
             <BaseSlider.Label
               data-slot="slider-label"
-              className="text-(length:--merino-label-size) font-(--merino-label-weight) text-fg"
+              className="text-(length:--merino-label-size) font-(--merino-label-weight) text-fg font-(family-name:--merino-label-font) [text-transform:var(--merino-label-case)] tracking-(--merino-label-tracking)"
             >
               {label}
             </BaseSlider.Label>

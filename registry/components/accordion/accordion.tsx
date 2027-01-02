@@ -1,13 +1,23 @@
 "use client";
 
 import type { CSSProperties, Ref } from "react";
-import { createContext, useContext } from "react";
+import { createContext, useContext, useState } from "react";
 import { Accordion as BaseAccordion } from "@base-ui/react/accordion";
-import { cn } from "@merino-ui/core";
+import {
+  cn,
+  foldContent,
+  foldRows,
+  foldTurn,
+  useControllableState,
+  useFold,
+} from "@merino-ui/core";
 
 export type AccordionVariant = "divided" | "card";
 
 const VariantContext = createContext<AccordionVariant>("divided");
+/** The values that close in this change because another opens. */
+const HandoverContext = createContext<readonly unknown[]>([]);
+const ItemContext = createContext(false);
 
 export interface AccordionProps extends Omit<
   BaseAccordion.Root.Props,
@@ -30,28 +40,52 @@ export interface AccordionProps extends Omit<
 export function Accordion({
   variant = "divided",
   multiple = false,
+  value: valueProp,
+  defaultValue = [],
   onValueChange,
   className,
   ref,
   ...props
 }: AccordionProps) {
+  const [value, setValue] = useControllableState<string[]>({
+    value: valueProp,
+    defaultValue,
+    onChange: onValueChange,
+  });
+  // Read while rendering, so the closing item knows in the same commit that another one opens.
+  const [change, setChange] = useState({ value, handover: [] as readonly string[] });
+  if (
+    change.value.length !== value.length ||
+    change.value.some((one, index) => one !== value[index])
+  ) {
+    const opens = value.some((one) => !change.value.includes(one));
+    setChange({
+      value,
+      handover: opens ? change.value.filter((one) => !value.includes(one)) : [],
+    });
+  }
   return (
     <VariantContext.Provider value={variant}>
-      <BaseAccordion.Root
-        ref={ref}
-        data-slot="accordion"
-        data-variant={variant}
-        multiple={multiple}
-        onValueChange={onValueChange ? (next) => onValueChange(next) : undefined}
-        className={cn(
-          "flex w-full flex-col text-fg",
-          variant === "divided" &&
-            "overflow-hidden rounded-card border border-border bg-surface [&>[data-slot=accordion-item]+[data-slot=accordion-item]]:border-t [&>[data-slot=accordion-item]+[data-slot=accordion-item]]:border-border",
-          variant === "card" && "gap-(--merino-gap-inline)",
-          className,
-        )}
-        {...props}
-      />
+      <HandoverContext.Provider value={change.handover}>
+        <BaseAccordion.Root
+          ref={ref}
+          data-slot="accordion"
+          data-variant={variant}
+          multiple={multiple}
+          value={value}
+          onValueChange={(next) => setValue(next)}
+          className={cn(
+            // Its own, or one nested in another's panel would close on that one's time.
+            "[--merino-fold-handover:1]",
+            "flex w-full flex-col text-fg",
+            variant === "divided" &&
+              "overflow-hidden rounded-card border border-(--merino-control-edge) bg-surface [&>[data-slot=accordion-item]+[data-slot=accordion-item]]:border-t [&>[data-slot=accordion-item]+[data-slot=accordion-item]]:border-hairline",
+            variant === "card" && "gap-(--merino-gap-inline)",
+            className,
+          )}
+          {...props}
+        />
+      </HandoverContext.Provider>
     </VariantContext.Provider>
   );
 }
@@ -69,16 +103,19 @@ export interface AccordionItemProps extends Omit<
 
 export function AccordionItem({ className, ref, ...props }: AccordionItemProps) {
   const variant = useContext(VariantContext);
+  const handsOver = useContext(HandoverContext).includes(props.value);
   return (
-    <BaseAccordion.Item
-      ref={ref}
-      data-slot="accordion-item"
-      className={cn(
-        variant === "card" && "overflow-hidden rounded-card border border-border bg-surface",
-        className,
-      )}
-      {...props}
-    />
+    <ItemContext.Provider value={handsOver}>
+      <BaseAccordion.Item
+        ref={ref}
+        data-slot="accordion-item"
+        className={cn(
+          variant === "card" && "overflow-hidden rounded-card border border-hairline bg-surface",
+          className,
+        )}
+        {...props}
+      />
+    </ItemContext.Provider>
   );
 }
 
@@ -114,7 +151,10 @@ export function AccordionTrigger({ className, children, ref, ...props }: Accordi
         <svg
           aria-hidden="true"
           viewBox="0 0 16 16"
-          className="size-4 shrink-0 text-fg-muted [transition:rotate_var(--merino-spring-toggle)] group-data-panel-open:[rotate:180deg]"
+          className={cn(
+            "size-4 shrink-0 text-fg-muted group-data-panel-open:[rotate:180deg]",
+            foldTurn,
+          )}
           fill="none"
           stroke="currentColor"
           strokeWidth="1.5"
@@ -138,20 +178,23 @@ export interface AccordionPanelProps extends Omit<
 }
 
 export function AccordionPanel({ className, children, ref, ...props }: AccordionPanelProps) {
+  const handsOver = useContext(ItemContext);
+  const fold = useFold(ref, '[data-slot="accordion"]');
   return (
     <BaseAccordion.Panel
-      ref={ref}
+      ref={fold}
       data-slot="accordion-panel"
-      className={cn(
-        "h-(--accordion-panel-height) overflow-hidden text-ui-base leading-ui-body text-fg-muted",
-        "transition-[height] duration-(--merino-dur-base) ease-(--merino-ease-standard)",
-        "data-starting-style:h-0 data-ending-style:h-0",
-        className,
-      )}
+      data-handover={handsOver ? "" : undefined}
+      className={cn(foldRows, foldContent, "text-ui-base leading-ui-body text-fg-muted", className)}
       {...props}
     >
-      <div data-slot="accordion-content" className="px-(--merino-card-pad) pb-(--merino-card-pad)">
-        {children}
+      <div className="min-h-0 overflow-hidden">
+        <div
+          data-slot="accordion-content"
+          className="px-(--merino-card-pad) pb-(--merino-card-pad)"
+        >
+          {children}
+        </div>
       </div>
     </BaseAccordion.Panel>
   );

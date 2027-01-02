@@ -2,7 +2,7 @@
 
 > A password input with a reveal toggle, and opt-in live rules, a four-step strength meter with a next step, and Suggest one with Copy.
 
-Item `password-field` · component · category `forms` · free (MIT)
+Item `password-field`, kind component, category `forms`, free (MIT).
 
 ## When to use
 
@@ -263,13 +263,14 @@ export function Example() {
 | `defaultRevealed` | `boolean` | `false` | Initial visibility when uncontrolled. |
 | `onRevealedChange` | `(revealed: boolean) => void` |  | Called when the toggle, Suggest one or a form submit changes the visibility. |
 | `rules` | `boolean \| PasswordRule[]` | `false` | The live rule list: true for the default four rules at minLength, or your own { id, label, test } rows. |
+| `createPasswordRules: labels` | `{ length?, case?, number?, symbol?: string }` |  | The words for the four default rules when you build them yourself. For rules={true} give them in messages.rules. |
 | `minLength` | `number` | `12` | Characters the default rules and the score ask for. Not passed to the input, so the field never blocks a submit. |
 | `strength` | `boolean` | `false` | Draws the four-step meter with the level word and a next step. |
 | `context` | `string[]` | `[]` | Words the password should not hold, such as the person's name or the site's; each costs a strength step. |
 | `score` | `(value, { minLength, context }) => StrengthResult` | `estimateStrength` | Another checker in place of estimateStrength, such as one with a real dictionary. |
 | `onStrengthChange` | `({ level, word, met, total }) => void` |  | Called when the level or the rules met change; use it to gate a Save button. |
 | `suggest` | `boolean \| (() => string)` | `false` | Adds Suggest one: true fills four words and a number from crypto.getRandomValues, or pass your own generator. |
-| `messages` | `Partial<PasswordFieldMessages>` |  | Every string the field writes: toggle and copy names, level words, hints, the status line. |
+| `messages` | `Partial<PasswordFieldMessages>` |  | Every string the field writes: toggle and copy names, level words, hints, the status line, and rules, the labels of the default rules. |
 | `autoComplete` | `string` |  | Defaults to new-password when strength or suggest is on, otherwise current-password. Rules alone do not change it. |
 | `inputRef` | `Ref<HTMLInputElement>` |  | Ref to the input element. |
 | `container` | `HTMLElement \| ref` |  | Mount point of the show and copy buttons' tooltips, to inherit a themed subtree. |
@@ -312,7 +313,7 @@ Fills the width of its container. The rule list shows two columns when the field
 - Clear error when the person edits, so the next refused save nudges again.
 - Rules say what is required; the meter says how hard it is to guess. Length counts most in estimateStrength.
 - Pass context with the person's name or email name so passwords holding them score lower.
-- Translate every built-in string with messages; createPasswordRules takes labels for the rules.
+- Translate every built-in string with messages; its rules key names the default rules, as the labels of createPasswordRules do.
 
 ## Related
 

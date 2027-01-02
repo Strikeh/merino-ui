@@ -85,7 +85,7 @@ export function TextField({
     >
       <Field.Label
         data-slot="text-field-label"
-        className="text-(length:--merino-label-size) font-(--merino-label-weight) text-fg data-disabled:text-fg-disabled"
+        className="text-(length:--merino-label-size) font-(--merino-label-weight) text-fg data-disabled:text-fg-disabled font-(family-name:--merino-label-font) [text-transform:var(--merino-label-case)] tracking-(--merino-label-tracking)"
       >
         {label}
       </Field.Label>
@@ -107,11 +107,12 @@ export function TextField({
           defaultValue={defaultValue}
           onValueChange={onValueChange ? (next) => onValueChange(next) : undefined}
           className={cn(
-            "w-full min-w-0 rounded-control border border-(--merino-control-edge) bg-(--merino-field-bg) text-(length:--merino-field-font-size) text-fg shadow-(--merino-field-shadow) placeholder:text-fg-muted",
+            "w-full min-w-0 rounded-control border border-(--merino-field-border) bg-(--merino-field-bg) text-(length:--merino-field-font-size) text-fg shadow-(--merino-field-shadow) placeholder:text-fg-muted",
             "transition-[border-color,box-shadow,background-color] duration-(--merino-dur-fast) ease-(--merino-ease-standard)",
-            "hover:bg-fill-hover data-invalid:border-danger data-invalid:[--merino-field-shadow:none] data-invalid:hover:border-danger",
+            "hover:[--merino-field-border:var(--merino-border-control)] data-invalid:border-(--merino-danger-mark,var(--merino-danger))",
             "data-disabled:cursor-not-allowed data-disabled:border-(--merino-control-edge) data-disabled:bg-fill data-disabled:shadow-none data-disabled:text-fg-disabled",
             "pointer-coarse:min-h-(--merino-hit-min)",
+            "[&::-webkit-search-cancel-button]:cursor-pointer [&::-webkit-search-cancel-button]:grayscale",
             sizeClass[size],
             leading ? "ps-8" : null,
             trailing ? "pe-8" : null,

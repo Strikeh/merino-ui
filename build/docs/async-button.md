@@ -2,7 +2,7 @@
 
 > Runs a task and shows working, done or failed on the button itself, at a fixed width.
 
-Item `async-button` · component · category `actions` · free (MIT)
+Item `async-button`, kind component, category `actions`, free (MIT).
 
 ## When to use
 
@@ -235,4 +235,4 @@ Links to read next; none of them is installed with this item.
 
 - [Button](https://merino-ui.com/button/markdown) (`button`)
 - [Copy button](https://merino-ui.com/copy-button/markdown) (`copy-button`)
-- [Toast](https://merino-ui.com/toast/markdown) (`toast`)
+- [Latch button](https://merino-ui.com/latch-button/markdown) (`latch-button`)

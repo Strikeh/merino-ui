@@ -186,7 +186,7 @@ export function Button({
             data-count-tone={countTone}
             className={cn(
               // The height is set here because the rolling digits would otherwise decide it.
-              "inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-ui-xs leading-none tabular-nums",
+              "inline-flex h-5 min-w-5 items-center justify-center rounded-round px-1.5 text-ui-xs leading-none tabular-nums",
               countTone === "danger"
                 ? [
                     dangerCountClass[variant],

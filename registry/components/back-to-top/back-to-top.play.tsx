@@ -35,7 +35,7 @@ export function Play({ values }: { values: Values }) {
         // A scrolling region must be reachable by keyboard, so it can scroll without a mouse.
         // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
         tabIndex={0}
-        className="h-60 w-full max-w-72 overflow-y-auto rounded-card border border-border bg-surface"
+        className="h-60 w-full max-w-72 overflow-y-auto rounded-card border border-hairline bg-surface"
       >
         <ul className="grid gap-4 p-4 text-ui-sm text-fg">
           {notes.map((note) => (

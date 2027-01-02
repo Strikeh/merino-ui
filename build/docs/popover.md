@@ -2,7 +2,7 @@
 
 > A floating panel anchored to a trigger, with collision-aware placement, Escape and outside-click dismissal and focus return, built from small parts you compose.
 
-Item `popover` · component · category `overlays` · free (MIT)
+Item `popover`, kind component, category `overlays`, free (MIT).
 
 ## When to use
 
@@ -88,7 +88,7 @@ export function Example() {
   return (
     <div className="flex items-center gap-3">
       <Popover open={open} onOpenChange={setOpen}>
-        <PopoverTrigger className="inline-flex h-9 items-center rounded-button border border-border bg-surface px-3 text-ui-base text-fg hover:bg-surface-hover pointer-coarse:min-h-(--merino-hit-min)">
+        <PopoverTrigger className="inline-flex h-9 items-center rounded-button border border-(--merino-control-edge) bg-fill px-3 text-ui-base text-fg hover:bg-fill-hover pointer-coarse:min-h-(--merino-hit-min)">
           Rename report
         </PopoverTrigger>
         <PopoverContent align="start">
@@ -108,11 +108,11 @@ export function Example() {
               id="report-name"
               value={name}
               onChange={(event) => setName(event.target.value)}
-              className="h-9 rounded-button border border-(--merino-control-edge) bg-(--merino-field-bg) shadow-(--merino-field-shadow) px-3 text-ui-base text-fg pointer-coarse:min-h-(--merino-hit-min)"
+              className="h-9 rounded-button border border-(--merino-field-border) bg-(--merino-field-bg) shadow-(--merino-field-shadow) px-3 text-ui-base text-fg pointer-coarse:min-h-(--merino-hit-min)"
             />
             <button
               type="submit"
-              className="inline-flex h-9 items-center rounded-button border border-border bg-surface px-3 text-ui-base text-fg hover:bg-surface-hover pointer-coarse:min-h-(--merino-hit-min)"
+              className="inline-flex h-9 items-center rounded-button border border-(--merino-control-edge) bg-fill px-3 text-ui-base text-fg hover:bg-fill-hover pointer-coarse:min-h-(--merino-hit-min)"
             >
               Save name
             </button>
@@ -142,7 +142,7 @@ import {
 export function Example() {
   return (
     <Popover modal>
-      <PopoverTrigger className="inline-flex h-9 items-center rounded-button border border-border bg-surface px-3 text-ui-base text-fg hover:bg-surface-hover pointer-coarse:min-h-(--merino-hit-min)">
+      <PopoverTrigger className="inline-flex h-9 items-center rounded-button border border-(--merino-control-edge) bg-fill px-3 text-ui-base text-fg hover:bg-fill-hover pointer-coarse:min-h-(--merino-hit-min)">
         Discard draft
       </PopoverTrigger>
       <PopoverContent size="sm" align="start">
@@ -151,10 +151,10 @@ export function Example() {
           Your 3 unsaved edits to the Q3 plan will be lost. Focus stays inside until you choose.
         </PopoverDescription>
         <div className="flex justify-end gap-2">
-          <PopoverClose className="inline-flex h-9 items-center rounded-button border border-border bg-surface px-3 text-ui-base text-fg hover:bg-surface-hover pointer-coarse:min-h-(--merino-hit-min)">
+          <PopoverClose className="inline-flex h-9 items-center rounded-button border border-(--merino-control-edge) bg-fill px-3 text-ui-base text-fg hover:bg-fill-hover pointer-coarse:min-h-(--merino-hit-min)">
             Keep editing
           </PopoverClose>
-          <PopoverClose className="inline-flex h-9 items-center rounded-button border border-border bg-surface px-3 text-ui-base text-fg hover:bg-surface-hover pointer-coarse:min-h-(--merino-hit-min)">
+          <PopoverClose className="inline-flex h-9 items-center rounded-button border border-(--merino-control-edge) bg-fill px-3 text-ui-base text-fg hover:bg-fill-hover pointer-coarse:min-h-(--merino-hit-min)">
             Discard
           </PopoverClose>
         </div>
@@ -183,7 +183,7 @@ export function Example() {
       <Popover>
         <PopoverTrigger
           aria-label="About the billing cycle"
-          className="inline-flex h-9 items-center justify-center rounded-button border border-border bg-surface px-3 text-ui-base text-fg hover:bg-surface-hover pointer-coarse:size-(--merino-hit-min)"
+          className="inline-flex h-9 items-center justify-center rounded-button border border-(--merino-control-edge) bg-fill px-3 text-ui-base text-fg hover:bg-fill-hover pointer-coarse:size-(--merino-hit-min)"
         >
           ?
         </PopoverTrigger>
@@ -244,7 +244,7 @@ export function Example() {
         id="billing-email"
         type="email"
         defaultValue="accounts@acme.example"
-        className="h-9 rounded-control border border-(--merino-control-edge) bg-(--merino-field-bg) shadow-(--merino-field-shadow) px-3 text-ui-base text-fg pointer-coarse:min-h-(--merino-hit-min)"
+        className="h-9 rounded-control border border-(--merino-field-border) bg-(--merino-field-bg) shadow-(--merino-field-shadow) px-3 text-ui-base text-fg pointer-coarse:min-h-(--merino-hit-min)"
       />
     </div>
   );

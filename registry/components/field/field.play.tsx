@@ -16,7 +16,7 @@ export function Play({ values }: { values: Values }) {
     >
       <FieldControl
         render={<input defaultValue="A-1042" required={values.required === true} />}
-        className="h-(--merino-control-h-md) rounded-control border border-(--merino-control-edge) bg-(--merino-field-bg) px-(--merino-control-px-md) text-fg shadow-(--merino-field-shadow) data-disabled:shadow-none data-disabled:text-fg-disabled data-invalid:border-danger data-invalid:[--merino-field-shadow:none] pointer-coarse:min-h-(--merino-hit-min)"
+        className="h-(--merino-control-h-md) rounded-control border border-(--merino-field-border) bg-(--merino-field-bg) px-(--merino-control-px-md) text-fg shadow-(--merino-field-shadow) data-disabled:border-(--merino-control-edge) data-disabled:bg-fill data-disabled:text-fg-disabled data-invalid:border-(--merino-danger-mark,var(--merino-danger)) pointer-coarse:min-h-(--merino-hit-min)"
       />
     </Field>
   );

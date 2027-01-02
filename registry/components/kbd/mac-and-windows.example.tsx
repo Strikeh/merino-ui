@@ -26,7 +26,7 @@ export function Example() {
       </thead>
       <tbody>
         {shortcuts.map(({ action, keys }) => (
-          <tr key={action} className="border-t border-border-subtle">
+          <tr key={action} className="border-t border-hairline">
             <th scope="row" className="py-2 pe-3 text-start font-normal">
               {action}
             </th>

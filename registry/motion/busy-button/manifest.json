@@ -91,5 +91,5 @@
     "Toggle aria-busy and disabled together. Do not start the pulse until the work begins."
   ],
   "postInstall": "Import components/merino-ui/motion/busy-button.css in your global stylesheet, after merino-ui.css.",
-  "usedBy": ["async-button", "confirm-button", "agent-steps"]
+  "usedBy": ["async-button", "confirm-button", "agent-steps", "logbook"]
 }

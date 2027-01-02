@@ -181,7 +181,7 @@ for (const example of ["morning-round", "throw-a-bowl", "north-pasture"]) {
       .locator('[data-slot="card-description"]')
       .evaluate((words) => {
         words.textContent =
-          "Hay first, then water. Count them twice at the gate, look over the lame ewe, and write down what the weather did before you go back in for breakfast.";
+          "Hay first, then water. Count them twice at the gate, look over the lame mare, and write down what the weather did before you go back in for breakfast.";
       });
     await page.addStyleTag({
       content: ":root { --merino-text-xs: 24px; --merino-text-base: 28px; --merino-text-lg: 32px }",

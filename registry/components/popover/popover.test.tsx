@@ -2,7 +2,7 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
-import { axeViolations, describeContract } from "../../contract/harness";
+import { axeViolations, describeContract, describeHandOver } from "../../contract/harness";
 import {
   Popover,
   PopoverClose,
@@ -146,6 +146,33 @@ describe("keyboard", () => {
     await userEvent.keyboard("{Escape}");
     expect(screen.getByRole("dialog")).toBeTruthy();
   });
+});
+
+// Intent: "menus, dialogs and tooltips that portal out take the surface of where they open", also
+// where controls on different surfaces share one popover and hand it over while it is open.
+describeHandOver({
+  delay: "no",
+  render: (second) => (
+    <>
+      <Popover>
+        <div data-surface="solid">
+          <PopoverTrigger>First</PopoverTrigger>
+        </div>
+        <div data-surface="glass" data-glass="dense">
+          {second ? <PopoverTrigger>Second</PopoverTrigger> : null}
+        </div>
+        <PopoverContent aria-label="Shared">Shared</PopoverContent>
+      </Popover>
+      <Popover>
+        <PopoverTrigger>Other</PopoverTrigger>
+        <PopoverContent aria-label="Unrelated">Unrelated</PopoverContent>
+      </Popover>
+    </>
+  ),
+  role: "dialog",
+  positioner: "popover-positioner",
+  open: (control) => userEvent.click(control),
+  close: (control) => userEvent.click(control),
 });
 
 describe("axe", () => {

@@ -6,6 +6,7 @@
   "tier": "free",
   "kind": "component",
   "category": "feedback",
+  "buildsFor": [],
   "tags": ["status", "indicator"],
   "keywords": ["status indicator", "presence", "health dot", "badge dot"],
   "dependencies": [],

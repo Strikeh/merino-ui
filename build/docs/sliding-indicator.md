@@ -2,7 +2,7 @@
 
 > A bar under the active tab or link glides to the next one instead of jumping.
 
-Item `sliding-indicator` · motion · category `motion` · free (MIT)
+Item `sliding-indicator`, kind motion, category `motion`, free (MIT).
 
 ## When to use
 
@@ -189,4 +189,3 @@ Links to read next; none of them is installed with this item.
 Items whose own motion follows this recipe. A link only: the recipe is not part of their install.
 
 - [Tabs](https://merino-ui.com/tabs/markdown) (`tabs`)
-- [On this page](https://merino-ui.com/on-this-page/markdown) (`on-this-page`)

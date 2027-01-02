@@ -2,7 +2,7 @@
 
 > A row of links and buttons for a site's main navigation, where a button opens a panel of links that each carry a short description.
 
-Item `navigation-menu` · component · category `navigation` · free (MIT)
+Item `navigation-menu`, kind component, category `navigation`, free (MIT).
 
 ## When to use
 
@@ -205,7 +205,7 @@ export function Example() {
               href="#tour"
               title="Take the tour"
               description="Five minutes through a month of bookkeeping, from first quote to closed books."
-              className="content-start border border-border bg-surface-sunken p-4"
+              className="content-start border border-hairline bg-surface-sunken p-4"
             />
             <div className="grid content-start gap-1">
               {links.map(({ title, description }) => (
@@ -339,6 +339,6 @@ The row wraps onto more lines when it does not fit, and a panel is never wider t
 
 Links to read next; none of them is installed with this item.
 
-- [Breadcrumb](https://merino-ui.com/breadcrumb/markdown) (`breadcrumb`)
+- `carafe`
 - [Dropdown menu](https://merino-ui.com/dropdown-menu/markdown) (`dropdown-menu`)
 - [Tabs](https://merino-ui.com/tabs/markdown) (`tabs`)

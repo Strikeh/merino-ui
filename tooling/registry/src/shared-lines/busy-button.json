@@ -5,7 +5,7 @@
   "@media (prefers-reduced-motion: reduce) {",
   ":root:not([data-motion]) {",
   "[data-motion=\"reduced\"] {",
-  "\"inline-flex h-8 items-center rounded-[7px] border border-border-control bg-surface px-3 text-ui-sm text-fg pointer-coarse:min-h-(--merino-hit-min)\";",
+  "\"inline-flex h-8 items-center rounded-button border border-(--merino-control-edge) bg-fill px-3 text-ui-sm text-fg pointer-coarse:min-h-(--merino-hit-min)\";",
   "describe(\"behavior\", () => {",
   "const { container } = render(<Demo />);",
   "it(\"renders the demo without axe violations\", async () => {",
@@ -16,5 +16,8 @@
   "transition-timing-function: var(--merino-ease-standard);",
   "const save = () => screen.getByRole(\"button\", { name: \"Save changes\" });",
   "<span data-part=\"label\">",
-  "<span data-part=\"dot\" />"
+  "<span data-part=\"dot\" />",
+  "const [busy, setBusy] = useState(false);",
+  "animation-timing-function: var(--merino-ease-standard);",
+  "animation-iteration-count: infinite;"
 ]

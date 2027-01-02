@@ -2,7 +2,7 @@ import { useState } from "react";
 import "./slide-from-edge.css";
 
 const trigger =
-  "inline-flex h-8 items-center rounded-[7px] border border-border-control bg-surface px-3 text-ui-sm text-fg pointer-coarse:min-h-(--merino-hit-min)";
+  "inline-flex h-8 items-center rounded-button border border-(--merino-control-edge) bg-fill px-3 text-ui-sm text-fg pointer-coarse:min-h-(--merino-hit-min)";
 const edges = ["left", "right", "top", "bottom"] as const;
 type Edge = (typeof edges)[number];
 
@@ -41,7 +41,7 @@ export function Demo() {
       </div>
       {/* On touch the two rows of buttons grow by 24 px. The panel's box gives those up, so the demo still
           fits the 240 px a gallery tile has for it. */}
-      <div className="relative h-32 overflow-hidden rounded-card border border-border bg-surface-sunken pointer-coarse:h-26">
+      <div className="relative h-32 overflow-hidden rounded-card border border-hairline bg-surface-sunken pointer-coarse:h-26">
         <aside
           aria-label="Filters"
           data-merino-slide
@@ -50,7 +50,7 @@ export function Demo() {
           data-state={open ? "open" : "closed"}
           inert={!open}
           className={
-            "absolute border border-border bg-surface p-3 text-ui-sm text-fg " + place[edge]
+            "absolute border border-hairline bg-surface p-3 text-ui-sm text-fg " + place[edge]
           }
         >
           Filters

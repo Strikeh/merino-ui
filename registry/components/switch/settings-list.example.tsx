@@ -8,7 +8,7 @@ const settings = [
 
 export function Example() {
   return (
-    <ul className="w-full max-w-md divide-y divide-border rounded-card border border-border bg-surface">
+    <ul className="w-full max-w-md divide-y divide-hairline rounded-card border border-hairline bg-surface">
       {settings.map(({ id, title, note, on }) => (
         <li key={id} className="flex items-center justify-between gap-4 px-4 py-3">
           <span className="grid gap-0.5">

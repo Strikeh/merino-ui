@@ -15,7 +15,7 @@ export function Example() {
         <div data-merino-fold-content>
           <label className="flex flex-col gap-1">
             Message
-            <input className="h-8 rounded-[7px] border border-border-control bg-surface px-2 pointer-coarse:min-h-(--merino-hit-min)" />
+            <input className="h-8 rounded-control border border-(--merino-field-border) bg-(--merino-field-bg) shadow-(--merino-field-shadow) px-2 pointer-coarse:min-h-(--merino-hit-min)" />
           </label>
         </div>
       </div>

@@ -18,6 +18,8 @@ export interface ItemMotion {
   drawn?: (page: Page) => Promise<void>;
   /** Every property full motion moves. */
   full: string[];
+  /** What reduced motion still moves: a fade at most. Nothing when left out. */
+  reduced?: string[];
   /** The tokens the full motion takes its durations from, each used at least once. */
   durations: string[];
 }
@@ -69,7 +71,7 @@ const modes = [
 
 /**
  * The item's demo moves nothing on its first render, moves `full` over its tokens when a person
- * changes it, and makes the change at once under reduced motion from either switch.
+ * changes it, and under reduced motion from either switch moves only what `reduced` names.
  */
 export function testItemMotion(id: string, item: ItemMotion): void {
   test(`${id} moves nothing on its first render`, async ({ page }) => {
@@ -92,7 +94,8 @@ export function testItemMotion(id: string, item: ItemMotion): void {
       await item.drawn?.(page);
       const moved = await moving(page, item.subject, item.ignore);
       if (mode.reduced) {
-        expect(moved).toEqual([]);
+        expect([...new Set(moved.map((m) => m.property))].sort()).toEqual(item.reduced ?? []);
+        for (const each of moved) expect(each.duration).toBeLessThanOrEqual(120);
         return;
       }
       expect([...new Set(moved.map((m) => m.property))].sort()).toEqual(item.full);

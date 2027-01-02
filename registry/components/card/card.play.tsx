@@ -68,8 +68,8 @@ export function Play({ values }: { values: Values }) {
 }
 
 const samples: Record<string, string> = {
-  outline: "border-border bg-surface",
-  raised: "border-border-subtle bg-surface shadow-ui-sm",
+  outline: "border-hairline bg-surface",
+  raised: "border-hairline bg-surface shadow-ui-sm",
   ghost: "border-transparent",
 };
 

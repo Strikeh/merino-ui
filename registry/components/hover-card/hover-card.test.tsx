@@ -2,7 +2,7 @@ import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
-import { axeViolations, describeContract } from "../../contract/harness";
+import { axeViolations, describeContract, describeHandOver } from "../../contract/harness";
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "./hover-card";
 
 function Example({
@@ -113,6 +113,45 @@ describe("keyboard", () => {
     await userEvent.keyboard("{Escape}");
     expect(card()).not.toBeNull();
   });
+});
+
+// Intent: "menus, dialogs and tooltips that portal out take the surface of where they open", also
+// where links on different surfaces share one card and hand it over while it is open.
+describeHandOver({
+  delay: "no",
+  render: (second) => (
+    <>
+      <HoverCard>
+        <div data-surface="solid">
+          <HoverCardTrigger render={<button type="button" />} delay={0} closeDelay={0}>
+            First
+          </HoverCardTrigger>
+        </div>
+        <div data-surface="glass" data-glass="dense">
+          {second ? (
+            <HoverCardTrigger render={<button type="button" />} delay={0} closeDelay={0}>
+              Second
+            </HoverCardTrigger>
+          ) : null}
+        </div>
+        <HoverCardContent role="dialog" aria-label="Shared">
+          Shared
+        </HoverCardContent>
+      </HoverCard>
+      <HoverCard>
+        <HoverCardTrigger render={<button type="button" />} delay={0} closeDelay={0}>
+          Other
+        </HoverCardTrigger>
+        <HoverCardContent role="dialog" aria-label="Unrelated">
+          Unrelated
+        </HoverCardContent>
+      </HoverCard>
+    </>
+  ),
+  role: "dialog",
+  positioner: "hover-card-positioner",
+  open: (control) => userEvent.hover(control),
+  close: (control) => userEvent.unhover(control),
 });
 
 describe("axe", () => {

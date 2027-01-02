@@ -15,7 +15,7 @@ export function Demo() {
       data-demo-subject
       role="group"
       aria-label="Sections"
-      className="flex gap-4 border-b border-border text-ui-sm"
+      className="flex gap-4 border-b border-hairline text-ui-sm"
     >
       {sections.map((name) => (
         <button

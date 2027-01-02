@@ -5,7 +5,7 @@ export function Example() {
     <div
       role="toolbar"
       aria-label="Text formatting"
-      className="flex h-9 items-center gap-2 rounded-card border border-border px-2 text-ui-sm text-fg"
+      className="flex h-9 items-center gap-2 rounded-card border border-hairline px-2 text-ui-sm text-fg"
     >
       <span>Bold</span>
       <span>Italic</span>

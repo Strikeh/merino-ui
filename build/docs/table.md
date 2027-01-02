@@ -2,7 +2,7 @@
 
 > A basic styled table with a focusable scroll area, sticky header, striped rows and numeric columns. It keeps no state: sorting, selection and paging are built on top.
 
-Item `table` · component · category `data-display` · free (MIT)
+Item `table`, kind component, category `data-display`, free (MIT).
 
 ## When to use
 
@@ -280,7 +280,7 @@ export function Example() {
       </Table>
       <button
         type="button"
-        className="inline-flex h-9 w-fit items-center rounded-button border border-border bg-surface px-3 text-ui-base text-fg hover:bg-surface-hover pointer-coarse:min-h-(--merino-hit-min)"
+        className="inline-flex h-9 w-fit items-center rounded-button border border-(--merino-control-edge) bg-fill px-3 text-ui-base text-fg hover:bg-fill-hover pointer-coarse:min-h-(--merino-hit-min)"
         onClick={() => setWaiting((value) => !value)}
       >
         {waiting ? "Finish loading" : "Load again"}

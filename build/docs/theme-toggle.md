@@ -2,7 +2,7 @@
 
 > Chooses system, light or dark in three looks, remembers the choice and sets data-theme.
 
-Item `theme-toggle` · component · category `actions` · free (MIT)
+Item `theme-toggle`, kind component, category `actions`, free (MIT).
 
 ## When to use
 
@@ -87,7 +87,7 @@ export function Example() {
   return (
     <div
       ref={setPanel}
-      className="flex flex-col gap-3 rounded-card border border-border bg-bg p-4 text-fg"
+      className="flex flex-col gap-3 rounded-card border border-hairline bg-bg p-4 text-fg"
     >
       <ThemeToggle
         look="icons"
@@ -114,6 +114,7 @@ export function Example() {
 | `target` | `HTMLElement \| null` |  | The element that receives data-theme. Defaults to the html element; null waits. |
 | `size` | `"sm" \| "md" \| "lg"` | `"md"` | Same sizes as the button. |
 | `container` | `HTMLElement \| ref` |  | Cycle look: mount point of the tooltip, to inherit a themed subtree, such as the one target themes. |
+| `labels` | `Partial<ThemeToggleLabels>` |  | The words of its own, for another language: system, light, dark, group (names the three segments), cycle (current, next) and changed (current) for the cycle look. Left out, a word is English, such as "System" or "Theme: Dark. Switch to light". |
 | `className` | `string` |  | Merged last, so a Tailwind utility here overrides the default. |
 | `style` | `CSSProperties` |  | Applied to the root element. |
 | `ref` | `Ref<HTMLDivElement>` |  | React 19 ref prop; points at the root element. |

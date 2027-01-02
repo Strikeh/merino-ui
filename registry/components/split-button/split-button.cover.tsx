@@ -2,6 +2,7 @@ import { DropdownMenuItem } from "../dropdown-menu/dropdown-menu";
 import { SplitButton } from "./split-button";
 
 export const coverWidth = 304;
+export const drawingPart = '[data-slot="split-button-main"]';
 
 export function Cover() {
   return (

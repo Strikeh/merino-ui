@@ -28,7 +28,7 @@ export function Example() {
       </Indicator>
       <button
         type="button"
-        className="inline-flex h-9 items-center rounded-button border border-border bg-surface px-3 text-ui-sm text-fg hover:bg-surface-hover pointer-coarse:min-h-(--merino-hit-min)"
+        className="inline-flex h-9 items-center rounded-button border border-(--merino-control-edge) bg-fill px-3 text-ui-sm text-fg hover:bg-fill-hover pointer-coarse:min-h-(--merino-hit-min)"
         onClick={() => setUnread((count) => count + 1)}
       >
         Receive a notification

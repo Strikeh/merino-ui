@@ -2,7 +2,7 @@
   "$schema": "../../manifest.schema.json",
   "id": "merino-ui-core",
   "title": "Merino UI core",
-  "description": "Shared code every Merino UI item imports: the cn class merger, UiProvider for swapping the link and image components, FigureText for figures with rolling digits, SkipLink for the first stop of a page, the key names of a shortcut, and list-detail, controllable-state, reduced-motion, error-nudge and direction hooks.",
+  "description": "Shared code every Merino UI item imports: the cn class merger, UiProvider for swapping the link and image components, FigureText for figures with rolling digits, SkipLink for the first stop of a page, the key names of a shortcut, the surface a popup takes from its opener, and the shared fold, list-detail, controllable-state, reduced-motion, error-nudge and direction hooks.",
   "tier": "free",
   "kind": "foundation",
   "category": "foundation",
@@ -55,6 +55,12 @@
       "target": "components/merino-ui/core/focus.ts"
     },
     {
+      "path": "fold.ts",
+      "source": "../../../packages/core/src/fold.ts",
+      "type": "registry:lib",
+      "target": "components/merino-ui/core/fold.ts"
+    },
+    {
       "path": "hooks.ts",
       "source": "../../../packages/core/src/hooks.ts",
       "type": "registry:lib",
@@ -101,6 +107,12 @@
       "source": "../../../packages/core/src/slider.ts",
       "type": "registry:lib",
       "target": "components/merino-ui/core/slider.ts"
+    },
+    {
+      "path": "surface.ts",
+      "source": "../../../packages/core/src/surface.ts",
+      "type": "registry:lib",
+      "target": "components/merino-ui/core/surface.ts"
     }
   ],
   "usage": "usage.tsx",
@@ -122,8 +134,8 @@
     },
     {
       "name": "UiProvider",
-      "type": "({ components?, children }) => JSX",
-      "notes": "Replaces the Link and Image components items render, for example with next/link and next/image."
+      "type": "({ components?, keyNames?, children }) => JSX",
+      "notes": "Replaces the Link and Image components items render, for example with next/link and next/image. keyNames gives the words for keys in shortcuts, such as { ctrl: \"Strg\", delete: \"Entf\" }."
     },
     {
       "name": "FigureText",
@@ -134,6 +146,11 @@
       "name": "SkipLink",
       "type": "({ to, children }) => JSX",
       "notes": "A link unseen until it takes focus that moves to the element whose id is to; give that element tabIndex={-1}. Put it first on the page."
+    },
+    {
+      "name": "useFold",
+      "type": "(ref?: Ref, shared?: string) => RefCallback",
+      "notes": "The ref of a panel that folds, with the foldRows and foldContent classes: it reads the content's height before the panel moves, so a tall panel takes up to 1.4 times the time. foldTurn is the chevron's turn on the same time and foldArrives a panel put in the page already open."
     },
     {
       "name": "useListDetail",
@@ -166,6 +183,11 @@
       "notes": "The onFocus of a list whose arrow keys move focus: scrolls the item that takes keyboard focus fully into view in any scroll container; a mouse press moves nothing."
     },
     {
+      "name": "takeOpenerSurface",
+      "type": "(popup: HTMLElement | null, owner?: unknown) => void",
+      "notes": "The ref of the element a popup of your own mounts in a portal: it gets the data-surface and data-glass of the region that opened it, so a menu opened on glass is glass. Pass owner for a popup placed at an anchor or one no control names: an element, a ref, a virtual element or a function returning one."
+    },
+    {
       "name": "moveCaretToEdge",
       "type": "(event: KeyboardEvent) => void",
       "notes": "The onKeyDown of a Base UI combobox input: Home and End put the caret at the start or the end of the text and scroll it into view, in every browser and on a right-to-left page too. Other keys stay with Base UI."
@@ -191,6 +213,11 @@
       "notes": "The inputRef of a Base UI Slider thumb: a screen reader that asks what stands at the thumb finds the slider, and presses stay with Base UI."
     },
     {
+      "name": "findableScrollingSliderInput",
+      "type": "(input: HTMLInputElement | null) => void",
+      "notes": "findableSliderInput for a slider drawn over content a swipe should still scroll, such as a whole chart: a touch stays the page's."
+    },
+    {
       "name": "sliderFingerGuard",
       "type": "string",
       "notes": "Classes for the thumb around that input: on a touch screen a finger that lands just beside the thumb stays on what it touched, so a swipe there scrolls the page."
@@ -200,7 +227,7 @@
   "accessibility": [
     "Holds no UI of its own; the accessibility of items is documented on each item."
   ],
-  "motion": "None. usePrefersReducedMotion reads the media query for code that animates in JavaScript.",
+  "motion": "The shared fold opens over --merino-open-fold and closes over --merino-close-fold, longer for a tall panel; its content fades and comes down with it. With reduced motion (system setting or data-motion=\"reduced\") the height changes at once, the content only fades in and a fold closes at once. usePrefersReducedMotion reads the media query for code that animates in JavaScript.",
   "responsive": "Not applicable.",
   "notesForAI": [
     "Do not list or install this item on its own; every component's registryDependencies already pull it.",

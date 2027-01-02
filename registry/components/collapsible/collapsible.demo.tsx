@@ -27,7 +27,7 @@ export function Demo({ open }: { open?: boolean }) {
           <p>
             The cabin sleeps four and looks out over the lake from both floors. Bring boots: the
             last stretch of road is gravel, and after rain the path down to the jetty gets slippery.
-            Firewood, linen and a canoe are included. The nearest shop closes at six, so stock up in
+            Firewood, bikes and a canoe are included. The nearest shop closes at six, so stock up in
             the village on your way in, and leave the key in the box by the door when you go.
           </p>
         </CollapsiblePanel>

@@ -10,7 +10,7 @@ export function Example() {
     >
       <FieldControl
         render={<input defaultValue="W-2048" />}
-        className="h-(--merino-control-h-md) rounded-control border border-border bg-surface-sunken px-(--merino-control-px-md) text-fg-disabled pointer-coarse:min-h-(--merino-hit-min)"
+        className="h-(--merino-control-h-md) rounded-control border border-(--merino-control-edge) bg-fill px-(--merino-control-px-md) text-fg-disabled pointer-coarse:min-h-(--merino-hit-min)"
       />
     </Field>
   );

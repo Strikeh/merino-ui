@@ -79,5 +79,5 @@
     "Reorder the items in the DOM as usual; the hook only animates the difference."
   ],
   "postInstall": "Import components/merino-ui/motion/reorder-glide.css in your global stylesheet, after merino-ui.css.",
-  "usedBy": ["data-table", "sortable-list"]
+  "usedBy": ["data-table", "envelope", "sortable-list"]
 }

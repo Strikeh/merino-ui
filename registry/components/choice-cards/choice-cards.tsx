@@ -112,7 +112,7 @@ export function ChoiceCards(props: ChoiceCardsProps) {
         <span
           id={legendId}
           data-slot="choice-cards-legend"
-          className="text-(length:--merino-label-size) font-(--merino-label-weight) text-fg"
+          className="text-(length:--merino-label-size) font-(--merino-label-weight) text-fg font-(family-name:--merino-label-font) [text-transform:var(--merino-label-case)] tracking-(--merino-label-tracking)"
         >
           {legend}
         </span>
@@ -194,22 +194,22 @@ export interface ChoiceCardProps {
 // The checked border is track-on, as on Toggle: the plain accent is fainter on a dark card than the
 // border of a card nobody chose. The mark inside keeps the plain accent behind its white dot or check.
 const cardClass = cn(
-  "group/card relative flex w-full cursor-pointer items-start gap-3 rounded-control border border-(--merino-control-edge) bg-fill p-4 text-start",
+  "group/card relative flex w-full cursor-pointer select-none items-start gap-3 rounded-control border border-(--merino-control-edge) bg-fill p-4 text-start",
   "transition-[background-color,border-color,box-shadow,scale] duration-(--merino-dur-fast) ease-(--merino-ease-standard)",
   "hover:bg-fill-hover not-data-disabled:active:scale-(--merino-press-scale)",
   // The chosen card rises. A shadow is too faint to say so alone, so it keeps an edge the contrast
   // sweep holds at 3:1.
   "data-checked:border-track-on data-checked:bg-piece data-checked:shadow-ui-lift",
-  "in-data-[state=invalid]:border-danger",
+  "in-data-[state=invalid]:border-(--merino-danger-mark,var(--merino-danger))",
   "pointer-coarse:min-h-(--merino-hit-min)",
   "data-disabled:cursor-not-allowed data-disabled:bg-fill data-disabled:shadow-none",
 );
 
 const markClass = cn(
-  "mt-0.5 flex size-[18px] shrink-0 items-center justify-center border border-border-control bg-(--merino-field-bg) text-accent-fg",
+  "mt-0.5 flex size-[18px] shrink-0 items-center justify-center border border-border-control bg-fill text-accent-fg",
   "transition-[background-color,border-color] duration-(--merino-dur-fast) ease-(--merino-ease-standard)",
   "group-data-checked/card:border-accent group-data-checked/card:bg-accent",
-  "group-data-disabled/card:border-border group-data-disabled/card:bg-fill",
+  "group-data-disabled/card:border-hairline group-data-disabled/card:bg-fill",
 );
 
 /** One option of ChoiceCards. */
@@ -272,7 +272,7 @@ export function ChoiceCard({
           <span
             id={cardTitleId}
             data-slot="choice-card-title"
-            className="text-(length:--merino-label-size) font-(--merino-label-weight) text-fg group-data-disabled/card:text-fg-disabled"
+            className="font-display text-(length:--merino-label-size) font-(--merino-label-weight) text-fg group-data-disabled/card:text-fg-disabled"
           >
             {title}
           </span>

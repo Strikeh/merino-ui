@@ -2,7 +2,7 @@
 
 > A payment card's face with the company, contactless waves, number, holder, expiry date and network mark. Six looks, two-tone bands, a masked number and one width that keeps the proportions.
 
-Item `credit-card` · component · category `data-display` · free (MIT)
+Item `credit-card`, kind component, category `data-display`, free (MIT).
 
 ## When to use
 

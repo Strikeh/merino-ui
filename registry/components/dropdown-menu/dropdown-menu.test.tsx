@@ -2,7 +2,7 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
-import { axeViolations, describeContract } from "../../contract/harness";
+import { axeViolations, describeContract, describeHandOver } from "../../contract/harness";
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -194,6 +194,37 @@ describe("interaction", () => {
     const item = await screen.findByRole("menuitem");
     expect(item.querySelector('[data-slot="dropdown-menu-shortcut"]')?.textContent).toBe("Ctrl D");
   });
+});
+
+// Intent: "menus, dialogs and tooltips that portal out take the surface of where they open", also
+// where controls on different surfaces share one menu that is not modal and hand it over while open.
+describeHandOver({
+  delay: "no",
+  render: (second) => (
+    <>
+      <DropdownMenu modal={false}>
+        <div data-surface="solid">
+          <DropdownMenuTrigger>First</DropdownMenuTrigger>
+        </div>
+        <div data-surface="glass" data-glass="dense">
+          {second ? <DropdownMenuTrigger>Second</DropdownMenuTrigger> : null}
+        </div>
+        <DropdownMenuContent aria-label="Shared">
+          <DropdownMenuItem>Rename</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+      <DropdownMenu modal={false}>
+        <DropdownMenuTrigger>Other</DropdownMenuTrigger>
+        <DropdownMenuContent aria-label="Unrelated">
+          <DropdownMenuItem>Duplicate</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </>
+  ),
+  role: "menu",
+  positioner: "dropdown-menu-positioner",
+  open: (control) => userEvent.click(control),
+  close: (control) => userEvent.click(control),
 });
 
 describe("keyboard", () => {

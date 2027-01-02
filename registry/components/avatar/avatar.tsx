@@ -45,9 +45,9 @@ const dotClass: Record<AvatarSize, string> = {
 
 const statusColor: Record<AvatarStatusTone, string> = {
   neutral: "bg-fg-subtle",
-  success: "bg-success",
-  warning: "bg-warning",
-  danger: "bg-danger",
+  success: "bg-(--merino-success-mark,var(--merino-success))",
+  warning: "bg-(--merino-warning-mark,var(--merino-warning))",
+  danger: "bg-(--merino-danger-mark,var(--merino-danger))",
 };
 
 const ShapeContext = createContext<AvatarShape>("circle");
@@ -101,7 +101,7 @@ export function Avatar({
             role="img"
             aria-label={statusLabel}
             className={cn(
-              "absolute end-0 bottom-0 rounded-full ring-2 ring-bg",
+              "absolute end-0 bottom-0 rounded-full ring-2 ring-(--merino-glass-stuck,var(--merino-bg))",
               statusColor[status],
               dotClass[size],
             )}
@@ -176,6 +176,8 @@ export interface AvatarGroupProps extends Omit<
   label: string;
   /** Most avatars shown before the rest collapse into a +N count. Defaults to 4. */
   max?: number;
+  /** What a screen reader says for the +N count. Defaults to "3 more". */
+  moreLabel?: (hidden: number) => string;
   size?: AvatarSize;
   ref?: Ref<HTMLDivElement>;
 }
@@ -184,6 +186,7 @@ export interface AvatarGroupProps extends Omit<
 export function AvatarGroup({
   label,
   max = 4,
+  moreLabel = (hidden) => `${hidden} more`,
   size = "md",
   className,
   style,
@@ -200,10 +203,11 @@ export function AvatarGroup({
       role="group"
       aria-label={label}
       data-slot="avatar-group"
+      data-cover=""
       data-size={size}
       style={style}
       className={cn(
-        "inline-flex items-center *:ring-2 *:ring-bg *:not-first:-ms-(--avatar-overlap) [&_[data-slot=avatar-status]]:hidden",
+        "inline-flex items-center *:ring-2 *:ring-(--merino-glass-stuck,var(--merino-bg)) *:not-first:-ms-(--avatar-overlap) [&_[data-slot=avatar-status]]:hidden",
         // Initials sit in the middle of the part the next avatar and its 2 px ring leave free.
         "[&>:not(:last-child)>[data-slot=avatar-fallback]]:pe-[calc(var(--avatar-overlap)+2px)]",
         overlapClass[size],
@@ -224,7 +228,7 @@ export function AvatarGroup({
           <span aria-hidden="true" dir="ltr">
             +{hidden}
           </span>
-          <span className="sr-only">{`${hidden} more`}</span>
+          <span className="sr-only">{moreLabel(hidden)}</span>
         </span>
       ) : null}
     </div>

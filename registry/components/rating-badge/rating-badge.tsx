@@ -227,7 +227,7 @@ export function RatingBadge({
               <div
                 data-slot="rating-badge-title"
                 className={cn(
-                  "leading-ui-title font-(--merino-weight-title) tracking-ui-title text-balance in-[a:hover]:underline",
+                  "font-display leading-ui-title font-(--merino-weight-title) tracking-ui-title text-balance in-[a:hover]:underline",
                   look.title,
                 )}
               >

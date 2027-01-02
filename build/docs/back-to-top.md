@@ -2,7 +2,7 @@
 
 > A round button that returns a page or a scroll container to its top; its edge is a ring that fills as you scroll and closes at the end.
 
-Item `back-to-top` · component · category `navigation` · free (MIT)
+Item `back-to-top`, kind component, category `navigation`, free (MIT).
 
 ## When to use
 
@@ -62,7 +62,7 @@ target follows a scroll container instead of the page; the button sits sticky at
 import { useLayoutEffect, useRef } from "react";
 import { BackToTop } from "@/components/merino-ui/back-to-top";
 
-const orders = Array.from({ length: 14 }, (_, index) => `Order ${4821 + index} · ready to ship`);
+const orders = Array.from({ length: 14 }, (_, index) => `Order ${4821 + index}, ready to ship`);
 
 export function Example() {
   const list = useRef<HTMLDivElement>(null);
@@ -79,9 +79,9 @@ export function Example() {
       // A scrolling region must be reachable by keyboard, so it can scroll without a mouse.
       // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
       tabIndex={0}
-      className="h-56 w-72 overflow-y-auto rounded-card border border-border bg-surface"
+      className="h-56 w-72 overflow-y-auto rounded-card border border-hairline bg-surface"
     >
-      <ul className="divide-y divide-border text-ui-sm">
+      <ul className="divide-y divide-hairline text-ui-sm">
         {orders.map((order) => (
           <li key={order} className="px-3 py-2">
             {order}
@@ -123,7 +123,7 @@ export function Example() {
       // A scrolling region must be reachable by keyboard, so it can scroll without a mouse.
       // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
       tabIndex={0}
-      className="h-72 w-full max-w-md overflow-y-auto rounded-card border border-border bg-surface text-ui-sm"
+      className="h-72 w-full max-w-md overflow-y-auto rounded-card border border-hairline bg-surface text-ui-sm"
     >
       <article className="grid gap-6 p-4">
         <h3 ref={title} className="text-ui-lg font-medium">
@@ -145,7 +145,11 @@ export function Example() {
           className="sticky right-auto bottom-3 ms-auto flex"
         />
       </article>
-      <p className="border-t border-border p-4 text-fg-muted">Terms · Privacy · Contact</p>
+      <p className="flex gap-4 border-t border-hairline p-4 text-fg-muted">
+        <span>Terms</span>
+        <span>Privacy</span>
+        <span>Contact</span>
+      </p>
     </div>
   );
 }
@@ -173,7 +177,7 @@ export function Example() {
       // A scrolling region must be reachable by keyboard, so it can scroll without a mouse.
       // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
       tabIndex={0}
-      className="h-56 w-72 overflow-y-auto rounded-card border border-border bg-surface"
+      className="h-56 w-72 overflow-y-auto rounded-card border border-hairline bg-surface"
     >
       <ul className="grid gap-2 p-3 text-ui-sm">
         {entries.map((entry) => (

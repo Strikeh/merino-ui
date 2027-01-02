@@ -6,6 +6,7 @@
   "tier": "free",
   "kind": "component",
   "category": "data-display",
+  "buildsFor": [],
   "tags": ["history", "activity", "events", "log"],
   "keywords": ["timeline", "activity log", "history", "event list", "audit trail", "changelog"],
   "dependencies": ["@base-ui/react"],

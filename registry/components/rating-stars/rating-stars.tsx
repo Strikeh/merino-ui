@@ -31,7 +31,7 @@ const STARS = [0, 1, 2, 3, 4];
 
 /** Set on the root and not on each star, so a caller's text colour class recolours them all. */
 export const ratingToneClass: Record<RatingTone, string> = {
-  gold: "text-warning",
+  gold: "text-(--merino-warning-mark,var(--merino-warning))",
   accent: "text-track-on",
   neutral: "text-fg-muted",
 };

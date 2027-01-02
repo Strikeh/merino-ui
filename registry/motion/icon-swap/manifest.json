@@ -86,5 +86,5 @@
     "Switch data-state on the wrapper and update the button's aria-label to match."
   ],
   "postInstall": "Import components/merino-ui/motion/icon-swap.css in your global stylesheet, after merino-ui.css.",
-  "usedBy": ["copy-button", "theme-toggle", "password-field"]
+  "usedBy": ["copy-button", "theme-toggle", "password-field", "latch-button"]
 }

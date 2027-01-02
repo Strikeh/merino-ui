@@ -4,5 +4,7 @@
   "await userEvent.click(screen.getByRole(\"button\", { name: \"Elsewhere\" }));",
   "expect(document.activeElement).toBe(screen.getByRole(\"button\", { name: \"Elsewhere\" }));",
   "const onClear = vi.fn();",
-  "expect(onClear).toHaveBeenCalledTimes(1);"
+  "expect(onClear).toHaveBeenCalledTimes(1);",
+  "expect(document.activeElement).toBe(input);",
+  "clearLabel = \"Clear search\","
 ]

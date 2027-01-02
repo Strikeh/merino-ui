@@ -54,16 +54,16 @@ const ringValueClass: Record<ProgressSize, string> = {
 // themes, while the plain accent is made for white labels and falls short on a dark card.
 const ringToneClass: Record<ProgressTone, string> = {
   accent: "stroke-track-on",
-  success: "stroke-success",
-  warning: "stroke-warning",
-  danger: "stroke-danger",
+  success: "stroke-(--merino-success-mark,var(--merino-success))",
+  warning: "stroke-(--merino-warning-mark,var(--merino-warning))",
+  danger: "stroke-(--merino-danger-mark,var(--merino-danger))",
 };
 
 const toneClass: Record<ProgressTone, string> = {
   accent: "bg-track-on",
-  success: "bg-success",
-  warning: "bg-warning",
-  danger: "bg-danger",
+  success: "bg-(--merino-success-mark,var(--merino-success))",
+  warning: "bg-(--merino-warning-mark,var(--merino-warning))",
+  danger: "bg-(--merino-danger-mark,var(--merino-danger))",
 };
 
 /**
@@ -196,7 +196,7 @@ export function Progress({
         {label !== undefined ? (
           <BaseProgress.Label
             data-slot="progress-label"
-            className="text-(length:--merino-label-size) font-(--merino-label-weight) text-fg"
+            className="text-(length:--merino-label-size) font-(--merino-label-weight) text-fg font-(family-name:--merino-label-font) [text-transform:var(--merino-label-case)] tracking-(--merino-label-tracking)"
           >
             {label}
           </BaseProgress.Label>
@@ -224,7 +224,7 @@ export function Progress({
           {label !== undefined ? (
             <BaseProgress.Label
               data-slot="progress-label"
-              className="text-(length:--merino-label-size) font-(--merino-label-weight) text-fg"
+              className="text-(length:--merino-label-size) font-(--merino-label-weight) text-fg font-(family-name:--merino-label-font) [text-transform:var(--merino-label-case)] tracking-(--merino-label-tracking)"
             >
               {label}
             </BaseProgress.Label>
@@ -242,7 +242,7 @@ export function Progress({
       <BaseProgress.Track
         data-slot="progress-track"
         className={cn(
-          "relative block w-full overflow-hidden rounded-full bg-track",
+          "relative block w-full overflow-hidden rounded-round bg-track forced-colors:outline-1 forced-colors:outline-solid forced-colors:outline-[CanvasText]",
           sizeClass[size],
         )}
       >
@@ -250,7 +250,8 @@ export function Progress({
           ref={slide}
           data-slot="progress-indicator"
           className={cn(
-            "block h-full rounded-full",
+            "block h-full rounded-round",
+            "forced-colors:forced-color-adjust-none forced-colors:bg-[Highlight]",
             toneClass[tone],
             "transition-[width] duration-(--merino-dur-base) ease-(--merino-ease-standard)",
             "data-indeterminate:w-2/5 data-indeterminate:transition-none",

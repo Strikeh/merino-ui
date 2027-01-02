@@ -64,7 +64,7 @@ export function Table({
       {...(named ? { role: "region" } : {})}
       style={style}
       className={cn(
-        "group/table relative w-full overflow-auto rounded-card border border-border bg-surface text-fg",
+        "group/table relative w-full overflow-auto rounded-card border border-(--merino-control-edge) bg-surface text-fg",
         className,
       )}
       {...props}
@@ -128,7 +128,7 @@ export function TableHeader(props: TableHeaderProps) {
   return useTablePart(
     "thead",
     "table-header",
-    "border-b border-border bg-surface-sunken group-data-sticky-header/table:sticky group-data-sticky-header/table:top-0 group-data-sticky-header/table:z-10",
+    "border-b border-hairline bg-surface group-data-sticky-header/table:sticky group-data-sticky-header/table:top-0 group-data-sticky-header/table:z-10",
     props,
   );
 }
@@ -145,7 +145,7 @@ export function TableFooter(props: TableFooterProps) {
   return useTablePart(
     "tfoot",
     "table-footer",
-    "border-t border-border bg-surface-sunken font-(--merino-weight-medium)",
+    "border-t border-hairline font-(--merino-weight-medium)",
     props,
   );
 }
@@ -160,9 +160,12 @@ export function TableRow({ selected = false, ...props }: TableRowProps) {
     "tr",
     "table-row",
     [
-      "border-b border-border-subtle",
+      "border-b border-hairline",
       "transition-colors duration-(--merino-dur-fast) ease-(--merino-ease-standard)",
-      "group-data-striped/table:even:bg-surface-sunken hover:bg-surface-hover data-selected:bg-accent-subtle group-data-striped/table:data-selected:even:bg-accent-subtle",
+      "group-data-striped/table:even:bg-fill hover:bg-fill group-data-striped/table:hover:bg-fill-hover data-selected:bg-accent-subtle group-data-striped/table:data-selected:even:bg-accent-subtle",
+      // In forced colors, lines on each cell rather than an outline on the row: a pinned cell paints over its
+      // row's outline, and that mode drops gradients. A cell the caller made sticky by class stays sticky.
+      "forced-colors:data-selected:[&>*:not(.sticky)]:relative forced-colors:data-selected:*:after:pointer-events-none forced-colors:data-selected:*:after:absolute forced-colors:data-selected:*:after:inset-0 forced-colors:data-selected:*:after:border-y-2 forced-colors:data-selected:*:after:border-[Highlight] forced-colors:data-selected:*:after:content-['']",
     ].join(" "),
     props,
     { "data-selected": selected ? "" : undefined },
@@ -181,7 +184,7 @@ export function TableHead({ scope = "col", align = "start", ...props }: TableHea
     "th",
     "table-head",
     cn(
-      "h-(--merino-control-h-md) px-(--merino-control-px-md) text-ui-sm font-(--merino-label-weight) whitespace-nowrap text-fg-muted",
+      "h-(--merino-control-h-md) px-(--merino-control-px-md) text-ui-sm font-(--merino-label-weight) whitespace-nowrap text-fg-muted font-(family-name:--merino-label-font) [text-transform:var(--merino-label-case)] tracking-(--merino-label-tracking)",
       alignClass[align],
     ),
     props,

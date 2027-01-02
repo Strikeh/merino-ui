@@ -2,7 +2,12 @@
   "hook: \"--merino-surface-sunken\",",
   "await user.keyboard(\"{Enter}\");",
   "copyable={values.copyable === true}",
+  "import { afterEach, describe, expect, it, vi } from \"vitest\";",
   "lineNumbers={values.lineNumbers === true}",
   "<div className=\"w-full max-w-md\">",
-  "expect(marked).toEqual(["
+  "expect(marked).toEqual([",
+  "number: \"text-warning-text\",",
+  "copiedLabel={copiedLabel}",
+  "failedLabel={failedLabel}",
+  "await screen.findByText("
 ]

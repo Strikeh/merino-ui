@@ -2,6 +2,7 @@ import { Lines, Panel } from "../../covers/kit";
 import { OnThisPage } from "./on-this-page";
 
 export const coverWidth = 448;
+export const drawingPart = '[data-slot="on-this-page-link"][aria-current]';
 
 export function Cover() {
   return (

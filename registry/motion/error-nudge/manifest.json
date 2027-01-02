@@ -82,6 +82,7 @@
     "textarea",
     "number-field",
     "code-field",
-    "agent-steps"
+    "agent-steps",
+    "data-grid"
   ]
 }

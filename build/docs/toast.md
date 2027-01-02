@@ -2,7 +2,7 @@
 
 > Short, non-blocking notifications with five tones, an optional action, timeouts, a limit, swipe to dismiss and a promise call that follows one task from working to done or failed, announced politely to screen readers.
 
-Item `toast` · component · category `feedback` · free (MIT)
+Item `toast`, kind component, category `feedback`, free (MIT).
 
 ## When to use
 

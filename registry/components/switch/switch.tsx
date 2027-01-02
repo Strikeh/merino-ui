@@ -49,7 +49,7 @@ export function Switch({
       }
       onCheckedChange={onCheckedChange ? (next) => onCheckedChange(next) : undefined}
       className={cn(
-        "group/switch relative inline-flex h-(--merino-switch-h) w-(--merino-switch-w) shrink-0 cursor-pointer items-center rounded-full border border-(--merino-control-edge) p-0.5",
+        "group/switch relative inline-flex h-(--merino-switch-h) w-(--merino-switch-w) shrink-0 cursor-pointer select-none items-center rounded-round border border-(--merino-control-edge) p-0.5",
         "bg-fill-hover data-checked:bg-track-on",
         "transition-[background-color,border-color,box-shadow] duration-(--merino-dur-fast) ease-(--merino-ease-standard)",
         "pointer-coarse:before:absolute pointer-coarse:before:inset-x-0 pointer-coarse:before:-inset-y-3 pointer-coarse:before:content-['']",
@@ -62,7 +62,7 @@ export function Switch({
         data-slot="switch-thumb"
         className={cn(
           // The border is unseen; forced colours paint it, and the dot would vanish without it.
-          "block h-[calc(var(--merino-switch-h)-6px)] w-[calc(var(--merino-switch-h)-6px)] rounded-full border border-transparent",
+          "block h-[calc(var(--merino-switch-h)-6px)] w-[calc(var(--merino-switch-h)-6px)] rounded-round border border-transparent",
           // Off, a small dot; on, the whole box turns white.
           "scale-(--merino-thumb-rest-scale) bg-border-control data-checked:scale-none data-checked:bg-thumb-on data-checked:shadow-(--merino-thumb-shadow)",
           "[transition:translate_var(--merino-spring-toggle),scale_var(--merino-spring-toggle),width_var(--merino-spring-toggle)]",
@@ -74,7 +74,7 @@ export function Switch({
           "[[dir=rtl]_&:not([dir=rtl]_[dir=ltr]_*)]:data-checked:-translate-x-[calc(var(--merino-switch-w)-var(--merino-switch-h))]",
           "group-active/switch:data-checked:not-data-disabled:translate-x-[calc(var(--merino-switch-w)-var(--merino-switch-h)-var(--merino-thumb-stretch))]",
           "[[dir=rtl]_&:not([dir=rtl]_[dir=ltr]_*)]:group-active/switch:data-checked:not-data-disabled:-translate-x-[calc(var(--merino-switch-w)-var(--merino-switch-h)-var(--merino-thumb-stretch))]",
-          "data-disabled:bg-fg-disabled data-disabled:data-checked:bg-surface data-disabled:shadow-none",
+          "data-disabled:bg-fg-disabled data-disabled:data-checked:bg-(--merino-thumb-disabled-on,var(--merino-surface)) data-disabled:shadow-none",
         )}
       />
     </BaseSwitch.Root>

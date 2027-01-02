@@ -95,7 +95,8 @@ const textStack =
 /** Typography A. */
 export const typography: Record<string, string> = {
   "font-sans": textStack,
-  "font-display": textStack,
+  // Titles read this. It follows the text font, so a project that names only that one keeps its titles.
+  "font-display": "var(--merino-font-sans)",
   "font-mono": '"JetBrains Mono", ui-monospace, monospace',
   "text-xs": "12px",
   "text-sm": "13px",
@@ -114,7 +115,18 @@ export const typography: Record<string, string> = {
   "weight-title": "600",
   "label-size": "13px",
   "label-weight": "500",
+  // A field's name and a table's head. `inherit` leaves each as the text around it is.
+  "label-font": "inherit",
+  "label-case": "inherit",
+  "label-tracking": "inherit",
 };
+
+/**
+ * The corner of a shape that is round by habit rather than by need: the switch, badges, count
+ * marks and bars. A radio button, an avatar and a spinner are round whatever it says. Not part of the radius
+ * scale, so data-radius leaves it alone.
+ */
+export const shapeTokens: Record<string, string> = { "radius-round": "9999px" };
 
 /**
  * Words and marks on a photo, one set for every part that draws on one. The same in both themes: a
@@ -198,13 +210,14 @@ export const depthTokens = (
     both("button-secondary-bg", v("piece")),
     both("button-secondary-border", v("control-edge")),
     both("button-soft-bg", v("fill-hover")),
-    both("field-bg", v("fill")),
-    // One line at the bottom, at 3:1, so an empty field can still be found.
-    both("field-shadow", `inset 0 -1px 0 ${v("border-control")}`),
+    both("field-bg", v("surface")),
+    // Quiet at rest and under 3:1; a field's own rule darkens it to border-control under the pointer.
+    both("field-border", v("border-strong")),
+    both("field-shadow", "none"),
     both("focus-ring", `0 0 0 2px ${v("bg")}, 0 0 0 4px ${v("ring")}`),
     both("focus-ring-field", ringField),
     both("field-inset", "none"),
-    both("overlay-border", v("border")),
+    both("overlay-border", v("control-edge")),
     both("dialog-shadow", v("shadow-float")),
     // The row under the pointer. The row the keyboard is on takes the full fill.
     both("menu-item-hover", `color-mix(in oklch, ${v("fill")} 75%, transparent)`),
@@ -325,6 +338,14 @@ export const motionTokens = {
   "exit-y": "2px",
   "exit-scale": "0.985",
   "photo-zoom": "1.035",
+  // What a fold does beside its time: how far its content comes down, whether its height takes time at
+  // all (1 or 0), the share of the time its content fades over, when that fade starts, and how long a
+  // fold waits for something else first.
+  "fold-shift": "8px",
+  "fold-height": "1",
+  "fold-fade": "0.6",
+  "fold-delay": "30ms",
+  "fold-wait": "0ms",
 } as const;
 
 /** With reduced motion: no scale, translate or overshoot; short fades; switches jump. */
@@ -349,4 +370,61 @@ export const reducedMotionTokens = {
   "exit-y": "0px",
   "exit-scale": "1",
   "photo-zoom": "1",
+  "fold-shift": "0px",
+  "fold-height": "0",
+  "fold-fade": "1",
+  "fold-delay": "0ms",
+  "fold-wait": "0ms",
 } as const;
+
+/** How a part comes and goes. A fold pushes the page; the others move over it or in place. */
+export const openCloseKinds = ["fold", "grow", "rise", "slide", "swap"] as const;
+export type OpenCloseKind = (typeof openCloseKinds)[number];
+
+/** Milliseconds to open and to close at the calm feel. */
+const calmTimes: Record<OpenCloseKind, readonly [open: number, close: number]> = {
+  fold: [360, 240],
+  grow: [240, 140],
+  rise: [320, 200],
+  slide: [400, 260],
+  swap: [200, 200],
+};
+const feelPace: Record<MotionFeel, number> = { calm: 1, crisp: 0.65, lively: 1.15 };
+
+/**
+ * The open and close tokens of a feel, or the reduced ones every feel shares. Opening runs on the shape
+ * of the feel's enter spring over the kind's own time. A lively overshoot shows on grow and rise only:
+ * a fold that overshoots would push the page past its place and back.
+ *
+ * The fold has its time and curve apart as well, because its time grows with the height that folds.
+ */
+export function openCloseTokens(
+  feel: MotionFeel,
+  mode: "full" | "reduced",
+): Record<string, string> {
+  const tokens: Record<string, string> = {};
+  const full = mode === "full";
+  for (const kind of openCloseKinds) {
+    const [open, close] = calmTimes[kind].map((ms) => `${Math.round(ms * feelPace[feel])}ms`);
+    const spring = feel === "lively" && kind !== "grow" && kind !== "rise" ? "calm" : feel;
+    const openTime = full ? open! : reducedMotionTokens["enter-fade"];
+    const openEase = full ? springCss(motionFeelValues[spring].springs.enter).easing : "linear";
+    // With reduced motion a fold closes at once; everything else still fades out.
+    const closeTime = full ? close! : kind === "fold" ? "0ms" : reducedMotionTokens["exit-fade"];
+    const closeEase = full
+      ? `var(--merino-ease-${kind === "fold" ? "standard" : "exit"})`
+      : "linear";
+    if (kind === "fold") {
+      tokens["open-fold-time"] = openTime;
+      tokens["open-fold-ease"] = openEase;
+      tokens["close-fold-time"] = closeTime;
+      tokens["close-fold-ease"] = closeEase;
+      tokens["open-fold"] = "var(--merino-open-fold-time) var(--merino-open-fold-ease)";
+      tokens["close-fold"] = "var(--merino-close-fold-time) var(--merino-close-fold-ease)";
+    } else {
+      tokens[`open-${kind}`] = `${openTime} ${openEase}`;
+      tokens[`close-${kind}`] = `${closeTime} ${closeEase}`;
+    }
+  }
+  return tokens;
+}

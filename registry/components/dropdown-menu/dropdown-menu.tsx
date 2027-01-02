@@ -1,9 +1,18 @@
 "use client";
 
-import type { ComponentProps, CSSProperties, ReactNode, Ref } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useState,
+  type ComponentProps,
+  type CSSProperties,
+  type ReactNode,
+  type Ref,
+} from "react";
 import { DirectionProvider, useDirection } from "@base-ui/react/direction-provider";
 import { Menu as BaseMenu } from "@base-ui/react/menu";
-import { cn, useElementDirection } from "@merino-ui/core";
+import { cn, useElementDirection, takeOpenerSurface } from "@merino-ui/core";
 import { Kbd } from "../kbd/kbd";
 
 export type DropdownMenuSide = "top" | "right" | "bottom" | "left";
@@ -21,6 +30,12 @@ export interface DropdownMenuProps {
   children?: ReactNode;
 }
 
+/**
+ * Controls that share a menu that is not modal hand it over while it stays open, and only this says
+ * which one has it now. Kept through the close, so a leaving menu keeps its surface.
+ */
+const OpenerContext = createContext<Element | undefined>(undefined);
+
 /** State holder for a menu; it renders no element. Compose it with the parts below. */
 export function DropdownMenu({
   open,
@@ -29,15 +44,21 @@ export function DropdownMenu({
   modal = true,
   children,
 }: DropdownMenuProps) {
+  const [opener, setOpener] = useState<Element>();
   return (
-    <BaseMenu.Root
-      open={open}
-      defaultOpen={defaultOpen}
-      modal={modal}
-      onOpenChange={onOpenChange ? (next) => onOpenChange(next) : undefined}
-    >
-      {children}
-    </BaseMenu.Root>
+    <OpenerContext value={opener}>
+      <BaseMenu.Root
+        open={open}
+        defaultOpen={defaultOpen}
+        modal={modal}
+        onOpenChange={(next, details) => {
+          if (next) setOpener(details.trigger);
+          onOpenChange?.(next);
+        }}
+      >
+        {children}
+      </BaseMenu.Root>
+    </OpenerContext>
   );
 }
 
@@ -48,14 +69,21 @@ export function DropdownMenuSub({
   onOpenChange,
   children,
 }: Omit<DropdownMenuProps, "modal">) {
+  const [opener, setOpener] = useState<Element>();
   return (
-    <BaseMenu.SubmenuRoot
-      open={open}
-      defaultOpen={defaultOpen}
-      onOpenChange={onOpenChange ? (next) => onOpenChange(next) : undefined}
-    >
-      {children}
-    </BaseMenu.SubmenuRoot>
+    // Its own, or the nested menu would read the control that opened the whole menu.
+    <OpenerContext value={opener}>
+      <BaseMenu.SubmenuRoot
+        open={open}
+        defaultOpen={defaultOpen}
+        onOpenChange={(next, details) => {
+          if (next) setOpener(details.trigger);
+          onOpenChange?.(next);
+        }}
+      >
+        {children}
+      </BaseMenu.SubmenuRoot>
+    </OpenerContext>
   );
 }
 
@@ -115,9 +143,16 @@ export function DropdownMenuContent({
   ...props
 }: DropdownMenuContentProps) {
   const [direction, directionRef] = useElementDirection(useDirection(), ref);
+  const opener = useContext(OpenerContext);
+  // Stable until the opener changes: a new ref makes Base UI attach its positioner again.
+  const surface = useCallback(
+    (positioner: HTMLDivElement | null) => takeOpenerSurface(positioner, opener),
+    [opener],
+  );
   return (
     <BaseMenu.Portal container={container}>
       <BaseMenu.Positioner
+        ref={surface}
         data-slot="dropdown-menu-positioner"
         side={side}
         align={align}
@@ -128,6 +163,7 @@ export function DropdownMenuContent({
         <BaseMenu.Popup
           ref={directionRef}
           data-slot="dropdown-menu"
+          data-pane="float"
           className={cn(popupClass, className)}
           {...props}
         >
@@ -173,7 +209,7 @@ const itemClass = cn(
   "relative flex min-h-(--merino-control-h-sm) items-center gap-2 rounded-menu-item px-2 text-ui-base leading-ui-body text-fg outline-none select-none",
   "pointer-coarse:min-h-(--merino-hit-min)",
   "transition-colors duration-(--merino-dur-fast) ease-(--merino-ease-standard)",
-  "data-highlighted:bg-fill data-highlighted:text-fg data-highlighted:hover:bg-(--merino-menu-item-hover)",
+  "data-highlighted:bg-fill data-highlighted:text-fg data-highlighted:hover:bg-(--merino-menu-item-hover) forced-colors:data-highlighted:outline-2 forced-colors:data-highlighted:outline-solid forced-colors:data-highlighted:-outline-offset-2 forced-colors:data-highlighted:outline-[Highlight]",
   "data-disabled:cursor-not-allowed data-disabled:text-fg-disabled",
   "data-[tone=danger]:text-danger-text data-[tone=danger]:data-highlighted:bg-danger-subtle",
 );
@@ -454,7 +490,7 @@ export function DropdownMenuSeparator({ className, ref, ...props }: DropdownMenu
     <BaseMenu.Separator
       ref={ref}
       data-slot="dropdown-menu-separator"
-      className={cn("-mx-1 my-1 h-px bg-border", className)}
+      className={cn("-mx-1 my-1 h-px bg-hairline", className)}
       {...props}
     />
   );

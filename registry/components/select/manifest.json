@@ -6,6 +6,7 @@
   "tier": "free",
   "kind": "component",
   "category": "forms",
+  "buildsFor": [],
   "tags": ["select", "dropdown", "form", "listbox"],
   "keywords": ["dropdown", "picker", "single select", "choose one", "option list", "listbox"],
   "dependencies": ["@base-ui/react"],

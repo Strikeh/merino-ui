@@ -6,7 +6,7 @@ type Values = Record<string, string | number | boolean>;
 export function Play({ values }: { values: Values }) {
   const orientation = values.orientation === "vertical" ? "vertical" : "horizontal";
   return (
-    <div className="h-56 w-full max-w-md overflow-hidden rounded-card border border-border bg-surface text-ui-sm">
+    <div className="h-56 w-full max-w-md overflow-hidden rounded-card border border-hairline bg-surface text-ui-sm">
       <ResizablePanels key={orientation} orientation={orientation} defaultSizes={[40, 60]}>
         <ResizablePanel label="Messages" minSize={20} className="p-3">
           <p className="font-(--merino-weight-medium)">Messages</p>

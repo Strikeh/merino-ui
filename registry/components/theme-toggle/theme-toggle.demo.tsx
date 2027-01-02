@@ -9,7 +9,7 @@ export function Demo() {
   return (
     <div
       ref={setPanel}
-      className="flex flex-col items-start gap-6 rounded-card border border-border bg-bg p-6 text-fg"
+      className="flex flex-col items-start gap-6 rounded-card border border-hairline bg-bg p-6 text-fg"
     >
       <ThemeToggle look="segmented" {...shared} />
       <ThemeToggle look="icons" {...shared} />

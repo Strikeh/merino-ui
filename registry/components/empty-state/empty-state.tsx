@@ -48,7 +48,7 @@ export function EmptyState({
         "data-align": align,
         style,
         className: cn(
-          "flex flex-col rounded-card border border-dashed border-border-strong text-fg",
+          "flex flex-col rounded-card border border-(--merino-control-edge) bg-fill text-fg",
           align === "center" ? "items-center text-center" : "items-start text-start",
           sizeClass[size],
           className,
@@ -71,7 +71,7 @@ export function EmptyStateIcon({ className, ref, ...props }: EmptyStateIconProps
       aria-hidden="true"
       data-slot="empty-state-icon"
       className={cn(
-        "mb-1 inline-flex size-12 items-center justify-center rounded-card border border-border bg-surface-sunken text-fg-muted [&>svg]:size-6",
+        "mb-1 inline-flex size-12 items-center justify-center rounded-card border border-(--merino-control-edge) bg-piece shadow-ui-lift text-fg-muted [&>svg]:size-6",
         className,
       )}
       {...props}
@@ -96,7 +96,7 @@ export function EmptyStateTitle({
       ref={ref}
       data-slot="empty-state-title"
       className={cn(
-        "text-ui-lg leading-ui-title font-(--merino-weight-title) tracking-ui-title",
+        "font-display text-ui-lg leading-ui-title font-(--merino-weight-title) tracking-ui-title",
         className,
       )}
       {...props}

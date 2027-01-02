@@ -6,6 +6,7 @@
   "tier": "free",
   "kind": "component",
   "category": "ai",
+  "buildsFor": ["ai-product"],
   "tags": ["ai", "chat", "streaming", "feedback"],
   "keywords": [
     "ai response",
@@ -86,6 +87,11 @@
       "name": "statusLabels",
       "type": "Partial<Record<AnswerStatus, string>>",
       "notes": "The words for each status, for another language."
+    },
+    {
+      "name": "labels",
+      "type": "Partial<StreamingAnswerLabels>",
+      "notes": "The words of the two buttons, for another language: retry, copy, copied and copyFailed. Left out, a word is English: \"Try again\", \"Copy\", \"Copied\" and \"Could not copy\"."
     },
     {
       "name": "className",

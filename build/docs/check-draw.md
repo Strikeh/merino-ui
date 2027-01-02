@@ -2,7 +2,7 @@
 
 > A check mark draws itself in two strokes when something is confirmed.
 
-Item `check-draw` · motion · category `motion` · free (MIT)
+Item `check-draw`, kind motion, category `motion`, free (MIT).
 
 ## When to use
 
@@ -93,7 +93,7 @@ export function Example() {
       <button
         type="button"
         aria-pressed={done}
-        className="h-8 rounded-[7px] border border-border-control bg-surface px-3 pointer-coarse:min-h-(--merino-hit-min)"
+        className="h-8 rounded-button border border-(--merino-control-edge) bg-fill px-3 pointer-coarse:min-h-(--merino-hit-min)"
         onClick={() => setDone((value) => !value)}
       >
         Mark done
@@ -154,3 +154,4 @@ Items whose own motion follows this recipe. A link only: the recipe is not part 
 - `file-dropzone`
 - `onboarding-checklist`
 - `agent-steps`
+- [Latch button](https://merino-ui.com/latch-button/markdown) (`latch-button`)

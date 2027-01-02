@@ -6,6 +6,7 @@
   "tier": "free",
   "kind": "component",
   "category": "overlays",
+  "buildsFor": [],
   "tags": ["context-menu", "menu", "right-click", "overlay"],
   "keywords": [
     "right click menu",

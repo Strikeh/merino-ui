@@ -26,7 +26,7 @@ export function Example() {
       </div>
       <button
         type="button"
-        className="h-8 w-fit rounded-[7px] border border-border-control bg-surface px-3 pointer-coarse:min-h-(--merino-hit-min)"
+        className="h-8 w-fit rounded-button border border-(--merino-control-edge) bg-fill px-3 pointer-coarse:min-h-(--merino-hit-min)"
         onClick={() => {
           setTravel(second ? "back" : "forward");
           setSecond((value) => !value);

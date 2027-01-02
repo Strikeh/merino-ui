@@ -1,0 +1,5 @@
+[
+  "/** Name of the button that opens the list. */",
+  "expect(screen.queryAllByRole(\"option\")).toEqual([]);",
+  "if (event.key !== \"Enter\") return;"
+]

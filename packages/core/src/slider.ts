@@ -47,9 +47,25 @@ export function findableSliderInput(input: HTMLInputElement | null): void {
   input.addEventListener("mousedown", stopNativePress);
   input.addEventListener("touchstart", stopNativePress, { passive: false });
   undoNativeTouch(input);
-  // Set here and not with a class, so the input of a server-rendered page stays clipped until the
-  // listeners above are on it.
+  unclip(input);
+}
+
+// Set from script and not with a class, so the input of a server-rendered page stays clipped until the
+// listeners that guard it are on it.
+function unclip(input: HTMLInputElement): void {
   Object.assign(input.style, { clipPath: "none", opacity: "0", cursor: "inherit" });
+}
+
+/**
+ * `findableSliderInput` for a slider that lies over content a swipe should still scroll, such as one
+ * drawn over a whole chart: a touch stays the page's, and what the browser's input makes of it is undone.
+ */
+export function findableScrollingSliderInput(input: HTMLInputElement | null): void {
+  if (!input) return;
+  input.addEventListener("mousedown", stopNativePress);
+  undoNativeTouch(input);
+  unclip(input);
+  input.style.touchAction = "pan-y";
 }
 
 /**

@@ -104,20 +104,20 @@ describe("photo parts", () => {
     render(
       <CardFacts
         items={[
-          { label: "Ewes", value: "38" },
+          { label: "Horses", value: "12" },
           { label: "Weather", value: "Dry" },
         ]}
       />,
     );
     expect(screen.getAllByRole("term").map((term) => term.textContent)).toEqual([
-      "Ewes",
+      "Horses",
       "Weather",
     ]);
     expect(screen.getAllByRole("definition").map((value) => value.textContent)).toEqual([
-      "38",
+      "12",
       "Dry",
     ]);
-    expect(screen.getByText("Ewes").nextElementSibling?.textContent).toBe("38");
+    expect(screen.getByText("Horses").nextElementSibling?.textContent).toBe("12");
   });
 
   const parts = (container: HTMLElement) => [
@@ -167,7 +167,7 @@ describe("photo parts", () => {
             </CardTitle>
           </CardOverlay>
         </CardMedia>
-        <CardFacts items={[{ label: "Ewes", value: "38" }]} />
+        <CardFacts items={[{ label: "Horses", value: "12" }]} />
         <CardProgress value={1} max={3} />
       </Card>,
     );

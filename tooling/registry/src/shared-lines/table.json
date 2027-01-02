@@ -2,6 +2,7 @@
   "aria-label=\"Recent invoices\"",
   "expect(screen.getAllByRole(\"columnheader\").map((c) => c.textContent)).toEqual([",
   "function Example(props: Record<string, unknown>) {",
+  "hook: \"--merino-surface\",",
   "selector: '[data-slot=\"table-header\"]',",
   "} from \"../dropdown-menu/dropdown-menu\";"
 ]

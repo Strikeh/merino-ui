@@ -10,6 +10,17 @@ const handle = '[data-slot="resizable-handle-thumb"]';
 
 testAccentMarks([
   {
+    item: "beam",
+    part: "light",
+    selector: '[data-slot="beam-light"][visibility="visible"]',
+    property: "stroke",
+    // Paused, so the light stands still while every accent is read.
+    act: async (page) => {
+      await page.locator('[data-slot="beam-light"][visibility="visible"]').first().waitFor();
+      await page.getByRole("button", { name: "Pause" }).click();
+    },
+  },
+  {
     item: "progress",
     part: "bar",
     selector:

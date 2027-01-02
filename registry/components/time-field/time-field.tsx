@@ -12,7 +12,29 @@ import {
 } from "react";
 import { Combobox as BaseCombobox } from "@base-ui/react/combobox";
 import { Field } from "@base-ui/react/field";
-import { cn, moveCaretToEdge, useControllableState, type ControlSize } from "@merino-ui/core";
+import {
+  cn,
+  lineDirection,
+  moveCaretToEdge,
+  useControllableState,
+  type ControlSize,
+  takeOpenerSurface,
+} from "@merino-ui/core";
+
+export interface TimeFieldLabels {
+  /** Name of the button that opens the list. */
+  showTimes: string;
+  /** In the list when no time matches the typed text. */
+  noMatch: string;
+  /** Under the field when the text is no time; the example is 9:30 as the field writes it. */
+  notATime: (example: string) => string;
+}
+
+const defaultLabels: TimeFieldLabels = {
+  showTimes: "Show times",
+  noMatch: "No matching time.",
+  notATime: (example) => `Enter a time such as ${example}.`,
+};
 
 export interface TimeFieldProps extends Omit<
   BaseCombobox.Input.Props,
@@ -36,6 +58,8 @@ export interface TimeFieldProps extends Omit<
   locale?: string;
   /** Forces 12-hour or 24-hour writing instead of following the locale. */
   hourCycle?: 12 | 24;
+  /** The words of its own, for another language. Times follow the locale. */
+  labels?: Partial<TimeFieldLabels>;
   open?: boolean;
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
@@ -219,6 +243,7 @@ export function TimeField({
   step = 15,
   locale,
   hourCycle,
+  labels: labelsProp,
   open,
   defaultOpen,
   onOpenChange,
@@ -236,6 +261,7 @@ export function TimeField({
   onKeyDown,
   ...inputProps
 }: TimeFieldProps) {
+  const labels = { ...defaultLabels, ...labelsProp };
   const twelve = hourCycle ? hourCycle === 12 : timeFieldUsesTwelveHours(locale);
   const write = (hhmm: string) => timeFieldFormat(hhmm, locale, twelve);
   const [value, setValue] = useControllableState<string | null>({
@@ -288,7 +314,7 @@ export function TimeField({
     }
     const parsed = timeFieldParse(draft.text, draft.locale);
     if (!parsed) {
-      setTypedError(`Enter a time such as ${write("09:30")}.`);
+      setTypedError(labels.notATime(write("09:30")));
       emit(null);
       return;
     }
@@ -297,8 +323,9 @@ export function TimeField({
     emit(parsed);
   };
 
-  // bdi: the full stop ends the message on a right-to-left page too.
-  const shownError = error ?? (typedError ? <bdi>{typedError}</bdi> : null);
+  // English keeps its full stop last on a right-to-left page; Hebrew and Arabic follow the page.
+  const shownError =
+    error ?? (typedError ? <span dir={lineDirection(typedError)}>{typedError}</span> : null);
   const isInvalid =
     invalid || (shownError !== undefined && shownError !== null && shownError !== false);
 
@@ -343,7 +370,7 @@ export function TimeField({
     >
       <Field.Label
         data-slot="time-field-label"
-        className="text-(length:--merino-label-size) font-(--merino-label-weight) text-fg data-disabled:text-fg-disabled"
+        className="text-(length:--merino-label-size) font-(--merino-label-weight) text-fg data-disabled:text-fg-disabled font-(family-name:--merino-label-font) [text-transform:var(--merino-label-case)] tracking-(--merino-label-tracking)"
       >
         {label}
       </Field.Label>
@@ -380,10 +407,10 @@ export function TimeField({
           ref={controlRef}
           data-slot="time-field-control"
           className={cn(
-            "relative flex w-full items-center rounded-control border border-(--merino-control-edge) bg-(--merino-field-bg) shadow-(--merino-field-shadow)",
+            "relative flex w-full items-center rounded-control border border-(--merino-field-border) bg-(--merino-field-bg) shadow-(--merino-field-shadow)",
             "transition-[border-color,box-shadow,background-color] duration-(--merino-dur-fast) ease-(--merino-ease-standard)",
-            "hover:bg-fill-hover has-[[data-invalid]]:border-danger has-[[data-invalid]]:[--merino-field-shadow:none] has-[[data-disabled]]:border-(--merino-control-edge) has-[[data-disabled]]:bg-fill has-[[data-disabled]]:shadow-none",
-            "has-[:focus-visible]:border-ring has-[:focus-visible]:bg-transparent has-[:focus-visible]:shadow-(--merino-focus-ring-field)",
+            "hover:[--merino-field-border:var(--merino-border-control)] has-[[data-invalid]]:border-(--merino-danger-mark,var(--merino-danger)) has-[[data-disabled]]:border-(--merino-control-edge) has-[[data-disabled]]:bg-fill has-[[data-disabled]]:shadow-none",
+            "has-[:focus-visible]:border-ring has-[:focus-visible]:shadow-(--merino-focus-ring-field)",
           )}
         >
           <BaseCombobox.Input
@@ -423,7 +450,7 @@ export function TimeField({
             id={triggerId}
             data-slot="time-field-trigger"
             aria-labelledby={triggerId}
-            aria-label="Show times"
+            aria-label={labels.showTimes}
             className="me-1 inline-flex size-(--merino-control-h-sm) shrink-0 cursor-pointer items-center justify-center rounded-button border border-(--merino-control-edge) text-fg-muted hover:text-fg data-disabled:cursor-not-allowed data-disabled:text-fg-disabled pointer-coarse:size-(--merino-hit-min)"
           >
             <svg
@@ -442,7 +469,12 @@ export function TimeField({
           </BaseCombobox.Trigger>
         </div>
         <BaseCombobox.Portal container={container}>
-          <BaseCombobox.Positioner sideOffset={6} anchor={controlRef} className="z-50 outline-none">
+          <BaseCombobox.Positioner
+            ref={(popup) => takeOpenerSurface(popup, controlRef)}
+            sideOffset={6}
+            anchor={controlRef}
+            className="z-50 outline-none"
+          >
             <BaseCombobox.Popup
               data-slot="time-field-popup"
               className={cn(
@@ -457,7 +489,7 @@ export function TimeField({
                 data-slot="time-field-empty"
                 className="px-3 py-2 text-ui-sm text-fg-muted empty:hidden"
               >
-                <bdi>No matching time.</bdi>
+                <span dir={lineDirection(labels.noMatch)}>{labels.noMatch}</span>
               </BaseCombobox.Empty>
               <BaseCombobox.List data-slot="time-field-list" className="outline-none">
                 {(item: TimeOption) => (
@@ -467,7 +499,7 @@ export function TimeField({
                     data-slot="time-field-item"
                     className={cn(
                       "grid cursor-default grid-cols-[1rem_1fr] items-center gap-2 rounded-menu-item py-2 pe-3 ps-2 text-ui-base text-fg tabular-nums outline-none select-none",
-                      "data-highlighted:bg-fill data-highlighted:hover:bg-(--merino-menu-item-hover)",
+                      "data-highlighted:bg-fill data-highlighted:hover:bg-(--merino-menu-item-hover) forced-colors:data-highlighted:outline-2 forced-colors:data-highlighted:outline-solid forced-colors:data-highlighted:-outline-offset-2 forced-colors:data-highlighted:outline-[Highlight]",
                       "pointer-coarse:min-h-(--merino-hit-min)",
                     )}
                   >

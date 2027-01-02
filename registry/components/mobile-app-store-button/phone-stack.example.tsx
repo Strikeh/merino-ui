@@ -2,7 +2,7 @@ import { MobileAppStoreButton } from "./mobile-app-store-button";
 
 export function Example() {
   return (
-    <div className="flex w-full max-w-xs flex-col items-center gap-5 rounded-card border border-border bg-surface px-5 py-8 text-center">
+    <div className="flex w-full max-w-xs flex-col items-center gap-5 rounded-card border border-hairline bg-surface px-5 py-8 text-center">
       <div className="grid gap-1.5">
         <h3 className="text-ui-xl font-(--merino-weight-title) text-fg">Take the route along</h3>
         <p className="text-ui-sm text-fg-muted">The app opens this walk where you left it.</p>

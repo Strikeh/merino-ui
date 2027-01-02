@@ -2,7 +2,7 @@
 
 > A popup scales and fades out of the control that opened it, and back into it when it closes.
 
-Item `grow-from-trigger` · motion · category `motion` · free (MIT)
+Item `grow-from-trigger`, kind motion, category `motion`, free (MIT).
 
 ## When to use
 
@@ -85,7 +85,7 @@ export function Example() {
         type="button"
         aria-expanded={open}
         aria-controls={panelId}
-        className="h-8 rounded-[7px] border border-border-control bg-surface px-3 text-ui-sm pointer-coarse:min-h-(--merino-hit-min)"
+        className="h-8 rounded-button border border-(--merino-control-edge) bg-fill px-3 text-ui-sm pointer-coarse:min-h-(--merino-hit-min)"
         onClick={() => setOpen((value) => !value)}
       >
         Share
@@ -96,7 +96,7 @@ export function Example() {
         data-state={open ? "open" : "closed"}
         inert={!open}
         style={{ "--merino-grow-origin": "top right" } as CSSProperties}
-        className="absolute right-0 top-full mt-2 w-44 rounded-card border border-border bg-surface p-3 text-ui-sm"
+        className="absolute right-0 top-full mt-2 w-44 rounded-card border border-hairline bg-surface p-3 text-ui-sm"
       >
         Anyone with the link can view.
       </div>
@@ -124,7 +124,7 @@ export function Example() {
         type="button"
         aria-expanded={open}
         aria-controls={panelId}
-        className="h-8 rounded-[7px] border border-border-control bg-surface px-3 text-ui-sm pointer-coarse:min-h-(--merino-hit-min)"
+        className="h-8 rounded-button border border-(--merino-control-edge) bg-fill px-3 text-ui-sm pointer-coarse:min-h-(--merino-hit-min)"
         onClick={() => setOpen((value) => !value)}
       >
         Details
@@ -134,7 +134,7 @@ export function Example() {
         data-merino-grow
         data-state={open ? "open" : "closed"}
         inert={!open}
-        className="rounded-card border border-border bg-surface p-3 text-ui-sm"
+        className="rounded-card border border-hairline bg-surface p-3 text-ui-sm"
       >
         Updated two hours ago.
       </div>

@@ -2,7 +2,7 @@
 
 > Content is dragged with a mouse or pen, then glides to rest or to a snap point without overshooting.
 
-Item `drag-glide` · motion · category `motion` · free (MIT)
+Item `drag-glide`, kind motion, category `motion`, free (MIT).
 
 ## When to use
 
@@ -98,7 +98,7 @@ export function Example() {
       {orders.map((order) => (
         <li
           key={order}
-          className="shrink-0 rounded-card border border-border bg-surface p-4 text-ui-sm text-fg"
+          className="shrink-0 rounded-card border border-hairline bg-surface p-4 text-ui-sm text-fg"
         >
           {order}
         </li>
@@ -133,7 +133,7 @@ export function Example() {
     <div className="flex w-full max-w-sm flex-col items-start gap-2">
       <div
         ref={ref}
-        className="h-40 w-full touch-none overflow-hidden rounded-card border border-border bg-surface-sunken"
+        className="h-40 w-full touch-none overflow-hidden rounded-card border border-hairline bg-surface-sunken"
       >
         <p
           className="w-max p-6 text-ui-sm text-fg"
@@ -144,7 +144,7 @@ export function Example() {
       </div>
       <button
         type="button"
-        className="rounded-button border border-border-strong bg-surface px-3 py-1.5 text-ui-sm text-fg pointer-coarse:min-h-(--merino-hit-min)"
+        className="rounded-button border border-(--merino-control-edge) bg-fill px-3 py-1.5 text-ui-sm text-fg pointer-coarse:min-h-(--merino-hit-min)"
         onClick={reset}
       >
         Reset view

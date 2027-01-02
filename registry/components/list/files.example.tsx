@@ -18,9 +18,9 @@ function FileIcon() {
 }
 
 const files = [
-  { name: "INV-0142.pdf", note: "Sent to Acme Studio · 182 KB" },
-  { name: "INV-0139.pdf", note: "Paid in full · 176 KB" },
-  { name: "Quote Bolt renovation.pdf", note: "Draft · 94 KB" },
+  { name: "INV-0142.pdf", note: "Sent to Acme Studio, 182 KB" },
+  { name: "INV-0139.pdf", note: "Paid in full, 176 KB" },
+  { name: "Quote Bolt renovation.pdf", note: "Draft, 94 KB" },
 ];
 
 export function Example() {

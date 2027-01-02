@@ -41,7 +41,7 @@ function Panel({
       // A scrolling region must be reachable by keyboard, so it can scroll without a mouse.
       // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
       tabIndex={0}
-      className="h-64 overflow-y-auto rounded-card border border-border bg-surface"
+      className="h-64 overflow-y-auto rounded-card border border-hairline bg-surface"
     >
       <div className="grid gap-4 p-4 text-ui-sm text-fg">{children}</div>
       <BackToTop

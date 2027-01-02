@@ -1,6 +1,7 @@
 import { apcaLc, formatHex, over, wcagRatio, type Srgb } from "./color.js";
 import { accentPresets, type Accent } from "./scales.js";
 import { resolveSemantics, themes, toSrgb, type Theme } from "./semantic.js";
+import type { Greys } from "./tint.js";
 
 export interface Pair {
   fg: string;
@@ -23,7 +24,7 @@ const softPairs: readonly Pair[] = [
   text("fg-muted", "fill", "placeholders and labels on a fill"),
   text("fg", "fill-hover", "Soft button, hovered item"),
   text("fg-muted", "fill-hover", "placeholders and hints under the pointer"),
-  ui("border-control", "fill", "field line, checkbox and radio edge on their fill"),
+  ui("border-control", "fill", "checkbox and radio edge on their fill"),
   ui("border-control", "fill-hover", "thumb of a switch that is off, on its track"),
   ui("ring", "fill", "focus indicator on a fill"),
 ].map((pair) => ({ ...pair, grounds }));
@@ -58,7 +59,7 @@ export const pairs: readonly Pair[] = [
   ui("track-on", "bg"),
   ui("track-on", "surface-raised"),
   ui("track-on", "surface-overlay"),
-  ui("border-control", "surface", "input boundary"),
+  ui("border-control", "surface", "hovered field edge, checkbox and radio edge"),
   ui("border-control", "bg"),
   text("danger-fg", "danger"),
   text("success-fg", "success"),
@@ -91,9 +92,9 @@ export function flatten(colors: Record<string, Srgb>): ColorMap {
   );
 }
 
-export function builtInColors(theme: Theme, accent: Accent): Record<string, Srgb> {
+export function builtInColors(theme: Theme, accent: Accent, greys?: Greys): Record<string, Srgb> {
   return Object.fromEntries(
-    Object.entries(resolveSemantics(theme, accent)).map(([name, r]) => [name, toSrgb(r)]),
+    Object.entries(resolveSemantics(theme, accent, greys)).map(([name, r]) => [name, toSrgb(r)]),
   );
 }
 

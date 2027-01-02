@@ -6,6 +6,7 @@
   "tier": "free",
   "kind": "component",
   "category": "feedback",
+  "buildsFor": [],
   "tags": ["meter", "usage", "status"],
   "keywords": ["meter", "gauge", "usage bar", "storage bar", "quota", "capacity"],
   "dependencies": ["@base-ui/react"],

@@ -1,6 +1,6 @@
 import { Lines } from "../../covers/kit";
 
-const sheet = "w-[190px] shrink-0 rounded-[14px] border border-border bg-surface-raised p-5";
+const sheet = "w-[190px] shrink-0 rounded-[14px] border border-hairline bg-surface-raised p-5";
 
 export const coverWidth = 400;
 

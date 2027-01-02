@@ -13,7 +13,7 @@ import {
 } from "./drawer";
 
 const button =
-  "inline-flex h-(--merino-control-h-md) cursor-pointer items-center rounded-button border border-border-strong bg-surface px-3 text-ui-base text-fg hover:bg-surface-hover pointer-coarse:min-h-(--merino-hit-min)";
+  "inline-flex h-(--merino-control-h-md) cursor-pointer items-center rounded-button border border-(--merino-control-edge) bg-fill px-3 text-ui-base text-fg hover:bg-fill-hover pointer-coarse:min-h-(--merino-hit-min)";
 
 const PART = "20rem";
 const SNAP_POINTS: DrawerSnapPoint[] = [PART, 1];
@@ -42,10 +42,10 @@ export function Example() {
           {orders.map((order) => (
             <li
               key={order.id}
-              className="flex justify-between rounded-control border border-border px-3 py-2"
+              className="flex justify-between rounded-control border border-(--merino-control-edge) bg-fill px-3 py-2"
             >
               <span>
-                {order.id} · {order.customer}
+                {order.id} <span className="ms-3">{order.customer}</span>
               </span>
               <span className="tabular-nums">{order.total}</span>
             </li>

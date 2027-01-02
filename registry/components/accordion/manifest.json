@@ -6,6 +6,7 @@
   "tier": "free",
   "kind": "component",
   "category": "disclosure",
+  "buildsFor": [],
   "tags": ["accordion", "disclosure", "faq", "collapsible"],
   "keywords": ["accordion", "faq", "expand", "collapse", "disclosure", "collapsible sections"],
   "dependencies": ["@base-ui/react"],
@@ -93,7 +94,8 @@
     {
       "name": "defaultValue",
       "type": "string[]",
-      "notes": "Accordion: open item values when uncontrolled."
+      "notes": "Accordion: open item values when uncontrolled.",
+      "default": "[]"
     },
     {
       "name": "onValueChange",
@@ -154,7 +156,7 @@
     "Trigger text is the accessible name; keep it short and specific.",
     "A disabled item is skipped by Tab and not announced as actionable."
   ],
-  "motion": "The panel height animates over --merino-dur-base and the chevron turns with --merino-spring-toggle. With reduced motion the height changes in a short fade-length step and the chevron jumps.",
+  "motion": "A panel opens over the opening time, longer for a tall one, while its content fades in and moves down into place, and the chevron turns with it; it closes faster. When one item closes because another opens, both take the opening time, so the rows below do not jump. A press halfway turns back from there, and nothing moves on first render. With reduced motion (system setting or data-motion=\"reduced\") the content fades in with the height already there, and a panel closes at once.",
   "responsive": "Fills the width of its container. Triggers reach 44 px tall on coarse pointers and long headings wrap instead of truncating.",
   "notesForAI": [
     "Compose Accordion, AccordionItem, AccordionTrigger and AccordionPanel; every AccordionItem needs a unique value.",

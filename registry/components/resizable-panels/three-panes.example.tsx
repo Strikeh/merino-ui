@@ -2,7 +2,7 @@ import { ResizablePanel, ResizablePanels } from "./resizable-panels";
 
 export function Example() {
   return (
-    <div className="h-56 w-full overflow-hidden rounded-card border border-border bg-surface text-ui-sm">
+    <div className="h-56 w-full overflow-hidden rounded-card border border-hairline bg-surface text-ui-sm">
       <ResizablePanels defaultSizes={[25, 45, 30]} aria-label="Mailbox">
         <ResizablePanel label="Folders" minSize={15} className="p-3">
           <p className="font-(--merino-weight-medium)">Folders</p>

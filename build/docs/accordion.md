@@ -2,7 +2,7 @@
 
 > A stack of headings that each reveal a panel, one at a time or several together, with a smooth height animation.
 
-Item `accordion` · component · category `disclosure` · free (MIT)
+Item `accordion`, kind component, category `disclosure`, free (MIT).
 
 ## When to use
 
@@ -175,7 +175,7 @@ function Heading({ icon, title, summary }: { icon: ReactNode; title: string; sum
     <span className="flex min-w-0 items-center gap-3">
       <span
         aria-hidden="true"
-        className="inline-flex size-8 shrink-0 items-center justify-center rounded-control border border-border bg-surface-sunken text-fg-muted"
+        className="inline-flex size-8 shrink-0 items-center justify-center rounded-control border border-(--merino-control-edge) bg-fill text-fg-muted"
       >
         <svg
           viewBox="0 0 16 16"
@@ -315,7 +315,7 @@ export function Example() {
 | `variant` | `"divided" \| "card"` | `"divided"` | Accordion: hairline-separated list or one bordered surface per item. Defaults to divided. |
 | `multiple` | `boolean` | `false` | Accordion: allow several items open. Defaults to false. |
 | `value` | `string[]` |  | Accordion: controlled open item values. Pair with onValueChange. |
-| `defaultValue` | `string[]` |  | Accordion: open item values when uncontrolled. |
+| `defaultValue` | `string[]` | `[]` | Accordion: open item values when uncontrolled. |
 | `onValueChange` | `(value: string[]) => void` |  | Accordion: called with the new list of open values. |
 | `value` | `string` |  | AccordionItem: its identifier in the accordion's value. Required. |
 | `disabled` | `boolean` |  | Accordion or AccordionItem: ignores interaction. |
@@ -341,7 +341,7 @@ export function Example() {
 
 ## Motion
 
-The panel height animates over --merino-dur-base and the chevron turns with --merino-spring-toggle. With reduced motion the height changes in a short fade-length step and the chevron jumps.
+A panel opens over the opening time, longer for a tall one, while its content fades in and moves down into place, and the chevron turns with it; it closes faster. When one item closes because another opens, both take the opening time, so the rows below do not jump. A press halfway turns back from there, and nothing moves on first render. With reduced motion (system setting or data-motion="reduced") the content fades in with the height already there, and a panel closes at once.
 
 ## Responsive
 

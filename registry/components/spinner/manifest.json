@@ -6,6 +6,7 @@
   "tier": "free",
   "kind": "component",
   "category": "feedback",
+  "buildsFor": [],
   "tags": ["loading", "status", "feedback"],
   "keywords": ["spinner", "loader", "loading indicator", "busy indicator", "activity indicator"],
   "dependencies": [],

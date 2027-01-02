@@ -10,4 +10,6 @@ packages/tokens/test/fixtures/spec-a.json
 apps/docs/.next
 apps/docs/.open-next
 apps/docs/src/generated
+apps/docs/drawings
+apps/docs/public/vendor
 build

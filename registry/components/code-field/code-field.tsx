@@ -91,7 +91,7 @@ export function CodeField({
     >
       <Field.Label
         data-slot="code-field-label"
-        className="text-(length:--merino-label-size) font-(--merino-label-weight) text-fg data-disabled:text-fg-disabled"
+        className="text-(length:--merino-label-size) font-(--merino-label-weight) text-fg data-disabled:text-fg-disabled font-(family-name:--merino-label-font) [text-transform:var(--merino-label-case)] tracking-(--merino-label-tracking)"
       >
         {label}
       </Field.Label>
@@ -122,9 +122,9 @@ export function CodeField({
               key={index}
               data-slot="code-field-box"
               className={cn(
-                "min-w-0 rounded-control border border-(--merino-control-edge) bg-(--merino-field-bg) text-center text-(length:--merino-field-font-size) text-fg tabular-nums shadow-(--merino-field-shadow)",
+                "min-w-0 rounded-control border border-(--merino-field-border) bg-(--merino-field-bg) text-center text-(length:--merino-field-font-size) text-fg tabular-nums shadow-(--merino-field-shadow)",
                 "transition-[border-color,box-shadow,background-color] duration-(--merino-dur-fast) ease-(--merino-ease-standard)",
-                "enabled:not-in-data-invalid:hover:bg-fill-hover in-data-invalid:border-danger in-data-invalid:[--merino-field-shadow:none]",
+                "enabled:hover:[--merino-field-border:var(--merino-border-control)] in-data-invalid:border-(--merino-danger-mark,var(--merino-danger))",
                 "enabled:not-in-data-invalid:data-filled:border-fg-subtle",
                 "disabled:cursor-not-allowed disabled:border-(--merino-control-edge) disabled:bg-fill disabled:shadow-none disabled:text-fg-disabled",
                 "pointer-coarse:min-h-(--merino-hit-min)",

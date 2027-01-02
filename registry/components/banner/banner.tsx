@@ -59,11 +59,11 @@ const toneIcon: Record<Exclude<BannerTone, "neutral">, ReactNode> = {
 };
 
 const toneClass: Record<BannerTone, string> = {
-  neutral: "border-border bg-surface-sunken text-fg",
-  info: "border-info-border bg-info-subtle text-info-text",
-  success: "border-success-border bg-success-subtle text-success-text",
-  warning: "border-warning-border bg-warning-subtle text-warning-text",
-  danger: "border-danger-border bg-danger-subtle text-danger-text",
+  neutral: "border-(--merino-control-edge) bg-fill text-fg",
+  info: "border-(--merino-control-edge) bg-info-subtle text-info-text",
+  success: "border-(--merino-control-edge) bg-success-subtle text-success-text",
+  warning: "border-(--merino-control-edge) bg-warning-subtle text-warning-text",
+  danger: "border-(--merino-control-edge) bg-danger-subtle text-danger-text",
 };
 
 /** A message across the full width of the top of a page, with an optional action and a close button. */

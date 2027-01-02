@@ -11,6 +11,15 @@ import "./streaming-answer.css";
 
 export type AnswerStatus = "thinking" | "writing" | "done" | "stopped" | "failed";
 
+export interface StreamingAnswerLabels {
+  retry: string;
+  copy: string;
+  /** Name of Copy for the two seconds after a copy. */
+  copied: string;
+  /** Name of Copy when the clipboard refuses the write. */
+  copyFailed: string;
+}
+
 export interface StreamingAnswerProps extends Omit<HTMLAttributes<HTMLDivElement>, "children"> {
   status: AnswerStatus;
   /** The answer so far, as your stream has delivered it. */
@@ -26,6 +35,8 @@ export interface StreamingAnswerProps extends Omit<HTMLAttributes<HTMLDivElement
   actions?: ReactNode;
   /** The words for each status, for another language. */
   statusLabels?: Partial<Record<AnswerStatus, string>>;
+  /** The words of the two buttons, for another language. */
+  labels?: Partial<StreamingAnswerLabels>;
   className?: string;
   style?: CSSProperties;
   ref?: Ref<HTMLDivElement>;
@@ -39,6 +50,13 @@ const words: Record<AnswerStatus, string> = {
   done: "Done",
   stopped: "Stopped",
   failed: "Failed",
+};
+
+const defaultLabels: StreamingAnswerLabels = {
+  retry: "Try again",
+  copy: "Copy",
+  copied: "Copied",
+  copyFailed: "Could not copy",
 };
 
 const paragraphs = (text: string): ReactNode =>
@@ -59,12 +77,14 @@ export function StreamingAnswer({
   onRetry,
   actions,
   statusLabels,
+  labels: labelsProp,
   className,
   style,
   ref,
   render,
   ...props
 }: StreamingAnswerProps) {
+  const labels = { ...defaultLabels, ...labelsProp };
   const busy = status === "thinking" || status === "writing";
   const label = statusLabels?.[status] ?? words[status];
   const sentences = finishedSentences(text, status === "done");
@@ -98,9 +118,9 @@ export function StreamingAnswer({
                 className={cn(
                   "size-2 shrink-0 rounded-full",
                   busy && "bg-accent",
-                  status === "done" && "bg-success",
+                  status === "done" && "bg-(--merino-success-mark,var(--merino-success))",
                   status === "stopped" && "bg-fg-subtle",
-                  status === "failed" && "bg-danger",
+                  status === "failed" && "bg-(--merino-danger-mark,var(--merino-danger))",
                 )}
               />
               {label}
@@ -132,7 +152,17 @@ export function StreamingAnswer({
                 className="-ms-2 flex flex-wrap items-center gap-1"
               >
                 {/* Icon only: a text Copy button keeps the width of its longest label, a gap before Try again. */}
-                {copyable ? <CopyButton value={text} iconOnly variant="ghost" size="sm" /> : null}
+                {copyable ? (
+                  <CopyButton
+                    value={text}
+                    copyLabel={labels.copy}
+                    copiedLabel={labels.copied}
+                    failedLabel={labels.copyFailed}
+                    iconOnly
+                    variant="ghost"
+                    size="sm"
+                  />
+                ) : null}
                 {retry ? (
                   <Button
                     data-slot="streaming-answer-retry"
@@ -140,7 +170,7 @@ export function StreamingAnswer({
                     size="sm"
                     onClick={onRetry}
                   >
-                    Try again
+                    {labels.retry}
                   </Button>
                 ) : null}
                 {actions}

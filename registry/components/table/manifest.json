@@ -6,6 +6,7 @@
   "tier": "free",
   "kind": "component",
   "category": "data-display",
+  "buildsFor": [],
   "tags": ["table", "data", "rows", "columns"],
   "keywords": ["table", "grid", "rows", "list of records", "invoice list", "data table"],
   "dependencies": ["@base-ui/react"],

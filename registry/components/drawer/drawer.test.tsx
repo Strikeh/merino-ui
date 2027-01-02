@@ -205,3 +205,33 @@ describe("axe", () => {
     expect((await axeViolations(document.body)).join()).toContain("aria-dialog-name");
   });
 });
+
+// Intent: the approved goal "menus, dialogs and tooltips that portal out take the surface of where they
+// open". State opens this one while the focus is in another region.
+it("takes its own trigger's surface when state opens it, not the focused control's", async () => {
+  function Controlled() {
+    const [open, setOpen] = useState(false);
+    return (
+      <>
+        <button type="button" onClick={() => setOpen(true)}>
+          Elsewhere
+        </button>
+        <div data-surface="glass">
+          <Drawer open={open} onOpenChange={setOpen}>
+            <DrawerTrigger>Open</DrawerTrigger>
+            <DrawerContent>
+              <DrawerTitle>Settings</DrawerTitle>
+            </DrawerContent>
+          </Drawer>
+        </div>
+      </>
+    );
+  }
+  render(<Controlled />);
+  await userEvent.setup().click(screen.getByRole("button", { name: "Elsewhere" }));
+  await waitFor(() =>
+    expect(
+      document.querySelector('[data-slot="drawer-viewport"]')?.getAttribute("data-surface"),
+    ).toBe("glass"),
+  );
+});

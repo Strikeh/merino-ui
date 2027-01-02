@@ -2,7 +2,7 @@
 
 > Events in order, each with a time and a state dot, joined by a rail.
 
-Item `timeline` · component · category `data-display` · free (MIT)
+Item `timeline`, kind component, category `data-display`, free (MIT).
 
 ## When to use
 

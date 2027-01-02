@@ -6,6 +6,7 @@
   "tier": "free",
   "kind": "component",
   "category": "forms",
+  "buildsFor": [],
   "tags": ["checkbox", "form", "selection", "group"],
   "keywords": ["check box", "tick box", "multi select", "terms", "select all", "indeterminate"],
   "dependencies": ["@base-ui/react"],

@@ -127,7 +127,11 @@
       "success-fg": [1, 0, 0],
       "warning-fg": [0.17, 0.006, 255],
       "danger-fg": [1, 0, 0],
-      "info-fg": [1, 0, 0]
+      "info-fg": [1, 0, 0],
+      "code-keyword": [0.205, 0.007, 255],
+      "code-name": [0.48, 0.11, 240],
+      "code-string": [0.476, 0.131, 150],
+      "code-number": [0.405, 0.087, 72]
     },
     "dark": {
       "bg": [0.17, 0.006, 255],
@@ -185,7 +189,11 @@
       "success-fg": [1, 0, 0],
       "warning-fg": [0.17, 0.006, 255],
       "danger-fg": [1, 0, 0],
-      "info-fg": [1, 0, 0]
+      "info-fg": [1, 0, 0],
+      "code-keyword": [0.983, 0.005, 255],
+      "code-name": [0.825, 0.098, 240],
+      "code-string": [0.825, 0.105, 150],
+      "code-number": [0.825, 0.112, 72]
     }
   },
   "springs": {

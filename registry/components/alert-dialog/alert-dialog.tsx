@@ -11,7 +11,7 @@ import {
   type RefObject,
 } from "react";
 import { AlertDialog as BaseAlertDialog } from "@base-ui/react/alert-dialog";
-import { cn } from "@merino-ui/core";
+import { cn, takeOpenerSurface } from "@merino-ui/core";
 import { Button } from "../button/button";
 
 export type AlertDialogSize = "sm" | "md";
@@ -105,6 +105,7 @@ export function AlertDialogContent({
         )}
       />
       <BaseAlertDialog.Viewport
+        ref={takeOpenerSurface}
         data-slot="alert-dialog-viewport"
         className="fixed inset-0 grid place-items-center overflow-y-auto p-4"
       >
@@ -136,12 +137,12 @@ export interface AlertDialogIconProps extends ComponentProps<"span"> {
 }
 
 const iconToneClass: Record<AlertDialogIconTone, string> = {
-  danger: "border-danger-border bg-danger-subtle text-danger-text",
-  warning: "border-warning-border bg-warning-subtle text-warning-text",
-  neutral: "border-border bg-surface-sunken text-fg-muted",
+  danger: "border-(--merino-control-edge) bg-danger-subtle text-danger-text",
+  warning: "border-(--merino-control-edge) bg-warning-subtle text-warning-text",
+  neutral: "border-(--merino-control-edge) bg-fill text-fg-muted",
 };
 
-/** A hairline tile for an icon above the title. It is hidden from assistive technology: the title carries the meaning. */
+/** A soft tile for an icon above the title. It is hidden from assistive technology: the title carries the meaning. */
 export function AlertDialogIcon({
   tone = "danger",
   className,
@@ -180,7 +181,7 @@ export function AlertDialogTitle({ className, ref, ...props }: AlertDialogTitleP
       ref={ref}
       data-slot="alert-dialog-title"
       className={cn(
-        "text-ui-lg leading-ui-title font-(--merino-weight-title) tracking-ui-title",
+        "font-display text-ui-lg leading-ui-title font-(--merino-weight-title) tracking-ui-title",
         className,
       )}
       {...props}

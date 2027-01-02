@@ -6,6 +6,7 @@
   "tier": "free",
   "kind": "component",
   "category": "overlays",
+  "buildsFor": [],
   "tags": ["tooltip", "hint", "overlay", "label"],
   "keywords": ["tooltip", "hint", "hover", "label", "shortcut", "popup text"],
   "dependencies": ["@base-ui/react"],

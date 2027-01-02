@@ -6,13 +6,15 @@ const nadia = new URL("../../components/avatar/pictures/nadia-berg.webp", import
 
 function Row({ place, name, picture }: { place: number; name: string; picture: string }) {
   return (
-    <div className="relative z-10 flex h-11 w-[250px] items-center gap-3 rounded-[11px] border border-border bg-surface-raised px-3 font-medium shadow-ui-lg">
+    <div className="relative z-10 flex h-11 w-[250px] items-center gap-3 rounded-[11px] border border-hairline bg-surface-raised px-3 font-medium shadow-ui-lg">
       <span className="w-3 text-fg-muted tabular-nums">{place}</span>
       <img src={picture} alt="" className="size-6 rounded-full" />
       {name}
     </div>
   );
 }
+
+export const drawingPart = '[class~="gap-2.5"] > div:nth-child(2)';
 
 export function Cover() {
   return (

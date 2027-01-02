@@ -66,6 +66,16 @@
       "notes": "Forces reduced or full motion; without it prefers-reduced-motion decides."
     },
     {
+      "name": "data-surface",
+      "type": "\"solid\" | \"glass\"",
+      "notes": "On any element. Glass turns the panels, menus, dialogs and tooltips under it to glass. Mark a panel of your own with data-pane. Default solid."
+    },
+    {
+      "name": "data-glass",
+      "type": "\"clear\" | \"balanced\" | \"dense\"",
+      "notes": "How much of the picture comes through glass. Default balanced."
+    },
+    {
       "name": "data-scrollbars",
       "type": "\"fine\"",
       "notes": "On <html> or any element: all that scrolls inside takes the thin scrollbar the items have. Without it the app's own page and panes keep the browser's."

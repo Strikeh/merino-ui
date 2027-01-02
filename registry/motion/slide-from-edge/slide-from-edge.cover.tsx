@@ -1,6 +1,7 @@
 import { Lines, Page, Trail } from "../../covers/kit";
 
 export const coverWidth = 416;
+export const drawingPart = "div:last-child > div:has(> span.h-7)";
 
 export function Cover() {
   return (
@@ -17,7 +18,7 @@ export function Cover() {
           { opacity: 1 },
         ]}
       >
-        <div className="h-[184px] w-[144px] rounded-e-[18px] border border-border bg-surface-raised p-4 shadow-ui-lg">
+        <div className="h-[184px] w-[144px] rounded-e-[18px] border border-hairline bg-surface-raised p-4 shadow-ui-lg">
           <Lines widths={["54%"]} bar="h-3 bg-fg/70" />
           <Lines className="mt-5" widths={["100%", "86%", "94%"]} />
           <span className="mt-6 block h-7 rounded-[7px] bg-accent" />

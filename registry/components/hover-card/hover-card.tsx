@@ -1,8 +1,17 @@
 "use client";
 
-import type { ComponentProps, CSSProperties, ReactNode, Ref } from "react";
+import {
+  createContext,
+  useContext,
+  useId,
+  useState,
+  type ComponentProps,
+  type CSSProperties,
+  type ReactNode,
+  type Ref,
+} from "react";
 import { PreviewCard as BasePreviewCard } from "@base-ui/react/preview-card";
-import { cn } from "@merino-ui/core";
+import { cn, takeOpenerSurface } from "@merino-ui/core";
 
 export type HoverCardSize = "sm" | "md" | "lg";
 export type HoverCardSide = "top" | "right" | "bottom" | "left";
@@ -17,16 +26,34 @@ export interface HoverCardProps {
   children?: ReactNode;
 }
 
+/** Marks the triggers of one root, so its popup can tell its own from another's. */
+const OwnerContext = createContext("");
+
+/**
+ * Links that share the root hand the card over while it stays open, and only this says which one
+ * has it now. Kept through the close, so a leaving card keeps its surface.
+ */
+const OpenerContext = createContext<Element | undefined>(undefined);
+
 /** State holder for a hover card; it renders no element. Compose it with the parts below. */
 export function HoverCard({ open, defaultOpen, onOpenChange, children }: HoverCardProps) {
+  const owner = useId();
+  const [opener, setOpener] = useState<Element>();
   return (
-    <BasePreviewCard.Root
-      open={open}
-      defaultOpen={defaultOpen}
-      onOpenChange={onOpenChange ? (next) => onOpenChange(next) : undefined}
-    >
-      {children}
-    </BasePreviewCard.Root>
+    <OwnerContext value={owner}>
+      <OpenerContext value={opener}>
+        <BasePreviewCard.Root
+          open={open}
+          defaultOpen={defaultOpen}
+          onOpenChange={(next, details) => {
+            if (next) setOpener(details.trigger);
+            onOpenChange?.(next);
+          }}
+        >
+          {children}
+        </BasePreviewCard.Root>
+      </OpenerContext>
+    </OwnerContext>
   );
 }
 
@@ -48,6 +75,7 @@ export function HoverCardTrigger({ className, ref, ...props }: HoverCardTriggerP
     <BasePreviewCard.Trigger
       ref={ref}
       data-slot="hover-card-trigger"
+      data-popup-owner={useContext(OwnerContext)}
       className={className}
       {...props}
     />
@@ -92,9 +120,21 @@ export function HoverCardContent({
   ref,
   ...props
 }: HoverCardContentProps) {
+  const owner = useContext(OwnerContext);
+  const opener = useContext(OpenerContext);
   return (
     <BasePreviewCard.Portal container={container}>
       <BasePreviewCard.Positioner
+        ref={(positioner) =>
+          takeOpenerSurface(
+            positioner,
+            opener ??
+              (() =>
+                positioner?.ownerDocument.querySelector(
+                  `[data-popup-owner="${owner}"][data-popup-open]`,
+                )),
+          )
+        }
         data-slot="hover-card-positioner"
         side={side}
         align={align}
@@ -127,7 +167,7 @@ export function HoverCardContent({
             >
               <span
                 aria-hidden="true"
-                className="block size-2.5 [rotate:45deg] rounded-tl-[2px] border-t border-l border-(--merino-overlay-border) bg-surface-overlay in-data-[side=top]:[rotate:225deg] in-data-[side=left]:[rotate:135deg] in-data-[side=right]:[rotate:-45deg]"
+                className="block size-2.5 [rotate:45deg] rounded-tl-[2px] border-t border-l border-(--merino-overlay-border) bg-surface-overlay shadow-[-1px_-1px_1px_0_var(--merino-hairline)] in-data-[side=top]:[rotate:225deg] in-data-[side=left]:[rotate:135deg] in-data-[side=right]:[rotate:-45deg]"
               />
             </BasePreviewCard.Arrow>
           ) : null}

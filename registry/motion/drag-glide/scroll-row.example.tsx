@@ -26,7 +26,7 @@ export function Example() {
       {orders.map((order) => (
         <li
           key={order}
-          className="shrink-0 rounded-card border border-border bg-surface p-4 text-ui-sm text-fg"
+          className="shrink-0 rounded-card border border-hairline bg-surface p-4 text-ui-sm text-fg"
         >
           {order}
         </li>

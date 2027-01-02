@@ -1,33 +1,59 @@
-/* Animating grid rows from 0fr to 1fr reaches the content's natural height without measuring it. */
+/* Animating grid rows from 0fr to 1fr reaches the content's natural height without measuring it. A
+   press halfway turns back from where the region is. */
 [data-merino-fold] {
   display: grid;
   grid-template-rows: 0fr;
-  opacity: 0;
-  transition-property: var(--merino-fold-props, grid-template-rows, opacity);
-  transition-duration: var(--merino-dur-base);
-  transition-timing-function: var(--merino-ease-standard);
+  transition-property: var(--merino-fold-props, grid-template-rows);
+  transition-duration: var(--merino-close-fold-time);
+  transition-timing-function: var(--merino-close-fold-ease);
 }
 
 [data-merino-fold][data-state="open"] {
   grid-template-rows: 1fr;
-  opacity: 1;
+  /* The factor is 0 with reduced motion: the height changes at once and the content fades in. */
+  transition-duration: calc(var(--merino-open-fold-time) * var(--merino-fold-height));
+  transition-timing-function: var(--merino-open-fold-ease);
 }
 
 [data-merino-fold] > [data-merino-fold-content] {
   min-height: 0;
   overflow: hidden;
+  opacity: 0;
+  transition-property: opacity;
+  transition-duration: calc(var(--merino-close-fold-time) * var(--merino-fold-fade));
+  transition-timing-function: var(--merino-ease-standard);
+}
+
+[data-merino-fold][data-state="open"] > [data-merino-fold-content] {
+  opacity: 1;
+  transition-duration: calc(var(--merino-open-fold-time) * var(--merino-fold-fade));
+  transition-delay: var(--merino-fold-delay);
+}
+
+/* The content moves inside the clipping box, so nothing is drawn over what is above the region. */
+[data-merino-fold] > [data-merino-fold-content] > * {
+  translate: 0 calc(var(--merino-fold-shift) * -1);
+  transition-property: var(--merino-fold-props, translate);
+  transition-duration: var(--merino-close-fold-time);
+  transition-timing-function: var(--merino-close-fold-ease);
+}
+
+[data-merino-fold][data-state="open"] > [data-merino-fold-content] > * {
+  translate: 0 0;
+  transition-duration: calc(var(--merino-open-fold-time) * var(--merino-fold-height));
+  transition-timing-function: var(--merino-open-fold-ease);
 }
 
 /* Reduced motion is set the way the foundation sets its tokens, as custom properties, so the nearest
    data-motion switch wins, on the element itself or above it. "initial" restores full motion. */
 @media (prefers-reduced-motion: reduce) {
   :root:not([data-motion]) {
-    --merino-fold-props: opacity;
+    --merino-fold-props: none;
   }
 }
 
 [data-motion="reduced"] {
-  --merino-fold-props: opacity;
+  --merino-fold-props: none;
 }
 
 [data-motion="full"] {

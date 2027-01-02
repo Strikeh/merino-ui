@@ -2,7 +2,7 @@
 
 > Choose a model from a list with a short note each, and how much effort it should use.
 
-Item `model-picker` · component · category `ai` · free (MIT)
+Item `model-picker`, kind component, category `ai`, free (MIT).
 
 ## When to use
 
@@ -116,6 +116,7 @@ export function Example() {
 | `onEffortChange` | `(effort: Effort) => void` |  | Called with the chosen effort. |
 | `label` | `string` | `"Model"` | Names the model button. |
 | `effortLabel` | `string` | `"Effort"` | Names the effort control. |
+| `effortLabels` | `{ low?: string; medium?: string; high?: string }` |  | The three efforts, for another language. Left out, an effort is English: "Low", "Medium" or "High". |
 | `disabled` | `boolean` | `false` | Blocks both controls. |
 | `open` | `boolean` |  | Whether the list is open. |
 | `defaultOpen` | `boolean` |  | Starts the list open. |

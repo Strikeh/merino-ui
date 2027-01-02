@@ -161,7 +161,7 @@ export function NumberField({
     >
       <Field.Label
         data-slot="number-field-label"
-        className="text-(length:--merino-label-size) font-(--merino-label-weight) text-fg data-disabled:text-fg-disabled"
+        className="text-(length:--merino-label-size) font-(--merino-label-weight) text-fg data-disabled:text-fg-disabled font-(family-name:--merino-label-font) [text-transform:var(--merino-label-case)] tracking-(--merino-label-tracking)"
       >
         {label}
       </Field.Label>
@@ -197,10 +197,10 @@ export function NumberField({
           data-slot="number-field-group"
           className={cn(
             // Clipped sideways only: a clip at the top and bottom would cut the buttons' touch area to 42 px.
-            "flex w-full items-stretch overflow-x-clip rounded-control border border-(--merino-control-edge) bg-(--merino-field-bg) shadow-(--merino-field-shadow)",
+            "flex w-full items-stretch overflow-x-clip rounded-control border border-(--merino-field-border) bg-(--merino-field-bg) shadow-(--merino-field-shadow)",
             "transition-[border-color] duration-(--merino-dur-fast) ease-(--merino-ease-standard)",
-            "hover:bg-fill-hover in-data-invalid:border-danger in-data-invalid:[--merino-field-shadow:none]",
-            "has-[:focus-visible]:border-ring has-[:focus-visible]:bg-transparent has-[:focus-visible]:shadow-(--merino-focus-ring-field)",
+            "hover:[--merino-field-border:var(--merino-border-control)] in-data-invalid:border-(--merino-danger-mark,var(--merino-danger))",
+            "has-[:focus-visible]:border-ring has-[:focus-visible]:shadow-(--merino-focus-ring-field)",
             "in-data-disabled:cursor-not-allowed in-data-disabled:border-(--merino-control-edge) in-data-disabled:bg-fill in-data-disabled:shadow-none",
             "pointer-coarse:min-h-(--merino-hit-min)",
             sizeClass[size],
@@ -211,7 +211,7 @@ export function NumberField({
             aria-label={decrementLabel}
             className={cn(
               stepperClass,
-              "rounded-s-[calc(var(--merino-radius-control)-1px)] border-e border-(--merino-control-edge) contrast-more:in-data-invalid:border-danger",
+              "rounded-s-[calc(var(--merino-radius-control)-1px)] border-e border-(--merino-control-edge) contrast-more:in-data-invalid:border-(--merino-danger-mark,var(--merino-danger))",
             )}
           >
             <Glyph />
@@ -241,7 +241,7 @@ export function NumberField({
             aria-label={incrementLabel}
             className={cn(
               stepperClass,
-              "rounded-e-[calc(var(--merino-radius-control)-1px)] border-s border-(--merino-control-edge) contrast-more:in-data-invalid:border-danger",
+              "rounded-e-[calc(var(--merino-radius-control)-1px)] border-s border-(--merino-control-edge) contrast-more:in-data-invalid:border-(--merino-danger-mark,var(--merino-danger))",
             )}
           >
             <Glyph plus />

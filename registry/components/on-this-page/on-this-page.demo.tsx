@@ -52,7 +52,7 @@ export function Demo() {
 export const themeProbe = {
   selector: '[data-slot="on-this-page-bar"]',
   hook: "--merino-fg",
-  property: "background-color",
+  property: "stroke",
 };
 
 export const keyboardPath = [

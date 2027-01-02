@@ -46,8 +46,8 @@ export function Demo() {
 
 export const themeProbe = {
   selector: '[data-slot="tag"]',
-  hook: "--merino-border",
-  property: "border-top-color",
+  hook: "--merino-fill",
+  property: "background-color",
 };
 
 export const keyboardPath = [

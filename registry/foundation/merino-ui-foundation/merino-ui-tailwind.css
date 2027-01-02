@@ -57,6 +57,10 @@
   --color-warning-fg: var(--merino-warning-fg);
   --color-danger-fg: var(--merino-danger-fg);
   --color-info-fg: var(--merino-info-fg);
+  --color-code-keyword: var(--merino-code-keyword);
+  --color-code-name: var(--merino-code-name);
+  --color-code-string: var(--merino-code-string);
+  --color-code-number: var(--merino-code-number);
   --radius-control: var(--merino-radius-control);
   --radius-button: var(--merino-radius-button);
   --radius-card: var(--merino-radius-card);
@@ -66,6 +70,7 @@
   --radius-toast: var(--merino-radius-toast);
   --radius-checkbox: var(--merino-radius-checkbox);
   --radius-piece: var(--merino-radius-piece);
+  --radius-round: var(--merino-radius-round);
   --shadow-ui-xs: var(--merino-shadow-xs);
   --shadow-ui-sm: var(--merino-shadow-sm);
   --shadow-ui-md: var(--merino-shadow-md);

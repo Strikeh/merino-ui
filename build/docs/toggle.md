@@ -2,17 +2,18 @@
 
 > A button that stays on until pressed again, alone or in a group where one or several stay on.
 
-Item `toggle` · component · category `actions` · free (MIT)
+Item `toggle`, kind component, category `actions`, free (MIT).
 
 ## When to use
 
-- A control that applies or removes something and shows that it is applied, such as Bold or Follow.
+- A control that applies or removes something and shows that it is applied, such as Bold or Mute.
 - A small set of related options where one or several stay on, through ToggleGroup.
 
 ## When not to use
 
 - A setting in a form; use the switch or a checkbox.
 - Choosing among many values; use a select or radio group.
+- A change that is saved elsewhere, such as Follow or Invite; use Latch button.
 
 ## Install
 
@@ -42,7 +43,7 @@ import { Toggle, ToggleGroup, ToggleGroupItem } from "@/components/merino-ui/tog
 export function Controls() {
   return (
     <div className="flex items-center gap-3">
-      <Toggle pressedLabel="Following">Follow</Toggle>
+      <Toggle pressedLabel="Muted">Mute</Toggle>
       <ToggleGroup aria-label="View" defaultValue={["list"]}>
         <ToggleGroupItem value="list">List</ToggleGroupItem>
         <ToggleGroupItem value="board">Board</ToggleGroupItem>
@@ -54,7 +55,7 @@ export function Controls() {
 
 ## Examples
 
-### Follow
+### Mute
 
 A toggle that changes its label while pressed.
 
@@ -63,8 +64,8 @@ import { Toggle } from "@/components/merino-ui/toggle";
 
 export function Example() {
   return (
-    <Toggle defaultPressed pressedLabel="Following">
-      Follow
+    <Toggle defaultPressed pressedLabel="Muted">
+      Mute
     </Toggle>
   );
 }

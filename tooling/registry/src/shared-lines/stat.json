@@ -1,4 +1,5 @@
 [
   "\"motion-reduce:[:root:not([data-motion])_&]:transition-none in-data-[motion=reduced]:transition-none\",",
-  "expect((await axeViolations(container)).join()).toContain(\"listitem\");"
+  "expect((await axeViolations(container)).join()).toContain(\"listitem\");",
+  "aria-busy={loading || undefined}"
 ]

@@ -18,7 +18,7 @@ export function Example() {
     <div className="flex w-full max-w-sm flex-col items-start gap-2">
       <div
         ref={ref}
-        className="h-40 w-full touch-none overflow-hidden rounded-card border border-border bg-surface-sunken"
+        className="h-40 w-full touch-none overflow-hidden rounded-card border border-hairline bg-surface-sunken"
       >
         <p
           className="w-max p-6 text-ui-sm text-fg"
@@ -29,7 +29,7 @@ export function Example() {
       </div>
       <button
         type="button"
-        className="rounded-button border border-border-strong bg-surface px-3 py-1.5 text-ui-sm text-fg pointer-coarse:min-h-(--merino-hit-min)"
+        className="rounded-button border border-(--merino-control-edge) bg-fill px-3 py-1.5 text-ui-sm text-fg pointer-coarse:min-h-(--merino-hit-min)"
         onClick={reset}
       >
         Reset view

@@ -2,7 +2,7 @@
 
 > A multi-line text input with label, help text, error message, optional live character count and automatic growth.
 
-Item `textarea` · component · category `forms` · free (MIT)
+Item `textarea`, kind component, category `forms`, free (MIT).
 
 ## When to use
 
@@ -13,6 +13,7 @@ Item `textarea` · component · category `forms` · free (MIT)
 
 - A single line; use a text field.
 - Rich text with formatting; use an editor.
+- Program code or a settings file; use Code editor.
 
 ## Install
 
@@ -284,3 +285,4 @@ Links to read next; none of them is installed with this item.
 
 - [Text field](https://merino-ui.com/text-field/markdown) (`text-field`)
 - `inline-edit`
+- [Code editor](https://merino-ui.com/code-editor/markdown) (`code-editor`)

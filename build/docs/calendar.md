@@ -2,7 +2,7 @@
 
 > A month grid for picking one date, with arrow, Page Up, Page Down, Home and End keys, min, max and disabled days, and month names, digits and week start from the locale.
 
-Item `calendar` · component · category `forms` · free (MIT)
+Item `calendar`, kind component, category `forms`, free (MIT).
 
 ## When to use
 
@@ -142,6 +142,7 @@ export function Example() {
 | `range` | `{ start: string; end: string } \| null` | `null` | Draws a band from one date to another, for a host that chooses ranges. It chooses nothing by itself. |
 | `marked` | `Array<string \| null>` |  | Dates drawn as chosen besides the value, for a host that chooses ranges. |
 | `onDayPreview` | `(iso: string \| null) => void` |  | Called with the day the pointer or focus is on, and with null when the pointer leaves. |
+| `labels` | `Partial<CalendarLabels>` |  | Its own words, for another language: calendar (names the whole when there is no aria-label), previousMonth and nextMonth. Left out, a word is English. Month and day names follow locale. |
 | `aria-label` | `string` | `"Calendar"` | Names the group. Name it after what is chosen, such as Delivery day. |
 | `render` | `ReactElement \| (props, state) => ReactElement` |  | Renders the root as another element. |
 | `className` | `string` |  | Merged last onto the root element. |

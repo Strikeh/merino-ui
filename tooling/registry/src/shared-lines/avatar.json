@@ -4,5 +4,6 @@
   "{people.map((person) => (",
   "\"model\": \"text2image_soul_v2\",",
   "<Avatar key={person.name} size=\"sm\">",
-  "const { Image } = useUiComponents();"
+  "const { Image } = useUiComponents();",
+  "expect((await axeViolations(container)).join()).toContain(\"role-img-alt\");"
 ]

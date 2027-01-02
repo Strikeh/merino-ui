@@ -58,7 +58,7 @@ describe("theme JSON to CSS (customisation: any semantic token can be overridden
   it("checks overrides against the brand's own colours", () => {
     const { warnings } = buildThemeCss({
       accentColor: "#2f5d50",
-      overrides: { light: { surface: "#2f5d50" } },
+      overrides: { light: { surface: "#2f5d50" }, dark: { surface: "oklch(0.2 0.01 255)" } },
     });
     expect(warnings).toContain("light: accent-text on surface is 1.00:1, needs 4.5:1");
   });
@@ -66,17 +66,42 @@ describe("theme JSON to CSS (customisation: any semantic token can be overridden
   it("leaves a pale button's shadow to a theme file that sets it", () => {
     const { css } = buildThemeCss({
       accentColor: "#ffe14d",
-      overrides: { light: { "button-primary-shadow": "none" } },
+      overrides: {
+        light: { "button-primary-shadow": "none" },
+        dark: { "button-primary-shadow": "none" },
+      },
     });
     expect(css).not.toContain("inset 0 0 0 1px var(--merino-track-on)");
   });
 
   it("keeps overrides per theme, dark also for the system dark scheme", () => {
-    const { css } = buildThemeCss({ overrides: { dark: { surface: "oklch(0.2 0.01 255)" } } });
+    const { css } = buildThemeCss({
+      overrides: {
+        light: { surface: "oklch(0.98 0.01 255)" },
+        dark: { surface: "oklch(0.2 0.01 255)" },
+      },
+    });
     expect(css).toContain('[data-theme="dark"] {\n  --merino-surface: oklch(0.2 0.01 255);');
     expect(css).toContain(
       "@media (prefers-color-scheme: dark) {\n  :root:not([data-theme]) {\n    --merino-surface: oklch(0.2 0.01 255);",
     );
+  });
+
+  // Intent: a light value is written on :root, so one named for a single theme shows in the other.
+  it("refuses a colour, shadow or hook named for one theme only", () => {
+    for (const name of ["surface", "card-shadow", "button-primary-shadow"]) {
+      expect(() => buildThemeCss({ overrides: { light: { [name]: "none" } } }), name).toThrow(
+        `"${name}" is set in overrides.light only; set it in overrides.dark too.`,
+      );
+      expect(() => buildThemeCss({ overrides: { dark: { [name]: "none" } } }), name).toThrow(
+        `"${name}" is set in overrides.dark only; set it in overrides.light too.`,
+      );
+    }
+  });
+
+  it("takes a shape token for one theme, since it is the same in both", () => {
+    const { css } = buildThemeCss({ overrides: { light: { "radius-round": "4px" } } });
+    expect(css).toContain("--merino-radius-round: 4px;");
   });
 
   it("rejects a token that does not exist, so a typo never ships silently", () => {
@@ -98,13 +123,18 @@ describe("theme JSON to CSS (customisation: any semantic token can be overridden
 
   it("warns about each pair an override pushes under its contrast minimum", () => {
     const { warnings } = buildThemeCss({
-      overrides: { light: { "fg-muted": "oklch(0.8 0.01 255)" } },
+      overrides: {
+        light: { "fg-muted": "oklch(0.8 0.01 255)" },
+        dark: { "fg-muted": "oklch(0.75 0.01 255)" },
+      },
     });
     expect(warnings).toContain("light: fg-muted on bg is 1.84:1, needs 4.5:1");
   });
 
   it("says when a value cannot be contrast-checked instead of passing it silently", () => {
-    const { warnings } = buildThemeCss({ overrides: { dark: { fg: "var(--brand)" } } });
+    const { warnings } = buildThemeCss({
+      overrides: { light: { fg: "oklch(0.2 0.01 255)" }, dark: { fg: "var(--brand)" } },
+    });
     expect(warnings).toEqual(['dark: "fg" is "var(--brand)", which cannot be contrast-checked']);
   });
 

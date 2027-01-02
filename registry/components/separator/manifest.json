@@ -6,6 +6,7 @@
   "tier": "free",
   "kind": "component",
   "category": "layout",
+  "buildsFor": [],
   "tags": ["separator", "divider", "hairline", "layout"],
   "keywords": ["divider", "hr", "rule", "line", "or divider", "vertical divider", "label divider"],
   "dependencies": ["@base-ui/react"],

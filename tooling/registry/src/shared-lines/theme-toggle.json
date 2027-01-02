@@ -1,1 +1,6 @@
-["window.localStorage.clear();", "expect(window.localStorage.length).toBe(0);"]
+[
+  "window.localStorage.clear();",
+  "expect(window.localStorage.length).toBe(0);",
+  "const names: string[] = [];",
+  "/** The words of its own, for another language. */"
+]

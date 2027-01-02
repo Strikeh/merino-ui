@@ -2,7 +2,7 @@
 
 > Page navigation with previous and next, numbered pages and ellipses that keep the same width while you page. Pages are buttons, or links when you give it addresses. An optional select sets how many rows a page holds.
 
-Item `pagination` · component · category `navigation` · free (MIT)
+Item `pagination`, kind component, category `navigation`, free (MIT).
 
 ## When to use
 

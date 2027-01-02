@@ -1,4 +1,5 @@
 [
+  "\"data-highlighted:bg-fill data-highlighted:hover:bg-(--merino-menu-item-hover) forced-colors:data-highlighted:outline-2 forced-colors:data-highlighted:outline-solid forced-colors:data-highlighted:-outline-offset-2 forced-colors:data-highlighted:outline-[Highlight] data-disabled:text-fg-disabled\",",
   "const [submitted, setSubmitted] = useState(false);",
   "it(\"does not open while disabled\", async () => {",
   "lg: \"h-(--merino-control-h-lg) px-(--merino-control-px-lg)\",",

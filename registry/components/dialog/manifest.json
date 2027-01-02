@@ -6,6 +6,7 @@
   "tier": "free",
   "kind": "component",
   "category": "overlays",
+  "buildsFor": [],
   "tags": ["dialog", "modal", "overlay", "focus-trap"],
   "keywords": ["modal", "dialog", "popup", "confirm", "overlay", "lightbox"],
   "dependencies": ["@base-ui/react"],
@@ -75,6 +76,12 @@
       "type": "boolean",
       "default": "true",
       "notes": "DialogContent: corner close button. Defaults to true."
+    },
+    {
+      "name": "closeLabel",
+      "type": "string",
+      "default": "\"Close\"",
+      "notes": "Name of the close button in the corner."
     },
     {
       "name": "container",

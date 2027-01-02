@@ -9,7 +9,7 @@ export function Example() {
         data-invalid="true"
         aria-invalid="true"
         defaultValue="not-an-email"
-        className="h-8 rounded-[7px] border border-border-control bg-surface px-2 pointer-coarse:min-h-(--merino-hit-min)"
+        className="h-8 rounded-control border border-(--merino-field-border) bg-(--merino-field-bg) shadow-(--merino-field-shadow) px-2 pointer-coarse:min-h-(--merino-hit-min)"
       />
     </label>
   );

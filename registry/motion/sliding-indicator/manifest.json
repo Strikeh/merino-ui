@@ -47,7 +47,7 @@
     }
   ],
   "related": ["step-forward-back", "reorder-glide", "press"],
-  "usedBy": ["tabs", "on-this-page"],
+  "usedBy": ["tabs"],
   "props": [
     {
       "name": "ref",

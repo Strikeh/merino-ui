@@ -2,7 +2,7 @@
 
 > A labelled figure with an optional change that can mark a rise as bad news, a comparison note, a definition tooltip and a loading state; StatGroup lines several up between hairlines.
 
-Item `stat` · component · category `data-display` · free (MIT)
+Item `stat`, kind component, category `data-display`, free (MIT).
 
 ## When to use
 
@@ -152,7 +152,7 @@ export function Example() {
       />
       <button
         type="button"
-        className="inline-flex h-(--merino-control-h-md) cursor-pointer items-center rounded-button border border-border bg-surface px-(--merino-control-px-md) text-ui-base font-medium text-fg shadow-(--merino-button-shadow) outline-none hover:bg-surface-hover focus-visible:shadow-(--merino-focus-ring) aria-disabled:cursor-not-allowed aria-disabled:text-fg-disabled aria-disabled:hover:bg-surface pointer-coarse:min-h-(--merino-hit-min)"
+        className="inline-flex h-(--merino-control-h-md) cursor-pointer items-center rounded-button border border-(--merino-control-edge) bg-fill px-(--merino-control-px-md) text-ui-base font-medium text-fg shadow-(--merino-button-shadow) outline-none hover:bg-fill-hover focus-visible:shadow-(--merino-focus-ring) aria-disabled:cursor-not-allowed aria-disabled:text-fg-disabled aria-disabled:hover:bg-fill pointer-coarse:min-h-(--merino-hit-min)"
         aria-disabled={open === 0}
         onClick={() => setOpen((n) => Math.max(0, n - 1))}
       >
@@ -199,6 +199,7 @@ export function Example() {
 | `StatItem: changeTone` | `"success" \| "danger" \| "warning" \| "neutral"` |  | Colour of the change. Defaults to success when up, danger when down and neutral when flat; set danger on a rise that is bad news. |
 | `StatItem: note` | `ReactNode` |  | What the change is measured against, such as vs last month. |
 | `StatItem: definition` | `ReactNode` |  | How the figure is defined, shown in a tooltip behind an info button after the label. |
+| `StatItem: labels` | `{ up?, down?, flat?, definition?: string }` |  | The words a screen reader says, for another language: up, down and flat before the change, and definition before the label on the definition's button. Left out, a word is English: "Up", "Down", "No change" and "Definition of". |
 | `StatItem: loading` | `boolean` |  | Shows placeholders for the value and the change while the label stays. Left out, it follows the group's loading, else false. |
 | `StatGroup: loading` | `boolean` | `false` | Shows placeholders in every stat of the group and marks the group busy. |
 | `variant` | `"plain" \| "outline" \| "raised"` | `"plain"` | StatItem and StatGroup: plain has no frame, outline draws a hairline card, raised a card with a shadow. Inside a group only the group's variant counts. |

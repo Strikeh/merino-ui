@@ -2,10 +2,11 @@
   "$schema": "../../manifest.schema.json",
   "id": "on-this-page",
   "title": "On this page",
-  "description": "A list of a page's headings that marks the section in view and glides a 2 px bar to it as the page scrolls.",
+  "description": "A list of a page's headings that marks the section in view and glides a 2 px line to it as the page scrolls, bending in beside sub-headings.",
   "tier": "free",
   "kind": "component",
   "category": "navigation",
+  "buildsFor": [],
   "tags": ["navigation", "table-of-contents", "scroll", "headings"],
   "keywords": [
     "toc",
@@ -124,12 +125,12 @@
   ],
   "accessibility": [
     "A nav landmark named On this page, holding a list of links to the headings.",
-    "The link of the section in view has aria-current=\"location\"; the bar beside it is decoration and hidden from assistive technology.",
-    "The current section is also shown by a darker link, never by the bar alone.",
+    "The link of the section in view has aria-current=\"location\"; the line beside it is decoration and hidden from assistive technology.",
+    "The current section is also shown by a darker link, never by the line alone.",
     "Links are plain anchors to the heading ids, so the address, the back button and the browser's own jump behaviour work.",
     "Targets reach 44 px on coarse pointers."
   ],
-  "motion": "The bar glides to the section in view over --merino-dur-base with --merino-ease-standard, the same motion as the sliding indicator recipe, on transform. It does not move on first paint. With reduced motion (system setting or data-motion=\"reduced\") it jumps.",
+  "motion": "The 2 px line glides along its path to the section in view, bending in beside sub-headings. Its leading end moves first and arrives in 1.5 times the time of --merino-spring-layout, the trailing end in 2.75 times, so the curve is seen being drawn. It does not move on first paint or when the list is laid out again. With reduced motion (system setting or data-motion=\"reduced\") it stands in its new place at once.",
   "responsive": "The list is as wide as its container; place it in a sticky column beside the article on a wide screen and in a disclosure under the title on a narrow one.",
   "notesForAI": [
     "Give every heading in items an id on the page; items and ids are matched in the order of items.",

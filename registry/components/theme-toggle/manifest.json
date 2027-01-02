@@ -6,6 +6,7 @@
   "tier": "free",
   "kind": "component",
   "category": "actions",
+  "buildsFor": [],
   "tags": ["switcher", "toggle", "appearance"],
   "keywords": ["theme toggle", "theme switcher", "appearance switcher"],
   "dependencies": [],
@@ -96,6 +97,11 @@
       "name": "container",
       "type": "HTMLElement | ref",
       "notes": "Cycle look: mount point of the tooltip, to inherit a themed subtree, such as the one target themes."
+    },
+    {
+      "name": "labels",
+      "type": "Partial<ThemeToggleLabels>",
+      "notes": "The words of its own, for another language: system, light, dark, group (names the three segments), cycle (current, next) and changed (current) for the cycle look. Left out, a word is English, such as \"System\" or \"Theme: Dark. Switch to light\"."
     },
     {
       "name": "className",

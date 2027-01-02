@@ -11,6 +11,17 @@ async function computed(page: Page, probe: Probe): Promise<string> {
     );
 }
 
+/** A colour the browser reports as `color(srgb …)`, as it does for a mix, written as `rgb()`. */
+const asRgb = (value: string) =>
+  value.replace(
+    /^color\(srgb ([\d.]+) ([\d.]+) ([\d.]+)\)$/,
+    (_, ...channels: string[]) =>
+      `rgb(${channels
+        .slice(0, 3)
+        .map((channel) => Math.round(Number(channel) * 255))
+        .join(", ")})`,
+  );
+
 for (const id of itemIds) {
   test.describe(`${id} theming`, () => {
     test("follows the theme and a hook override set on an ancestor", async ({ page }) => {
@@ -30,7 +41,7 @@ for (const id of itemIds) {
         [probe.hook, override],
       );
       // Colours transition, so wait for the browser to settle on the override.
-      const settledValue = expect.poll(() => computed(page, probe));
+      const settledValue = expect.poll(async () => asRgb(await computed(page, probe)));
       if (isShadow) await settledValue.toContain("rgb(1, 2, 3) 11px 12px 13px 14px");
       else await settledValue.toBe("rgb(1, 2, 3)");
     });

@@ -6,6 +6,7 @@
   "tier": "free",
   "kind": "component",
   "category": "overlays",
+  "buildsFor": [],
   "tags": ["drawer", "sheet", "panel", "overlay", "focus-trap"],
   "keywords": ["sheet", "side panel", "slide-over", "offcanvas", "bottom sheet", "filters panel"],
   "dependencies": ["@base-ui/react"],
@@ -129,6 +130,12 @@
       "type": "boolean",
       "default": "true",
       "notes": "DrawerContent: corner close button. Defaults to true."
+    },
+    {
+      "name": "closeLabel",
+      "type": "string",
+      "default": "\"Close\"",
+      "notes": "Name of the close button in the corner."
     },
     {
       "name": "container",

@@ -109,13 +109,13 @@ const recipes: Record<string, Recipe> = {
     reduced: ["opacity"],
   },
   "fold-open": {
-    full: ["gridTemplateRows", "opacity"],
-    token: "--merino-dur-base",
+    full: ["gridTemplateRows", "opacity", "translate"],
+    token: "--merino-open-fold-time",
     reduced: ["opacity"],
   },
   "list-enter-leave": {
-    full: ["gridTemplateRows", "opacity"],
-    token: "--merino-dur-base",
+    full: ["gridTemplateRows", "opacity", "translate"],
+    token: "--merino-open-fold-time",
     reduced: ["opacity"],
   },
   press: { trigger: "press", full: ["transform"], token: "--merino-button-press-in", reduced: [] },
@@ -309,15 +309,25 @@ for (const mode of motionModes) {
       .getByRole("button", { name: /^Remove/ })
       .first()
       .click();
-    const leaving = (await read(page)).filter((a) => /^merino-list-(leave|fade-out)$/.test(a.name));
-    expect(leaving.map((a) => a.name)).toEqual([
-      mode.reduced ? "merino-list-fade-out" : "merino-list-leave",
-    ]);
-    expect(leaving[0]?.properties).toEqual(
-      mode.reduced ? ["opacity"] : ["gridTemplateRows", "opacity"],
+    const leaving = (await read(page)).filter((a) => a.name.startsWith("merino-list-"));
+    // With reduced motion a row, a fold, goes at once and nothing of the list moves.
+    expect(leaving.map((a) => a.name).sort()).toEqual(
+      mode.reduced ? [] : ["merino-list-depart", "merino-list-hide", "merino-list-leave"],
+    );
+    expect([...new Set(leaving.flatMap((a) => a.properties))].sort()).toEqual(
+      mode.reduced ? [] : ["gridTemplateRows", "opacity", "translate"],
     );
     await page.evaluate(() => document.getAnimations().forEach((a) => a.finish()));
     await expect(rows).toHaveCount(before - 1);
+  });
+
+  test(`list-enter-leave's rows already there stay still on arrival with ${mode.label}`, async ({
+    page,
+  }) => {
+    await slowDown(page);
+    await openRecipe(page, "list-enter-leave", mode);
+    await expect(page.locator("[data-merino-list-item]").first()).toBeVisible();
+    expect((await read(page)).filter((a) => a.name.startsWith("merino-list-"))).toEqual([]);
   });
 
   test(`step-forward-back slides the other way going back with ${mode.label}`, async ({ page }) => {
@@ -444,6 +454,43 @@ for (const id of everyday) {
   }
 }
 
+// The open and close times of the approved plan, open then close, in ms.
+const openCloseMs = {
+  calm: {
+    fold: [360, 240],
+    grow: [240, 140],
+    rise: [320, 200],
+    slide: [400, 260],
+    swap: [200, 200],
+  },
+  crisp: {
+    fold: [234, 156],
+    grow: [156, 91],
+    rise: [208, 130],
+    slide: [260, 169],
+    swap: [130, 130],
+  },
+  lively: {
+    fold: [414, 276],
+    grow: [276, 161],
+    rise: [368, 230],
+    slide: [460, 299],
+    swap: [230, 230],
+  },
+} as const;
+
+const readOpenCloseTimes = (el: Element) => {
+  const style = getComputedStyle(el);
+  const get = (name: string) => style.getPropertyValue(`--merino-${name}`).trim();
+  return {
+    fold: [get("open-fold-time"), get("close-fold-time")],
+    grow: [get("open-grow"), get("close-grow")],
+    rise: [get("open-rise"), get("close-rise")],
+    slide: [get("open-slide"), get("close-slide")],
+    swap: [get("open-swap"), get("close-swap")],
+  };
+};
+
 // Intent: the motion feel (data-motion-feel) retunes durations and springs for everything under
 // it, and reduced motion always wins over the feel.
 const feelValues = {
@@ -516,6 +563,12 @@ test.describe("motion feel", () => {
         feelMs(tokens.toggle),
         feelMs(tokens.layout),
       ]).toEqual([want.press, want.enter, want.toggle, want.layout]);
+      const openClose = await page.locator("html").evaluate(readOpenCloseTimes);
+      expect(
+        Object.fromEntries(
+          Object.entries(openClose).map(([kind, times]) => [kind, times.map(feelMs)]),
+        ),
+      ).toEqual(openCloseMs[feel]);
 
       await settled(page);
       await slowDown(page);

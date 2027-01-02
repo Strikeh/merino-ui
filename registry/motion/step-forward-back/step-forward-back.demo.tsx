@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import "./step-forward-back.css";
 
 const trigger =
-  "inline-flex h-8 items-center rounded-[7px] border border-border-control bg-surface px-3 text-ui-sm text-fg pointer-coarse:min-h-(--merino-hit-min)";
+  "inline-flex h-8 items-center rounded-button border border-(--merino-control-edge) bg-fill px-3 text-ui-sm text-fg pointer-coarse:min-h-(--merino-hit-min)";
 const steps = ["Account", "Profile", "Confirm"];
 
 export function Demo() {
@@ -25,7 +25,7 @@ export function Demo() {
           data-demo-subject
           data-direction={travel}
           aria-label={"Step " + (step + 1)}
-          className="rounded-card border border-border bg-surface p-4"
+          className="rounded-card border border-hairline bg-surface p-4"
         >
           <h3 ref={heading} tabIndex={-1} className="font-medium outline-none">
             {steps[step]}

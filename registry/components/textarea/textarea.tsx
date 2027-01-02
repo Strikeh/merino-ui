@@ -85,7 +85,7 @@ export function Textarea({
     >
       <Field.Label
         data-slot="textarea-label"
-        className="text-(length:--merino-label-size) font-(--merino-label-weight) text-fg data-disabled:text-fg-disabled"
+        className="text-(length:--merino-label-size) font-(--merino-label-weight) text-fg data-disabled:text-fg-disabled font-(family-name:--merino-label-font) [text-transform:var(--merino-label-case)] tracking-(--merino-label-tracking)"
       >
         {label}
       </Field.Label>
@@ -101,9 +101,9 @@ export function Textarea({
           onValueChange?.(next);
         }}
         className={cn(
-          "min-h-16 w-full min-w-0 resize-y rounded-control border border-(--merino-control-edge) bg-(--merino-field-bg) text-(length:--merino-field-font-size) leading-ui-body text-fg shadow-(--merino-field-shadow) placeholder:text-fg-muted",
+          "min-h-16 w-full min-w-0 resize-y rounded-control border border-(--merino-field-border) bg-(--merino-field-bg) text-(length:--merino-field-font-size) leading-ui-body text-fg shadow-(--merino-field-shadow) placeholder:text-fg-muted",
           "transition-[border-color,box-shadow,background-color] duration-(--merino-dur-fast) ease-(--merino-ease-standard)",
-          "hover:bg-fill-hover data-invalid:border-danger data-invalid:[--merino-field-shadow:none] data-invalid:hover:border-danger",
+          "hover:[--merino-field-border:var(--merino-border-control)] data-invalid:border-(--merino-danger-mark,var(--merino-danger))",
           "data-disabled:cursor-not-allowed data-disabled:resize-none data-disabled:border-(--merino-control-edge) data-disabled:bg-fill data-disabled:shadow-none data-disabled:text-fg-disabled",
           autoResize ? "field-sizing-content resize-none" : null,
           sizeClass[size],

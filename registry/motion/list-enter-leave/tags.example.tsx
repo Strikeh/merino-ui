@@ -17,23 +17,27 @@ function TagRow({ tag, setTags }: { tag: Tag; setTags: Dispatch<SetStateAction<T
     <li
       ref={ref}
       data-merino-list-item
+      // Every tag is there from the start: none unfolds, each still leaves.
+      data-merino-list-still
       data-state={tag.leaving ? "leaving" : undefined}
       inert={tag.leaving}
     >
-      <div className="flex items-center gap-2 py-1">
-        {tag.name}
-        <button
-          type="button"
-          aria-label={"Remove " + tag.name}
-          className="pointer-coarse:size-(--merino-hit-min)"
-          onClick={() =>
-            setTags((current) =>
-              current.map((t) => (t.name === tag.name ? { ...t, leaving: true } : t)),
-            )
-          }
-        >
-          x
-        </button>
+      <div>
+        <div className="flex items-center gap-2 py-1">
+          {tag.name}
+          <button
+            type="button"
+            aria-label={"Remove " + tag.name}
+            className="pointer-coarse:size-(--merino-hit-min)"
+            onClick={() =>
+              setTags((current) =>
+                current.map((t) => (t.name === tag.name ? { ...t, leaving: true } : t)),
+              )
+            }
+          >
+            x
+          </button>
+        </div>
       </div>
     </li>
   );

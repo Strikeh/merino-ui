@@ -6,6 +6,7 @@
   "tier": "free",
   "kind": "component",
   "category": "forms",
+  "buildsFor": [],
   "tags": ["date", "picker", "calendar", "form", "input"],
   "keywords": [
     "date picker",
@@ -139,6 +140,11 @@
       "type": "string",
       "default": "the locale's pattern, such as dd/mm/yyyy",
       "notes": "Shown while the field is empty."
+    },
+    {
+      "name": "labels",
+      "type": "Partial<DatePickerLabels>",
+      "notes": "The words of its own, for another language: openCalendar (name of the button), chooseDate (name of the open panel), quickPicks (name of the chips), notADate(example) and unavailable (the errors for typed text), and calendar, previousMonth and nextMonth of its Calendar. Left out, a word is English, such as \"Choose date\". Dates follow locale."
     },
     {
       "name": "name",

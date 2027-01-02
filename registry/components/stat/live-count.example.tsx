@@ -20,7 +20,7 @@ export function Example() {
       />
       <button
         type="button"
-        className="inline-flex h-(--merino-control-h-md) cursor-pointer items-center rounded-button border border-border bg-surface px-(--merino-control-px-md) text-ui-base font-medium text-fg shadow-(--merino-button-shadow) outline-none hover:bg-surface-hover focus-visible:shadow-(--merino-focus-ring) aria-disabled:cursor-not-allowed aria-disabled:text-fg-disabled aria-disabled:hover:bg-surface pointer-coarse:min-h-(--merino-hit-min)"
+        className="inline-flex h-(--merino-control-h-md) cursor-pointer items-center rounded-button border border-(--merino-control-edge) bg-fill px-(--merino-control-px-md) text-ui-base font-medium text-fg shadow-(--merino-button-shadow) outline-none hover:bg-fill-hover focus-visible:shadow-(--merino-focus-ring) aria-disabled:cursor-not-allowed aria-disabled:text-fg-disabled aria-disabled:hover:bg-fill pointer-coarse:min-h-(--merino-hit-min)"
         aria-disabled={open === 0}
         onClick={() => setOpen((n) => Math.max(0, n - 1))}
       >

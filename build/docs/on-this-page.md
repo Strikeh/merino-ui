@@ -1,8 +1,8 @@
 # On this page
 
-> A list of a page's headings that marks the section in view and glides a 2 px bar to it as the page scrolls.
+> A list of a page's headings that marks the section in view and glides a 2 px line to it as the page scrolls, bending in beside sub-headings.
 
-Item `on-this-page` · component · category `navigation` · free (MIT)
+Item `on-this-page`, kind component, category `navigation`, free (MIT).
 
 ## When to use
 
@@ -138,8 +138,12 @@ export function Example() {
   const [open, setOpen] = useState(false);
   const [current, setCurrent] = useState("guide-before");
   return (
-    <div className="w-full max-w-xs overflow-hidden rounded-card border border-border bg-surface">
-      <Collapsible open={open} onOpenChange={setOpen} className="border-b border-border px-4 py-2">
+    <div className="w-full max-w-xs overflow-hidden rounded-card border border-hairline bg-surface">
+      <Collapsible
+        open={open}
+        onOpenChange={setOpen}
+        className="border-b border-hairline px-4 py-2"
+      >
         <CollapsibleTrigger className="w-full justify-between">
           {sections.find((section) => section.id === current)?.label}
         </CollapsibleTrigger>
@@ -194,14 +198,14 @@ export function Example() {
 ## Accessibility
 
 - A nav landmark named On this page, holding a list of links to the headings.
-- The link of the section in view has aria-current="location"; the bar beside it is decoration and hidden from assistive technology.
-- The current section is also shown by a darker link, never by the bar alone.
+- The link of the section in view has aria-current="location"; the line beside it is decoration and hidden from assistive technology.
+- The current section is also shown by a darker link, never by the line alone.
 - Links are plain anchors to the heading ids, so the address, the back button and the browser's own jump behaviour work.
 - Targets reach 44 px on coarse pointers.
 
 ## Motion
 
-The bar glides to the section in view over --merino-dur-base with --merino-ease-standard, the same motion as the sliding indicator recipe, on transform. It does not move on first paint. With reduced motion (system setting or data-motion="reduced") it jumps.
+The 2 px line glides along its path to the section in view, bending in beside sub-headings. Its leading end moves first and arrives in 1.5 times the time of --merino-spring-layout, the trailing end in 2.75 times, so the curve is seen being drawn. It does not move on first paint or when the list is laid out again. With reduced motion (system setting or data-motion="reduced") it stands in its new place at once.
 
 ## Responsive
 

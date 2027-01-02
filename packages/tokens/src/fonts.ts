@@ -47,7 +47,8 @@ export function ownFontFile(name: string): string {
   return `fonts/${slug}.woff2`;
 }
 
-function stack(font: Font): string {
+/** The CSS font stack a typeface is drawn in. */
+export function fontStack(font: Font): string {
   // The foundation's own stack, so choosing its typeface changes nothing.
   if (font === DEFAULT_FONT) return typography["font-sans"]!;
   const fallback =
@@ -89,6 +90,6 @@ export function fontSections(typeface: Typeface, prefix: string): string[] {
     // CSS takes an @import only before every rule, so these lead the file.
     ...(imports.length > 0 ? [imports.join("\n")] : []),
     ...faces,
-    `:root {\n  --${prefix}-font-sans: ${stack(text)};\n  --${prefix}-font-display: ${stack(heading)};\n}`,
+    `:root {\n  --${prefix}-font-sans: ${fontStack(text)};\n  --${prefix}-font-display: ${fontStack(heading)};\n}`,
   ];
 }

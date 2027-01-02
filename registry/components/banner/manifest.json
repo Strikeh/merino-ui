@@ -6,6 +6,7 @@
   "tier": "free",
   "kind": "component",
   "category": "feedback",
+  "buildsFor": ["marketing-site"],
   "tags": ["banner", "announcement", "feedback", "status"],
   "keywords": ["banner", "announcement bar", "site notice", "top bar notice", "system notice"],
   "dependencies": ["@base-ui/react"],

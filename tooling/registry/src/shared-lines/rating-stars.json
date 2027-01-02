@@ -1,1 +1,6 @@
-["accent: \"text-track-on\","]
+[
+  "\"type\": \"Ref<HTMLSpanElement>\",",
+  "accent: \"text-track-on\",",
+  "style={{ width: `${share * 100}%` }}",
+  "<div className=\"flex flex-wrap items-center gap-x-3 gap-y-1\">"
+]

@@ -13,7 +13,7 @@ export function Example() {
           <li key={topic}>
             <Tag
               render={<a href={`#${topic.toLowerCase().replace(" ", "-")}`} />}
-              className="hover:border-border-strong hover:bg-surface-hover pointer-coarse:h-(--merino-hit-min)"
+              className="hover:bg-fill-hover pointer-coarse:h-(--merino-hit-min)"
             >
               {topic}
             </Tag>

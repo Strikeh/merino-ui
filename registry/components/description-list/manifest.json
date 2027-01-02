@@ -6,6 +6,7 @@
   "tier": "free",
   "kind": "component",
   "category": "data-display",
+  "buildsFor": [],
   "tags": ["details", "key-value", "facts", "summary"],
   "keywords": [
     "description list",

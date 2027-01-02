@@ -6,6 +6,7 @@
   "tier": "free",
   "kind": "component",
   "category": "feedback",
+  "buildsFor": [],
   "tags": ["alert", "message", "banner", "feedback"],
   "keywords": [
     "callout",

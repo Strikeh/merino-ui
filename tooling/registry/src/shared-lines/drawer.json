@@ -1,1 +1,6 @@
-["{status === \"failed\" ? ("]
+[
+  "{status === \"failed\" ? (",
+  "className=\"tabular-nums\"",
+  "<span className=\"text-fg-muted tabular-nums\">",
+  "<span className=\"tabular-nums\">"
+]

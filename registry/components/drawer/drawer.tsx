@@ -12,7 +12,7 @@ import {
 } from "react";
 import { useDirection } from "@base-ui/react/direction-provider";
 import { Drawer as BaseDrawer } from "@base-ui/react/drawer";
-import { cn, useElementDirection, type TextDirection } from "@merino-ui/core";
+import { cn, useElementDirection, type TextDirection, takeOpenerSurface } from "@merino-ui/core";
 
 export type DrawerSide = "right" | "left" | "bottom" | "top";
 export type DrawerSize = "sm" | "md" | "lg";
@@ -127,6 +127,8 @@ export interface DrawerContentProps extends Omit<
   size?: DrawerSize;
   /** Shows the close button in the corner. Defaults to true. */
   showClose?: boolean;
+  /** Name of the close button in the corner. Defaults to "Close". */
+  closeLabel?: string;
   /** Where the drawer mounts. Pass an element inside a themed subtree to inherit its theme. */
   container?: ComponentProps<typeof BaseDrawer.Portal>["container"];
   className?: string;
@@ -192,6 +194,7 @@ const snappedClass = cn(
 export function DrawerContent({
   size = "md",
   showClose = true,
+  closeLabel = "Close",
   container,
   className,
   children,
@@ -217,6 +220,7 @@ export function DrawerContent({
         />
       ) : null}
       <BaseDrawer.Viewport
+        ref={takeOpenerSurface}
         data-slot="drawer-viewport"
         // It stays without a scrim, since Base UI hears the swipe here, so it lets presses through.
         className={cn("fixed inset-0", !modal && "pointer-events-none")}
@@ -224,6 +228,7 @@ export function DrawerContent({
         <BaseDrawer.Popup
           ref={panelRef}
           data-slot="drawer"
+          data-pane="float"
           data-side={side}
           data-size={size}
           data-snapped={snapped ? "" : undefined}
@@ -260,7 +265,7 @@ export function DrawerContent({
           {showClose ? (
             <BaseDrawer.Close
               data-slot="drawer-close-icon"
-              aria-label="Close"
+              aria-label={closeLabel}
               className={cn(
                 "absolute end-3 top-3 inline-flex size-(--merino-control-h-sm) cursor-pointer items-center justify-center rounded-button text-fg-muted",
                 "transition-colors duration-(--merino-dur-fast) ease-(--merino-ease-standard) hover:bg-surface-hover hover:text-fg active:bg-surface-active",
@@ -302,7 +307,7 @@ export function DrawerTitle({ className, ref, ...props }: DrawerTitleProps) {
       ref={ref}
       data-slot="drawer-title"
       className={cn(
-        "pe-8 text-ui-lg leading-ui-title font-(--merino-weight-title) tracking-ui-title",
+        "font-display pe-8 text-ui-lg leading-ui-title font-(--merino-weight-title) tracking-ui-title",
         className,
       )}
       {...props}

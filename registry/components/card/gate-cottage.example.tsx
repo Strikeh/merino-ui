@@ -38,13 +38,13 @@ export function Example() {
         <CardTitle>
           <CardLink href="#gate-cottage">Gate cottage</CardLink>
         </CardTitle>
-        <CardDescription>12 to 16 May · Two guests</CardDescription>
+        <CardDescription>12 to 16 May, two guests</CardDescription>
         <CardAction>
           <Badge>Last one left</Badge>
         </CardAction>
       </CardHeader>
       <CardContent className="text-fg-muted">
-        Stone walls, a wood stove and forty sheep next door.
+        Stone walls, a wood stove and four horses next door.
       </CardContent>
       <CardFooter className="justify-between">
         <p className="text-ui-lg font-(--merino-weight-title) tabular-nums">

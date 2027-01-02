@@ -33,8 +33,8 @@ export function List({ variant = "outline", className, style, render, ref, ...pr
         ...hooks,
         style,
         className: cn(
-          "flex w-full flex-col divide-y divide-border-subtle text-ui-base leading-ui-body text-fg",
-          variant === "outline" && "rounded-card border border-border bg-surface",
+          "flex w-full flex-col divide-y divide-hairline text-ui-base leading-ui-body text-fg",
+          variant === "outline" && "rounded-card border border-(--merino-control-edge) bg-surface",
           className,
         ),
       },
@@ -85,7 +85,7 @@ export function ListItem({
       <span data-slot="list-item-text" className="flex min-w-0 flex-1 flex-col">
         <span
           data-slot="list-item-title"
-          className="truncate font-(--merino-weight-medium) text-fg"
+          className="truncate font-display font-(--merino-weight-medium) text-fg"
         >
           {title}
         </span>

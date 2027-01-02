@@ -21,7 +21,7 @@ export function Example() {
         aria-label="Draft title"
         value={draft}
         onChange={(event) => setDraft(event.target.value)}
-        className="h-(--merino-control-h-md) rounded-control border border-(--merino-control-edge) bg-(--merino-field-bg) shadow-(--merino-field-shadow) px-3 text-ui-base text-fg pointer-coarse:min-h-(--merino-hit-min)"
+        className="h-(--merino-control-h-md) rounded-control border border-(--merino-field-border) bg-(--merino-field-bg) shadow-(--merino-field-shadow) px-3 text-ui-base text-fg pointer-coarse:min-h-(--merino-hit-min)"
       />
       <AlertDialog>
         <AlertDialogTrigger render={<Button className="justify-self-start" />}>

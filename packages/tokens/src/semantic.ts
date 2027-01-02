@@ -1,14 +1,14 @@
 import { oklchToSrgb, type Oklch, type Srgb } from "./color.js";
 import {
   accentScale,
-  inkColor,
-  neutralScale,
+  hueSteps,
   statusScale,
   type Accent,
   type AccentKind,
   type HueStep,
   type NeutralStep,
 } from "./scales.js";
+import { merinoGreys, type Greys } from "./tint.js";
 
 export const themes = ["light", "dark"] as const;
 export type Theme = (typeof themes)[number];
@@ -83,6 +83,12 @@ export const semanticRefs: ReadonlyArray<readonly [token: string, light: Ref, da
   ["warning-fg", "neutral-1000", "neutral-1000"],
   ["danger-fg", "white", "white"],
   ["info-fg", "white", "white"],
+  // What colours code, in Code editor and wherever else code is coloured. Comments and punctuation
+  // take fg-muted, which a theme that darkens its greys already keeps readable.
+  ["code-keyword", "neutral-950", "neutral-50"],
+  ["code-name", "info-700", "info-300"],
+  ["code-string", "success-700", "success-300"],
+  ["code-number", "warning-800", "warning-300"],
 ];
 
 export const semanticColorNames = semanticRefs.map(([token]) => token);
@@ -152,6 +158,7 @@ export function parseRef(ref: Ref): ParsedRef {
 /** Primitive scales for one accent hue. */
 export interface Primitives {
   neutral: Record<NeutralStep, Oklch>;
+  ink: Oklch;
   accent: Record<HueStep, Oklch>;
   success: Record<HueStep, Oklch>;
   warning: Record<HueStep, Oklch>;
@@ -159,10 +166,18 @@ export interface Primitives {
   info: Record<HueStep, Oklch>;
 }
 
-export function primitivesFor(accentHue: number | null): Primitives {
+export function primitivesFor(
+  accentHue: number | null,
+  { neutral, ink }: Greys = merinoGreys,
+): Primitives {
   return {
-    neutral: neutralScale,
-    accent: accentScale(accentHue),
+    neutral,
+    ink,
+    // A null hue's accent is the greys themselves, tinted ones included.
+    accent:
+      accentHue === null
+        ? (Object.fromEntries(hueSteps.map((s) => [s, neutral[s]])) as Record<HueStep, Oklch>)
+        : accentScale(accentHue),
     success: statusScale("success"),
     warning: statusScale("warning"),
     danger: statusScale("danger"),
@@ -179,7 +194,7 @@ export interface Resolved {
 export function resolveRef(ref: Ref, primitives: Primitives): Resolved {
   const p = parseRef(ref);
   if (p.scale === "white") return { oklch: [1, 0, 0], alpha: p.alpha };
-  if (p.scale === "ink") return { oklch: inkColor, alpha: p.alpha };
+  if (p.scale === "ink") return { oklch: primitives.ink, alpha: p.alpha };
   const scale = primitives[p.scale] as Record<number, Oklch>;
   const oklch = scale[p.step];
   if (!oklch) throw new Error(`No step ${p.step} in the ${p.scale} scale`);
@@ -187,8 +202,12 @@ export function resolveRef(ref: Ref, primitives: Primitives): Resolved {
 }
 
 /** Every semantic colour of a theme for one accent, from the built-in references. */
-export function resolveSemantics(theme: Theme, accent: Accent): Record<string, Resolved> {
-  const primitives = primitivesFor(accent.hue);
+export function resolveSemantics(
+  theme: Theme,
+  accent: Accent,
+  greys?: Greys,
+): Record<string, Resolved> {
+  const primitives = primitivesFor(accent.hue, greys);
   return Object.fromEntries(
     refsFor(accent.kind).map(([token, light, dark]) => [
       token,

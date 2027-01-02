@@ -4,18 +4,19 @@ import { check, item, sourceFor } from "./helpers.js";
 
 const whys = (source: string) => findRawColours(source).map((v) => `${v.line}:${v.why}:${v.text}`);
 
-describe("raw colour lint (components take colour from tokens only)", () => {
+describe("raw colour lint for component styling", () => {
   it("flags hex colours in classes and styles", () => {
-    expect(whys('<div className="bg-[#ff0000]" style={{ color: "#abc" }} />')).toEqual([
+    expect(whys('<div className="bg-[#ff0000]"\n  style={{ color: "#abc" }} />')).toEqual([
       "1:hex colour:#ff0000",
+      "2:hex colour:#abc",
     ]);
   });
 
   it("flags colour functions", () => {
-    expect(whys("a { color: rgb(0 0 0); border-color: oklch(0.5 0.1 20); }")).toEqual([
+    expect(whys("a { color: rgb(0 0 0);\n  border-color: oklch(0.5 0.1 20); }")).toEqual([
       "1:colour function:rgb(",
+      "2:colour function:oklch(",
     ]);
-    expect(whys("a { border-color: oklch(0.5 0.1 20); }")).toEqual(["1:colour function:oklch("]);
   });
 
   it("flags Tailwind palette and black or white utilities", () => {
@@ -64,6 +65,51 @@ describe("registry check with raw colours", () => {
       css,
     );
     expect(await check([found])).toEqual([]);
+  });
+
+  describe("colour data (the Colour picker contract)", () => {
+    const picker = (source: string) =>
+      item({ id: "colour-picker", files: [{ path: "colour-picker.tsx" }] }, source);
+
+    it("accepts a picker source with numeric hue data and alpha swatches", async () => {
+      const source = `const presets = [/* merino-colour-data */ "#386cb0cc"];
+export function ColourPicker({ hue, selected, names }: Props) {
+  const hueColour = /* merino-colour-data */ \`hsl(\${hue} 100% 50%)\`;
+  return <div className="bg-surface text-fg border-border">
+    <div aria-label={names.plane} style={{ backgroundColor: hueColour }} />
+    <div aria-label={names.preset} style={{ backgroundColor: presets[0] }} />
+    <div aria-label={names.selected} style={{ backgroundColor: selected }} />
+  </div>;
+}
+`;
+      expect(await check([picker(source)])).toEqual([]);
+    });
+
+    it("still flags unmarked colours on the same line and in the picker's chrome", async () => {
+      const source = `const contrastReference = /* merino-colour-data */ "#ffffff"; const outline = "#1c1c1c";
+export function ColourPicker({ label }: Props) {
+  return <div className="bg-slate-900" style={{ borderColor: outline }}>
+    <div aria-label={label} style={{ backgroundColor: contrastReference }} />
+  </div>;
+}
+`;
+      expect(await check([picker(source)])).toEqual([
+        'colour-picker/colour-picker.tsx:1: raw colour (hex colour) "#1c1c1c"; use a token',
+        'colour-picker/colour-picker.tsx:3: raw colour (Tailwind palette colour) "bg-slate-900"; use a token',
+      ]);
+    });
+
+    it("does not let the marker waive inline styles or Tailwind classes", async () => {
+      const source = `const panelClass = /* merino-colour-data */ "bg-zinc-900";
+export function ColourPicker() {
+  return <div className={panelClass} style={{ borderColor: /* merino-colour-data */ "#1c1c1c" }} />;
+}
+`;
+      expect(await check([picker(source)])).toEqual([
+        'colour-picker/colour-picker.tsx:1: raw colour (Tailwind palette colour) "bg-zinc-900"; use a token',
+        'colour-picker/colour-picker.tsx:3: raw colour (hex colour) "#1c1c1c"; use a token',
+      ]);
+    });
   });
 
   // Intent: the stores forbid recolouring their badges, so their artwork keeps its own colours. The

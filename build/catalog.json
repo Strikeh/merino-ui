@@ -2,18 +2,50 @@
   "name": "merino-ui",
   "baseUrl": "https://merino-ui.com",
   "counts": {
-    "foundation": 3,
-    "component": 121,
-    "block": 25,
-    "screen": 15,
+    "foundation": 6,
+    "component": 151,
+    "block": 31,
+    "screen": 18,
     "template": 0,
     "motion": 25
   },
   "items": [
     {
+      "id": "merino-ui-charts",
+      "title": "Merino UI charts",
+      "description": "Shared code every Merino UI chart imports: the chart colours, the scale and axis names, figures that roll, the legend and readout, slices, a tween and the slider drawn around a round chart.",
+      "tier": "pro",
+      "kind": "foundation",
+      "category": "foundation",
+      "tags": [
+        "chart",
+        "data",
+        "utilities"
+      ],
+      "keywords": [
+        "chart colours",
+        "chart base",
+        "axis",
+        "legend",
+        "donut",
+        "pie"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "merino-ui-foundation",
+        "merino-ui-core",
+        "checkbox"
+      ],
+      "install": null,
+      "docs": null,
+      "source": null
+    },
+    {
       "id": "merino-ui-core",
       "title": "Merino UI core",
-      "description": "Shared code every Merino UI item imports: the cn class merger, UiProvider for swapping the link and image components, FigureText for figures with rolling digits, SkipLink for the first stop of a page, the key names of a shortcut, and list-detail, controllable-state, reduced-motion, error-nudge and direction hooks.",
+      "description": "Shared code every Merino UI item imports: the cn class merger, UiProvider for swapping the link and image components, FigureText for figures with rolling digits, SkipLink for the first stop of a page, the key names of a shortcut, the surface a popup takes from its opener, and the shared fold, list-detail, controllable-state, reduced-motion, error-nudge and direction hooks.",
       "tier": "free",
       "kind": "foundation",
       "category": "foundation",
@@ -78,6 +110,67 @@
       "related": [],
       "docs": "https://merino-ui.com/merino-ui-foundation/markdown",
       "source": "https://merino-ui.com/r/merino-ui-foundation.json"
+    },
+    {
+      "id": "merino-ui-look-field-notes",
+      "title": "Field notes look",
+      "description": "A whole look for reading and writing tools: warm paper, serif titles in Source Serif 4, hairline fields, outlined second buttons, square-cut corners and no shadows. One stylesheet on top of the foundation; no component changes.",
+      "tier": "pro",
+      "kind": "foundation",
+      "category": "foundation",
+      "tags": [
+        "theme",
+        "look",
+        "dark-mode"
+      ],
+      "keywords": [
+        "whole look",
+        "theme",
+        "paper",
+        "serif",
+        "editorial",
+        "writing",
+        "source serif"
+      ],
+      "dependencies": [
+        "@fontsource-variable/source-serif-4@^6.0.0"
+      ],
+      "registryDependencies": [
+        "merino-ui-foundation"
+      ],
+      "install": null,
+      "docs": null,
+      "source": null
+    },
+    {
+      "id": "merino-ui-look-studio",
+      "title": "Studio look",
+      "description": "A whole look for consumer products: round corners, greys that take your colour, soft tinted shadows, Manrope and a main button that presses. One stylesheet on top of the foundation; no component changes.",
+      "tier": "pro",
+      "kind": "foundation",
+      "category": "foundation",
+      "tags": [
+        "theme",
+        "look",
+        "dark-mode"
+      ],
+      "keywords": [
+        "whole look",
+        "theme",
+        "rounded",
+        "tinted",
+        "consumer",
+        "manrope"
+      ],
+      "dependencies": [
+        "@fontsource-variable/manrope@^6.0.0"
+      ],
+      "registryDependencies": [
+        "merino-ui-foundation"
+      ],
+      "install": null,
+      "docs": null,
+      "source": null
     },
     {
       "id": "merino-ui-skill",
@@ -224,7 +317,7 @@
       "description": "An agent's run, step by step: status, input and output, approvals and Try again.",
       "tier": "pro",
       "kind": "component",
-      "category": "ai",
+      "category": "agents",
       "tags": [
         "ai",
         "agent",
@@ -251,6 +344,46 @@
         "busy-button",
         "check-draw",
         "error-nudge"
+      ],
+      "install": null,
+      "docs": null,
+      "source": null
+    },
+    {
+      "id": "agent-team",
+      "title": "Agent team",
+      "description": "One job split over several AI agents, always pointing at the one the result waits for.",
+      "tier": "pro",
+      "kind": "component",
+      "category": "agents",
+      "tags": [
+        "ai",
+        "agent",
+        "progress",
+        "workflow"
+      ],
+      "keywords": [
+        "subagents",
+        "multi-agent",
+        "agent branches",
+        "orchestrator",
+        "lead agent",
+        "parallel agents",
+        "fan-out",
+        "task dependencies"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "merino-ui-foundation",
+        "merino-ui-core",
+        "button",
+        "text-field",
+        "select",
+        "collapsible",
+        "check-draw",
+        "list-enter-leave"
       ],
       "install": null,
       "docs": null,
@@ -408,8 +541,7 @@
         "merino-ui-core",
         "button",
         "textarea",
-        "check-draw",
-        "fold-open"
+        "check-draw"
       ],
       "install": {
         "namespaced": "npx shadcn@latest add @merino-ui/answer-feedback",
@@ -518,7 +650,7 @@
       "related": [
         "button",
         "copy-button",
-        "toast"
+        "latch-button"
       ],
       "docs": "https://merino-ui.com/async-button/markdown",
       "source": "https://merino-ui.com/r/async-button.json"
@@ -630,6 +762,57 @@
       ],
       "docs": "https://merino-ui.com/back-to-top/markdown",
       "source": "https://merino-ui.com/r/back-to-top.json"
+    },
+    {
+      "id": "backdrop",
+      "title": "Backdrop",
+      "description": "A picture with a readable glass panel on it: blur, three strengths, and a solid fallback where glass would be hard to read.",
+      "tier": "free",
+      "kind": "component",
+      "category": "layout",
+      "tags": [
+        "glass",
+        "backdrop",
+        "surface",
+        "picture"
+      ],
+      "keywords": [
+        "glass",
+        "glassmorphism",
+        "frosted glass",
+        "background image",
+        "hero",
+        "blur",
+        "overlay panel",
+        "photo background"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "merino-ui-foundation",
+        "merino-ui-core"
+      ],
+      "install": {
+        "namespaced": "npx shadcn@latest add @merino-ui/backdrop",
+        "url": "npx shadcn@latest add https://merino-ui.com/r/backdrop.json"
+      },
+      "examples": [
+        {
+          "title": "Strengths",
+          "note": "Clear, balanced and dense panels on one picture. Balanced is the standard."
+        },
+        {
+          "title": "Menus and popups",
+          "note": "A select and a popover opened on the glass are glass too."
+        }
+      ],
+      "related": [
+        "card",
+        "dialog"
+      ],
+      "docs": "https://merino-ui.com/backdrop/markdown",
+      "source": "https://merino-ui.com/r/backdrop.json"
     },
     {
       "id": "badge",
@@ -759,7 +942,7 @@
     {
       "id": "bar-chart",
       "title": "Bar chart",
-      "description": "A bar chart drawn in plain SVG for one or several named series, side by side or stacked, with a Checkbox legend and a column highlight that follows the mouse and that arrow keys step from category to category, reading every shown value aloud and on screen.",
+      "description": "A bar chart drawn in plain SVG for one or several named series, standing or lying in rows with whole names, side by side or stacked, with a Checkbox legend and a highlight that follows the mouse and that arrow keys step from category to category, reading every shown value aloud and on screen.",
       "tier": "pro",
       "kind": "component",
       "category": "data",
@@ -777,7 +960,9 @@
         "orders per day",
         "graph",
         "grouped bar chart",
-        "stacked bar chart"
+        "stacked bar chart",
+        "horizontal bar chart",
+        "ranking"
       ],
       "dependencies": [
         "@base-ui/react"
@@ -785,7 +970,110 @@
       "registryDependencies": [
         "merino-ui-foundation",
         "merino-ui-core",
-        "checkbox"
+        "merino-ui-charts"
+      ],
+      "install": null,
+      "docs": null,
+      "source": null
+    },
+    {
+      "id": "beam",
+      "title": "Beam",
+      "description": "Lines between any elements you place yourself, with a light that runs along them, round every element it reaches and on along the next line.",
+      "tier": "free",
+      "kind": "component",
+      "category": "signature",
+      "tags": [
+        "diagram",
+        "connector",
+        "motion",
+        "integrations"
+      ],
+      "keywords": [
+        "animated beam",
+        "beam",
+        "lines between elements",
+        "connector lines",
+        "animated lines",
+        "integration diagram",
+        "flow lines",
+        "node links"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "merino-ui-foundation",
+        "merino-ui-core",
+        "button"
+      ],
+      "install": {
+        "namespaced": "npx shadcn@latest add @merino-ui/beam",
+        "url": "npx shadcn@latest add https://merino-ui.com/r/beam.json"
+      },
+      "examples": [
+        {
+          "title": "Tools around an assistant",
+          "note": "Lines from both sides meet in the middle, at the brisk pace."
+        },
+        {
+          "title": "A request and its answer",
+          "note": "Links both ways stand side by side, squared, and the light turns round at the last element."
+        },
+        {
+          "title": "Split and join",
+          "note": "One light splits in two and the halves meet again."
+        },
+        {
+          "title": "A light on a real event",
+          "note": "Nothing loops: a button sends one light, and its arrival raises the count."
+        },
+        {
+          "title": "People who hand work on",
+          "note": "Round portraits, so the light goes round a circle."
+        }
+      ],
+      "related": [
+        "data-flow",
+        "steps",
+        "timeline"
+      ],
+      "docs": "https://merino-ui.com/beam/markdown",
+      "source": "https://merino-ui.com/r/beam.json"
+    },
+    {
+      "id": "beeswarm",
+      "title": "Beeswarm",
+      "description": "Every item as a dot, packed without overlap along one measure in plain SVG. Dots travel when the measure or the rows change, a dragged stretch stays marked across both, and one dot can be followed.",
+      "tier": "pro",
+      "kind": "component",
+      "category": "data",
+      "tags": [
+        "chart",
+        "data",
+        "distribution",
+        "scatter"
+      ],
+      "keywords": [
+        "beeswarm",
+        "swarm plot",
+        "dot plot",
+        "strip plot",
+        "distribution",
+        "scatter",
+        "log scale",
+        "brush"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "merino-ui-foundation",
+        "merino-ui-core",
+        "merino-ui-charts",
+        "toggle",
+        "checkbox",
+        "tag"
       ],
       "install": null,
       "docs": null,
@@ -1029,6 +1317,38 @@
       "source": "https://merino-ui.com/r/calendar.json"
     },
     {
+      "id": "carafe",
+      "title": "Carafe",
+      "description": "A centred row of pages whose card pours out of the item you press and stays joined to it, upwards from a row at the bottom and downwards from one at the top.",
+      "tier": "pro",
+      "kind": "component",
+      "category": "navigation",
+      "tags": [
+        "navigation",
+        "menu",
+        "floating",
+        "motion"
+      ],
+      "keywords": [
+        "pill menu",
+        "floating navigation",
+        "genie effect",
+        "dock menu",
+        "mega menu",
+        "morphing menu"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "merino-ui-foundation",
+        "merino-ui-core"
+      ],
+      "install": null,
+      "docs": null,
+      "source": null
+    },
+    {
       "id": "card",
       "title": "Card",
       "description": "A surface that groups related content: header, photo, content and footer parts, words and chips on a photo, facts, progress, three looks, link or button behaviour and a link that the whole card follows.",
@@ -1267,12 +1587,80 @@
         }
       ],
       "related": [
+        "code-editor",
         "copy-button",
-        "scroll-area",
-        "kbd"
+        "scroll-area"
       ],
       "docs": "https://merino-ui.com/code-block/markdown",
       "source": "https://merino-ui.com/r/code-block.json"
+    },
+    {
+      "id": "code-editor",
+      "title": "Code editor",
+      "description": "A text box that colours code as people type, with places to fill in, Tab that indents without trapping the keyboard, line numbers and Copy.",
+      "tier": "free",
+      "kind": "component",
+      "category": "forms",
+      "tags": [
+        "code",
+        "input",
+        "syntax",
+        "editor",
+        "copy"
+      ],
+      "keywords": [
+        "code editor",
+        "code input",
+        "syntax highlighting",
+        "editable code",
+        "config editor",
+        "snippet"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "merino-ui-foundation",
+        "merino-ui-core",
+        "button",
+        "copy-button",
+        "field",
+        "kbd",
+        "scroll-area"
+      ],
+      "install": {
+        "namespaced": "npx shadcn@latest add @merino-ui/code-editor",
+        "url": "npx shadcn@latest add https://merino-ui.com/r/code-editor.json"
+      },
+      "examples": [
+        {
+          "title": "A request to fill in",
+          "note": "Two places, each on two lines: filled in once, written on both."
+        },
+        {
+          "title": "Settings with your own check",
+          "note": "The app checks the text and the editor shows what is wrong."
+        },
+        {
+          "title": "A release note in a form",
+          "note": "Wrapped Markdown that the form sends under its name."
+        },
+        {
+          "title": "A read-only file",
+          "note": "Selectable, eight lines high, and Tab passes it by."
+        },
+        {
+          "title": "Colours for Code block",
+          "note": "The reader colours lines that nobody types in."
+        }
+      ],
+      "related": [
+        "code-block",
+        "textarea",
+        "code-field"
+      ],
+      "docs": "https://merino-ui.com/code-editor/markdown",
+      "source": "https://merino-ui.com/r/code-editor.json"
     },
     {
       "id": "code-field",
@@ -1336,8 +1724,8 @@
       ],
       "related": [
         "text-field",
-        "number-field",
-        "field"
+        "field",
+        "code-editor"
       ],
       "docs": "https://merino-ui.com/code-field/markdown",
       "source": "https://merino-ui.com/r/code-field.json"
@@ -1432,6 +1820,10 @@
         {
           "title": "Found by page search",
           "note": "hiddenUntilFound lets the browser's find-in-page open the closed panel."
+        },
+        {
+          "title": "Swap",
+          "note": "swapGroup and data-handover let one part close as the other opens, so what is below stays where it is."
         }
       ],
       "related": [
@@ -1790,6 +2182,127 @@
       "source": "https://merino-ui.com/r/credit-card.json"
     },
     {
+      "id": "cut-in",
+      "title": "Cut in",
+      "description": "A voice call a person can talk through: the assistant stops at the word, answers, and keeps what it still had to say as short points to go on from.",
+      "tier": "pro",
+      "kind": "component",
+      "category": "ai",
+      "tags": [
+        "voice",
+        "call",
+        "assistant",
+        "interruption",
+        "transcript"
+      ],
+      "keywords": [
+        "barge-in",
+        "interrupt voice assistant",
+        "voice agent ui",
+        "phone call transcript",
+        "voice call screen",
+        "live captions",
+        "call playback",
+        "turn taking",
+        "conversation design",
+        "speech interface"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "merino-ui-foundation",
+        "merino-ui-core",
+        "button",
+        "icon-button",
+        "scroll-area",
+        "voice-line"
+      ],
+      "install": null,
+      "docs": null,
+      "source": null
+    },
+    {
+      "id": "data-flow",
+      "title": "Data flow",
+      "description": "Shows how records travel from their sources through one step to the places that take them: each source writes its own way, the middle turns it into one form, and a person can follow one record or pause a place.",
+      "tier": "pro",
+      "kind": "component",
+      "category": "signature",
+      "tags": [
+        "data",
+        "flow",
+        "pipeline",
+        "integration",
+        "illustration"
+      ],
+      "keywords": [
+        "data flow",
+        "data pipeline",
+        "etl",
+        "integrations diagram",
+        "animated beam",
+        "event routing",
+        "webhooks",
+        "sources and destinations",
+        "how it works",
+        "ingestion"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "merino-ui-foundation",
+        "merino-ui-core"
+      ],
+      "install": null,
+      "docs": null,
+      "source": null
+    },
+    {
+      "id": "data-grid",
+      "title": "Data grid",
+      "description": "A spreadsheet grid with range selection, editing in the cell, a fill handle and steps such as +5%, where every change stays marked with its old value until you save it.",
+      "tier": "pro",
+      "kind": "component",
+      "category": "data-display",
+      "tags": [
+        "table",
+        "data",
+        "editing",
+        "spreadsheet",
+        "virtualization"
+      ],
+      "keywords": [
+        "data grid",
+        "datagrid",
+        "spreadsheet",
+        "editable table",
+        "excel",
+        "cell editing",
+        "fill handle",
+        "bulk edit"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "merino-ui-foundation",
+        "merino-ui-core",
+        "button",
+        "context-menu",
+        "data-table",
+        "dropdown-menu",
+        "popover",
+        "search-field",
+        "skeleton",
+        "toolbar"
+      ],
+      "install": null,
+      "docs": null,
+      "source": null
+    },
+    {
       "id": "data-table",
       "title": "Data table",
       "description": "A data table on the free table with sorting, global and per-column filters, column visibility, resizing and pinning, row selection with shift-range, a sticky header and windowed rows that stay smooth at 10,000 rows.",
@@ -1805,8 +2318,6 @@
         "virtualization"
       ],
       "keywords": [
-        "data grid",
-        "datagrid",
         "sortable table",
         "virtual table",
         "10000 rows",
@@ -2119,6 +2630,45 @@
       "source": "https://merino-ui.com/r/dialog.json"
     },
     {
+      "id": "dock",
+      "title": "Dock",
+      "description": "A rounded toolbar that floats at the bottom, with a raised piece on what is chosen or open, menus above their buttons, shortcuts and a More menu for what does not fit.",
+      "tier": "pro",
+      "kind": "component",
+      "category": "actions",
+      "tags": [
+        "dock",
+        "toolbar",
+        "floating",
+        "menu",
+        "shortcuts"
+      ],
+      "keywords": [
+        "floating toolbar",
+        "bottom bar",
+        "call controls",
+        "meeting controls",
+        "tool palette",
+        "app bar",
+        "bottom navigation",
+        "action dock"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "merino-ui-foundation",
+        "merino-ui-core",
+        "toolbar",
+        "dropdown-menu",
+        "kbd",
+        "tooltip"
+      ],
+      "install": null,
+      "docs": null,
+      "source": null
+    },
+    {
       "id": "domino",
       "title": "Domino",
       "description": "Before a delete, the thing and its linked items stand as domino tiles: push the first one and everything that goes with it falls, what stays keeps standing.",
@@ -2157,7 +2707,7 @@
     {
       "id": "donut-chart",
       "title": "Donut chart",
-      "description": "A donut chart drawn in plain SVG with a legend and a slider that arrow keys step from segment to segment, reading each amount and share; pointing at a segment or its legend row picks it too.",
+      "description": "A donut chart drawn in plain SVG, as a whole or half ring, with an optional second ring for the period before; arrow keys on the ring step through the segments, reading each amount and share.",
       "tier": "pro",
       "kind": "component",
       "category": "data",
@@ -2169,8 +2719,8 @@
       ],
       "keywords": [
         "donut chart",
-        "pie chart",
         "ring chart",
+        "half donut",
         "share",
         "breakdown",
         "proportion"
@@ -2180,7 +2730,8 @@
       ],
       "registryDependencies": [
         "merino-ui-foundation",
-        "merino-ui-core"
+        "merino-ui-core",
+        "merino-ui-charts"
       ],
       "install": null,
       "docs": null,
@@ -2340,6 +2891,48 @@
       "source": "https://merino-ui.com/r/dropdown-menu.json"
     },
     {
+      "id": "elbow-room",
+      "title": "Elbow room",
+      "description": "Sets how far an agent may go alone, drawn against what it did last week, mistakes included. Pull a corner of the field: cases inside are done alone, cases outside ask first, and the sentence above counts along.",
+      "tier": "pro",
+      "kind": "component",
+      "category": "agents",
+      "tags": [
+        "ai",
+        "agent",
+        "permissions",
+        "limits",
+        "drag"
+      ],
+      "keywords": [
+        "autonomy",
+        "agent permissions",
+        "approval limit",
+        "approval threshold",
+        "human in the loop",
+        "confidence threshold",
+        "guardrails",
+        "auto approve",
+        "spending limit",
+        "escalation rules"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "merino-ui-foundation",
+        "merino-ui-core",
+        "async-button",
+        "button",
+        "icon-button",
+        "popover",
+        "toggle"
+      ],
+      "install": null,
+      "docs": null,
+      "source": null
+    },
+    {
       "id": "empty-state",
       "title": "Empty state",
       "description": "A placeholder for a list, table or page with nothing to show: an icon, a title, a short explanation and the next step.",
@@ -2394,6 +2987,46 @@
       ],
       "docs": "https://merino-ui.com/empty-state/markdown",
       "source": "https://merino-ui.com/r/empty-state.json"
+    },
+    {
+      "id": "envelope",
+      "title": "Envelope",
+      "description": "An address form drawn as the front of an envelope: choosing a country moves the lines into that country's order, and a postmark lands once the address is complete.",
+      "tier": "pro",
+      "kind": "component",
+      "category": "signature",
+      "tags": [
+        "address",
+        "form",
+        "checkout",
+        "shipping",
+        "country"
+      ],
+      "keywords": [
+        "address form",
+        "shipping address",
+        "billing address",
+        "international address",
+        "checkout address",
+        "postcode",
+        "zip code",
+        "country picker",
+        "mailing address",
+        "delivery address"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "merino-ui-foundation",
+        "merino-ui-core",
+        "field",
+        "text-field",
+        "reorder-glide"
+      ],
+      "install": null,
+      "docs": null,
+      "source": null
     },
     {
       "id": "fair-hour",
@@ -2569,6 +3202,116 @@
       "source": null
     },
     {
+      "id": "footing",
+      "title": "Footing",
+      "description": "Shows what an AI answer stands on: a line runs from every sentence to its sources. Take a source away and see which sentences fall.",
+      "tier": "pro",
+      "kind": "component",
+      "category": "ai",
+      "tags": [
+        "ai",
+        "citations",
+        "sources",
+        "evidence"
+      ],
+      "keywords": [
+        "cited answer",
+        "grounded answer",
+        "grounding",
+        "footnotes",
+        "references",
+        "provenance",
+        "fact check",
+        "claims",
+        "source attribution",
+        "trust",
+        "rag",
+        "hallucination"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "merino-ui-foundation",
+        "merino-ui-core",
+        "async-button",
+        "button",
+        "icon-button",
+        "popover",
+        "skeleton",
+        "toggle"
+      ],
+      "install": null,
+      "docs": null,
+      "source": null
+    },
+    {
+      "id": "funnel-chart",
+      "title": "Funnel chart",
+      "description": "A funnel drawn in plain SVG: steps stand as columns on one line with the share that goes on between them, the largest loss is named, and any step can be the one to count from.",
+      "tier": "pro",
+      "kind": "component",
+      "category": "data",
+      "tags": [
+        "chart",
+        "funnel",
+        "data",
+        "conversion"
+      ],
+      "keywords": [
+        "funnel chart",
+        "conversion",
+        "drop-off",
+        "steps",
+        "pipeline"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "merino-ui-foundation",
+        "merino-ui-core",
+        "merino-ui-charts"
+      ],
+      "install": null,
+      "docs": null,
+      "source": null
+    },
+    {
+      "id": "gauge",
+      "title": "Gauge",
+      "description": "One value on a scale in plain SVG, with up to four named zones and a limit: it says how far the limit is and which zone the value is in, with an icon and a word beside the colour.",
+      "tier": "pro",
+      "kind": "component",
+      "category": "data",
+      "tags": [
+        "chart",
+        "gauge",
+        "data",
+        "status"
+      ],
+      "keywords": [
+        "gauge",
+        "speedometer",
+        "dial",
+        "threshold",
+        "limit",
+        "zones",
+        "kpi"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "merino-ui-foundation",
+        "merino-ui-core",
+        "merino-ui-charts"
+      ],
+      "install": null,
+      "docs": null,
+      "source": null
+    },
+    {
       "id": "guided-tour",
       "title": "Guided tour",
       "description": "Walks a person through a page: each step rings one element, dims the rest and takes focus, with Back, Next and Skip tour.",
@@ -2716,6 +3459,50 @@
       ],
       "docs": "https://merino-ui.com/icon-button/markdown",
       "source": "https://merino-ui.com/r/icon-button.json"
+    },
+    {
+      "id": "in-mind",
+      "title": "In mind",
+      "description": "Shows what an assistant still remembers of a talk as layers in a box, and lets a person take one out to make room, or hold one so it stays.",
+      "tier": "pro",
+      "kind": "component",
+      "category": "ai",
+      "tags": [
+        "ai",
+        "context",
+        "memory",
+        "tokens",
+        "drag"
+      ],
+      "keywords": [
+        "context window",
+        "context usage",
+        "context management",
+        "token usage",
+        "token limit",
+        "token budget",
+        "assistant memory",
+        "conversation memory",
+        "chat memory",
+        "compact conversation",
+        "summarize history",
+        "pin context",
+        "forgotten messages"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "merino-ui-foundation",
+        "merino-ui-core",
+        "button",
+        "dropdown-menu",
+        "popover",
+        "spinner"
+      ],
+      "install": null,
+      "docs": null,
+      "source": null
     },
     {
       "id": "indicator",
@@ -2874,9 +3661,71 @@
       "source": "https://merino-ui.com/r/kbd.json"
     },
     {
+      "id": "latch-button",
+      "title": "Latch button",
+      "description": "A button that clicks in and stays in, such as Follow, Add or Invite. It saves the change, can take it back first, and keeps one width.",
+      "tier": "free",
+      "kind": "component",
+      "category": "actions",
+      "tags": [
+        "toggle",
+        "async",
+        "undo"
+      ],
+      "keywords": [
+        "follow button",
+        "action swap",
+        "subscribe button",
+        "invite button",
+        "add to list button",
+        "undo button",
+        "optimistic button"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "merino-ui-foundation",
+        "merino-ui-core",
+        "button",
+        "icon-button"
+      ],
+      "install": {
+        "namespaced": "npx shadcn@latest add @merino-ui/latch-button",
+        "url": "npx shadcn@latest add https://merino-ui.com/r/latch-button.json"
+      },
+      "examples": [
+        {
+          "title": "Follow a person",
+          "note": "Rows that keep one width while each follow is saved and can be taken back."
+        },
+        {
+          "title": "Add to a plan",
+          "note": "A controlled button, with the primary look while off."
+        },
+        {
+          "title": "Invite, sent after 5 s",
+          "note": "The press waits before it is sent, and an invited person stays invited."
+        },
+        {
+          "title": "Failed and tried again",
+          "note": "A first try that fails shows Try again; Escape puts the saved state back."
+        },
+        {
+          "title": "Icon only",
+          "note": "Saves an article; the label and subject name the button and its tooltip."
+        }
+      ],
+      "related": [
+        "toggle",
+        "async-button",
+        "copy-button"
+      ],
+      "docs": "https://merino-ui.com/latch-button/markdown",
+      "source": "https://merino-ui.com/r/latch-button.json"
+    },
+    {
       "id": "line-chart",
       "title": "Line chart",
-      "description": "A line chart drawn in plain SVG for one or several named series and an optional dashed previous period, with a Checkbox legend and a crosshair that follows the mouse and that arrow keys step from point to point, reading every shown value aloud and on screen.",
+      "description": "A line chart drawn in plain SVG for one or several named series stacked into a total or with a dashed previous period, with a Checkbox legend and a crosshair that follows the mouse and that arrow keys step from point to point, reading every shown value aloud and on screen.",
       "tier": "pro",
       "kind": "component",
       "category": "data",
@@ -2893,6 +3742,8 @@
         "graph",
         "revenue chart",
         "area chart",
+        "stacked area chart",
+        "share over time",
         "comparison chart",
         "year over year"
       ],
@@ -2902,7 +3753,7 @@
       "registryDependencies": [
         "merino-ui-foundation",
         "merino-ui-core",
-        "checkbox"
+        "merino-ui-charts"
       ],
       "install": null,
       "docs": null,
@@ -2969,6 +3820,46 @@
       ],
       "docs": "https://merino-ui.com/list/markdown",
       "source": "https://merino-ui.com/r/list.json"
+    },
+    {
+      "id": "logbook",
+      "title": "Logbook",
+      "description": "A day of one agent's work: routine folds, failures stay in view, and new actions wait while you read.",
+      "tier": "pro",
+      "kind": "component",
+      "category": "agents",
+      "tags": [
+        "ai",
+        "agent",
+        "activity",
+        "log"
+      ],
+      "keywords": [
+        "agent log",
+        "activity log",
+        "audit trail",
+        "run history",
+        "agent timeline",
+        "retry",
+        "live updates"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "merino-ui-foundation",
+        "merino-ui-core",
+        "button",
+        "toggle",
+        "collapsible",
+        "skeleton",
+        "busy-button",
+        "list-enter-leave",
+        "number-tick"
+      ],
+      "install": null,
+      "docs": null,
+      "source": null
     },
     {
       "id": "loupe",
@@ -3300,7 +4191,7 @@
         }
       ],
       "related": [
-        "breadcrumb",
+        "carafe",
         "dropdown-menu",
         "tabs"
       ],
@@ -3411,7 +4302,7 @@
     {
       "id": "on-this-page",
       "title": "On this page",
-      "description": "A list of a page's headings that marks the section in view and glides a 2 px bar to it as the page scrolls.",
+      "description": "A list of a page's headings that marks the section in view and glides a 2 px line to it as the page scrolls, bending in beside sub-headings.",
       "tier": "free",
       "kind": "component",
       "category": "navigation",
@@ -3675,6 +4566,75 @@
       "source": null
     },
     {
+      "id": "photo-cropper",
+      "title": "Photo cropper",
+      "description": "Move, zoom, turn and straighten a photo inside a round or square frame, or press both eyes and let it level, centre and size itself.",
+      "tier": "free",
+      "kind": "component",
+      "category": "forms",
+      "tags": [
+        "image",
+        "photo",
+        "crop",
+        "avatar",
+        "upload"
+      ],
+      "keywords": [
+        "avatar upload",
+        "image crop",
+        "rotate",
+        "straighten",
+        "crop image",
+        "profile photo",
+        "zoom",
+        "photo editor",
+        "cropper"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "merino-ui-foundation",
+        "merino-ui-core",
+        "button",
+        "icon-button",
+        "slider"
+      ],
+      "install": {
+        "namespaced": "npx shadcn@latest add @merino-ui/photo-cropper",
+        "url": "npx shadcn@latest add https://merino-ui.com/r/photo-cropper.json"
+      },
+      "examples": [
+        {
+          "title": "Profile photo",
+          "note": "In a dialog: frame the photo, save it, and see it on an Avatar. The person is invented and the picture made with AI."
+        },
+        {
+          "title": "Team logo",
+          "note": "A square frame that keeps the see-through parts, so the file stays a PNG."
+        },
+        {
+          "title": "Cover",
+          "note": "A frame three times as wide as it is high, without the eyes."
+        },
+        {
+          "title": "On the page",
+          "note": "Without a dialog, with a photo of your own and the dark surround. The wheel zooms once the photo was pressed."
+        },
+        {
+          "title": "Open again",
+          "note": "A saved crop opens where it was left."
+        }
+      ],
+      "related": [
+        "avatar",
+        "loupe",
+        "slider"
+      ],
+      "docs": "https://merino-ui.com/photo-cropper/markdown",
+      "source": "https://merino-ui.com/r/photo-cropper.json"
+    },
+    {
       "id": "photo-strip",
       "title": "Photo strip",
       "description": "A few photos of one thing inside one card: swiped through in place, with two arrows, arrow keys and a dot for each photo.",
@@ -3704,6 +4664,39 @@
         "merino-ui-foundation",
         "merino-ui-core",
         "icon-button"
+      ],
+      "install": null,
+      "docs": null,
+      "source": null
+    },
+    {
+      "id": "pie-chart",
+      "title": "Pie chart",
+      "description": "A pie chart drawn in plain SVG: small parts share one slice that opens in place, and arrow keys on the pie step through the slices, reading each amount and share.",
+      "tier": "pro",
+      "kind": "component",
+      "category": "data",
+      "tags": [
+        "chart",
+        "pie",
+        "data",
+        "share"
+      ],
+      "keywords": [
+        "pie chart",
+        "other slice",
+        "drill down",
+        "share",
+        "breakdown",
+        "proportion"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "merino-ui-foundation",
+        "merino-ui-core",
+        "merino-ui-charts"
       ],
       "install": null,
       "docs": null,
@@ -3974,6 +4967,71 @@
       "source": null
     },
     {
+      "id": "radar-chart",
+      "title": "Radar chart",
+      "description": "A radar chart drawn in plain SVG: up to three profiles over three to eight points on one scale, later ones dashed, with the widest gap named.",
+      "tier": "pro",
+      "kind": "component",
+      "category": "data",
+      "tags": [
+        "chart",
+        "radar",
+        "data",
+        "comparison"
+      ],
+      "keywords": [
+        "radar chart",
+        "spider chart",
+        "profiles",
+        "scores",
+        "comparison"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "merino-ui-foundation",
+        "merino-ui-core",
+        "merino-ui-charts"
+      ],
+      "install": null,
+      "docs": null,
+      "source": null
+    },
+    {
+      "id": "radial-chart",
+      "title": "Radial chart",
+      "description": "Two to four goals as rings drawn in plain SVG, each filled toward its own target: the centre says how many are reached, and arrow keys on the rings read what each still lacks.",
+      "tier": "pro",
+      "kind": "component",
+      "category": "data",
+      "tags": [
+        "chart",
+        "radial",
+        "goals",
+        "data"
+      ],
+      "keywords": [
+        "radial chart",
+        "radial bar",
+        "goal rings",
+        "progress rings",
+        "targets",
+        "quota"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "merino-ui-foundation",
+        "merino-ui-core",
+        "merino-ui-charts"
+      ],
+      "install": null,
+      "docs": null,
+      "source": null
+    },
+    {
       "id": "radio-group",
       "title": "Radio group",
       "description": "A set of mutually exclusive options with a legend, optional descriptions, vertical or horizontal layout and arrow key navigation.",
@@ -3991,7 +5049,9 @@
         "single choice",
         "option group",
         "plan picker",
-        "exclusive choice"
+        "choose a plan",
+        "exclusive choice",
+        "choose one"
       ],
       "dependencies": [
         "@base-ui/react"
@@ -4161,6 +5221,42 @@
       "source": "https://merino-ui.com/r/rating-stars.json"
     },
     {
+      "id": "red-pen",
+      "title": "Red pen",
+      "description": "An agent shows what it is about to do, step by step. Strike out what it may not do, and it writes what it does instead. One button starts what is left.",
+      "tier": "pro",
+      "kind": "component",
+      "category": "agents",
+      "tags": [
+        "agent",
+        "approval",
+        "review",
+        "drag"
+      ],
+      "keywords": [
+        "approve agent steps",
+        "human in the loop",
+        "strike out",
+        "review before run",
+        "agent proposal",
+        "agent approval",
+        "planned steps",
+        "alternative step"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "merino-ui-foundation",
+        "merino-ui-core",
+        "button",
+        "collapsible"
+      ],
+      "install": null,
+      "docs": null,
+      "source": null
+    },
+    {
       "id": "request-trace",
       "title": "Request trace",
       "description": "Shows what one request waited for. Pull the end of a step to see whether the answer would come sooner, and which step holds it up then.",
@@ -4267,7 +5363,7 @@
     {
       "id": "scroll-area",
       "title": "Scroll area",
-      "description": "A region that scrolls natively, with a thin scrollbar that appears on use and faded edges where there is more to see.",
+      "description": "A box that scrolls the browser's own way under a slim scrollbar with a thumb you can drag, and fades softly where there is more to see.",
       "tier": "free",
       "kind": "component",
       "category": "layout",
@@ -4280,9 +5376,11 @@
       "keywords": [
         "scrollable region",
         "custom scrollbar",
+        "draggable scrollbar thumb",
         "overflow",
         "fade edges",
-        "scroll container"
+        "scroll container",
+        "horizontal scroll"
       ],
       "dependencies": [
         "@base-ui/react"
@@ -4297,20 +5395,24 @@
       },
       "examples": [
         {
-          "title": "Long list",
-          "note": "A fixed-height list of orders that scrolls vertically."
+          "title": "Go to the newest line",
+          "note": "viewportRef scrolls the log, and data-overflow-y-end hides the button at the end."
+        },
+        {
+          "title": "Sideways, day by day",
+          "note": "A row that stops at a day through the browser's own scroll snap."
         },
         {
           "title": "Both directions",
-          "note": "A wide table scrolls sideways and down inside a small box."
+          "note": "A drawing larger than its box, with a fade on every side that has more."
         },
         {
-          "title": "Without edge fade",
-          "note": "fade={false} keeps the text at full strength up to the edge."
+          "title": "Sticky header and column",
+          "note": "scrollbar=\"always\" and fade={false} for a table whose head and first column stay."
         },
         {
-          "title": "Sideways",
-          "note": "A single row that scrolls left and right and fades at the edges."
+          "title": "Grows, then scrolls",
+          "note": "A max height: the box follows its rows until it is full."
         }
       ],
       "related": [
@@ -4578,6 +5680,121 @@
       ],
       "docs": "https://merino-ui.com/separator/markdown",
       "source": "https://merino-ui.com/r/separator.json"
+    },
+    {
+      "id": "share-circle",
+      "title": "Share circle",
+      "description": "One line runs around the people who can see a file: pull it wider or narrower, and people left out or added bend it.",
+      "tier": "pro",
+      "kind": "component",
+      "category": "signature",
+      "tags": [
+        "sharing",
+        "permissions",
+        "access",
+        "people",
+        "form"
+      ],
+      "keywords": [
+        "share dialog",
+        "who can see",
+        "access control",
+        "audience picker",
+        "permissions",
+        "link sharing",
+        "visibility"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "merino-ui-foundation",
+        "merino-ui-core",
+        "avatar",
+        "button",
+        "dropdown-menu",
+        "select",
+        "toggle"
+      ],
+      "install": null,
+      "docs": null,
+      "source": null
+    },
+    {
+      "id": "shipping-address",
+      "title": "Shipping address",
+      "description": "Find an address, check its fields and see it confirmed on a small map: the house number travels along and lands as the pin.",
+      "tier": "pro",
+      "kind": "component",
+      "category": "signature",
+      "tags": [
+        "address",
+        "form",
+        "checkout",
+        "shipping",
+        "map"
+      ],
+      "keywords": [
+        "shipping address",
+        "delivery address",
+        "address autocomplete",
+        "address search",
+        "address lookup",
+        "map pin",
+        "checkout address",
+        "address form",
+        "house number"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "merino-ui-foundation",
+        "merino-ui-core",
+        "button",
+        "text-field",
+        "skeleton",
+        "envelope"
+      ],
+      "install": null,
+      "docs": null,
+      "source": null
+    },
+    {
+      "id": "shoal",
+      "title": "Shoal",
+      "description": "One sign that shows what an AI is doing: dots flow from one shape into the next, one shape per state, drawn as solid lines when small.",
+      "tier": "pro",
+      "kind": "component",
+      "category": "agents",
+      "tags": [
+        "ai",
+        "status",
+        "agent",
+        "assistant"
+      ],
+      "keywords": [
+        "orb",
+        "ai orb",
+        "state orb",
+        "ai status",
+        "agent state",
+        "thinking indicator",
+        "loading",
+        "listening",
+        "speaking",
+        "particles"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "merino-ui-foundation",
+        "merino-ui-core"
+      ],
+      "install": null,
+      "docs": null,
+      "source": null
     },
     {
       "id": "short-read",
@@ -5194,6 +6411,49 @@
       "source": "https://merino-ui.com/r/split-button.json"
     },
     {
+      "id": "sql-editor",
+      "title": "SQL editor",
+      "description": "A query editor with colored SQL, suggestions from your schema, run with ⌘ Enter and the result in a data grid below, where a picked column marks the code that made it.",
+      "tier": "pro",
+      "kind": "component",
+      "category": "data-display",
+      "tags": [
+        "code",
+        "data",
+        "sql",
+        "editor",
+        "autocomplete"
+      ],
+      "keywords": [
+        "sql",
+        "sql editor",
+        "query editor",
+        "code editor",
+        "database console",
+        "autocomplete",
+        "query runner"
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "@codemirror/autocomplete",
+        "@codemirror/commands",
+        "@codemirror/state",
+        "@codemirror/view"
+      ],
+      "registryDependencies": [
+        "merino-ui-foundation",
+        "merino-ui-core",
+        "button",
+        "copy-button",
+        "data-grid",
+        "dropdown-menu",
+        "icon-button"
+      ],
+      "install": null,
+      "docs": null,
+      "source": null
+    },
+    {
       "id": "stat",
       "title": "Stat",
       "description": "A labelled figure with an optional change that can mark a rise as bad news, a comparison note, a definition tooltip and a loading state; StatGroup lines several up between hairlines.",
@@ -5669,6 +6929,44 @@
       "source": "https://merino-ui.com/r/tag.json"
     },
     {
+      "id": "take-back",
+      "title": "Take back",
+      "description": "Shows what an agent did and undoes it from the line on: pull that line up, and every step it passes shows itself undone. A step that cannot be undone says so beforehand.",
+      "tier": "pro",
+      "kind": "component",
+      "category": "agents",
+      "tags": [
+        "agent",
+        "undo",
+        "rollback",
+        "steps",
+        "drag"
+      ],
+      "keywords": [
+        "undo agent actions",
+        "revert agent changes",
+        "rollback",
+        "restore checkpoint",
+        "action log",
+        "audit trail",
+        "irreversible actions",
+        "tool call history"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "merino-ui-foundation",
+        "merino-ui-core",
+        "button",
+        "collapsible",
+        "spinner"
+      ],
+      "install": null,
+      "docs": null,
+      "source": null
+    },
+    {
       "id": "text-field",
       "title": "Text field",
       "description": "A single-line text input with label, help text, error message, adornments and three sizes, wired for assistive technology.",
@@ -5795,7 +7093,8 @@
       ],
       "related": [
         "text-field",
-        "inline-edit"
+        "inline-edit",
+        "code-editor"
       ],
       "docs": "https://merino-ui.com/textarea/markdown",
       "source": "https://merino-ui.com/r/textarea.json"
@@ -6062,7 +7361,7 @@
       },
       "examples": [
         {
-          "title": "Follow",
+          "title": "Mute",
           "note": "A toggle that changes its label while pressed."
         },
         {
@@ -6258,6 +7557,40 @@
       "source": "https://merino-ui.com/r/tree-view.json"
     },
     {
+      "id": "treemap",
+      "title": "Treemap",
+      "description": "A treemap drawn without a chart package: nested parts as boxes sized by their share, a press or Enter opens a group, and parts too small to press gather in Other.",
+      "tier": "pro",
+      "kind": "component",
+      "category": "data",
+      "tags": [
+        "chart",
+        "treemap",
+        "data",
+        "hierarchy"
+      ],
+      "keywords": [
+        "treemap",
+        "nested",
+        "drill down",
+        "hierarchy",
+        "share",
+        "storage",
+        "spend"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "merino-ui-foundation",
+        "merino-ui-core",
+        "merino-ui-charts"
+      ],
+      "install": null,
+      "docs": null,
+      "source": null
+    },
+    {
       "id": "true-size",
       "title": "True size",
       "description": "A product shown at its real size. A person holds a bank card or coin to the screen once and pulls a line until it touches; from then on products are drawn in true millimetres.",
@@ -6291,6 +7624,46 @@
         "merino-ui-core",
         "button",
         "icon-button",
+        "toggle"
+      ],
+      "install": null,
+      "docs": null,
+      "source": null
+    },
+    {
+      "id": "two-readings",
+      "title": "Two readings",
+      "description": "Two models' answers drawn as one: a single line where they agree, a fork where they differ, and a side to choose at each fork.",
+      "tier": "pro",
+      "kind": "component",
+      "category": "ai",
+      "tags": [
+        "ai",
+        "comparison",
+        "fork",
+        "diff",
+        "merge"
+      ],
+      "keywords": [
+        "compare two models",
+        "side by side answers",
+        "model comparison",
+        "answer diff",
+        "merge answers",
+        "ab test answers",
+        "second opinion",
+        "llm comparison",
+        "dual response"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "merino-ui-foundation",
+        "merino-ui-core",
+        "async-button",
+        "button",
+        "copy-button",
         "toggle"
       ],
       "install": null,
@@ -6689,6 +8062,54 @@
       "source": null
     },
     {
+      "id": "last-day",
+      "title": "Last day",
+      "description": "An honest way to cancel: pick your last day and see your money back, how long you can still read, and when your files are deleted.",
+      "tier": "pro",
+      "kind": "block",
+      "category": "forms",
+      "tags": [
+        "cancel",
+        "subscription",
+        "refund",
+        "offboarding"
+      ],
+      "keywords": [
+        "cancel subscription",
+        "end membership",
+        "cancellation flow",
+        "end subscription",
+        "close account",
+        "notice period",
+        "prorated refund",
+        "data retention",
+        "unsubscribe",
+        "churn"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "merino-ui-foundation",
+        "merino-ui-core",
+        "alert",
+        "alert-dialog",
+        "async-button",
+        "button",
+        "calendar",
+        "collapsible",
+        "date-picker",
+        "description-list",
+        "progress",
+        "skeleton",
+        "text-field",
+        "toggle"
+      ],
+      "install": null,
+      "docs": null,
+      "source": null
+    },
+    {
       "id": "logos-quotes",
       "title": "Logos and quotes",
       "description": "A row of customer logos over one to three quotes with the person's name, role and photo.",
@@ -6823,6 +8244,48 @@
         "button",
         "card",
         "progress"
+      ],
+      "install": null,
+      "docs": null,
+      "source": null
+    },
+    {
+      "id": "one-bell",
+      "title": "One bell",
+      "description": "A night's alarms on a time line with a wait to pull up, so that alarms of one fault ring once. It says how few calls the night really needs, and what waiting costs.",
+      "tier": "pro",
+      "kind": "block",
+      "category": "data",
+      "tags": [
+        "alarms",
+        "on-call",
+        "alerts",
+        "monitoring"
+      ],
+      "keywords": [
+        "alert grouping",
+        "alert rules",
+        "alert fatigue",
+        "notification delay",
+        "pager duty rules",
+        "incident alerts",
+        "group wait",
+        "night shift",
+        "escalation",
+        "deduplicate alerts"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "merino-ui-foundation",
+        "merino-ui-core",
+        "alert",
+        "button",
+        "popover",
+        "skeleton",
+        "switch",
+        "toggle"
       ],
       "install": null,
       "docs": null,
@@ -6969,6 +8432,48 @@
         "scroll-area",
         "toast",
         "toggle"
+      ],
+      "install": null,
+      "docs": null,
+      "source": null
+    },
+    {
+      "id": "second-knock",
+      "title": "Second knock",
+      "description": "Webhooks to a server that is down. Pull the moment it is back, and see which retry delivers each message, which give up and what overtakes what.",
+      "tier": "pro",
+      "kind": "block",
+      "category": "data",
+      "tags": [
+        "webhooks",
+        "retries",
+        "delivery",
+        "outage"
+      ],
+      "keywords": [
+        "webhook deliveries",
+        "webhook retries",
+        "retry schedule",
+        "exponential backoff",
+        "dead letter queue",
+        "failed events",
+        "event delivery",
+        "resend webhook",
+        "out of order events"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "merino-ui-foundation",
+        "merino-ui-core",
+        "button",
+        "code-block",
+        "collapsible",
+        "drawer",
+        "skeleton",
+        "spinner",
+        "switch"
       ],
       "install": null,
       "docs": null,
@@ -7123,6 +8628,47 @@
       "source": null
     },
     {
+      "id": "split-payment",
+      "title": "Split payment",
+      "description": "A checkout whose total is one bar that the buyer pulls apart between a gift card, a card today and a payment later.",
+      "tier": "pro",
+      "kind": "block",
+      "category": "forms",
+      "tags": [
+        "checkout",
+        "payment",
+        "split",
+        "gift-card"
+      ],
+      "keywords": [
+        "checkout form",
+        "split the bill",
+        "partial payment",
+        "pay with two cards",
+        "gift card balance",
+        "deposit",
+        "pay later",
+        "order summary"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "merino-ui-foundation",
+        "merino-ui-core",
+        "async-button",
+        "button",
+        "dropdown-menu",
+        "icon-button",
+        "number-field",
+        "skeleton",
+        "spinner"
+      ],
+      "install": null,
+      "docs": null,
+      "source": null
+    },
+    {
       "id": "stats-overview",
       "title": "Stats overview",
       "description": "A responsive row of key metrics, each with a headline number, a signed change, an optional trend line and an optional link.",
@@ -7153,6 +8699,48 @@
         "card",
         "skeleton",
         "sparkline"
+      ],
+      "install": null,
+      "docs": null,
+      "source": null
+    },
+    {
+      "id": "taps",
+      "title": "Taps",
+      "description": "What is left of this month's credits as a tank, with a tap for each feature that uses them. Turn one down and the day it runs dry moves. One button turns them down by just enough.",
+      "tier": "pro",
+      "kind": "block",
+      "category": "data",
+      "tags": [
+        "credits",
+        "quota",
+        "usage-limit"
+      ],
+      "keywords": [
+        "credits",
+        "ai credits",
+        "usage limits",
+        "quota per feature",
+        "spending limit",
+        "metered usage",
+        "burn rate",
+        "runs out",
+        "top up",
+        "credit pack"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "merino-ui-foundation",
+        "merino-ui-core",
+        "alert",
+        "async-button",
+        "button",
+        "calendar",
+        "skeleton",
+        "toggle",
+        "tooltip"
       ],
       "install": null,
       "docs": null,
@@ -7267,6 +8855,94 @@
       "source": null
     },
     {
+      "id": "ways-in",
+      "title": "Ways in",
+      "description": "Every way into an account, joined to the phone, laptop, key or paper it hangs on. Lose one to rehearse it: ways close, and the block names what would solve a lockout.",
+      "tier": "pro",
+      "kind": "block",
+      "category": "auth",
+      "tags": [
+        "security",
+        "account",
+        "passkey",
+        "recovery"
+      ],
+      "keywords": [
+        "account security",
+        "security settings",
+        "sign-in methods",
+        "two-factor authentication",
+        "2fa settings",
+        "passkeys",
+        "backup codes",
+        "account recovery",
+        "lost phone",
+        "locked out"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "merino-ui-foundation",
+        "merino-ui-core",
+        "alert",
+        "banner",
+        "button",
+        "dialog",
+        "dropdown-menu",
+        "inline-edit",
+        "skeleton",
+        "spinner",
+        "switch"
+      ],
+      "install": null,
+      "docs": null,
+      "source": null
+    },
+    {
+      "id": "assistant-screen",
+      "title": "Assistant screen",
+      "description": "A page to work with an AI assistant beside a document of your own: pull a good sentence out of an answer into it, where it keeps the question it answered.",
+      "tier": "pro",
+      "kind": "screen",
+      "category": "layout",
+      "tags": [
+        "assistant",
+        "chat",
+        "document"
+      ],
+      "keywords": [
+        "AI assistant page",
+        "document from conversation",
+        "retain AI excerpts",
+        "draft with question provenance"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "merino-ui-core",
+        "merino-ui-foundation",
+        "answer-feedback",
+        "app-sidebar",
+        "button",
+        "drawer",
+        "dropdown-menu",
+        "icon-button",
+        "inline-edit",
+        "model-picker",
+        "popover",
+        "prompt-field",
+        "skeleton",
+        "sortable-list",
+        "streaming-answer",
+        "switch"
+      ],
+      "install": null,
+      "docs": null,
+      "source": null
+    },
+    {
       "id": "board-screen",
       "title": "Kanban board",
       "description": "A kanban board: cards dragged to any place in any column, the same moves from each card's menu, a details panel and one column at a time on a phone.",
@@ -7310,7 +8986,7 @@
     {
       "id": "dashboard-screen",
       "title": "Dashboard screen",
-      "description": "A dashboard page: app sidebar, key metrics, recent activity and a getting-started card.",
+      "description": "A dashboard page: a chart whose marked stretch every figure answers for, a sentence that narrows the page, the busy hours, the places and recent activity.",
       "tier": "pro",
       "kind": "screen",
       "category": "layout",
@@ -7330,10 +9006,22 @@
       "registryDependencies": [
         "merino-ui-foundation",
         "merino-ui-core",
+        "merino-ui-charts",
         "app-sidebar",
         "activity-feed",
         "onboarding-checklist",
-        "stats-overview"
+        "stats-overview",
+        "badge",
+        "bar-chart",
+        "button",
+        "card",
+        "drawer",
+        "meter",
+        "skeleton",
+        "sparkline",
+        "stat",
+        "table",
+        "toggle"
       ],
       "install": null,
       "docs": null,
@@ -7342,7 +9030,7 @@
     {
       "id": "error-screen",
       "title": "Error screen",
-      "description": "A full page for a missing address or a server fault, with a way back, other places to go and a reference to copy.",
+      "description": "A full page for a missing address or a server fault: the address that was meant, search, other places to go, a live list and a reference to copy.",
       "tier": "pro",
       "kind": "screen",
       "category": "layout",
@@ -7366,8 +9054,12 @@
       "registryDependencies": [
         "merino-ui-foundation",
         "merino-ui-core",
+        "badge",
         "button",
-        "copy-button"
+        "card",
+        "copy-button",
+        "kbd",
+        "search-field"
       ],
       "install": null,
       "docs": null,
@@ -7412,7 +9104,7 @@
     {
       "id": "inbox-screen",
       "title": "Inbox screen",
-      "description": "A list of mail beside a reading pane with a reply field.",
+      "description": "A shared mailbox: views and labels, a searchable list, a thread with files and team notes, a reply, and the customer's facts.",
       "tier": "pro",
       "kind": "screen",
       "category": "layout",
@@ -7425,10 +9117,12 @@
       ],
       "keywords": [
         "inbox screen",
+        "shared mailbox",
+        "helpdesk",
         "mail page",
-        "mail list",
         "reading pane",
-        "support inbox"
+        "support inbox",
+        "ticket list"
       ],
       "dependencies": [
         "@base-ui/react"
@@ -7436,9 +9130,23 @@
       "registryDependencies": [
         "merino-ui-foundation",
         "merino-ui-core",
+        "app-sidebar",
+        "avatar",
         "badge",
         "button",
-        "textarea"
+        "description-list",
+        "dialog",
+        "drawer",
+        "dropdown-menu",
+        "icon-button",
+        "prompt-field",
+        "search-field",
+        "separator",
+        "split-button",
+        "tabs",
+        "text-field",
+        "textarea",
+        "timeline"
       ],
       "install": null,
       "docs": null,
@@ -7447,7 +9155,7 @@
     {
       "id": "landing-screen",
       "title": "Landing screen",
-      "description": "A whole landing page from the marketing blocks: header and hero, customers, features, plans, questions and footer.",
+      "description": "A whole landing page with a working invoice beside the headline, three live feature cards, customers, plans, questions and footer.",
       "tier": "pro",
       "kind": "screen",
       "category": "layout",
@@ -7470,6 +9178,17 @@
       "registryDependencies": [
         "merino-ui-foundation",
         "merino-ui-core",
+        "avatar",
+        "badge",
+        "button",
+        "card",
+        "copy-button",
+        "list",
+        "number-field",
+        "separator",
+        "sparkline",
+        "steps",
+        "switch",
         "header-hero",
         "logos-quotes",
         "feature-grid",
@@ -7567,14 +9286,15 @@
     {
       "id": "records-screen",
       "title": "Records screen",
-      "description": "A page of clients, orders or tickets: a list with a search field and a panel with the open record.",
+      "description": "A table of clients, orders or a fleet with views, filters, search and pages, and a panel with the open record that compares two ticked ones.",
       "tier": "pro",
       "kind": "screen",
       "category": "layout",
       "tags": [
         "records",
-        "list",
+        "table",
         "detail",
+        "compare",
         "page",
         "screen"
       ],
@@ -7584,7 +9304,9 @@
         "master detail",
         "client list page",
         "orders page",
-        "tickets page"
+        "tickets page",
+        "compare records",
+        "fleet table"
       ],
       "dependencies": [
         "@base-ui/react"
@@ -7595,10 +9317,58 @@
         "avatar",
         "badge",
         "button",
+        "checkbox",
         "description-list",
+        "dropdown-menu",
+        "icon-button",
+        "meter",
         "page-header",
+        "pagination",
         "search-field",
+        "selection-bar",
+        "sparkline",
+        "table",
+        "tabs",
         "timeline"
+      ],
+      "install": null,
+      "docs": null,
+      "source": null
+    },
+    {
+      "id": "report-screen",
+      "title": "Report screen",
+      "description": "A year's figures as money that gets narrower from sales to profit, beside the full statement: press a cost and its line lights up, pull along the year and every width follows.",
+      "tier": "pro",
+      "kind": "screen",
+      "category": "layout",
+      "tags": [
+        "report",
+        "finance",
+        "money",
+        "page",
+        "screen"
+      ],
+      "keywords": [
+        "profit and loss page",
+        "income statement screen",
+        "financial report template",
+        "year report with chart",
+        "revenue to profit breakdown",
+        "sankey profit chart"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "merino-ui-foundation",
+        "merino-ui-core",
+        "button",
+        "empty-state",
+        "skeleton",
+        "table",
+        "toggle",
+        "tooltip"
       ],
       "install": null,
       "docs": null,
@@ -7683,7 +9453,7 @@
     {
       "id": "settings-screen",
       "title": "Settings screen",
-      "description": "A settings page with tabs for the profile form, the team members, notification switches, billing and API keys.",
+      "description": "A workspace's settings: side navigation in two groups with search, profile, notifications, appearance, sign-in, workspace, people, billing, connected apps and import, with a bar for unsaved changes.",
       "tier": "pro",
       "kind": "screen",
       "category": "layout",
@@ -7704,12 +9474,77 @@
         "merino-ui-foundation",
         "merino-ui-core",
         "api-keys",
+        "app-sidebar",
+        "avatar",
+        "badge",
         "billing-overview",
         "button",
+        "checkbox",
+        "choice-cards",
+        "search-field",
+        "select",
+        "settings-sections",
         "switch",
-        "tabs",
+        "table",
+        "team-members",
         "text-field",
-        "team-members"
+        "unsaved-changes-bar"
+      ],
+      "install": null,
+      "docs": null,
+      "source": null
+    },
+    {
+      "id": "shop-screen",
+      "title": "Shop screen",
+      "description": "A product page that starts from your room: set how much space you have and see which size fits. With photos, delivery and basket.",
+      "tier": "pro",
+      "kind": "screen",
+      "category": "layout",
+      "tags": [
+        "shop",
+        "product",
+        "basket",
+        "page",
+        "screen"
+      ],
+      "keywords": [
+        "product page",
+        "product detail page",
+        "e-commerce page",
+        "webshop",
+        "store page",
+        "size guide",
+        "does it fit",
+        "fit in my room",
+        "add to basket button",
+        "shopping basket",
+        "cart drawer"
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "merino-ui-foundation",
+        "merino-ui-core",
+        "accordion",
+        "async-button",
+        "avatar",
+        "button",
+        "card",
+        "choice-cards",
+        "dialog",
+        "drawer",
+        "empty-state",
+        "icon-button",
+        "indicator",
+        "meter",
+        "number-field",
+        "photo-strip",
+        "rating-stars",
+        "skeleton",
+        "switch",
+        "text-field"
       ],
       "install": null,
       "docs": null,
@@ -7718,7 +9553,7 @@
     {
       "id": "sign-in-screen",
       "title": "Sign-in screen",
-      "description": "A full-page sign-in with its code and new-password steps, with a brand panel and a customer quote beside it on wide screens.",
+      "description": "A full-page sign-in with its code and new-password steps, with tonight's ticket and the shows after it, or a customer quote, beside it on wide screens.",
       "tier": "pro",
       "kind": "screen",
       "category": "layout",
@@ -7738,6 +9573,7 @@
       "registryDependencies": [
         "merino-ui-foundation",
         "merino-ui-core",
+        "badge",
         "reset-password",
         "sign-in-form",
         "verify-code"
@@ -7797,7 +9633,7 @@
     {
       "id": "sign-up-screen",
       "title": "Sign-up screen",
-      "description": "A full-page sign-up: the sign-up form, with the steps that follow it beside it on wide screens.",
+      "description": "A full-page sign-up: the form with what follows beside it, or three steps with the workspace filling in as the person types.",
       "tier": "pro",
       "kind": "screen",
       "category": "layout",
@@ -7820,8 +9656,14 @@
       "registryDependencies": [
         "merino-ui-foundation",
         "merino-ui-core",
+        "alert",
+        "avatar",
+        "button",
+        "checkbox",
         "sign-up-form",
-        "steps"
+        "steps",
+        "text-field",
+        "toggle"
       ],
       "install": null,
       "docs": null,
@@ -7872,7 +9714,8 @@
       "usedBy": [
         "async-button",
         "confirm-button",
-        "agent-steps"
+        "agent-steps",
+        "logbook"
       ],
       "docs": "https://merino-ui.com/busy-button/markdown",
       "source": "https://merino-ui.com/r/busy-button.json"
@@ -7951,7 +9794,8 @@
         "password-field",
         "file-dropzone",
         "onboarding-checklist",
-        "agent-steps"
+        "agent-steps",
+        "latch-button"
       ],
       "docs": "https://merino-ui.com/check-draw/markdown",
       "source": "https://merino-ui.com/r/check-draw.json"
@@ -8170,7 +10014,8 @@
         "textarea",
         "number-field",
         "code-field",
-        "agent-steps"
+        "agent-steps",
+        "data-grid"
       ],
       "docs": "https://merino-ui.com/error-nudge/markdown",
       "source": "https://merino-ui.com/r/error-nudge.json"
@@ -8325,7 +10170,8 @@
       "usedBy": [
         "copy-button",
         "theme-toggle",
-        "password-field"
+        "password-field",
+        "latch-button"
       ],
       "docs": "https://merino-ui.com/icon-swap/markdown",
       "source": "https://merino-ui.com/r/icon-swap.json"
@@ -8373,7 +10219,8 @@
         "rise-in"
       ],
       "usedBy": [
-        "activity-feed"
+        "activity-feed",
+        "logbook"
       ],
       "docs": "https://merino-ui.com/list-enter-leave/markdown",
       "source": "https://merino-ui.com/r/list-enter-leave.json"
@@ -8429,7 +10276,9 @@
         "donut-chart",
         "trend-card",
         "stat",
-        "pricing-table"
+        "pricing-table",
+        "logbook",
+        "data-grid"
       ],
       "docs": "https://merino-ui.com/number-tick/markdown",
       "source": "https://merino-ui.com/r/number-tick.json"
@@ -8566,6 +10415,7 @@
       ],
       "usedBy": [
         "data-table",
+        "envelope",
         "sortable-list"
       ],
       "docs": "https://merino-ui.com/reorder-glide/markdown",
@@ -8648,8 +10498,7 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "merino-ui-foundation",
-        "settings-screen"
+        "merino-ui-foundation"
       ],
       "install": null,
       "docs": null,
@@ -8820,8 +10669,7 @@
         "press"
       ],
       "usedBy": [
-        "tabs",
-        "on-this-page"
+        "tabs"
       ],
       "docs": "https://merino-ui.com/sliding-indicator/markdown",
       "source": "https://merino-ui.com/r/sliding-indicator.json"
@@ -8915,7 +10763,8 @@
       "usedBy": [
         "async-button",
         "copy-button",
-        "password-field"
+        "password-field",
+        "latch-button"
       ],
       "docs": "https://merino-ui.com/text-swap/markdown",
       "source": "https://merino-ui.com/r/text-swap.json"

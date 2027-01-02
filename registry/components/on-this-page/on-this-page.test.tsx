@@ -66,6 +66,13 @@ function resetLayout() {
 }
 afterEach(resetLayout);
 
+/** Where the lit part of the line starts and how long it is, as distances along its path. */
+function litPart(container: HTMLElement) {
+  const bar = container.querySelector('[data-slot="on-this-page-bar"]')!;
+  const [size, length] = bar.getAttribute("stroke-dasharray")!.split(" ").map(Number);
+  return { size: size!, start: size! + length! - Number(bar.getAttribute("stroke-dashoffset")) };
+}
+
 describeContract({
   slot: "on-this-page",
   render: (props) => <OnThisPage items={items} {...props} />,
@@ -146,24 +153,57 @@ describe("interaction", () => {
     );
   });
 
-  it("places a 2 px bar on the link in view and moves it with the section", async () => {
+  // Intent: the approved plan for the curving line: at rest it starts and ends 5 px inside the row, the
+  // first paint does not glide, and a change of section glides, the leading end first. Rows are 28 px.
+  it("rests 5 px inside the row in view, at once on first paint", () => {
     stubLayout();
     Object.assign(tops, { overview: 120, setup: 600, options: 900, help: 1300 });
     const { container } = render(<Page />);
-    const bar = container.querySelector<HTMLElement>('[data-slot="on-this-page-bar"]')!;
-    expect(bar.style.transform).toBe("translateY(0px)");
-    expect(bar.getAttribute("aria-hidden")).toBe("true");
-    await scrollTo({ overview: -500, setup: 50, options: 450, help: 850 });
-    expect(bar.style.transform).toBe("translateY(28px)");
-    expect(bar.style.height).toBe("28px");
+    const { start, size } = litPart(container);
+    expect(start).toBeCloseTo(5);
+    expect(size).toBeCloseTo(18);
   });
 
-  it("starts gliding only after the first paint", async () => {
+  it("glides to the next section with its leading end first", async () => {
+    stubLayout();
+    Object.assign(tops, { overview: 120, setup: 600, options: 900, help: 1300 });
+    const { container } = render(<Page />);
+    await scrollTo({ overview: -500, setup: 50, options: 450, help: 850 });
+    expect(litPart(container).start).toBeLessThan(20);
+    await waitFor(() => expect(litPart(container).size).toBeGreaterThan(24), { interval: 10 });
+    expect(litPart(container).start).toBeLessThan(33);
+    await waitFor(() => expect(litPart(container).start).toBeCloseTo(33, 1), { timeout: 3000 });
+  });
+
+  // Intent: the approved plan: with reduced motion the line stands in its new place at once.
+  it.each(["data-motion", "the system setting"])(
+    "moves at once when %s asks for less",
+    async (by) => {
+      stubLayout();
+      Object.assign(tops, { overview: 120, setup: 600, options: 900, help: 1300 });
+      if (by === "the system setting")
+        vi.stubGlobal("matchMedia", (media: string) => ({ matches: media.includes("reduce") }));
+      const { container } = render(
+        <div data-motion={by === "data-motion" ? "reduced" : undefined}>
+          <Page />
+        </div>,
+      );
+      await scrollTo({ overview: -500, setup: 50, options: 450, help: 850 });
+      expect(litPart(container).start).toBeCloseTo(33);
+      vi.unstubAllGlobals();
+    },
+  );
+
+  // Intent: the approved plan: the faint line stays in the component, bent along the same path.
+  it("draws its faint line along the path of the lit part, both hidden from assistive technology", () => {
     stubLayout();
     const { container } = render(<Page />);
-    const bar = container.querySelector<HTMLElement>('[data-slot="on-this-page-bar"]')!;
-    expect(bar.dataset["ready"]).toBeUndefined();
-    await waitFor(() => expect(bar.dataset["ready"]).toBe("true"));
+    const bar = container.querySelector('[data-slot="on-this-page-bar"]')!;
+    const track = container.querySelector('[data-slot="on-this-page-track"]')!;
+    expect(track.getAttribute("d")).toBe(bar.getAttribute("d"));
+    // From beside Setup, a section, to beside Options, its sub-heading, 12 px further in.
+    expect(track.getAttribute("d")).toContain("C1 56 13 56 13 64");
+    expect(bar.closest("svg")!.getAttribute("aria-hidden")).toBe("true");
   });
 
   it("indents sub-headings and hides the heading when it is null", () => {

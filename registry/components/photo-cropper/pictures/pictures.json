@@ -1,0 +1,13 @@
+{
+  "note": "The sample photo of Photo cropper. The woman is invented and the picture is made with AI, from a written prompt without a name or a reference photo. Saved as WebP, 1672 x 941, with the IPTC AI label (trainedAlgorithmicMedia). harbour-walks-logo.webp is a mark drawn for the team logo example, of no real company.",
+  "licence": "harbour.webp is not covered by the MIT licence of this repository. It is AI-generated demo material: do not present it as made by a human, use it to train AI, or remove its AI label.",
+  "tries": [
+    {
+      "picture": "harbour",
+      "kept": true,
+      "model": "the image model of the generate_image tool",
+      "date": "2026-12-28",
+      "prompt": "A candid phone snapshot of an invented adult woman in her late thirties, short dark curly hair, warm brown skin, relaxed smile, wearing a plain smooth mustard-yellow rain jacket. She stands on the RIGHT third of a landscape frame, seen from the chest up, face about one fifth of the picture height, looking at the camera. The phone was held crooked: the whole scene is tilted about 11 degrees clockwise, so the horizon line of the sea and the harbour wall behind her clearly slope down to the right, and her head tilts with the scene. Background: a calm harbour with a few small boats and low plain buildings, overcast soft daylight, on the left two thirds of the frame. Both eyes open and clearly visible. Natural skin texture, true colours, sharp, everyday holiday photo look. No text, no logos, no hats, no glasses, no patterned clothing, no knitwear."
+    }
+  ]
+}

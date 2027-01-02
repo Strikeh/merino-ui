@@ -14,8 +14,12 @@ export function Example() {
   const [open, setOpen] = useState(false);
   const [current, setCurrent] = useState("guide-before");
   return (
-    <div className="w-full max-w-xs overflow-hidden rounded-card border border-border bg-surface">
-      <Collapsible open={open} onOpenChange={setOpen} className="border-b border-border px-4 py-2">
+    <div className="w-full max-w-xs overflow-hidden rounded-card border border-hairline bg-surface">
+      <Collapsible
+        open={open}
+        onOpenChange={setOpen}
+        className="border-b border-hairline px-4 py-2"
+      >
         <CollapsibleTrigger className="w-full justify-between">
           {sections.find((section) => section.id === current)?.label}
         </CollapsibleTrigger>

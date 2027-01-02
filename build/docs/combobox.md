@@ -2,7 +2,7 @@
 
 > A text input that filters a list of options as you type and lets you pick one, with label, empty state, help text and error message.
 
-Item `combobox` · component · category `forms` · free (MIT)
+Item `combobox`, kind component, category `forms`, free (MIT).
 
 ## When to use
 
@@ -201,6 +201,7 @@ export function Example() {
 | `label` | `ReactNode` |  | Required. Visible label that names the control. |
 | `options` | `Array<{ value, label, disabled? }>` |  | The choices. Typing filters them by label. |
 | `emptyMessage` | `string` | `"No results found."` | Shown when nothing matches; defaults to "No results found." |
+| `showOptionsLabel` | `string` | `"Show options"` | Name of the button that opens the list. |
 | `placeholder` | `string` |  | Shown in the input while empty. |
 | `description` | `ReactNode` |  | Help text, linked with aria-describedby. |
 | `error` | `ReactNode` |  | Error message. Marks the field invalid and is linked with aria-describedby. |

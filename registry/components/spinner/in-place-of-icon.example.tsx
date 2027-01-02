@@ -6,13 +6,13 @@ import { Spinner } from "./spinner";
 export function Example() {
   const [busy, setBusy] = useState(false);
   return (
-    <div className="flex w-full max-w-sm items-center justify-between gap-3 rounded-card border border-border bg-surface py-2 ps-4 pe-2 text-ui-base text-fg">
+    <div className="flex w-full max-w-sm items-center justify-between gap-3 rounded-card border border-hairline bg-surface py-2 ps-4 pe-2 text-ui-base text-fg">
       <span>Exchange rates</span>
       <button
         type="button"
         aria-label="Update exchange rates"
         aria-busy={busy}
-        className="inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-button border border-border bg-surface text-fg hover:bg-surface-hover pointer-coarse:size-(--merino-hit-min)"
+        className="inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-button border border-(--merino-control-edge) bg-fill text-fg hover:bg-fill-hover pointer-coarse:size-(--merino-hit-min)"
         onClick={() => {
           setBusy(true);
           setTimeout(() => setBusy(false), 1800);

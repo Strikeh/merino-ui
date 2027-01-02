@@ -2,7 +2,7 @@
 
 > Two icons share one spot and trade places with a quick scale, blur and fade.
 
-Item `icon-swap` · motion · category `motion` · free (MIT)
+Item `icon-swap`, kind motion, category `motion`, free (MIT).
 
 ## When to use
 
@@ -74,7 +74,7 @@ export function Example() {
       type="button"
       aria-label={open ? "Close menu" : "Open menu"}
       aria-expanded={open}
-      className="inline-flex size-8 items-center justify-center rounded-[7px] border border-border-control bg-surface pointer-coarse:size-(--merino-hit-min)"
+      className="inline-flex size-8 items-center justify-center rounded-button border border-(--merino-control-edge) bg-fill pointer-coarse:size-(--merino-hit-min)"
       onClick={() => setOpen((value) => !value)}
     >
       <span data-merino-icon-swap data-state={open ? "b" : "a"} aria-hidden="true">
@@ -102,7 +102,7 @@ export function Example() {
     <button
       type="button"
       aria-label={playing ? "Pause" : "Play"}
-      className="inline-flex h-8 items-center gap-2 rounded-[7px] border border-border-control bg-surface px-3 text-ui-sm pointer-coarse:min-h-(--merino-hit-min)"
+      className="inline-flex h-8 items-center gap-2 rounded-button border border-(--merino-control-edge) bg-fill px-3 text-ui-sm pointer-coarse:min-h-(--merino-hit-min)"
       onClick={() => setPlaying((value) => !value)}
     >
       <span data-merino-icon-swap data-state={playing ? "b" : "a"} aria-hidden="true">
@@ -159,3 +159,4 @@ Items whose own motion follows this recipe. A link only: the recipe is not part 
 - [Copy button](https://merino-ui.com/copy-button/markdown) (`copy-button`)
 - [Theme toggle](https://merino-ui.com/theme-toggle/markdown) (`theme-toggle`)
 - [Password field](https://merino-ui.com/password-field/markdown) (`password-field`)
+- [Latch button](https://merino-ui.com/latch-button/markdown) (`latch-button`)

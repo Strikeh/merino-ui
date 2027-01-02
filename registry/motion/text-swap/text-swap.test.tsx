@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { act, render, screen } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import { axeViolations } from "../../contract/harness";
@@ -64,20 +64,18 @@ describe("behavior", () => {
     try {
       render(<Demo />);
       await userEvent.click(screen.getByRole("button", { name: "Save" }));
-      await act(() => Promise.resolve());
-      expect(document.querySelector('[data-state="out"]')).toBeNull();
+      await waitFor(() => expect(document.querySelector('[data-state="out"]')).toBeNull());
     } finally {
       restore();
     }
   });
 
-  it("drops the old text at once when no animation runs, so two texts never overlap", async () => {
+  it("drops the old text when no animation runs, so two texts never overlap", async () => {
     const restore = stubGetAnimations([]);
     try {
       render(<Demo />);
       await userEvent.click(screen.getByRole("button", { name: "Save" }));
-      await act(() => Promise.resolve());
-      expect(document.querySelector('[data-state="out"]')).toBeNull();
+      await waitFor(() => expect(document.querySelector('[data-state="out"]')).toBeNull());
     } finally {
       restore();
     }

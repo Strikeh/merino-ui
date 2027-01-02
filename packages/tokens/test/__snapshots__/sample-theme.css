@@ -34,6 +34,8 @@
   --merino-preset-dark-track-on: var(--merino-accent-500);
   --merino-preset-dark-thumb-on: var(--merino-neutral-50);
   --merino-preset-dark-accent-fg: oklch(1 0 0);
+  --merino-preset-glass-accent-subtle: initial;
+  --merino-preset-glass-accent-subtle-hover: initial;
 }
 
 :root:not([data-radius]) {
@@ -77,6 +79,7 @@
 :root,
 [data-theme="light"] {
   --merino-bg: oklch(0.98 0.01 150);
+  --merino-fg-muted: oklch(0.45 0.01 150);
   --merino-button-primary-shadow: none;
 }
 
@@ -84,10 +87,12 @@
   :root:not([data-theme]) {
     --merino-bg: oklch(0.15 0.01 150);
     --merino-fg-muted: oklch(0.8 0.01 150);
+    --merino-button-primary-shadow: none;
   }
 }
 
 [data-theme="dark"] {
   --merino-bg: oklch(0.15 0.01 150);
   --merino-fg-muted: oklch(0.8 0.01 150);
+  --merino-button-primary-shadow: none;
 }

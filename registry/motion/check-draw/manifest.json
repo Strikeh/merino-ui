@@ -81,5 +81,11 @@
     "Use it beside text such as Saved; do not use it as the only indicator."
   ],
   "postInstall": "Import components/merino-ui/motion/check-draw.css in your global stylesheet, after merino-ui.css.",
-  "usedBy": ["password-field", "file-dropzone", "onboarding-checklist", "agent-steps"]
+  "usedBy": [
+    "password-field",
+    "file-dropzone",
+    "onboarding-checklist",
+    "agent-steps",
+    "latch-button"
+  ]
 }

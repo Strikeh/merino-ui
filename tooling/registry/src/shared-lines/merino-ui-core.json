@@ -1,0 +1,10 @@
+[
+  "const keys = shortcutKeys(shortcut);",
+  "/** The nearest data-motion switch wins over the system setting, as the foundation's tokens do. */",
+  "const setting = element.closest(\"[data-motion]\")?.getAttribute(\"data-motion\");",
+  "if (setting === \"reduced\") return true;",
+  "if (setting === \"full\") return false;",
+  "style.height = `${height}px`;",
+  "const value = getComputedStyle(element).getPropertyValue(name).trim();",
+  "for (const name of names) {"
+]

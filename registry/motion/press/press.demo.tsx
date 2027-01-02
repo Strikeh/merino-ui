@@ -10,7 +10,7 @@ export function Demo() {
         data-merino-press
         data-demo-trigger
         data-demo-subject
-        className="rounded-card border border-border bg-surface p-4 text-left text-ui-sm text-fg"
+        className="rounded-card border border-hairline bg-surface p-4 text-left text-ui-sm text-fg"
         onClick={() => setCount((n) => n + 1)}
       >
         Press this card
@@ -19,7 +19,7 @@ export function Demo() {
         type="button"
         data-merino-press
         disabled
-        className="rounded-card border border-border bg-surface p-4 text-left text-ui-sm text-fg-muted"
+        className="rounded-card border border-hairline bg-surface p-4 text-left text-ui-sm text-fg-muted"
       >
         Disabled cards stay still
       </button>

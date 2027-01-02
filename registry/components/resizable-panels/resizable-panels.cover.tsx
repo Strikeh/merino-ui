@@ -2,6 +2,7 @@ import { Icon, Lines, Page } from "../../covers/kit";
 import { ResizablePanel, ResizablePanels } from "./resizable-panels";
 
 export const coverWidth = 480;
+export const drawingPart = '[data-slot="resizable-panel"][data-index="0"]';
 
 export function Cover() {
   return (

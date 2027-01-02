@@ -12,7 +12,7 @@ export function Example() {
     <div className="flex flex-col gap-2 text-ui-sm">
       <button
         type="button"
-        className="h-8 w-fit rounded-[7px] border border-border-control bg-surface px-3 pointer-coarse:min-h-(--merino-hit-min)"
+        className="h-8 w-fit rounded-button border border-(--merino-control-edge) bg-fill px-3 pointer-coarse:min-h-(--merino-hit-min)"
         onClick={() => setTiles((list) => [...list.slice(1), list[0] ?? ""])}
       >
         Rotate
@@ -22,7 +22,7 @@ export function Example() {
           <span
             key={tile}
             data-glide-key={tile}
-            className="size-14 rounded-card border border-border p-2"
+            className="size-14 rounded-card border border-hairline p-2"
           >
             {tile}
           </span>

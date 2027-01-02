@@ -6,6 +6,7 @@
   "tier": "free",
   "kind": "component",
   "category": "forms",
+  "buildsFor": [],
   "tags": ["input", "search", "filter", "form"],
   "keywords": [
     "search box",

@@ -12,7 +12,13 @@ import {
 } from "react";
 import { Field } from "@base-ui/react/field";
 import { Popover as BasePopover } from "@base-ui/react/popover";
-import { cn, useControllableState, type ControlSize } from "@merino-ui/core";
+import {
+  cn,
+  lineDirection,
+  useControllableState,
+  type ControlSize,
+  takeOpenerSurface,
+} from "@merino-ui/core";
 import {
   Calendar,
   calendarFormat,
@@ -20,6 +26,7 @@ import {
   calendarParseIso,
   calendarToIso,
   calendarTodayIso,
+  type CalendarLabels,
 } from "../calendar/calendar";
 
 export interface DatePickerQuickPick {
@@ -27,6 +34,27 @@ export interface DatePickerQuickPick {
   /** An ISO date, or a function of today's ISO date. */
   date: string | ((today: string) => string);
 }
+
+export interface DatePickerLabels extends CalendarLabels {
+  /** Name of the button that opens the calendar. */
+  openCalendar: string;
+  /** Name of the open calendar's panel. */
+  chooseDate: string;
+  /** Names the chips as a group. */
+  quickPicks: string;
+  /** Under the field when the text is no date; the example is today as the field writes it. */
+  notADate: (example: string) => string;
+  /** Under the field when the typed date cannot be chosen. */
+  unavailable: string;
+}
+
+const defaultLabels: Omit<DatePickerLabels, keyof CalendarLabels> = {
+  openCalendar: "Choose date",
+  chooseDate: "Choose a date",
+  quickPicks: "Quick picks",
+  notADate: (example) => `Enter a date such as ${example}.`,
+  unavailable: "That date is not available.",
+};
 
 export interface DatePickerProps {
   /** Visible label. Required: a field with no name fails assistive technology. */
@@ -60,6 +88,8 @@ export interface DatePickerProps {
   today?: string;
   /** Text shown while the field is empty. Defaults to the locale's pattern, such as dd/mm/yyyy. */
   placeholder?: string;
+  /** The words of its own and its calendar's, for another language. Dates follow the locale. */
+  labels?: Partial<DatePickerLabels>;
   /** Submits the ISO date in a hidden input of this name. */
   name?: string;
   required?: boolean;
@@ -204,6 +234,7 @@ export function DatePicker({
   quickPicks,
   today: todayProp,
   placeholder,
+  labels: labelsProp,
   name,
   required,
   disabled,
@@ -227,6 +258,7 @@ export function DatePicker({
   });
   const [clock] = useState(() => calendarTodayIso());
   const today = todayProp ?? clock;
+  const labels = { ...defaultLabels, ...labelsProp };
   // The text is a draft only while a person is editing it; otherwise it is derived, so a new locale rewrites it.
   // A draft is read in the locale it was typed in, so changing the locale never moves a half-typed date.
   const [draft, setDraft] = useState<{ text: string; locale: string | undefined } | null>(null);
@@ -260,12 +292,12 @@ export function DatePicker({
     }
     const iso = datePickerParse(draft.text, draft.locale);
     if (!iso) {
-      setTypedError(`Enter a date such as ${datePickerFormat(today, locale)}.`);
+      setTypedError(labels.notADate(datePickerFormat(today, locale)));
       emit(null);
       return;
     }
     if (unavailable(iso)) {
-      setTypedError("That date is not available.");
+      setTypedError(labels.unavailable);
       emit(null);
       return;
     }
@@ -281,8 +313,9 @@ export function DatePicker({
     setOpen(false);
   };
 
-  // bdi: the full stop ends the message on a right-to-left page too.
-  const shownError = error ?? (typedError ? <bdi>{typedError}</bdi> : null);
+  // English keeps its full stop last on a right-to-left page; Hebrew and Arabic follow the page.
+  const shownError =
+    error ?? (typedError ? <span dir={lineDirection(typedError)}>{typedError}</span> : null);
   // A typed date that is not usable must block a native form submit, whatever the required attribute says.
   useEffect(() => {
     controlRef.current?.querySelector("input")?.setCustomValidity(typedError ?? "");
@@ -308,7 +341,7 @@ export function DatePicker({
     >
       <Field.Label
         data-slot="date-picker-label"
-        className="text-(length:--merino-label-size) font-(--merino-label-weight) text-fg data-disabled:text-fg-disabled"
+        className="text-(length:--merino-label-size) font-(--merino-label-weight) text-fg data-disabled:text-fg-disabled font-(family-name:--merino-label-font) [text-transform:var(--merino-label-case)] tracking-(--merino-label-tracking)"
       >
         {label}
       </Field.Label>
@@ -322,10 +355,10 @@ export function DatePicker({
           ref={controlRef}
           data-slot="date-picker-control"
           className={cn(
-            "relative flex w-full items-center rounded-control border border-(--merino-control-edge) bg-(--merino-field-bg) shadow-(--merino-field-shadow)",
+            "relative flex w-full items-center rounded-control border border-(--merino-field-border) bg-(--merino-field-bg) shadow-(--merino-field-shadow)",
             "transition-[border-color,box-shadow,background-color] duration-(--merino-dur-fast) ease-(--merino-ease-standard)",
-            "hover:bg-fill-hover has-[[data-invalid]]:border-danger has-[[data-invalid]]:[--merino-field-shadow:none] has-[[data-disabled]]:border-(--merino-control-edge) has-[[data-disabled]]:bg-fill has-[[data-disabled]]:shadow-none",
-            "has-[:focus-visible]:border-ring has-[:focus-visible]:bg-transparent has-[:focus-visible]:shadow-(--merino-focus-ring-field)",
+            "hover:[--merino-field-border:var(--merino-border-control)] has-[[data-invalid]]:border-(--merino-danger-mark,var(--merino-danger)) has-[[data-disabled]]:border-(--merino-control-edge) has-[[data-disabled]]:bg-fill has-[[data-disabled]]:shadow-none",
+            "has-[:focus-visible]:border-ring has-[:focus-visible]:shadow-(--merino-focus-ring-field)",
           )}
         >
           <Field.Control
@@ -367,7 +400,7 @@ export function DatePicker({
             id={triggerId}
             disabled={disabled}
             data-slot="date-picker-trigger"
-            aria-label="Choose date"
+            aria-label={labels.openCalendar}
             className="me-1 inline-flex size-(--merino-control-h-sm) shrink-0 cursor-pointer items-center justify-center rounded-button border border-(--merino-control-edge) text-fg-muted hover:text-fg disabled:cursor-not-allowed disabled:text-fg-disabled pointer-coarse:size-(--merino-hit-min)"
           >
             <svg {...icon}>
@@ -378,6 +411,7 @@ export function DatePicker({
         </div>
         <BasePopover.Portal container={container}>
           <BasePopover.Positioner
+            ref={(popup) => takeOpenerSurface(popup, controlRef)}
             sideOffset={6}
             align="start"
             anchor={controlRef}
@@ -398,12 +432,12 @@ export function DatePicker({
                 "data-ending-style:[transition:opacity_var(--merino-exit-fade)_var(--merino-ease-exit),scale_var(--merino-exit-fade)_var(--merino-ease-exit)]",
               )}
             >
-              <BasePopover.Title className="sr-only">Choose a date</BasePopover.Title>
+              <BasePopover.Title className="sr-only">{labels.chooseDate}</BasePopover.Title>
               {picks.length > 0 ? (
                 <ul
                   data-slot="date-picker-quick-picks"
-                  aria-label="Quick picks"
-                  className="m-0 flex list-none flex-wrap gap-1.5 border-b border-border-subtle p-0 pb-3"
+                  aria-label={labels.quickPicks}
+                  className="m-0 flex list-none flex-wrap gap-1.5 border-b border-hairline p-0 pb-3"
                 >
                   {picks.map((pick) => (
                     <li key={pick.label}>
@@ -433,6 +467,7 @@ export function DatePicker({
                 max={max}
                 isDateDisabled={isDateDisabled}
                 today={today}
+                labels={labelsProp}
               />
             </BasePopover.Popup>
           </BasePopover.Positioner>

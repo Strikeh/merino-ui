@@ -2,7 +2,7 @@
 
 > Code with a file name, line numbers, marked lines and a Copy button; colours come from your own highlighter.
 
-Item `code-block` · component · category `data-display` · free (MIT)
+Item `code-block`, kind component, category `data-display`, free (MIT).
 
 ## When to use
 
@@ -12,7 +12,7 @@ Item `code-block` · component · category `data-display` · free (MIT)
 ## When not to use
 
 - A word or name of code inside a sentence; use a code element.
-- Code a person edits; use a code editor.
+- Code a person edits; use Code editor.
 
 ## Install
 
@@ -224,6 +224,9 @@ export function Example() {
 | `startLine` | `number` | `1` | Number of the first line, for an excerpt. |
 | `highlightLines` | `number[]` | `[]` | Line numbers to mark, counted as shown. |
 | `copyable` | `boolean` | `true` | Shows the Copy button. |
+| `copyLabel` | `string` | `"Copy"` | Label of the Copy button. |
+| `copiedLabel` | `string` | `"Copied"` | Its label for the two seconds after a copy. |
+| `failedLabel` | `string` | `"Could not copy"` | Its label when the clipboard refuses the write. |
 | `label` | `string` | `"Code"` | Name of the scrolling region when there is no file name. |
 | `className` | `string` |  | Merged last, so a Tailwind utility here overrides the default. |
 | `style` | `CSSProperties` |  | Applied to the root element. |
@@ -262,6 +265,6 @@ Fills its container; long lines scroll sideways and never wrap.
 
 Links to read next; none of them is installed with this item.
 
+- [Code editor](https://merino-ui.com/code-editor/markdown) (`code-editor`)
 - [Copy button](https://merino-ui.com/copy-button/markdown) (`copy-button`)
 - [Scroll area](https://merino-ui.com/scroll-area/markdown) (`scroll-area`)
-- [Kbd](https://merino-ui.com/kbd/markdown) (`kbd`)

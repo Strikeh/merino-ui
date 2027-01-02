@@ -17,7 +17,7 @@ export function Example() {
         <textarea
           id="account-notes"
           defaultValue="Prefers invoices in euros."
-          className="mt-1 block w-full rounded-control border border-(--merino-control-edge) bg-(--merino-field-bg) shadow-(--merino-field-shadow) p-2 text-ui-base text-fg"
+          className="mt-1 block w-full rounded-control border border-(--merino-field-border) bg-(--merino-field-bg) shadow-(--merino-field-shadow) p-2 text-ui-base text-fg"
         />
       </TabsPanel>
     </Tabs>

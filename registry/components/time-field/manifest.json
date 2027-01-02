@@ -6,6 +6,7 @@
   "tier": "free",
   "kind": "component",
   "category": "forms",
+  "buildsFor": [],
   "tags": ["time", "form", "input"],
   "keywords": [
     "time field",
@@ -102,6 +103,17 @@
       "type": "12 | 24",
       "default": "the locale's clock",
       "notes": "Forces a 12-hour or 24-hour clock instead of following the locale."
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "default": "\"9:30 AM\" or \"09:30\"",
+      "notes": "Text shown while the field is empty. The default follows the clock."
+    },
+    {
+      "name": "labels",
+      "type": "Partial<TimeFieldLabels>",
+      "notes": "The words of its own, for another language: showTimes (name of the button), noMatch (in the empty list) and notATime(example) (the error for typed text). Left out, a word is English, such as \"No matching time.\" Times follow locale."
     },
     {
       "name": "open",

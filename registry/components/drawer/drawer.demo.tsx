@@ -32,9 +32,13 @@ export function Demo({ open }: { open?: boolean }) {
             Narrow the project list by status, owner and last update.
           </DrawerDescription>
           <ul className="grid gap-2 text-ui-base text-fg">
-            <li className="rounded-control border border-border px-3 py-2">Status: active</li>
-            <li className="rounded-control border border-border px-3 py-2">Owner: anyone</li>
-            <li className="rounded-control border border-border px-3 py-2">
+            <li className="rounded-control border border-(--merino-control-edge) bg-fill px-3 py-2">
+              Status: active
+            </li>
+            <li className="rounded-control border border-(--merino-control-edge) bg-fill px-3 py-2">
+              Owner: anyone
+            </li>
+            <li className="rounded-control border border-(--merino-control-edge) bg-fill px-3 py-2">
               Updated: last 30 days
             </li>
           </ul>
@@ -75,10 +79,10 @@ export function Demo({ open }: { open?: boolean }) {
             {orders.map((order) => (
               <li
                 key={order.id}
-                className="flex justify-between gap-3 rounded-control border border-border px-3 py-2"
+                className="flex justify-between gap-3 rounded-control border border-(--merino-control-edge) bg-fill px-3 py-2"
               >
                 <span>
-                  {order.id} · {order.customer}
+                  {order.id} <span className="ms-3">{order.customer}</span>
                 </span>
                 <span className="text-fg-muted tabular-nums">{order.total}</span>
               </li>

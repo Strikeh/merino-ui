@@ -14,11 +14,14 @@ export function Example() {
           #2041
         </HoverCardTrigger>
         <HoverCardContent align="start" size="lg">
-          <p className="font-code text-ui-xs text-fg-muted">harbour/web · #2041</p>
+          <p className="font-code text-ui-xs text-fg-muted">harbour/web #2041</p>
           <p className="font-(--merino-weight-medium)">CSV export drops rows after 10,000</p>
           <p className="flex items-center gap-2 text-ui-sm text-fg-muted">
-            <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-warning" />
-            In progress · assigned to Tomas Brandt · updated 2 hours ago
+            <span
+              aria-hidden="true"
+              className="size-2 shrink-0 rounded-full bg-(--merino-warning-mark,var(--merino-warning))"
+            />
+            In progress, assigned to Tomas Brandt. Updated 2 hours ago.
           </p>
         </HoverCardContent>
       </HoverCard>

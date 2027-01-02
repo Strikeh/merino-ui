@@ -6,8 +6,17 @@
   "tier": "free",
   "kind": "component",
   "category": "forms",
+  "buildsFor": [],
   "tags": ["radio", "form", "selection", "group"],
-  "keywords": ["radio buttons", "single choice", "option group", "plan picker", "exclusive choice"],
+  "keywords": [
+    "radio buttons",
+    "single choice",
+    "option group",
+    "plan picker",
+    "choose a plan",
+    "exclusive choice",
+    "choose one"
+  ],
   "dependencies": ["@base-ui/react"],
   "registryDependencies": ["merino-ui-foundation", "merino-ui-core"],
   "files": [

@@ -1,0 +1,20 @@
+[
+  "<circle cx=\"8\" cy=\"8\" r=\"6\" />",
+  "<path d=\"M8 3.5v9M3.5 8h9\" />",
+  "act(() => void vi.advanceTimersByTime(ms));",
+  "await userEvent.setup().tab();",
+  "className={cn(\"size-4\", className)}",
+  "const [said, setSaid] = useState(\"\");",
+  "const [still, setStill] = useState(false);",
+  "const measure = useCallback(",
+  "const measure = useCallback(() => {",
+  "const mirrored = \"[[dir=rtl]_&:not([dir=rtl]_[dir=ltr]_*)]:-scale-x-100\";",
+  "const mounted = useRef(true);",
+  "const user = userEvent.setup();",
+  "if (!mounted.current) return;",
+  "if (event.defaultPrevented) return;",
+  "if (event.pointerType !== \"mouse\") return;",
+  "mounted.current = false;",
+  "return () => clearTimeout(timer);",
+  "const timer = setTimeout("
+]

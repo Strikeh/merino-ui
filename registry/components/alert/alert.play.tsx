@@ -23,7 +23,9 @@ export function Sample({ value }: { value: string | number }) {
   return (
     <span
       className={`block h-6 w-14 rounded-control border ${
-        value === "outline" ? "border-border-strong bg-surface" : "border-border bg-surface-active"
+        value === "outline"
+          ? "border-border-strong bg-surface"
+          : "border-hairline bg-surface-active"
       }`}
     />
   );

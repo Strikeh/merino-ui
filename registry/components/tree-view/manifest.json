@@ -6,6 +6,7 @@
   "tier": "free",
   "kind": "component",
   "category": "data-display",
+  "buildsFor": [],
   "tags": ["tree", "folders", "nested", "navigation"],
   "keywords": ["tree view", "file tree", "folder tree", "nested list", "hierarchy", "outline"],
   "dependencies": ["@base-ui/react"],
@@ -149,7 +150,7 @@
     "The current row carries aria-current=\"true\", or \"page\" when it is a link.",
     "Focus draws inside the row, because a folding group clips anything outside it."
   ],
-  "motion": "Groups fold open with the fold-open recipe, rows growing from 0fr to 1fr with a fade, and the chevron turns on the toggle spring. With reduced motion only the fade remains.",
+  "motion": "Groups open over the opening time, longer for a long one, while their rows fade in and move down into place, and the chevron turns with them; they close faster. With reduced motion the rows fade in with the height already there, and a group closes at once.",
   "responsive": "Fills its container; each level indents by 1.25rem and long labels truncate.",
   "notesForAI": [
     "Give every row that can be current a unique value; rows with children only open and close.",

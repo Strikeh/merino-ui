@@ -6,6 +6,7 @@
   "tier": "free",
   "kind": "component",
   "category": "ai",
+  "buildsFor": ["ai-product"],
   "tags": ["ai", "feedback", "chat", "rating"],
   "keywords": ["thumbs up down", "rate answer", "ai feedback", "like dislike", "response rating"],
   "dependencies": ["@base-ui/react"],
@@ -14,8 +15,7 @@
     "merino-ui-core",
     "button",
     "textarea",
-    "check-draw",
-    "fold-open"
+    "check-draw"
   ],
   "files": [
     {
@@ -85,6 +85,11 @@
       "notes": "Shown after sending."
     },
     {
+      "name": "labels",
+      "type": "Partial<AnswerFeedbackLabels>",
+      "notes": "The other words, for another language: good and bad (names of the thumbs), reasons (name of the chips as a group), note and send. Left out, a word is English: \"Good answer\", \"Bad answer\", \"What was wrong\", \"Note (optional)\" and \"Send\"."
+    },
+    {
       "name": "className",
       "type": "string",
       "notes": "Merged last onto the root element."
@@ -124,7 +129,7 @@
     "Thumbs down says whether its reasons are expanded; the folded panel is inert.",
     "The thanks is announced by a status region, and focus returns to the thumb after Send."
   ],
-  "motion": "The reasons fold open and closed with the fold-open recipe, and the check draws with check-draw. With reduced motion both only fade.",
+  "motion": "The reasons fold open over the opening time while their content fades and moves into place, and close faster; a press halfway turns back from there. The check draws with check-draw. With reduced motion both only fade in, and the reasons close at once.",
   "responsive": "Chips wrap; the note fills the width of the container.",
   "notesForAI": [
     "onSubmit is where you store the feedback; nothing is sent anywhere by itself.",

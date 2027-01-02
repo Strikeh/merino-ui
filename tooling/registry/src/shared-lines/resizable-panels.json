@@ -1,1 +1,8 @@
-["inputRef={findableSliderInput}"]
+[
+  "hook: \"--merino-hairline\",",
+  "inputRef={findableSliderInput}",
+  "const inherited = useDirection();",
+  "const { container } = render(<Controlled />);",
+  "await userEvent.click(screen.getByRole(\"button\", { name: \"Apply\" }));",
+  "const round = (value: number) => Math.round(value * 100) / 100;"
+]

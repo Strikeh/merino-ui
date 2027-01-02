@@ -2,7 +2,7 @@
 
 > A quiet placeholder block, text lines or circle that holds the shape of content while it loads.
 
-Item `skeleton` · component · category `feedback` · free (MIT)
+Item `skeleton`, kind component, category `feedback`, free (MIT).
 
 ## When to use
 
@@ -95,7 +95,7 @@ export function Example() {
       </div>
       <button
         type="button"
-        className="inline-flex h-9 w-fit items-center rounded-button border border-border bg-surface px-3 text-ui-base text-fg hover:bg-surface-hover pointer-coarse:min-h-(--merino-hit-min)"
+        className="inline-flex h-9 w-fit items-center rounded-button border border-(--merino-control-edge) bg-fill px-3 text-ui-base text-fg hover:bg-fill-hover pointer-coarse:min-h-(--merino-hit-min)"
         onClick={() => setLoaded((value) => !value)}
       >
         {loaded ? "Show placeholder" : "Finish loading"}
@@ -147,7 +147,7 @@ export function Example() {
       role="status"
       aria-busy="true"
       aria-label="Loading article"
-      className="grid max-w-sm gap-3 rounded-card border border-border p-4"
+      className="grid max-w-sm gap-3 rounded-card border border-hairline p-4"
     >
       <Skeleton animated={false} className="h-40" />
       <Skeleton shape="text" animated={false} className="w-2/3" />

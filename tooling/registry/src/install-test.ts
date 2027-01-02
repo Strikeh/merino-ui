@@ -40,8 +40,8 @@ export interface InstallTestOptions {
 export interface ProServer {
   /** Answers every request under `/r/pro/`. */
   handle(request: Request): Promise<Response>;
-  /** Environment for the shadcn CLI: the variable the `components.json` header reads. */
-  env: Record<string, string>;
+  /** Environment for one install's shadcn CLI: the variable the `components.json` header reads. */
+  env(): Promise<Record<string, string>>;
   /** What is wrong with one installed Pro file, or null. */
   checkInstalled(id: string, content: string): string | null;
   /** Checks made over HTTP at the served address before any install; the problems found. */
@@ -106,7 +106,7 @@ const componentsJson = (css: string, baseUrl: string, withPro: boolean) =>
   });
 
 /** A fresh app laid out as the framework's own starter lays it out. */
-function fixtureFiles(
+export function fixtureFiles(
   fixture: FixtureName,
   baseUrl: string,
   withPro: boolean,
@@ -205,7 +205,7 @@ export default function Page() {
   };
 }
 
-function writeTree(root: string, files: Record<string, string>): void {
+export function writeTree(root: string, files: Record<string, string>): void {
   for (const [file, content] of Object.entries(files)) {
     const target = path.join(root, file);
     mkdirSync(path.dirname(target), { recursive: true });
@@ -214,7 +214,7 @@ function writeTree(root: string, files: Record<string, string>): void {
 }
 
 /** Async because the registry server lives in this process and must answer while the CLI runs. */
-function run(
+export function run(
   label: string,
   command: string,
   args: string[],
@@ -288,7 +288,7 @@ async function runCase(
     ["add", ...addArgs, "--yes", "--overwrite", "--cwd", dir],
     dir,
     log,
-    pro?.env,
+    await pro?.env(),
   );
 
   // Every file the registry says it installs must exist, in the one folder.
@@ -478,7 +478,7 @@ const headersOf = (request: IncomingMessage): Headers => {
 };
 
 /** Serves the public output over HTTP so shadcn reads it exactly as it would from a host. */
-async function serve(
+export async function serve(
   render: (baseUrl: string) => Map<string, string>,
   pro: () => ProServer | undefined,
 ): Promise<{ baseUrl: string; files: Map<string, string>; server: Server }> {

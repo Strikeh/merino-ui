@@ -3,5 +3,12 @@
   "selector: '[data-slot=\"tabs-indicator\"][data-variant=\"line\"]',",
   "{ press: \"ArrowRight\", expectFocus: '[data-slot=\"tabs-tab\"]:nth-child(2)' },",
   "{ press: \"Tab\", expectFocus: '[data-slot=\"tabs-tab\"][aria-selected=\"true\"]' },",
-  "(node: HTMLDivElement | null) => {"
+  "(node: HTMLDivElement | null) => {",
+  "const style = getComputedStyle(bar);",
+  "px(style.paddingRight) +",
+  "px(style.borderLeftWidth) +",
+  "const [width, setWidth] = useState(0);",
+  "const observer = new ResizeObserver(measure);",
+  "const parts: ReactNode[] = [];",
+  "for (const child of Children.toArray(children)) {"
 ]

@@ -2,7 +2,7 @@
 
 > A radio or checkbox group drawn as cards, each with a title, a hint and an optional price.
 
-Item `choice-cards` · component · category `forms` · free (MIT)
+Item `choice-cards`, kind component, category `forms`, free (MIT).
 
 ## When to use
 

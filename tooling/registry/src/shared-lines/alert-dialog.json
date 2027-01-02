@@ -26,5 +26,8 @@
   "expect((await axeViolations(document.body)).join()).toContain(\"aria-dialog-name\");",
   "<AlertDialogCancel>Cancel</AlertDialogCancel>",
   "<AlertDialogContent size=\"md\">",
-  "<AlertDialogTitle>Delete Harbour?</AlertDialogTitle>"
+  "<AlertDialogTitle>Delete Harbour?</AlertDialogTitle>",
+  "<AlertDialogDescription>",
+  "</AlertDialogDescription>",
+  "<AlertDialogCancel>Keep editing</AlertDialogCancel>"
 ]

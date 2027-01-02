@@ -22,10 +22,13 @@ export function Example() {
       <ContextMenu>
         <ContextMenuTrigger
           aria-label="Canvas, right click for view options"
-          className="grid h-40 place-items-center border border-border-strong bg-surface-sunken text-ui-sm text-fg-muted"
+          className="grid h-40 place-items-center border border-(--merino-control-edge) bg-surface-sunken text-ui-sm text-fg-muted"
         >
-          Canvas · {zoom}%{grid ? " · grid" : ""}
-          {rulers ? " · rulers" : ""}
+          <span className="flex gap-3">
+            <span>Canvas {zoom}%</span>
+            {grid ? <span>Grid on</span> : null}
+            {rulers ? <span>Rulers on</span> : null}
+          </span>
         </ContextMenuTrigger>
         <ContextMenuContent>
           <ContextMenuGroup>

@@ -6,6 +6,7 @@
   "tier": "free",
   "kind": "component",
   "category": "overlays",
+  "buildsFor": [],
   "tags": ["popover", "overlay", "floating", "panel"],
   "keywords": [
     "popover",

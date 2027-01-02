@@ -38,7 +38,7 @@ export function Example() {
         id="billing-email"
         type="email"
         defaultValue="accounts@acme.example"
-        className="h-9 rounded-control border border-(--merino-control-edge) bg-(--merino-field-bg) shadow-(--merino-field-shadow) px-3 text-ui-base text-fg pointer-coarse:min-h-(--merino-hit-min)"
+        className="h-9 rounded-control border border-(--merino-field-border) bg-(--merino-field-bg) shadow-(--merino-field-shadow) px-3 text-ui-base text-fg pointer-coarse:min-h-(--merino-hit-min)"
       />
     </div>
   );

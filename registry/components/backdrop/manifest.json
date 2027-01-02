@@ -1,0 +1,116 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "backdrop",
+  "title": "Backdrop",
+  "description": "A picture with a readable glass panel on it: blur, three strengths, and a solid fallback where glass would be hard to read.",
+  "tier": "free",
+  "kind": "component",
+  "category": "layout",
+  "buildsFor": [],
+  "tags": ["glass", "backdrop", "surface", "picture"],
+  "keywords": [
+    "glass",
+    "glassmorphism",
+    "frosted glass",
+    "background image",
+    "hero",
+    "blur",
+    "overlay panel",
+    "photo background"
+  ],
+  "dependencies": ["@base-ui/react"],
+  "registryDependencies": ["merino-ui-foundation", "merino-ui-core"],
+  "files": [
+    {
+      "path": "backdrop.tsx"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "A sign-in, welcome or booking panel that sits on a photo or artwork.",
+    "A region where the parts you already use should turn to glass without copies."
+  ],
+  "whenNotToUse": [
+    "Long reading or dense tables; use a solid Card or the dense strength.",
+    "A photo card whose words lie on the photo itself; use Card with CardOverlay."
+  ],
+  "examples": [
+    {
+      "title": "Strengths",
+      "note": "Clear, balanced and dense panels on one picture. Balanced is the standard.",
+      "demo": "strengths.example.tsx"
+    },
+    {
+      "title": "Menus and popups",
+      "note": "A select and a popover opened on the glass are glass too.",
+      "demo": "overlays.example.tsx"
+    }
+  ],
+  "related": ["card", "dialog"],
+  "props": [
+    {
+      "name": "src",
+      "type": "string",
+      "notes": "Backdrop: the picture behind the glass. Without one it draws a quiet plain ground."
+    },
+    {
+      "name": "alt",
+      "type": "string",
+      "default": "\"\"",
+      "notes": "Backdrop: what the picture shows. Leave it empty for decoration."
+    },
+    {
+      "name": "strength",
+      "type": "\"clear\" | \"balanced\" | \"dense\"",
+      "notes": "Backdrop: sets data-glass, how much of the picture comes through. Without it the surrounding value, balanced by default."
+    },
+    {
+      "name": "render",
+      "type": "ReactElement | (props, state) => ReactElement",
+      "notes": "Backdrop: render as another element, such as a section or main."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "Both parts: merged last, so a Tailwind utility overrides the default."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "notes": "Both parts: applied to the element."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLElement>",
+      "notes": "React 19 ref prop on both parts."
+    }
+  ],
+  "settings": [
+    {
+      "prop": "strength",
+      "label": "Strength",
+      "start": "balanced"
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "Tab, Shift+Tab",
+      "action": "Backdrop and its panel are not tab stops; the controls inside are, in reading order."
+    }
+  ],
+  "accessibility": [
+    "Backdrop and BackdropPanel have no role; give the panel's heading a level that fits the page.",
+    "Text on the glass panel keeps 4.5:1 and marks 3:1 over any picture, in light and dark, at every strength.",
+    "The panel turns solid without backdrop-filter, with reduced transparency, more contrast and forced colours.",
+    "Text placed on the picture outside a panel gets no such guarantee: keep words and controls on the panel."
+  ],
+  "motion": "Neither part animates, so reduced motion changes nothing.",
+  "responsive": "Backdrop fills its container and is at least --merino-backdrop-height tall, 24rem unless set; a taller panel makes it taller. The panel is at most 24rem wide and narrows with the Backdrop.",
+  "notesForAI": [
+    "Put content in BackdropPanel; any Merino component inside turns to glass, so never restyle it for glass.",
+    "Use one panel per group and do not nest panels: an inner card only tints, it does not blur again.",
+    "For glass outside a Backdrop set data-surface=\"glass\" on any element and data-pane on your own panels.",
+    "Keep the main button variant=\"primary\": it stays solid on glass."
+  ],
+  "phoneHeight": 600
+}

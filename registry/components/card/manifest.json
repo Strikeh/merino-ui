@@ -6,6 +6,7 @@
   "tier": "free",
   "kind": "component",
   "category": "layout",
+  "buildsFor": [],
   "tags": ["card", "surface", "container", "panel"],
   "keywords": [
     "tile",

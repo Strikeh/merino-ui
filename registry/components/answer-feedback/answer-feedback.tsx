@@ -6,11 +6,10 @@ import { mergeProps } from "@base-ui/react/merge-props";
 import { Toggle } from "@base-ui/react/toggle";
 import { ToggleGroup } from "@base-ui/react/toggle-group";
 import { useRender } from "@base-ui/react/use-render";
-import { cn, useControllableState } from "@merino-ui/core";
+import { cn, foldContent, foldRows, useControllableState, useFold } from "@merino-ui/core";
 import { Button } from "../button/button";
 import { Textarea } from "../textarea/textarea";
 import "../../motion/check-draw/check-draw.css";
-import "../../motion/fold-open/fold-open.css";
 
 export type Rating = "up" | "down";
 
@@ -19,6 +18,17 @@ export interface Feedback {
   /** The chosen reason chips; empty for a thumbs up. */
   reasons: string[];
   note: string;
+}
+
+export interface AnswerFeedbackLabels {
+  /** Name of the thumbs up. */
+  good: string;
+  /** Name of the thumbs down. */
+  bad: string;
+  /** Names the reason chips as a group. */
+  reasons: string;
+  note: string;
+  send: string;
 }
 
 export interface AnswerFeedbackProps extends Omit<
@@ -37,12 +47,22 @@ export interface AnswerFeedbackProps extends Omit<
   label?: string;
   /** Shown once the feedback is sent. */
   thanks?: string;
+  /** The other words, for another language. */
+  labels?: Partial<AnswerFeedbackLabels>;
   className?: string;
   style?: CSSProperties;
   ref?: Ref<HTMLDivElement>;
   /** Renders the root as another element. */
   render?: useRender.RenderProp;
 }
+
+const defaultLabels: AnswerFeedbackLabels = {
+  good: "Good answer",
+  bad: "Bad answer",
+  reasons: "What was wrong",
+  note: "Note (optional)",
+  send: "Send",
+};
 
 const defaultReasons = ["Wrong facts", "Missed the question", "Too long", "Too vague"];
 
@@ -78,12 +98,14 @@ export function AnswerFeedback({
   reasons = defaultReasons,
   label = "Rate this answer",
   thanks = "Thanks for the feedback",
+  labels: labelsProp,
   className,
   style,
   ref,
   render,
   ...props
 }: AnswerFeedbackProps) {
+  const labels = { ...defaultLabels, ...labelsProp };
   const [value, setValue] = useControllableState<Rating | null>({
     value: valueProp,
     defaultValue,
@@ -94,6 +116,7 @@ export function AnswerFeedback({
   const [note, setNote] = useState("");
   const down = useRef<HTMLButtonElement>(null);
   const panel = useId();
+  const fold = useFold<HTMLDivElement>();
   const open = value === "down" && sent !== "down";
   const thanked = value !== null && sent === value;
 
@@ -136,13 +159,13 @@ export function AnswerFeedback({
                 onValueChange={(next) => rate(next[0] ?? null)}
                 className="flex gap-0.5"
               >
-                <Toggle value="up" aria-label="Good answer" className={thumbClass}>
+                <Toggle value="up" aria-label={labels.good} className={thumbClass}>
                   <Thumb />
                 </Toggle>
                 <Toggle
                   ref={down}
                   value="down"
-                  aria-label="Bad answer"
+                  aria-label={labels.bad}
                   aria-expanded={open}
                   aria-controls={panel}
                   className={thumbClass}
@@ -165,19 +188,19 @@ export function AnswerFeedback({
             </div>
             <div
               id={panel}
+              ref={fold}
               data-slot="answer-feedback-panel"
-              data-merino-fold
               data-state={open ? "open" : "closed"}
               inert={!open}
               // Gives back the padding below, so the chips line up with the thumbs' row.
-              className="-mx-1"
+              className={cn(foldRows, foldContent, "-mx-1")}
             >
-              <div data-merino-fold-content>
+              <div className="min-h-0 overflow-hidden">
                 {/* The padding keeps focus rings inside the clipped fold. */}
                 <div className="flex flex-col items-start gap-2.5 p-1 pt-3">
                   <ToggleGroup
                     multiple
-                    aria-label="What was wrong"
+                    aria-label={labels.reasons}
                     value={chosen}
                     onValueChange={(next) => setChosen(next)}
                     className="flex flex-wrap gap-1.5"
@@ -193,14 +216,14 @@ export function AnswerFeedback({
                     ))}
                   </ToggleGroup>
                   <Textarea
-                    label="Note (optional)"
+                    label={labels.note}
                     size="sm"
                     rows={2}
                     value={note}
                     onValueChange={setNote}
                   />
                   <Button variant="primary" size="sm" onClick={send}>
-                    Send
+                    {labels.send}
                   </Button>
                 </div>
               </div>

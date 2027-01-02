@@ -15,6 +15,10 @@
       "types": "./dist/brand.d.ts",
       "default": "./dist/brand.js"
     },
+    "./looks": {
+      "types": "./dist/looks.d.ts",
+      "default": "./dist/looks.js"
+    },
     "./brand-record": {
       "types": "./dist/brand-record.d.ts",
       "default": "./dist/brand-record.js"

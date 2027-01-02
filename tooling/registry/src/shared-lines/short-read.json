@@ -1,5 +1,9 @@
 [
   "const setting = element.closest(\"[data-motion]\")?.getAttribute(\"data-motion\");",
   "useIsomorphicLayoutEffect,",
-  "usePrefersReducedMotion,"
+  "usePrefersReducedMotion,",
+  "for (const item of items)",
+  "/** The nearest data-motion switch wins over the system setting, as the foundation's tokens do. */",
+  "const labels = { ...defaultLabels, ...labelsProp };",
+  "const runRef = useRef(run);"
 ]

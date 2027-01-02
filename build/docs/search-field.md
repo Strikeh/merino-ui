@@ -2,7 +2,7 @@
 
 > A search input with a search icon, a clear button and an optional key hint that focuses it from anywhere on the page.
 
-Item `search-field` · component · category `forms` · free (MIT)
+Item `search-field`, kind component, category `forms`, free (MIT).
 
 ## When to use
 

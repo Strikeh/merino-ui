@@ -1,0 +1,5 @@
+[
+  "hook: \"--merino-hairline\",",
+  "const [direction, directionRef] = useElementDirection(inherited, ref);",
+  "afterEach(() => vi.restoreAllMocks());"
+]

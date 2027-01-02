@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
-import { openItem } from "./helpers";
+import { alphaOf } from "./glass-helpers";
+import { openItem, settled } from "./helpers";
 
 // Intent: the ring shows the real share of a panel whose content loads, leaves or reflows, and the button
 // leaves once nothing scrolls, all without the reader scrolling again. The unit tests fake the layout,
@@ -60,4 +61,15 @@ test("the button leaves when the content shrinks until nothing scrolls", async (
   await expect(button(page)).toBeHidden();
   await expect(button(page)).toHaveAttribute("inert", "");
   expect(await ring(page)).toBe(0);
+});
+
+// Intent: what covers content on a solid page covers it on glass too (docs/tokens.md, Glass).
+test("hides the page behind itself on glass", async ({ page }) => {
+  await page.goto("/?item=back-to-top&bare=1&motion=reduced&surface=glass&theme=dark&pane=1");
+  await page.waitForSelector("html[data-ready]");
+  // The surface fades in, and a half-faded fill still reads as opaque.
+  await settled(page);
+  await panel(page).evaluate((el) => el.scrollTo({ top: 400, behavior: "instant" }));
+  await expect(button(page)).toBeVisible();
+  await expect.poll(() => alphaOf(button(page))).toBeGreaterThanOrEqual(0.9);
 });

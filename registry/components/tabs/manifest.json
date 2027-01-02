@@ -6,6 +6,7 @@
   "tier": "free",
   "kind": "component",
   "category": "navigation",
+  "buildsFor": [],
   "tags": ["tabs", "navigation", "panels"],
   "keywords": ["tab bar", "tabbed", "segmented panels", "switch view", "sections"],
   "dependencies": ["@base-ui/react"],
@@ -196,7 +197,7 @@
     "Disabled tabs stay visible with aria-disabled; focus can reach them but they never select.",
     "With more, the More button sits beside the tablist, not inside it, and its text includes the count (More 2). Folded tabs are menu items; the selected tab is never folded, so its panel keeps its label, and a screen reader reads its whole name when the text is shortened."
   ],
-  "motion": "The indicator slides to the selected tab with --merino-spring-layout; the pill also resizes to it, and the line look is a short thread under its middle. With reduced motion it jumps to the new tab with no movement.",
+  "motion": "The indicator slides to the selected tab with --merino-spring-layout; the pill also resizes to it, and the line look is a short line under its middle. With reduced motion it jumps to the new tab with no movement.",
   "responsive": "The list keeps its tabs on one line and never wraps. Set more to fold the tabs that do not fit into a More menu; without it, wrap TabsList in an overflow container, where the list stays as wide as its tabs and the tab that takes keyboard focus scrolls fully into view. Tabs reach 44 px tall on touch screens.",
   "notesForAI": [
     "Compose Tabs, TabsList, TabsTab and TabsPanel; every TabsTab needs a value that matches one TabsPanel.",

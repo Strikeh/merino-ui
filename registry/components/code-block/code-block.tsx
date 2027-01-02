@@ -25,6 +25,12 @@ export interface CodeBlockProps extends Omit<HTMLAttributes<HTMLDivElement>, "ch
   highlightLines?: number[];
   /** Shows the Copy button. */
   copyable?: boolean;
+  /** Label of the Copy button. Defaults to "Copy". */
+  copyLabel?: string;
+  /** Its label for the two seconds after a copy. Defaults to "Copied". */
+  copiedLabel?: string;
+  /** Its label when the clipboard refuses the write. Defaults to "Could not copy". */
+  failedLabel?: string;
   /** Name of the scrolling region when there is no file name. */
   label?: string;
   className?: string;
@@ -42,6 +48,9 @@ export function CodeBlock({
   startLine = 1,
   highlightLines = [],
   copyable = true,
+  copyLabel,
+  copiedLabel,
+  failedLabel,
   label = "Code",
   className,
   ref,
@@ -61,7 +70,7 @@ export function CodeBlock({
       data-slot="code-block"
       data-language={language}
       className={cn(
-        "flex w-full min-w-0 flex-col overflow-hidden rounded-card border border-border bg-surface-sunken text-fg",
+        "flex w-full min-w-0 flex-col overflow-hidden rounded-card border border-(--merino-control-edge) bg-fill text-fg",
         className,
       )}
       {...props}
@@ -69,7 +78,7 @@ export function CodeBlock({
       {header ? (
         <div
           data-slot="code-block-header"
-          className="flex min-h-11 items-center justify-between gap-3 border-b border-border ps-4 pe-1.5"
+          className="flex min-h-11 items-center justify-between gap-3 ps-4 pe-1.5"
         >
           <span
             data-slot="code-block-file"
@@ -77,7 +86,16 @@ export function CodeBlock({
           >
             {fileName}
           </span>
-          {copyable ? <CopyButton value={code} variant="ghost" size="sm" /> : null}
+          {copyable ? (
+            <CopyButton
+              value={code}
+              copyLabel={copyLabel}
+              copiedLabel={copiedLabel}
+              failedLabel={failedLabel}
+              variant="ghost"
+              size="sm"
+            />
+          ) : null}
         </div>
       ) : null}
       <ScrollArea orientation="horizontal" fade={false} aria-label={fileName ?? label}>

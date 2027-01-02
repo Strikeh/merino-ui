@@ -2,7 +2,7 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
-import { axeViolations, describeContract } from "../../contract/harness";
+import { axeViolations, describeContract, describeHandOver } from "../../contract/harness";
 import {
   Tooltip,
   TooltipContent,
@@ -147,6 +147,33 @@ describe("keyboard", () => {
     await userEvent.tab();
     expect(document.activeElement).toBe(screen.getByRole("button", { name: "After" }));
   });
+});
+
+// Intent: "menus, dialogs and tooltips that portal out take the surface of where they open", also
+// where two controls share one tooltip, leave its description off and hand it over while it is open.
+describeHandOver({
+  delay: "the provider's",
+  render: (second) => (
+    <TooltipProvider delay={0}>
+      <Tooltip>
+        <div data-surface="solid">
+          <TooltipTrigger aria-describedby={undefined}>First</TooltipTrigger>
+        </div>
+        <div data-surface="glass" data-glass="dense">
+          {second ? <TooltipTrigger aria-describedby={undefined}>Second</TooltipTrigger> : null}
+        </div>
+        <TooltipContent>Shared</TooltipContent>
+      </Tooltip>
+      <Tooltip>
+        <TooltipTrigger>Other</TooltipTrigger>
+        <TooltipContent>Unrelated</TooltipContent>
+      </Tooltip>
+    </TooltipProvider>
+  ),
+  role: "tooltip",
+  positioner: "tooltip-positioner",
+  open: (control) => userEvent.hover(control),
+  close: (control) => userEvent.unhover(control),
 });
 
 describe("axe", () => {
