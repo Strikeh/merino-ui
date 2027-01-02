@@ -17,11 +17,14 @@ import { CoverCanvas } from "../../../registry/covers/canvas";
 import lockup from "./lockup.svg?raw";
 import { themeAttributes, themeSnippet } from "./theme-export";
 import { AccentSwatch } from "./accent-swatch";
+import { glassPictures, type GlassPicture } from "./glass-pictures";
 
 interface View {
   item: string | null;
   /** Shows the item's cover scene, bare, instead of its demo: how the docs overview draws its tile. */
   cover: boolean;
+  /** With `cover`, shows the scene the item page's drawing is read from, where the cover file has one. */
+  drawing: boolean;
   /** The example or fixture to show instead of the demo, named without `.example.tsx` or `.fixture.tsx`. */
   example: string | null;
   theme: (typeof themes)[number];
@@ -38,7 +41,16 @@ interface View {
   bare: boolean;
   /** Phone shows the canvas in a 390 px frame, a real viewport, so media queries respond. */
   width: "desktop" | "phone";
+  /** Glass is reached by URL only: `?surface=glass&picture=night&strength=dense&pane=1`. */
+  surface: "solid" | "glass";
+  strength: "clear" | "balanced" | "dense";
+  picture: GlassPicture;
+  /** Stands a bare demo on one glass panel, as a page would hold it. */
+  pane: boolean;
 }
+
+const strengths = ["clear", "balanced", "dense"] as const;
+const pictureNames = Object.keys(glassPictures) as GlassPicture[];
 
 const defaultRadius = "10";
 
@@ -55,6 +67,7 @@ function readView(): View {
   return {
     item: q.get("item"),
     cover: q.get("cover") === "1",
+    drawing: q.get("drawing") === "1",
     example: q.get("example"),
     theme: pick(q.get("theme"), themes, "system"),
     accent: pick(q.get("accent"), accents, "neutral"),
@@ -66,6 +79,10 @@ function readView(): View {
     accentsView: q.get("view") === "accents",
     bare: q.get("bare") === "1",
     width: pick(q.get("width"), ["desktop", "phone"] as const, "desktop"),
+    surface: pick(q.get("surface"), ["solid", "glass"] as const, "solid"),
+    strength: pick(q.get("strength"), strengths, "balanced"),
+    picture: pick(q.get("picture"), pictureNames, "evening"),
+    pane: q.get("pane") === "1",
   };
 }
 
@@ -74,6 +91,7 @@ function search(view: View): string {
   const q = new URLSearchParams();
   if (view.item) q.set("item", view.item);
   if (view.cover) q.set("cover", "1");
+  if (view.drawing) q.set("drawing", "1");
   if (view.example) q.set("example", view.example);
   if (view.theme !== "system") q.set("theme", view.theme);
   if (view.accent !== "neutral") q.set("accent", view.accent);
@@ -85,6 +103,10 @@ function search(view: View): string {
   if (view.accentsView) q.set("view", "accents");
   if (view.bare) q.set("bare", "1");
   if (view.width !== "desktop") q.set("width", view.width);
+  if (view.surface === "glass") q.set("surface", view.surface);
+  if (view.strength !== "balanced") q.set("strength", view.strength);
+  if (view.picture !== "evening") q.set("picture", view.picture);
+  if (view.pane) q.set("pane", "1");
   return `?${q.toString()}`;
 }
 
@@ -98,6 +120,13 @@ function applyView(view: View, root: HTMLElement = document.documentElement): vo
   set("data-density", view.density === "compact" ? null : view.density);
   set("data-motion", view.motion === "system" ? null : view.motion);
   set("data-motion-feel", view.feel === "calm" ? null : view.feel);
+  const glass = view.surface === "glass";
+  set("data-surface", glass ? "glass" : null);
+  set("data-glass", view.strength === "balanced" ? null : view.strength);
+  // On the body, which paints its own colour over whatever <html> shows.
+  root.ownerDocument.body.style.background = glass
+    ? `url("${glassPictures[view.picture]}") center / cover fixed`
+    : "";
 }
 
 const kindLabels: Record<ItemKind, string> = {
@@ -378,15 +407,24 @@ export function App() {
     return (
       <>
         {pageWideCss ? <style>{pageWideCss}</style> : null}
-        <CoverCanvas {...cover} />
+        <CoverCanvas
+          Scene={(view.drawing && cover.Drawing) || cover.Scene}
+          {...(cover.width ? { width: cover.width } : {})}
+        />
       </>
     );
   }
   if (view.bare) {
     return (
-      <div className="min-h-dvh bg-bg text-fg">
+      <div className={`min-h-dvh text-fg ${view.surface === "glass" ? "" : "bg-bg"}`}>
         <main className="flex flex-col gap-8 p-4 sm:p-8" data-testid="stage">
-          {stage}
+          {view.pane ? (
+            <div data-pane="" className="rounded-card border border-hairline bg-surface p-4 sm:p-6">
+              {stage}
+            </div>
+          ) : (
+            stage
+          )}
         </main>
       </div>
     );

@@ -10,7 +10,7 @@ export function Example() {
   return (
     <div
       ref={setPanel}
-      className="flex flex-col gap-3 rounded-card border border-border bg-bg p-4 text-fg"
+      className="flex flex-col gap-3 rounded-card border border-hairline bg-bg p-4 text-fg"
     >
       <ThemeToggle
         look="icons"

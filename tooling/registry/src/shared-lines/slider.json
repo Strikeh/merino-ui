@@ -1,4 +1,5 @@
 [
   "\"data-disabled:cursor-not-allowed data-disabled:opacity-60\",",
-  "thumbLabels={[\"Lowest price\", \"Highest price\"]}"
+  "thumbLabels={[\"Lowest price\", \"Highest price\"]}",
+  "for (const side of [-1, 1]) {"
 ]

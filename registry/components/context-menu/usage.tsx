@@ -9,7 +9,7 @@ import {
 export function FileRow() {
   return (
     <ContextMenu>
-      <ContextMenuTrigger className="rounded-control border border-border px-3 py-2">
+      <ContextMenuTrigger className="rounded-control border border-(--merino-control-edge) bg-fill px-3 py-2">
         Quarterly report.pdf
       </ContextMenuTrigger>
       <ContextMenuContent>

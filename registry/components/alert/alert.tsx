@@ -32,19 +32,19 @@ const toneIcon: Record<Exclude<AlertTone, "neutral">, ReactNode> = {
 };
 
 const subtleClass: Record<AlertTone, string> = {
-  neutral: "border-border bg-surface-sunken text-fg",
-  info: "border-info-border bg-info-subtle text-info-text",
-  success: "border-success-border bg-success-subtle text-success-text",
-  warning: "border-warning-border bg-warning-subtle text-warning-text",
-  danger: "border-danger-border bg-danger-subtle text-danger-text",
+  neutral: "border-(--merino-control-edge) bg-fill text-fg",
+  info: "border-(--merino-control-edge) bg-info-subtle text-info-text",
+  success: "border-(--merino-control-edge) bg-success-subtle text-success-text",
+  warning: "border-(--merino-control-edge) bg-warning-subtle text-warning-text",
+  danger: "border-(--merino-control-edge) bg-danger-subtle text-danger-text",
 };
 
 const outlineClass: Record<AlertTone, string> = {
-  neutral: "border-border-strong bg-surface text-fg",
-  info: "border-info-border bg-surface text-fg",
-  success: "border-success-border bg-surface text-fg",
-  warning: "border-warning-border bg-surface text-fg",
-  danger: "border-danger-border bg-surface text-fg",
+  neutral: "border-(--merino-card-border) bg-surface text-fg",
+  info: "border-(--merino-card-border) bg-surface text-fg",
+  success: "border-(--merino-card-border) bg-surface text-fg",
+  warning: "border-(--merino-card-border) bg-surface text-fg",
+  danger: "border-(--merino-card-border) bg-surface text-fg",
 };
 
 const iconClass: Record<AlertTone, string> = {
@@ -169,7 +169,7 @@ export function AlertTitle({ className, ref, ...props }: AlertTitleProps) {
     <div
       ref={ref}
       data-slot="alert-title"
-      className={cn("font-(--merino-weight-title) leading-ui-title", className)}
+      className={cn("font-display font-(--merino-weight-title) leading-ui-title", className)}
       {...props}
     />
   );

@@ -2,7 +2,7 @@
 
 > An award badge: stars, a title and a review count between two laurel branches, plain or in a card, in three sizes.
 
-Item `rating-badge` · component · category `data-display` · free (MIT)
+Item `rating-badge`, kind component, category `data-display`, free (MIT).
 
 ## When to use
 

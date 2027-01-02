@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import { buildRegistry, type Output } from "./build.js";
 import { DEFAULT_BASE_URL } from "./config.js";
 import { checkRegistry } from "./check.js";
+import { runGuide } from "./guide-run.js";
 import { readBaselines } from "./baselines.js";
 import { checkContract } from "./contract.js";
 import {
@@ -146,6 +147,23 @@ if (command === "schema") {
   });
   if (problems.length > 0) fail(problems);
   console.log(`Shipped registry ${path.relative(root, dir)} matches its sources.`);
+} else if (command === "guide-run") {
+  const slug = process.argv[3] ?? "";
+  const guideDir = path.join(root, "apps", "docs", "guides", slug);
+  if (!slug || !existsSync(path.join(guideDir, "guide.json")))
+    fail([`no guide steps in apps/docs/guides/${slug || "<slug>"}`]);
+  const { items, errors: loadErrors } = loadRegistry(registryDir);
+  if (loadErrors.length > 0) fail(loadErrors);
+  const defaults = installTestDefaults(root);
+  const problems = await runGuide({
+    items,
+    guideDir,
+    shadcnBin: defaults.shadcnBin,
+    workDir: path.join(defaults.workDir, "guides"),
+    fixtures: readIdList(flagValue("--fixture")) as FixtureName[] | undefined,
+  });
+  if (problems.length > 0) fail(problems);
+  console.log(`Guide run passed: ${slug}.`);
 } else if (command === "install-test") {
   const { items, errors: loadErrors } = loadRegistry(registryDir);
   if (loadErrors.length > 0) fail(loadErrors);
@@ -160,7 +178,7 @@ if (command === "schema") {
   console.log("Install test passed.");
 } else {
   console.error(
-    "Usage: cli.ts schema | build | check [--online] | check-shipped [--dir build] | install-test [--only a,b] [--fixture next,vite]",
+    "Usage: cli.ts schema | build | check [--online] | check-shipped [--dir build] | install-test [--only a,b] [--fixture next,vite] | guide-run <slug> [--fixture next,vite]",
   );
   process.exit(2);
 }

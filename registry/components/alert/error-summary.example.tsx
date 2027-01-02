@@ -43,7 +43,7 @@ export function Example() {
               id={field.id}
               defaultValue={field.value}
               aria-invalid="true"
-              className="h-(--merino-control-h-md) w-full rounded-control border border-danger bg-(--merino-field-bg) px-3 text-ui-base font-normal text-fg outline-none focus-visible:shadow-(--merino-focus-ring) pointer-coarse:min-h-(--merino-hit-min)"
+              className="h-(--merino-control-h-md) w-full rounded-control border border-(--merino-danger-mark,var(--merino-danger)) bg-(--merino-field-bg) px-3 text-ui-base font-normal text-fg outline-none focus-visible:shadow-(--merino-focus-ring) pointer-coarse:min-h-(--merino-hit-min)"
             />
           </label>
         ))}

@@ -38,6 +38,7 @@ import {
   type CharacterKind,
   type EstimateStrengthOptions,
   type PasswordRule,
+  type PasswordRuleLabels,
   type StrengthHint,
   type StrengthLevel,
   type StrengthResult,
@@ -82,6 +83,8 @@ export interface PasswordFieldMessages {
   /** Hidden after each rule, read with its label. */
   met: string;
   notMet: string;
+  /** The default rules, where rules is true. Defaults to English words such as "A number". */
+  rules: PasswordRuleLabels;
   /** The polite status once typing stops. */
   status: (word: string, met: number, total: number) => string;
   /** Character kinds the "add" hint names. */
@@ -121,6 +124,7 @@ export const defaultPasswordFieldMessages: PasswordFieldMessages = {
   },
   met: "met",
   notMet: "not met",
+  rules: {},
   status: (word, met, total) => {
     const rules = total > 0 ? `${met} of ${total} rules met.` : "";
     return [word ? `${word}.` : "", rules].filter(Boolean).join(" ");
@@ -285,9 +289,9 @@ const toneOf: Record<StrengthLevel, "none" | "danger" | "warning" | "success"> =
 
 const toneFill = {
   none: "bg-transparent",
-  danger: "bg-danger",
-  warning: "bg-warning",
-  success: "bg-success",
+  danger: "bg-(--merino-danger-mark,var(--merino-danger))",
+  warning: "bg-(--merino-warning-mark,var(--merino-warning))",
+  success: "bg-(--merino-success-mark,var(--merino-success))",
 };
 const toneText = {
   none: "text-fg-muted",
@@ -513,7 +517,11 @@ export function PasswordField({
   });
 
   const rules: readonly PasswordRule[] =
-    rulesProp === true ? createPasswordRules({ minLength }) : rulesProp === false ? [] : rulesProp;
+    rulesProp === true
+      ? createPasswordRules({ minLength, labels: messages.rules })
+      : rulesProp === false
+        ? []
+        : rulesProp;
   const passed = rules.map((rule) => rule.test(value));
   const met = passed.filter(Boolean).length;
   // A score prop may be a slow dictionary check, so it runs only when the meter or a listener reads it.
@@ -664,7 +672,7 @@ export function PasswordField({
         >
           <Field.Label
             data-slot="password-field-label"
-            className="text-(length:--merino-label-size) font-(--merino-label-weight) text-fg data-disabled:text-fg-disabled"
+            className="text-(length:--merino-label-size) font-(--merino-label-weight) text-fg data-disabled:text-fg-disabled font-(family-name:--merino-label-font) [text-transform:var(--merino-label-case)] tracking-(--merino-label-tracking)"
           >
             {label}
           </Field.Label>
@@ -705,9 +713,9 @@ export function PasswordField({
               announceLater();
             }}
             className={cn(
-              "w-full min-w-0 rounded-control border border-(--merino-control-edge) bg-(--merino-field-bg) text-(length:--merino-field-font-size) text-fg shadow-(--merino-field-shadow) placeholder:text-fg-muted",
+              "w-full min-w-0 rounded-control border border-(--merino-field-border) bg-(--merino-field-bg) text-(length:--merino-field-font-size) text-fg shadow-(--merino-field-shadow) placeholder:text-fg-muted",
               "transition-[border-color,box-shadow,background-color] duration-(--merino-dur-fast) ease-(--merino-ease-standard)",
-              "hover:bg-fill-hover data-invalid:border-danger data-invalid:[--merino-field-shadow:none] data-invalid:hover:border-danger",
+              "hover:[--merino-field-border:var(--merino-border-control)] data-invalid:border-(--merino-danger-mark,var(--merino-danger))",
               "data-disabled:cursor-not-allowed data-disabled:border-(--merino-control-edge) data-disabled:bg-fill data-disabled:shadow-none data-disabled:text-fg-disabled",
               "pointer-coarse:min-h-(--merino-hit-min)",
               sidesClass[ownDir ? pageDirection : "page"],
@@ -797,13 +805,13 @@ export function PasswordField({
                 <span
                   key={index}
                   aria-hidden="true"
-                  className="h-1 overflow-hidden rounded-full bg-(--merino-track)"
+                  className="h-1 overflow-hidden rounded-round bg-(--merino-track)"
                 >
                   <span
                     data-slot="password-field-segment"
                     data-state={on ? "on" : "off"}
                     className={cn(
-                      "block size-full origin-[0_50%] rounded-full [[dir=rtl]_&:not([dir=rtl]_[dir=ltr]_*)]:origin-[100%_50%]",
+                      "block size-full origin-[0_50%] rounded-round [[dir=rtl]_&:not([dir=rtl]_[dir=ltr]_*)]:origin-[100%_50%]",
                       "transition-[scale,opacity,background-color] duration-(--merino-dur-base) ease-(--merino-ease-standard)",
                       "data-[state=off]:[scale:var(--pw-off-scale)_1] data-[state=off]:opacity-(--pw-off-opacity) data-[state=on]:[scale:1_1] data-[state=on]:opacity-100",
                       toneFill[tone],

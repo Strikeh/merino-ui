@@ -285,3 +285,32 @@ describe("axe", () => {
     expect((await axeViolations(document.body)).join()).toContain("aria-");
   });
 });
+
+// Intent: the approved goal "menus, dialogs and tooltips that portal out take the surface of where they
+// open". A submenu opens from its own item, not from the area that opened the menu.
+it("gives a submenu the surface of its item, not of the menu's trigger", async () => {
+  render(
+    <div data-surface="glass">
+      <ContextMenu>
+        <ContextMenuTrigger>Report</ContextMenuTrigger>
+        <ContextMenuContent>
+          <ContextMenuSub>
+            <ContextMenuSubTrigger data-surface="solid">Move to</ContextMenuSubTrigger>
+            <ContextMenuSubContent>
+              <ContextMenuItem>Archive</ContextMenuItem>
+            </ContextMenuSubContent>
+          </ContextMenuSub>
+        </ContextMenuContent>
+      </ContextMenu>
+    </div>,
+  );
+  openAt("Report");
+  const item = await screen.findByRole("menuitem", { name: "Move to" });
+  item.focus();
+  await userEvent.setup().keyboard("{ArrowRight}");
+  const archive = await screen.findByRole("menuitem", { name: "Archive" });
+  const surfaceOf = (el: Element) =>
+    el.closest('[data-slot="context-menu-positioner"]')?.getAttribute("data-surface");
+  // A popup in <body> with no attribute is solid.
+  expect([surfaceOf(item), surfaceOf(archive)]).toEqual(["glass", null]);
+});

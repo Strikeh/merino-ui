@@ -4,6 +4,7 @@ import { Tag } from "./tag";
 const remove = () => undefined;
 
 export const coverWidth = 352;
+export const drawingPart = ':has(> [data-slot="tag-label"])';
 
 export function Cover() {
   return (

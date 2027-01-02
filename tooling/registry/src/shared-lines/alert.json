@@ -1,17 +1,24 @@
 [
+  "\"data-variant\": variant,",
+  "\"pointer-coarse:size-(--merino-hit-min)\",",
+  ": \"border-(--merino-control-edge) bg-fill text-fg\",",
+  "<path d=\"m4 4 8 8M12 4l-8 8\" />",
+  "<path d=\"m4.5 4.5 7 7m0-7-7 7\" />",
   "<span className=\"size-1.5 rounded-full bg-current\" />",
   "await userEvent.click(screen.getByRole(\"button\", { name: \"Dismiss\" }));",
   "const [visible, setVisible] = useState(true);",
   "const onDismiss = vi.fn();",
+  "defaultTagName: \"div\",",
   "expect(document.activeElement).toBe(screen.getByRole(\"button\", { name: \"Dismiss\" }));",
   "expect(onDismiss).toHaveBeenCalledTimes(1);",
   "expect(screen.queryByRole(\"alert\")).toBeNull();",
   "export function Demo() {",
+  "import { useRender } from \"@base-ui/react/use-render\";",
+  "neutral: \"text-fg-muted\",",
   "onDismiss={() => setVisible(false)}",
   "property: \"background-color\",",
   "render?: useRender.ComponentProps<\"div\">[\"render\"];",
-  "neutral: \"text-fg-muted\",",
-  "<path d=\"m4 4 8 8M12 4l-8 8\" />",
-  "<path d=\"m4.5 4.5 7 7m0-7-7 7\" />",
-  "\"pointer-coarse:size-(--merino-hit-min)\","
+  "const [failed, setFailed] = useState(false);",
+  "<circle cx=\"8\" cy=\"8\" r=\"5.5\" />",
+  "<div className=\"grid w-full max-w-xl gap-3\">"
 ]

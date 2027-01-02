@@ -120,6 +120,9 @@ export const accents = [
 export const themes = ["light", "dark"] as const;
 export const widths = [360, 768, 1280] as const;
 
+/** neutral-550 on light and neutral-500 on dark, the colour of --merino-border-control. */
+export const controlLine = { light: "oklch(0.59 0.012 255)", dark: "oklch(0.64 0.011 255)" };
+
 export interface Probe {
   selector: string;
   hook: string;
@@ -526,14 +529,21 @@ export async function cornersIn(frame: Locator): Promise<number[][]> {
  * Puts a finger down at `from`, moves it to `to` in steps and lifts it. Chromium only, which moves a finger
  * that lands beside a control onto it: from up to 10 px away, or 16 px for a finger with a radius of 16 px
  * or more.
+ *
+ * Without `apart`, whether the page glides on after the finger lifts depends on how fast the machine sends
+ * the moves, so a test that relies on how far it scrolls gives `apart`: the seconds between two events as
+ * the browser reads them. At 0.1 the finger counts as standing still when it lifts, and nothing glides.
  */
 export async function dragFinger(
   page: Page,
   from: [x: number, y: number],
   to: [x: number, y: number],
   radius = 1,
+  apart?: number,
 ): Promise<void> {
   const session = await page.context().newCDPSession(page);
+  const started = Date.now() / 1000;
+  let sent = 0;
   const send = (
     type: "touchStart" | "touchMove" | "touchEnd",
     touchPoints: Array<{ x: number; y: number }>,
@@ -541,6 +551,7 @@ export async function dragFinger(
     session.send("Input.dispatchTouchEvent", {
       type,
       touchPoints: touchPoints.map((point) => ({ ...point, radiusX: radius, radiusY: radius })),
+      ...(apart === undefined ? {} : { timestamp: started + apart * sent++ }),
     });
   await send("touchStart", [{ x: from[0], y: from[1] }]);
   for (let step = 1; step <= 6; step++)

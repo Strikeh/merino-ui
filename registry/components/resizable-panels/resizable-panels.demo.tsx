@@ -3,7 +3,7 @@ import { ResizablePanel, ResizablePanels } from "./resizable-panels";
 export function Demo() {
   return (
     <div className="grid max-w-3xl gap-8 text-ui-sm">
-      <div className="h-56 overflow-hidden rounded-card border border-border">
+      <div className="h-56 overflow-hidden rounded-card border border-hairline">
         <ResizablePanels defaultSizes={[25, 45, 30]} aria-label="Mailbox">
           <ResizablePanel label="Folders" minSize={15} className="p-3">
             <p className="font-(--merino-weight-medium)">Folders</p>
@@ -19,7 +19,7 @@ export function Demo() {
           </ResizablePanel>
         </ResizablePanels>
       </div>
-      <div className="h-56 overflow-hidden rounded-card border border-border">
+      <div className="h-56 overflow-hidden rounded-card border border-hairline">
         <ResizablePanels orientation="vertical" defaultSizes={[60, 40]}>
           <ResizablePanel label="Editor" minSize={20} className="p-3">
             <p className="font-(--merino-weight-medium)">Editor</p>
@@ -37,7 +37,7 @@ export function Demo() {
 
 export const themeProbe = {
   selector: '[data-slot="resizable-panel"][data-index="1"]',
-  hook: "--merino-border",
+  hook: "--merino-hairline",
   property: "border-inline-start-color",
 };
 

@@ -6,7 +6,7 @@ import { Radio } from "@base-ui/react/radio";
 import { RadioGroup } from "@base-ui/react/radio-group";
 import { Select } from "@base-ui/react/select";
 import { useRender } from "@base-ui/react/use-render";
-import { cn, useControllableState } from "@merino-ui/core";
+import { cn, useControllableState, takeOpenerSurface } from "@merino-ui/core";
 
 export interface Model {
   /** Your own id for the model; it is what onValueChange reports. */
@@ -36,6 +36,8 @@ export interface ModelPickerProps extends Omit<HTMLAttributes<HTMLDivElement>, "
   label?: string;
   /** Names the effort control. */
   effortLabel?: string;
+  /** The three efforts, for another language. */
+  effortLabels?: Partial<Record<Effort, string>>;
   disabled?: boolean;
   open?: boolean;
   defaultOpen?: boolean;
@@ -49,14 +51,11 @@ export interface ModelPickerProps extends Omit<HTMLAttributes<HTMLDivElement>, "
   render?: useRender.RenderProp;
 }
 
-const efforts: { value: Effort; label: string }[] = [
-  { value: "low", label: "Low" },
-  { value: "medium", label: "Medium" },
-  { value: "high", label: "High" },
-];
+const efforts: Effort[] = ["low", "medium", "high"];
+const defaultEffortLabels: Record<Effort, string> = { low: "Low", medium: "Medium", high: "High" };
 
 const tagClass =
-  "shrink-0 rounded-full border border-border px-1.5 text-ui-xs leading-4 text-fg-muted";
+  "shrink-0 rounded-round border border-(--merino-control-edge) bg-fill px-1.5 text-ui-xs leading-4 text-fg-muted";
 
 /** Chooses a model from a list with a note for each, and how much effort it puts in. */
 export function ModelPicker({
@@ -69,6 +68,7 @@ export function ModelPicker({
   onEffortChange,
   label = "Model",
   effortLabel = "Effort",
+  effortLabels: effortLabelsProp,
   disabled = false,
   open,
   defaultOpen,
@@ -90,6 +90,7 @@ export function ModelPicker({
     defaultValue: defaultEffort ?? "medium",
     onChange: onEffortChange,
   });
+  const effortLabels = { ...defaultEffortLabels, ...effortLabelsProp };
   const withEffort = effortProp !== undefined || defaultEffort !== undefined;
   const marks: Record<`data-${string}`, string> = { "data-slot": "model-picker" };
 
@@ -143,6 +144,7 @@ export function ModelPicker({
               </Select.Trigger>
               <Select.Portal container={container}>
                 <Select.Positioner
+                  ref={takeOpenerSurface}
                   sideOffset={6}
                   align="start"
                   alignItemWithTrigger={false}
@@ -166,7 +168,7 @@ export function ModelPicker({
                           label={model.name}
                           disabled={model.disabled}
                           data-slot="model-picker-item"
-                          className="grid cursor-default grid-cols-[1rem_1fr] gap-x-2 rounded-menu-item py-2 pe-3 ps-2 outline-none select-none focus-visible:shadow-none! data-disabled:text-fg-disabled data-highlighted:bg-fill data-highlighted:hover:bg-(--merino-menu-item-hover) pointer-coarse:min-h-(--merino-hit-min)"
+                          className="grid cursor-default grid-cols-[1rem_1fr] gap-x-2 rounded-menu-item py-2 pe-3 ps-2 outline-none select-none focus-visible:shadow-none! data-disabled:text-fg-disabled data-highlighted:bg-fill data-highlighted:hover:bg-(--merino-menu-item-hover) forced-colors:data-highlighted:outline-2 forced-colors:data-highlighted:outline-solid forced-colors:data-highlighted:-outline-offset-2 forced-colors:data-highlighted:outline-[Highlight] pointer-coarse:min-h-(--merino-hit-min)"
                         >
                           <Select.ItemIndicator className="col-start-1 row-start-1 mt-0.5 text-accent-text">
                             <svg
@@ -212,11 +214,11 @@ export function ModelPicker({
               >
                 {efforts.map((option) => (
                   <Radio.Root
-                    key={option.value}
-                    value={option.value}
-                    className="inline-flex h-full cursor-pointer items-center rounded-piece border border-(--merino-control-edge) px-[7px] text-ui-xs text-fg-muted transition-colors duration-(--merino-dur-fast) ease-(--merino-ease-standard) hover:text-fg data-checked:bg-piece data-checked:text-fg data-checked:shadow-ui-lift forced-colors:data-checked:forced-color-adjust-none forced-colors:data-checked:border-[Highlight]! forced-colors:data-checked:bg-[Highlight]! forced-colors:data-checked:text-[HighlightText]! forced-colors:data-checked:focus-visible:outline-2! forced-colors:data-checked:focus-visible:-outline-offset-4! forced-colors:data-checked:focus-visible:outline-[HighlightText]! data-disabled:cursor-not-allowed data-disabled:text-fg-disabled pointer-coarse:min-h-(--merino-hit-min)"
+                    key={option}
+                    value={option}
+                    className="inline-flex h-full cursor-pointer select-none items-center rounded-piece border border-(--merino-control-edge) px-[7px] text-ui-xs text-fg-muted transition-colors duration-(--merino-dur-fast) ease-(--merino-ease-standard) hover:text-fg data-checked:bg-piece data-checked:text-fg data-checked:shadow-ui-lift forced-colors:data-checked:forced-color-adjust-none forced-colors:data-checked:border-[Highlight]! forced-colors:data-checked:bg-[Highlight]! forced-colors:data-checked:text-[HighlightText]! forced-colors:data-checked:focus-visible:outline-2! forced-colors:data-checked:focus-visible:-outline-offset-4! forced-colors:data-checked:focus-visible:outline-[HighlightText]! data-disabled:cursor-not-allowed data-disabled:text-fg-disabled pointer-coarse:min-h-(--merino-hit-min)"
                   >
-                    {option.label}
+                    {effortLabels[option]}
                   </Radio.Root>
                 ))}
               </RadioGroup>

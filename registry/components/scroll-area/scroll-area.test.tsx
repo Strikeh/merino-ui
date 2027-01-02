@@ -1,6 +1,7 @@
 import { DirectionProvider, useDirection } from "@base-ui/react/direction-provider";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { createRef } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { axeViolations, describeContract } from "../../contract/harness";
 import { ScrollArea, type ScrollAreaProps } from "./scroll-area";
@@ -30,6 +31,16 @@ describe("interaction", () => {
     const { container } = render(<Example />);
     expect(viewport(container)?.textContent).toContain("2.4 adds CSV export.");
     expect(viewport(container)?.className).not.toContain("overflow-hidden");
+  });
+
+  // Intent: the ask for a log that can be sent to its newest line, as in the example of that name.
+  it("hands the element that scrolls to viewportRef, and the box around it to ref", () => {
+    const scrolls = createRef<HTMLDivElement>();
+    const box = createRef<HTMLDivElement>();
+    const { container } = render(<Example viewportRef={scrolls} ref={box} />);
+    expect(scrolls.current).not.toBeNull();
+    expect(scrolls.current).toBe(viewport(container));
+    expect(box.current?.getAttribute("data-slot")).toBe("scroll-area");
   });
 
   it("names the scrolling region", () => {

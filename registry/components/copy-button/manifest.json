@@ -6,6 +6,7 @@
   "tier": "free",
   "kind": "component",
   "category": "actions",
+  "buildsFor": [],
   "tags": ["button", "copy", "clipboard", "feedback"],
   "keywords": ["copy button", "copy to clipboard", "copy link", "copy code", "clipboard"],
   "dependencies": [],

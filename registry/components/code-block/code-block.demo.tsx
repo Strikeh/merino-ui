@@ -20,7 +20,7 @@ export function Demo() {
 
 export const themeProbe = {
   selector: '[data-slot="code-block"]',
-  hook: "--merino-surface-sunken",
+  hook: "--merino-fill",
   property: "background-color",
 };
 

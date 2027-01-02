@@ -29,10 +29,10 @@ export function Example() {
       {cards.map((card) => (
         <li key={card.id}>
           <ContextMenu>
-            <ContextMenuTrigger className="grid gap-1 rounded-control border border-border bg-surface px-3 py-2">
+            <ContextMenuTrigger className="grid gap-1 rounded-control border border-(--merino-control-edge) bg-fill px-3 py-2">
               <span className="text-ui-base text-fg">{card.title}</span>
               <span className="text-ui-sm text-fg-muted">
-                {card.id} · {card.column}
+                {card.id} <span className="ms-2">{card.column}</span>
               </span>
             </ContextMenuTrigger>
             <ContextMenuContent>

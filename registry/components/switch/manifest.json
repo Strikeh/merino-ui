@@ -6,6 +6,7 @@
   "tier": "free",
   "kind": "component",
   "category": "forms",
+  "buildsFor": [],
   "tags": ["switch", "toggle", "form", "setting"],
   "keywords": ["toggle", "on off", "switch", "setting", "preference"],
   "dependencies": ["@base-ui/react"],

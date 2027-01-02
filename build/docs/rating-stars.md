@@ -2,7 +2,7 @@
 
 > A rating from 0 to 5 as five soft stars, half stars included, in three sizes and colours, read out as one sentence.
 
-Item `rating-stars` · component · category `data-display` · free (MIT)
+Item `rating-stars`, kind component, category `data-display`, free (MIT).
 
 ## When to use
 
@@ -96,7 +96,7 @@ const reviews = [
 
 export function Example() {
   return (
-    <ul className="w-full max-w-lg divide-y divide-border-subtle">
+    <ul className="w-full max-w-lg divide-y divide-hairline">
       {reviews.map((review) => (
         <li key={review.name} className="flex gap-3 py-4 first:pt-0 last:pb-0">
           <Avatar>
@@ -227,7 +227,11 @@ export function Example() {
       <RatingStars rating={4.5} size="sm" />
       <RatingStars rating={4.5} tone="accent" />
       <RatingStars rating={4.5} tone="neutral" />
-      <RatingStars rating={4.5} size="lg" className="text-success" />
+      <RatingStars
+        rating={4.5}
+        size="lg"
+        className="text-(--merino-success-mark,var(--merino-success))"
+      />
     </div>
   );
 }

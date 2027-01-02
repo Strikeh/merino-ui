@@ -43,10 +43,16 @@ const variantProps: Record<
   raised: { card: "raised", className: "" },
 };
 
-const directionWord: Record<StatDirection, string> = {
+export interface StatItemLabels extends Record<StatDirection, string> {
+  /** Name of the definition's button, read before the stat's label. */
+  definition: string;
+}
+
+const defaultLabels: StatItemLabels = {
   up: "Up",
   down: "Down",
   flat: "No change",
+  definition: "Definition of",
 };
 
 const defaultTone: Record<StatDirection, StatChangeTone> = {
@@ -212,6 +218,8 @@ export interface StatItemProps extends Omit<
   definition?: ReactNode;
   /** Where the definition's tooltip mounts. Pass an element inside a themed subtree to inherit its theme. */
   container?: TooltipContentProps["container"];
+  /** The words a screen reader says, for another language. */
+  labels?: Partial<StatItemLabels>;
   /** Shows placeholders for the value and the change while the label stays. Inside a StatGroup it defaults to the group's. */
   loading?: boolean;
   /** Plain has no frame, outline draws a hairline card, raised a card with a shadow. Defaults to plain. Inside a StatGroup the group draws the frame. */
@@ -232,6 +240,7 @@ export function StatItem({
   note,
   definition,
   container,
+  labels: labelsProp,
   loading,
   variant = "plain",
   className,
@@ -240,6 +249,7 @@ export function StatItem({
   ref,
   ...props
 }: StatItemProps) {
+  const labels = { ...defaultLabels, ...labelsProp };
   const group = useContext(GroupContext);
   const isLoading = loading ?? group?.loading ?? false;
   // A stat that waited for its data fades the figures in; one rendered with its data does not move.
@@ -289,7 +299,7 @@ export function StatItem({
               )}
             >
               <span id={definitionId} className="sr-only">
-                Definition of
+                {labels.definition}
               </span>
               <svg
                 aria-hidden="true"
@@ -362,7 +372,7 @@ export function StatItem({
               data-direction={resolvedDirection}
               icon={<Arrow direction={resolvedDirection} />}
             >
-              <span className="sr-only">{directionWord[resolvedDirection]} </span>
+              <span className="sr-only">{labels[resolvedDirection]} </span>
               {change}
             </Badge>
           ) : null}
@@ -421,13 +431,14 @@ export function StatGroup({
         data-slot="stat-group"
         data-variant={variant}
         aria-busy={loading || undefined}
-        className={cn("@container/stat-group w-full gap-0", frame.className, className)}
+        // A column shrinks a child that clips its overflow, as a card does, and would cut the figures off.
+        className={cn("@container/stat-group w-full shrink-0 gap-0", frame.className, className)}
       >
         <ul
           aria-label={label}
           data-slot="stat-group-list"
           className={cn(
-            "grid list-none grid-cols-1 divide-y divide-border",
+            "grid list-none grid-cols-1 divide-y divide-hairline",
             "@min-[30rem]/stat-group:auto-cols-fr @min-[30rem]/stat-group:grid-flow-col @min-[30rem]/stat-group:grid-cols-none @min-[30rem]/stat-group:divide-x @min-[30rem]/stat-group:divide-y-0",
           )}
         >

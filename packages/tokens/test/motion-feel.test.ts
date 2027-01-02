@@ -62,3 +62,33 @@ describe("motion feels", () => {
     expect(() => buildThemeCss({ motionFeel: "wild" })).toThrow();
   });
 });
+
+// Intent (request): what opens does so gradually, at the approved 360 ms with the calm feel; crisp takes
+// 0.65 and lively 1.15 of every time, a fold never overshoots, and theme files carry the values.
+describe("opening and closing", () => {
+  it.each([
+    ["crisp", "234ms", "156ms", "156ms", "91ms"],
+    ["lively", "414ms", "276ms", "276ms", "161ms"],
+  ])("writes the %s times into a theme file", (feel, open, close, grow, shrink) => {
+    const { css } = buildThemeCss({ motionFeel: feel as "crisp" | "lively" });
+    expect(css).toContain(`--merino-open-fold-time: ${open};`);
+    expect(css).toContain(`--merino-close-fold-time: ${close};`);
+    expect(css).toContain(`--merino-open-grow: ${grow} linear(`);
+    expect(css).toContain(`--merino-close-grow: ${shrink} var(--merino-ease-exit);`);
+  });
+
+  it("never takes a fold past its height, and lets only grow and rise pop when lively", () => {
+    const css = buildThemeCss({ motionFeel: "lively" }).css;
+    // The highest point the curve of `name` reaches, over every block the file writes it in.
+    const peak = (name: string) =>
+      Math.max(
+        ...[
+          ...css.matchAll(new RegExp(`--merino-${name}: [^;]*?linear\\(([^)]*)\\)`, "g")),
+        ].flatMap((found) => found[1]!.split(",").map(Number)),
+      );
+    expect(peak("open-fold-ease")).toBe(1);
+    expect(peak("open-slide")).toBe(1);
+    expect(peak("open-grow")).toBeGreaterThan(1.02);
+    expect(peak("open-rise")).toBeGreaterThan(1.02);
+  });
+});

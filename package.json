@@ -1,6 +1,6 @@
 {
   "name": "merino-ui-monorepo",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "private": true,
   "type": "module",
   "description": "Free, MIT-licensed React components for AI-assisted development.",
@@ -16,7 +16,7 @@
   "scripts": {
     "build": "turbo run build",
     "typecheck": "turbo run typecheck --concurrency=${MERINO_CHECK_PROCESSORS:-4} --continue=dependencies-successful",
-    "lint": "turbo run build --concurrency=${MERINO_CHECK_PROCESSORS:-4} --filter=./packages/* && pnpm -r --workspace-concurrency=1 --if-present run generate && eslint .",
+    "lint": "turbo run build --concurrency=${MERINO_CHECK_PROCESSORS:-4} --filter=./packages/* && pnpm -r --workspace-concurrency=1 --if-present run generate && (eslint --no-error-on-unmatched-pattern registry; registry=$?; eslint . --ignore-pattern 'registry/**' && exit $registry)",
     "test": "turbo run test --concurrency=1 --continue=dependencies-successful",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
@@ -26,8 +26,9 @@
     "registry:check:online": "pnpm --filter @merino-ui/registry-tools exec tsx src/cli.ts check --online",
     "registry:check:shipped": "pnpm --filter @merino-ui/registry-tools exec tsx src/cli.ts check-shipped",
     "registry:install-test": "pnpm --filter @merino-ui/registry-tools exec tsx src/cli.ts install-test",
+    "guide:run": "pnpm --filter @merino-ui/registry-tools exec tsx src/cli.ts guide-run",
     "verify": "pnpm --dir tooling/registry exec tsx src/verify-cli.ts typecheck lint format:check tokens:check tokens:contrast registry:build registry:check test",
-    "precheck": "pnpm --dir tooling/registry exec tsx src/verify-cli.ts format:check tokens:check tokens:contrast registry:build registry:check",
+    "precheck": "pnpm install --frozen-lockfile && pnpm --dir tooling/registry exec tsx src/verify-cli.ts format:check tokens:check tokens:contrast registry:build registry:check",
     "tokens:build": "pnpm --filter @merino-ui/tokens exec tsx src/cli.ts build --out ../../registry/foundation/merino-ui-foundation && pnpm --filter @merino-ui/tokens exec tsx src/cli.ts schema --out theme.schema.json",
     "tokens:check": "pnpm --filter @merino-ui/tokens exec tsx src/cli.ts build --out ../../registry/foundation/merino-ui-foundation --check && pnpm --filter @merino-ui/tokens exec tsx src/cli.ts schema --out theme.schema.json --check",
     "tokens:contrast": "pnpm --filter @merino-ui/tokens exec tsx src/cli.ts contrast --report ../../dist/contrast-report.md",

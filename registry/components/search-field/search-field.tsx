@@ -117,7 +117,7 @@ export function SearchField({
         data-slot="search-field-label"
         className={
           showLabel
-            ? "text-(length:--merino-label-size) font-(--merino-label-weight) text-fg data-disabled:text-fg-disabled"
+            ? "text-(length:--merino-label-size) font-(--merino-label-weight) text-fg data-disabled:text-fg-disabled font-(family-name:--merino-label-font) [text-transform:var(--merino-label-case)] tracking-(--merino-label-tracking)"
             : "sr-only"
         }
       >
@@ -150,9 +150,9 @@ export function SearchField({
           onValueChange={(next) => change(next)}
           aria-keyshortcuts={shortcut}
           className={cn(
-            "w-full min-w-0 rounded-control border border-(--merino-control-edge) bg-(--merino-field-bg) text-(length:--merino-field-font-size) text-fg shadow-(--merino-field-shadow) placeholder:text-fg-muted",
+            "w-full min-w-0 rounded-control border border-(--merino-field-border) bg-(--merino-field-bg) text-(length:--merino-field-font-size) text-fg shadow-(--merino-field-shadow) placeholder:text-fg-muted",
             "transition-[border-color,box-shadow,background-color] duration-(--merino-dur-fast) ease-(--merino-ease-standard)",
-            "hover:bg-fill-hover",
+            "hover:[--merino-field-border:var(--merino-border-control)]",
             "data-disabled:cursor-not-allowed data-disabled:border-(--merino-control-edge) data-disabled:bg-fill data-disabled:shadow-none data-disabled:text-fg-disabled",
             "pointer-coarse:min-h-(--merino-hit-min)",
             "[&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-decoration]:appearance-none",

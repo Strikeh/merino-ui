@@ -21,14 +21,14 @@ export function Example() {
           ))}
         </List>
       ) : (
-        <EmptyState size="sm" className="rounded-card border border-border bg-surface">
+        <EmptyState size="sm" className="rounded-card border border-hairline bg-surface">
           <EmptyStateTitle>No shared files</EmptyStateTitle>
           <EmptyStateDescription>Files a teammate shares with you show here.</EmptyStateDescription>
         </EmptyState>
       )}
       <button
         type="button"
-        className="inline-flex h-9 w-fit items-center rounded-button border border-border bg-surface px-3 text-ui-base text-fg hover:bg-surface-hover pointer-coarse:min-h-(--merino-hit-min)"
+        className="inline-flex h-9 w-fit items-center rounded-button border border-(--merino-control-edge) bg-fill px-3 text-ui-base text-fg hover:bg-fill-hover pointer-coarse:min-h-(--merino-hit-min)"
         onClick={() => setWaiting((value) => !value)}
       >
         {waiting ? "Finish loading" : "Load again"}

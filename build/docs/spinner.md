@@ -2,7 +2,7 @@
 
 > A turning arc for work of unknown length, named for screen readers and still under reduced motion.
 
-Item `spinner` · component · category `feedback` · free (MIT)
+Item `spinner`, kind component, category `feedback`, free (MIT).
 
 ## When to use
 
@@ -56,7 +56,7 @@ import { Spinner } from "@/components/merino-ui/spinner";
 
 export function Example() {
   return (
-    <div className="flex items-center justify-center rounded-card border border-border bg-surface p-6">
+    <div className="flex items-center justify-center rounded-card border border-hairline bg-surface p-6">
       <Spinner label="Loading invoices" showLabel />
     </div>
   );
@@ -79,7 +79,7 @@ export function Example() {
     <div className="grid gap-3">
       <button
         type="button"
-        className="inline-flex h-9 w-fit items-center rounded-button border border-border bg-surface px-3 text-ui-base text-fg hover:bg-surface-hover pointer-coarse:min-h-(--merino-hit-min)"
+        className="inline-flex h-9 w-fit items-center rounded-button border border-(--merino-control-edge) bg-fill px-3 text-ui-base text-fg hover:bg-fill-hover pointer-coarse:min-h-(--merino-hit-min)"
         onClick={() => {
           setRefreshing(true);
           setTimeout(() => setRefreshing(false), 1500);
@@ -108,13 +108,13 @@ import { Spinner } from "@/components/merino-ui/spinner";
 export function Example() {
   const [busy, setBusy] = useState(false);
   return (
-    <div className="flex w-full max-w-sm items-center justify-between gap-3 rounded-card border border-border bg-surface py-2 ps-4 pe-2 text-ui-base text-fg">
+    <div className="flex w-full max-w-sm items-center justify-between gap-3 rounded-card border border-hairline bg-surface py-2 ps-4 pe-2 text-ui-base text-fg">
       <span>Exchange rates</span>
       <button
         type="button"
         aria-label="Update exchange rates"
         aria-busy={busy}
-        className="inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-button border border-border bg-surface text-fg hover:bg-surface-hover pointer-coarse:size-(--merino-hit-min)"
+        className="inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-button border border-(--merino-control-edge) bg-fill text-fg hover:bg-fill-hover pointer-coarse:size-(--merino-hit-min)"
         onClick={() => {
           setBusy(true);
           setTimeout(() => setBusy(false), 1800);
@@ -170,7 +170,7 @@ export function Example() {
     <div className="grid w-full max-w-sm gap-3">
       <div
         aria-busy={busy}
-        className="relative overflow-hidden rounded-card border border-border bg-surface"
+        className="relative overflow-hidden rounded-card border border-hairline bg-surface"
       >
         <dl
           // The old numbers stay mounted under the cover, so the panel keeps its height.
@@ -185,14 +185,17 @@ export function Example() {
           ))}
         </dl>
         {busy ? (
-          <div className="absolute inset-0 flex items-center justify-center bg-surface">
+          <div
+            data-cover=""
+            className="absolute inset-0 flex items-center justify-center bg-surface"
+          >
             <Spinner label="Updating totals" showLabel />
           </div>
         ) : null}
       </div>
       <button
         type="button"
-        className="inline-flex h-9 w-fit items-center rounded-button border border-border bg-surface px-3 text-ui-base text-fg hover:bg-surface-hover pointer-coarse:min-h-(--merino-hit-min)"
+        className="inline-flex h-9 w-fit items-center rounded-button border border-(--merino-control-edge) bg-fill px-3 text-ui-base text-fg hover:bg-fill-hover pointer-coarse:min-h-(--merino-hit-min)"
         onClick={() => setBusy((value) => !value)}
       >
         {busy ? "Finish updating" : "Update totals"}

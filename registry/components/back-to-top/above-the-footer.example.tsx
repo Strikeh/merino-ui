@@ -16,7 +16,7 @@ export function Example() {
       // A scrolling region must be reachable by keyboard, so it can scroll without a mouse.
       // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
       tabIndex={0}
-      className="h-72 w-full max-w-md overflow-y-auto rounded-card border border-border bg-surface text-ui-sm"
+      className="h-72 w-full max-w-md overflow-y-auto rounded-card border border-hairline bg-surface text-ui-sm"
     >
       <article className="grid gap-6 p-4">
         <h3 ref={title} className="text-ui-lg font-medium">
@@ -38,7 +38,11 @@ export function Example() {
           className="sticky right-auto bottom-3 ms-auto flex"
         />
       </article>
-      <p className="border-t border-border p-4 text-fg-muted">Terms · Privacy · Contact</p>
+      <p className="flex gap-4 border-t border-hairline p-4 text-fg-muted">
+        <span>Terms</span>
+        <span>Privacy</span>
+        <span>Contact</span>
+      </p>
     </div>
   );
 }

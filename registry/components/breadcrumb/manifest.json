@@ -6,6 +6,7 @@
   "tier": "free",
   "kind": "component",
   "category": "navigation",
+  "buildsFor": [],
   "tags": ["breadcrumb", "navigation", "trail", "hierarchy"],
   "keywords": [
     "breadcrumbs",

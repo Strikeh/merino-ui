@@ -1,6 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "merino-ui",
+  "homepage": "https://merino-ui.com",
   "items": [
     {
       "name": "accordion",
@@ -139,8 +140,7 @@
         "https://merino-ui.com/r/merino-ui-core.json",
         "https://merino-ui.com/r/button.json",
         "https://merino-ui.com/r/textarea.json",
-        "https://merino-ui.com/r/check-draw.json",
-        "https://merino-ui.com/r/fold-open.json"
+        "https://merino-ui.com/r/check-draw.json"
       ],
       "categories": [
         "ai"
@@ -289,6 +289,49 @@
       ]
     },
     {
+      "name": "backdrop",
+      "type": "registry:ui",
+      "title": "Backdrop",
+      "description": "A picture with a readable glass panel on it: blur, three strengths, and a solid fallback where glass would be hard to read.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json"
+      ],
+      "categories": [
+        "layout"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "glass",
+          "backdrop",
+          "surface",
+          "picture"
+        ],
+        "keywords": [
+          "glass",
+          "glassmorphism",
+          "frosted glass",
+          "background image",
+          "hero",
+          "blur",
+          "overlay panel",
+          "photo background"
+        ]
+      },
+      "files": [
+        {
+          "path": "backdrop/backdrop.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/backdrop.tsx"
+        }
+      ]
+    },
+    {
       "name": "badge",
       "type": "registry:ui",
       "title": "Badge",
@@ -368,6 +411,60 @@
           "path": "banner/banner.tsx",
           "type": "registry:ui",
           "target": "components/merino-ui/banner.tsx"
+        }
+      ]
+    },
+    {
+      "name": "beam",
+      "type": "registry:ui",
+      "title": "Beam",
+      "description": "Lines between any elements you place yourself, with a light that runs along them, round every element it reaches and on along the next line.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json",
+        "https://merino-ui.com/r/button.json"
+      ],
+      "categories": [
+        "signature"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "diagram",
+          "connector",
+          "motion",
+          "integrations"
+        ],
+        "keywords": [
+          "animated beam",
+          "beam",
+          "lines between elements",
+          "connector lines",
+          "animated lines",
+          "integration diagram",
+          "flow lines",
+          "node links"
+        ]
+      },
+      "files": [
+        {
+          "path": "beam/beam.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/beam.tsx"
+        },
+        {
+          "path": "beam/beam-drawing.ts",
+          "type": "registry:ui",
+          "target": "components/merino-ui/beam-drawing.ts"
+        },
+        {
+          "path": "beam/beam-model.ts",
+          "type": "registry:ui",
+          "target": "components/merino-ui/beam-model.ts"
         }
       ]
     },
@@ -780,6 +877,63 @@
           "path": "code-block/code-block.tsx",
           "type": "registry:ui",
           "target": "components/merino-ui/code-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "code-editor",
+      "type": "registry:ui",
+      "title": "Code editor",
+      "description": "A text box that colours code as people type, with places to fill in, Tab that indents without trapping the keyboard, line numbers and Copy.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json",
+        "https://merino-ui.com/r/button.json",
+        "https://merino-ui.com/r/copy-button.json",
+        "https://merino-ui.com/r/field.json",
+        "https://merino-ui.com/r/kbd.json",
+        "https://merino-ui.com/r/scroll-area.json"
+      ],
+      "categories": [
+        "forms"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "code",
+          "input",
+          "syntax",
+          "editor",
+          "copy"
+        ],
+        "keywords": [
+          "code editor",
+          "code input",
+          "syntax highlighting",
+          "editable code",
+          "config editor",
+          "snippet"
+        ]
+      },
+      "files": [
+        {
+          "path": "code-editor/code-editor.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/code-editor.tsx"
+        },
+        {
+          "path": "code-editor/code-typing.ts",
+          "type": "registry:ui",
+          "target": "components/merino-ui/code-typing.ts"
+        },
+        {
+          "path": "code-editor/code-reader.ts",
+          "type": "registry:ui",
+          "target": "components/merino-ui/code-reader.ts"
         }
       ]
     },
@@ -1679,6 +1833,47 @@
       ]
     },
     {
+      "name": "latch-button",
+      "type": "registry:ui",
+      "title": "Latch button",
+      "description": "A button that clicks in and stays in, such as Follow, Add or Invite. It saves the change, can take it back first, and keeps one width.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json",
+        "https://merino-ui.com/r/button.json",
+        "https://merino-ui.com/r/icon-button.json"
+      ],
+      "categories": [
+        "actions"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "toggle",
+          "async",
+          "undo"
+        ],
+        "keywords": [
+          "follow button",
+          "action swap",
+          "subscribe button",
+          "invite button",
+          "add to list button",
+          "undo button",
+          "optimistic button"
+        ]
+      },
+      "files": [
+        {
+          "path": "latch-button/latch-button.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/latch-button.tsx"
+        }
+      ]
+    },
+    {
       "name": "list",
       "type": "registry:ui",
       "title": "List",
@@ -1765,7 +1960,7 @@
       "name": "merino-ui-core",
       "type": "registry:style",
       "title": "Merino UI core",
-      "description": "Shared code every Merino UI item imports: the cn class merger, UiProvider for swapping the link and image components, FigureText for figures with rolling digits, SkipLink for the first stop of a page, the key names of a shortcut, and list-detail, controllable-state, reduced-motion, error-nudge and direction hooks.",
+      "description": "Shared code every Merino UI item imports: the cn class merger, UiProvider for swapping the link and image components, FigureText for figures with rolling digits, SkipLink for the first stop of a page, the key names of a shortcut, the surface a popup takes from its opener, and the shared fold, list-detail, controllable-state, reduced-motion, error-nudge and direction hooks.",
       "dependencies": [
         "clsx",
         "tailwind-merge"
@@ -1823,6 +2018,11 @@
           "target": "components/merino-ui/core/focus.ts"
         },
         {
+          "path": "merino-ui-core/fold.ts",
+          "type": "registry:lib",
+          "target": "components/merino-ui/core/fold.ts"
+        },
+        {
           "path": "merino-ui-core/hooks.ts",
           "type": "registry:lib",
           "target": "components/merino-ui/core/hooks.ts"
@@ -1861,6 +2061,11 @@
           "path": "merino-ui-core/slider.ts",
           "type": "registry:lib",
           "target": "components/merino-ui/core/slider.ts"
+        },
+        {
+          "path": "merino-ui-core/surface.ts",
+          "type": "registry:lib",
+          "target": "components/merino-ui/core/surface.ts"
         }
       ]
     },
@@ -2290,7 +2495,7 @@
       "name": "on-this-page",
       "type": "registry:ui",
       "title": "On this page",
-      "description": "A list of a page's headings that marks the section in view and glides a 2 px bar to it as the page scrolls.",
+      "description": "A list of a page's headings that marks the section in view and glides a 2 px line to it as the page scrolls, bending in beside sub-headings.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -2423,6 +2628,79 @@
           "path": "password-field/password-words.ts",
           "type": "registry:ui",
           "target": "components/merino-ui/password-words.ts"
+        }
+      ]
+    },
+    {
+      "name": "photo-cropper",
+      "type": "registry:ui",
+      "title": "Photo cropper",
+      "description": "Move, zoom, turn and straighten a photo inside a round or square frame, or press both eyes and let it level, centre and size itself.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://merino-ui.com/r/merino-ui-foundation.json",
+        "https://merino-ui.com/r/merino-ui-core.json",
+        "https://merino-ui.com/r/button.json",
+        "https://merino-ui.com/r/icon-button.json",
+        "https://merino-ui.com/r/slider.json"
+      ],
+      "categories": [
+        "forms"
+      ],
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "tags": [
+          "image",
+          "photo",
+          "crop",
+          "avatar",
+          "upload"
+        ],
+        "keywords": [
+          "avatar upload",
+          "image crop",
+          "rotate",
+          "straighten",
+          "crop image",
+          "profile photo",
+          "zoom",
+          "photo editor",
+          "cropper"
+        ]
+      },
+      "files": [
+        {
+          "path": "photo-cropper/photo-cropper.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/photo-cropper.tsx"
+        },
+        {
+          "path": "photo-cropper/photo-cropper-geometry.ts",
+          "type": "registry:ui",
+          "target": "components/merino-ui/photo-cropper-geometry.ts"
+        },
+        {
+          "path": "photo-cropper/photo-cropper-glide.ts",
+          "type": "registry:ui",
+          "target": "components/merino-ui/photo-cropper-glide.ts"
+        },
+        {
+          "path": "photo-cropper/photo-cropper-image.ts",
+          "type": "registry:ui",
+          "target": "components/merino-ui/photo-cropper-image.ts"
+        },
+        {
+          "path": "photo-cropper/photo-cropper-labels.ts",
+          "type": "registry:ui",
+          "target": "components/merino-ui/photo-cropper-labels.ts"
+        },
+        {
+          "path": "photo-cropper/photo-cropper-ruler.tsx",
+          "type": "registry:ui",
+          "target": "components/merino-ui/photo-cropper-ruler.tsx"
         }
       ]
     },
@@ -2618,7 +2896,9 @@
           "single choice",
           "option group",
           "plan picker",
-          "exclusive choice"
+          "choose a plan",
+          "exclusive choice",
+          "choose one"
         ]
       },
       "files": [
@@ -2838,7 +3118,7 @@
       "name": "scroll-area",
       "type": "registry:ui",
       "title": "Scroll area",
-      "description": "A region that scrolls natively, with a thin scrollbar that appears on use and faded edges where there is more to see.",
+      "description": "A box that scrolls the browser's own way under a slim scrollbar with a thumb you can drag, and fades softly where there is more to see.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -2861,9 +3141,11 @@
         "keywords": [
           "scrollable region",
           "custom scrollbar",
+          "draggable scrollbar thumb",
           "overflow",
           "fade edges",
-          "scroll container"
+          "scroll container",
+          "horizontal scroll"
         ]
       },
       "files": [

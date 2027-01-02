@@ -1,5 +1,7 @@
 [
   "expect(screen.queryByRole(\"status\")).toBeNull();",
   "<div className=\"grid w-full max-w-sm gap-3\">",
-  "<span role=\"status\" className=\"sr-only\">"
+  "<span role=\"status\" className=\"sr-only\">",
+  "const named = label !== undefined && label !== \"\";",
+  "it(\"is hidden decoration without a label\", () => {"
 ]

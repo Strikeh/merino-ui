@@ -6,7 +6,7 @@ export function Example() {
       role="status"
       aria-busy="true"
       aria-label="Loading article"
-      className="grid max-w-sm gap-3 rounded-card border border-border p-4"
+      className="grid max-w-sm gap-3 rounded-card border border-hairline p-4"
     >
       <Skeleton animated={false} className="h-40" />
       <Skeleton shape="text" animated={false} className="w-2/3" />

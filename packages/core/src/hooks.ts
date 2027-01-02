@@ -72,7 +72,7 @@ export function usePrefersReducedMotion(): boolean {
 export type TextDirection = "ltr" | "rtl";
 
 /** Gives `ref` its element, as React would, and returns what takes it back. */
-function fill<T>(ref: Ref<T> | undefined, element: T): () => void {
+export function fill<T>(ref: Ref<T> | undefined, element: T): () => void {
   if (typeof ref === "function") {
     const release = ref(element);
     return typeof release === "function" ? release : () => void ref(null);

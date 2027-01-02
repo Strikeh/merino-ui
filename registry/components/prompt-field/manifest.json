@@ -6,6 +6,7 @@
   "tier": "free",
   "kind": "component",
   "category": "ai",
+  "buildsFor": ["ai-product"],
   "tags": ["ai", "chat", "form", "input"],
   "keywords": [
     "prompt input",
@@ -112,10 +113,20 @@
       "notes": "Controls beside Send, such as an attach button or a model picker."
     },
     {
+      "name": "send",
+      "type": "ReactNode",
+      "notes": "Your own control in Send's place, such as a Split button. Enter still calls onSubmit; without onSubmit it breaks the line."
+    },
+    {
       "name": "maxRows",
       "type": "number",
       "default": "8",
       "notes": "The text box grows to this many lines, then scrolls."
+    },
+    {
+      "name": "labels",
+      "type": "Partial<PromptFieldLabels>",
+      "notes": "The other words, for another language: send, stop, files (names the chips) and removeFile(name). Left out, a word is English: \"Send\", \"Stop\", \"Attached files\" and \"Remove brief.pdf\"."
     },
     {
       "name": "disabled",

@@ -1,11 +1,13 @@
 import { Fade, Lines } from "../../covers/kit";
 
+export const drawingPart = "span + div";
+
 export function Cover() {
   return (
     <div className="relative h-[156px] w-[280px]">
       {/* The dashed edge is the full height it unfolds to. */}
       <span className="absolute inset-0 rounded-[14px] border border-dashed border-accent" />
-      <div className="absolute inset-x-0 top-0 h-[112px] overflow-hidden rounded-[14px] border border-border bg-surface-raised p-4 pb-0 shadow-ui-lg">
+      <div className="absolute inset-x-0 top-0 h-[112px] overflow-hidden rounded-[14px] border border-hairline bg-surface-raised p-4 pb-0 shadow-ui-lg">
         <div className="flex items-center justify-between font-semibold">
           Shipping details
           <svg viewBox="0 0 16 16" className="size-4 rotate-180" fill="none" aria-hidden="true">

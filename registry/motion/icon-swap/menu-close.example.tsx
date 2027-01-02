@@ -10,7 +10,7 @@ export function Example() {
       type="button"
       aria-label={open ? "Close menu" : "Open menu"}
       aria-expanded={open}
-      className="inline-flex size-8 items-center justify-center rounded-[7px] border border-border-control bg-surface pointer-coarse:size-(--merino-hit-min)"
+      className="inline-flex size-8 items-center justify-center rounded-button border border-(--merino-control-edge) bg-fill pointer-coarse:size-(--merino-hit-min)"
       onClick={() => setOpen((value) => !value)}
     >
       <span data-merino-icon-swap data-state={open ? "b" : "a"} aria-hidden="true">

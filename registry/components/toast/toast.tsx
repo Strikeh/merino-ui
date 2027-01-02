@@ -109,7 +109,7 @@ function ToastList({ direction, closeLabel }: { direction: TextDirection; closeL
         data-state={toast.transitionStatus === "ending" ? "closed" : "open"}
         data-working={working || undefined}
         className={cn(
-          "pointer-events-auto relative flex w-full items-start gap-3 rounded-toast border border-border bg-surface-overlay p-3 text-fg shadow-(--merino-toast-shadow) select-none",
+          "pointer-events-auto relative flex w-full items-start gap-3 rounded-toast border border-(--merino-overlay-border) bg-surface-overlay p-3 text-fg shadow-(--merino-toast-shadow) select-none",
           // Set as transform, not translate: Base UI follows the pointer with an inline transform, which
           // replaces this one while swiping but would add to a translate.
           "[transform:translate(var(--toast-swipe-movement-x,0px),var(--toast-swipe-movement-y,0px))]",
@@ -154,7 +154,7 @@ function ToastList({ direction, closeLabel }: { direction: TextDirection; closeL
           <div className="flex min-w-0 flex-1 flex-col gap-0.5">
             <BaseToast.Title
               data-slot="toast-title"
-              className="text-ui-base leading-ui-body font-(--merino-weight-title)"
+              className="font-display text-ui-base leading-ui-body font-(--merino-weight-title)"
             />
             <BaseToast.Description
               data-slot="toast-description"

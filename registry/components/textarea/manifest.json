@@ -6,6 +6,7 @@
   "tier": "free",
   "kind": "component",
   "category": "forms",
+  "buildsFor": [],
   "tags": ["textarea", "form", "text", "validation"],
   "keywords": [
     "text area",
@@ -28,7 +29,11 @@
     "Free text longer than a line: messages, comments, bios, notes.",
     "Any multi-line input that needs a label, help text or an error."
   ],
-  "whenNotToUse": ["A single line; use a text field.", "Rich text with formatting; use an editor."],
+  "whenNotToUse": [
+    "A single line; use a text field.",
+    "Rich text with formatting; use an editor.",
+    "Program code or a settings file; use Code editor."
+  ],
   "examples": [
     {
       "title": "Sizes",
@@ -61,7 +66,7 @@
       "demo": "locked.example.tsx"
     }
   ],
-  "related": ["text-field", "inline-edit"],
+  "related": ["text-field", "inline-edit", "code-editor"],
   "props": [
     {
       "name": "label",

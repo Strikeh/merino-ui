@@ -1,1 +1,5 @@
-["container?: IconButtonProps[\"container\"];"]
+[
+  "container?: IconButtonProps[\"container\"];",
+  "failedLabel = \"Could not copy\",",
+  "import { axeViolations, describeContract, renderInDark, themeOf } from \"../../contract/harness\";"
+]

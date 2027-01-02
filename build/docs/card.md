@@ -2,7 +2,7 @@
 
 > A surface that groups related content: header, photo, content and footer parts, words and chips on a photo, facts, progress, three looks, link or button behaviour and a link that the whole card follows.
 
-Item `card` · component · category `layout` · free (MIT)
+Item `card`, kind component, category `layout`, free (MIT).
 
 ## When to use
 
@@ -118,13 +118,13 @@ import { Button } from "@/components/merino-ui/button";
 import { Toggle } from "@/components/merino-ui/toggle";
 import { Card, CardDescription, CardFacts, CardMedia, CardOverlay, CardTitle } from "@/components/merino-ui/card";
 
-const photo = new URL("./pictures/ewe.webp", import.meta.url).href;
+const photo = new URL("./pictures/horse.webp", import.meta.url).href;
 
 export function Example() {
   return (
     <Card className="w-full max-w-xs">
       <CardMedia ratio="4/5">
-        <img src={photo} alt="A ewe in the morning mist" />
+        <img src={photo} alt="A horse in the morning mist" />
         <CardOverlay side="top">
           <Badge>Fed yesterday</Badge>
           <Toggle iconOnly aria-label="Save">
@@ -146,7 +146,7 @@ export function Example() {
             <CardFacts
               items={[
                 { label: "Time", value: "40 min" },
-                { label: "Ewes", value: "38" },
+                { label: "Horses", value: "12" },
                 { label: "Weather", value: "Dry" },
               ]}
             />
@@ -206,13 +206,13 @@ export function Example() {
         <CardTitle>
           <CardLink href="#gate-cottage">Gate cottage</CardLink>
         </CardTitle>
-        <CardDescription>12 to 16 May · Two guests</CardDescription>
+        <CardDescription>12 to 16 May, two guests</CardDescription>
         <CardAction>
           <Badge>Last one left</Badge>
         </CardAction>
       </CardHeader>
       <CardContent className="text-fg-muted">
-        Stone walls, a wood stove and forty sheep next door.
+        Stone walls, a wood stove and four horses next door.
       </CardContent>
       <CardFooter className="justify-between">
         <p className="text-ui-lg font-(--merino-weight-title) tabular-nums">
@@ -305,7 +305,7 @@ export function Example() {
         </CardAction>
       </CardHeader>
       <CardFacts
-        className="justify-between border-t border-border-subtle pt-3"
+        className="justify-between border-t border-hairline pt-3"
         items={[
           { label: "Last read", value: "Yesterday" },
           { label: "A part", value: "12 min" },

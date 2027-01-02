@@ -6,6 +6,7 @@
   "tier": "free",
   "kind": "component",
   "category": "signature",
+  "buildsFor": [],
   "tags": ["reading", "text", "slider", "content", "article"],
   "keywords": [
     "short read",

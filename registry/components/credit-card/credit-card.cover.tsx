@@ -1,6 +1,8 @@
+import { Lines } from "../../covers/kit";
 import { CreditCard } from "./credit-card";
 
 export const coverWidth = 448;
+export const drawingPart = "[data-mark]";
 
 export function Cover() {
   return (
@@ -22,6 +24,16 @@ export function Cover() {
         holder="Noor Vermeer"
         expires="08/29"
       />
+    </div>
+  );
+}
+
+export function Drawing() {
+  return (
+    <div data-mark className="h-[190px] w-[300px] rounded-[14px] bg-fg p-5">
+      <Lines widths={["30%"]} bar="h-3" />
+      <div className="mt-6 h-8 w-11 rounded-[6px] bg-surface-active" />
+      <Lines className="mt-6" widths={["74%", "38%"]} />
     </div>
   );
 }

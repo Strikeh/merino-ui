@@ -12,7 +12,7 @@ import {
 } from "./dialog";
 
 const button =
-  "inline-flex h-(--merino-control-h-md) cursor-pointer items-center rounded-button border border-border-strong bg-surface px-3 text-ui-base text-fg hover:bg-surface-hover pointer-coarse:min-h-(--merino-hit-min)";
+  "inline-flex h-(--merino-control-h-md) cursor-pointer items-center rounded-button border border-(--merino-control-edge) bg-fill px-3 text-ui-base text-fg hover:bg-fill-hover pointer-coarse:min-h-(--merino-hit-min)";
 
 export function Example() {
   const [open, setOpen] = useState(false);
@@ -53,7 +53,7 @@ export function Example() {
               defaultValue="amira.khoury@example.com"
               aria-invalid={error ? true : undefined}
               aria-describedby={error ? "invite-error" : undefined}
-              className="h-(--merino-control-h-md) rounded-control border border-(--merino-control-edge) bg-(--merino-field-bg) shadow-(--merino-field-shadow) px-3 text-ui-base text-fg pointer-coarse:min-h-(--merino-hit-min)"
+              className="h-(--merino-control-h-md) rounded-control border border-(--merino-field-border) bg-(--merino-field-bg) shadow-(--merino-field-shadow) px-3 text-ui-base text-fg pointer-coarse:min-h-(--merino-hit-min)"
             />
             {error ? (
               <p id="invite-error" className="text-ui-sm text-danger-text">

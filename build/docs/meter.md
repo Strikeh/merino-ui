@@ -2,7 +2,7 @@
 
 > A level within a known range, such as storage used, with a label, value text and optional named segments.
 
-Item `meter` · component · category `feedback` · free (MIT)
+Item `meter`, kind component, category `feedback`, free (MIT).
 
 ## When to use
 
@@ -94,7 +94,7 @@ export function Example() {
       />
       <button
         type="button"
-        className="inline-flex h-9 w-fit items-center rounded-button border border-border bg-surface px-3 text-ui-base text-fg hover:bg-surface-hover pointer-coarse:min-h-(--merino-hit-min)"
+        className="inline-flex h-9 w-fit items-center rounded-button border border-(--merino-control-edge) bg-fill px-3 text-ui-base text-fg hover:bg-fill-hover pointer-coarse:min-h-(--merino-hit-min)"
         onClick={() => setSeats((n) => (n >= 10 ? 6 : n + 1))}
       >
         Invite a teammate

@@ -29,7 +29,7 @@ export function Example() {
         </CardAction>
       </CardHeader>
       <CardFacts
-        className="justify-between border-t border-border-subtle pt-3"
+        className="justify-between border-t border-hairline pt-3"
         items={[
           { label: "Last read", value: "Yesterday" },
           { label: "A part", value: "12 min" },

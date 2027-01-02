@@ -9,7 +9,7 @@ export function Example() {
     <button
       type="button"
       aria-label={playing ? "Pause" : "Play"}
-      className="inline-flex h-8 items-center gap-2 rounded-[7px] border border-border-control bg-surface px-3 text-ui-sm pointer-coarse:min-h-(--merino-hit-min)"
+      className="inline-flex h-8 items-center gap-2 rounded-button border border-(--merino-control-edge) bg-fill px-3 text-ui-sm pointer-coarse:min-h-(--merino-hit-min)"
       onClick={() => setPlaying((value) => !value)}
     >
       <span data-merino-icon-swap data-state={playing ? "b" : "a"} aria-hidden="true">

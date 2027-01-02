@@ -2,7 +2,7 @@
 
 > A box that is checked, unchecked or mixed, with optional label and description, plus a group that collects a list of values.
 
-Item `checkbox` · component · category `forms` · free (MIT)
+Item `checkbox`, kind component, category `forms`, free (MIT).
 
 ## When to use
 

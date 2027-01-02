@@ -1,7 +1,13 @@
 import { buildRegistry } from "../src/build.js";
 import { checkRegistry, PRO_NOTICE_HEADER } from "../src/check.js";
 import type { Item } from "../src/load.js";
-import { coverFile, manifestJsonSchema, manifestSchema, type Manifest } from "../src/schema.js";
+import {
+  coverFile,
+  manifestJsonSchema,
+  manifestSchema,
+  PRODUCT_KINDS,
+  type Manifest,
+} from "../src/schema.js";
 
 /** A manifest shaped like the real status-dot item; tests override only what they probe. */
 export function manifest(overrides: Partial<Manifest> = {}): Manifest {
@@ -12,6 +18,7 @@ export function manifest(overrides: Partial<Manifest> = {}): Manifest {
     tier: "free",
     kind: "component",
     category: "feedback",
+    ...(PRODUCT_KINDS.includes(overrides.kind ?? "component") ? { buildsFor: [] } : {}),
     tags: ["status"],
     keywords: ["status indicator"],
     dependencies: [],

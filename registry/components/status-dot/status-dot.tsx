@@ -5,9 +5,9 @@ export type StatusDotTone = "neutral" | "success" | "warning" | "danger";
 
 const toneClass: Record<StatusDotTone, string> = {
   neutral: "bg-fg-subtle",
-  success: "bg-success",
-  warning: "bg-warning",
-  danger: "bg-danger",
+  success: "bg-(--merino-success-mark,var(--merino-success))",
+  warning: "bg-(--merino-warning-mark,var(--merino-warning))",
+  danger: "bg-(--merino-danger-mark,var(--merino-danger))",
 };
 
 export interface StatusDotProps extends Omit<HTMLAttributes<HTMLSpanElement>, "children"> {

@@ -6,6 +6,7 @@
   "tier": "free",
   "kind": "component",
   "category": "data-display",
+  "buildsFor": [],
   "tags": ["keyboard", "shortcut", "key"],
   "keywords": [
     "kbd",
@@ -96,6 +97,11 @@
       "notes": "One key, drawn as written on every platform. Used when keys is not given."
     },
     {
+      "name": "UiProvider: keyNames",
+      "type": "Record<string, string>",
+      "notes": "Around your app: the words for keys in another language, by their English name in small letters, such as { ctrl: \"Strg\", delete: \"Entf\" }. The names ctrl, alt and shift are drawn, command, control, option and shift are what a screen reader says for ⌘ ⌃ ⌥ ⇧, and any other key goes by the name its shortcut gives. Buttons, menus and tooltips follow it too."
+    },
+    {
       "name": "render",
       "type": "ReactElement | ((props, state) => ReactElement)",
       "notes": "Renders the root as another element, keeping its hooks."
@@ -128,6 +134,7 @@
     "Kbd only shows a key. Bind the shortcut yourself and, on a button, use its shortcut prop instead.",
     "Write \"Mod\" for a shortcut that is Ctrl on Windows and Linux and Command on a Mac; \"Ctrl\" means the Control key itself, ⌃ on a Mac.",
     "On a page a server renders, a Mac sees Ctrl until the page hydrates. Put platformScript from the core folder in an inline script in <head>, or set data-platform on <html> from the request's user agent, and it sees ⌘ from the first frame. React needs suppressHydrationWarning on that <html>.",
-    "Write key names in their usual case: Ctrl, Shift, Alt, Enter, Esc."
+    "Write key names in their usual case: Ctrl, Shift, Alt, Enter, Esc.",
+    "A key cap is a drawing of a key and cannot be selected, so copied text leaves its keys out; className=\"select-text\" makes it selectable."
   ]
 }

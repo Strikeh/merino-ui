@@ -6,5 +6,6 @@
   "Reflect.set(window, \"matchMedia\", realMedia);",
   "const mara = new URL(\"../../components/avatar/pictures/mara-jensen.webp\", import.meta.url).href;",
   "const nadia = new URL(\"../../components/avatar/pictures/nadia-berg.webp\", import.meta.url).href;",
-  "const tomas = new URL(\"../../components/avatar/pictures/tomas-rey.webp\", import.meta.url).href;"
+  "const tomas = new URL(\"../../components/avatar/pictures/tomas-rey.webp\", import.meta.url).href;",
+  "afterEach(() => vi.restoreAllMocks());"
 ]

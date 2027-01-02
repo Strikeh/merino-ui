@@ -43,17 +43,33 @@ export const items: Array<{ id: string; kind: ItemKind } & DemoModule> = Object.
   })
   .sort((a, b) => a.id.localeCompare(b.id));
 
-const coverModules = import.meta.glob<{ Cover: ComponentType; coverWidth?: number }>(
-  "../../../registry/{components,blocks,screens,motion}/*/*.cover.tsx",
-  { eager: true },
-);
+const coverModules = import.meta.glob<{
+  Cover: ComponentType;
+  coverWidth?: number;
+  Drawing?: ComponentType;
+}>("../../../registry/{components,blocks,screens,motion}/*/*.cover.tsx", { eager: true });
 
-/** Each item's cover scene, the picture its tile on the docs overview shows, by item id. */
-export const covers: Record<string, { Scene: ComponentType; width?: number }> = Object.fromEntries(
-  Object.entries(coverModules).flatMap(([path, { Cover, coverWidth }]) => {
+/**
+ * Each item's cover scene, the picture its tile on the docs overview shows, by item id, and the simpler
+ * scene its page's drawing is read from when the cover file has one.
+ */
+export const covers: Record<
+  string,
+  { Scene: ComponentType; Drawing?: ComponentType; width?: number }
+> = Object.fromEntries(
+  Object.entries(coverModules).flatMap(([path, { Cover, coverWidth, Drawing }]) => {
     const id = /\/([^/]+)\/[^/]+$/.exec(path)?.[1];
     return id
-      ? [[id, { Scene: Cover, ...(coverWidth ? { width: coverWidth } : {}) }] as const]
+      ? [
+          [
+            id,
+            {
+              Scene: Cover,
+              ...(Drawing ? { Drawing } : {}),
+              ...(coverWidth ? { width: coverWidth } : {}),
+            },
+          ] as const,
+        ]
       : [];
   }),
 );

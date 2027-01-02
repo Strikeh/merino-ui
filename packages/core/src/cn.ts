@@ -20,6 +20,7 @@ const twMerge = extendTailwindMerge({
         "toast",
         "checkbox",
         "piece",
+        "round",
       ],
       leading: ["ui-body", "ui-title"],
       tracking: ["ui-body", "ui-title"],

@@ -6,6 +6,7 @@
   "tier": "free",
   "kind": "component",
   "category": "forms",
+  "buildsFor": [],
   "tags": ["combobox", "autocomplete", "form", "search"],
   "keywords": ["autocomplete", "searchable select", "typeahead", "filter list", "country picker"],
   "dependencies": ["@base-ui/react"],
@@ -69,6 +70,12 @@
       "type": "string",
       "default": "\"No results found.\"",
       "notes": "Shown when nothing matches; defaults to \"No results found.\""
+    },
+    {
+      "name": "showOptionsLabel",
+      "type": "string",
+      "default": "\"Show options\"",
+      "notes": "Name of the button that opens the list."
     },
     {
       "name": "placeholder",

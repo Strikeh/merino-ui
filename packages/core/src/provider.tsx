@@ -30,17 +30,40 @@ const defaults: UiComponents = {
 
 const UiContext = createContext<UiComponents>(defaults);
 
+/**
+ * The words for keys, by the English name in small letters: { ctrl: "Strg", delete: "Entf" }. Command,
+ * control and option are only heard, for the symbols a Mac draws.
+ */
+export type KeyNames = Readonly<Record<string, string | undefined>>;
+
+// Shortcuts are drawn deep inside buttons, menus and tooltips, so their words come from above, not from a prop
+// on each of those.
+const KeyNamesContext = createContext<KeyNames>({});
+
 export interface UiProviderProps {
   components?: Partial<UiComponents>;
+  /** The words for keys in shortcuts, for another language. A key left out keeps its English name. */
+  keyNames?: KeyNames;
   children: ReactNode;
 }
 
-/** Lets an app swap the link and image components every library item renders. */
-export function UiProvider({ components, children }: UiProviderProps) {
+/** Lets an app swap the link and image components every library item renders, and name keys in its language. */
+export function UiProvider({ components, keyNames, children }: UiProviderProps) {
   const parent = useContext(UiContext);
-  return <UiContext.Provider value={{ ...parent, ...components }}>{children}</UiContext.Provider>;
+  const parentKeys = useContext(KeyNamesContext);
+  return (
+    <UiContext.Provider value={{ ...parent, ...components }}>
+      <KeyNamesContext.Provider value={{ ...parentKeys, ...keyNames }}>
+        {children}
+      </KeyNamesContext.Provider>
+    </UiContext.Provider>
+  );
 }
 
 export function useUiComponents(): UiComponents {
   return useContext(UiContext);
+}
+
+export function useKeyNames(): KeyNames {
+  return useContext(KeyNamesContext);
 }

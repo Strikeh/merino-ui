@@ -16,7 +16,7 @@ export function Example() {
           release notes
         </HoverCardTrigger>
         <HoverCardContent side="top" size="lg">
-          <p className="font-(--merino-weight-medium)">Release notes · version 2.4</p>
+          <p className="font-(--merino-weight-medium)">Release notes for version 2.4</p>
           <p className="text-ui-sm text-fg-muted">
             Faster exports, a calmer settings page and 14 fixes. The card opens after 200 ms here
             instead of the default 600 ms.

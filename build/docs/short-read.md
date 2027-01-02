@@ -2,7 +2,7 @@
 
 > Text as long as the reader's time: a slider shows the marked sentences that fit, and the words that stay glide to their new place.
 
-Item `short-read` · component · category `signature` · free (MIT)
+Item `short-read`, kind component, category `signature`, free (MIT).
 
 ## When to use
 

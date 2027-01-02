@@ -48,8 +48,8 @@ export function Demo() {
 
 export const themeProbe = {
   selector: '[data-slot="list"]',
-  hook: "--merino-border",
-  property: "border-top-color",
+  hook: "--merino-surface",
+  property: "background-color",
 };
 
 export const keyboardPath = [

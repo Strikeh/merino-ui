@@ -13,34 +13,35 @@ const ratio = (a: string, b: string) => wcagRatio(parseColor(a)!.srgb, parseColo
 const hex = (channels: number[]) =>
   `#${channels.map((v) => v.toString(16).padStart(2, "0")).join("")}`;
 
+const levels = Array.from({ length: 18 }, (_, i) => i * 15);
+
 describe("a theme from any brand colour", () => {
-  it("passes all 54 pairs in light and dark over the whole colour range", () => {
-    const levels = Array.from({ length: 18 }, (_, i) => i * 15);
+  // A test per red level gives each eighteenth of the 5,832 colours a time limit of its own. All of
+  // them in one test run past the limit when other work shares the processor.
+  it.each(levels)("passes all 54 pairs in light and dark at red %i, every green and blue", (r) => {
     const failures: string[] = [];
     let checked = 0;
     const sunk: string[] = [];
     const flatShades: string[] = [];
-    for (const r of levels) {
-      for (const g of levels) {
-        for (const b of levels) {
-          const color = hex([r, g, b]);
-          const { pairs: results, roles } = brandTheme({ accent: color });
-          const shadesOn = (mode: "light" | "dark") =>
-            ["accent", "accent-hover", "accent-active"].map((role) => roles[mode][role]!);
-          const shades = shadesOn("dark");
-          // #15171a is the dark card.
-          if (shades.some((shade) => ratio(shade, "#15171a") < 2)) sunk.push(color);
-          for (const mode of ["light", "dark"] as const) {
-            const [rest, hover, pressed] = shadesOn(mode) as [string, string, string];
-            if (ratio(rest, hover) < 1.1 || ratio(hover, pressed) < 1.1) {
-              flatShades.push(`${color} ${mode}`);
-            }
+    for (const g of levels) {
+      for (const b of levels) {
+        const color = hex([r, g, b]);
+        const { pairs: results, roles } = brandTheme({ accent: color });
+        const shadesOn = (mode: "light" | "dark") =>
+          ["accent", "accent-hover", "accent-active"].map((role) => roles[mode][role]!);
+        const shades = shadesOn("dark");
+        // #15171a is the dark card.
+        if (shades.some((shade) => ratio(shade, "#15171a") < 2)) sunk.push(color);
+        for (const mode of ["light", "dark"] as const) {
+          const [rest, hover, pressed] = shadesOn(mode) as [string, string, string];
+          if (ratio(rest, hover) < 1.1 || ratio(hover, pressed) < 1.1) {
+            flatShades.push(`${color} ${mode}`);
           }
-          for (const result of results) {
-            checked += 1;
-            if (!result.pass) {
-              failures.push(`${color} ${result.theme} ${result.pair.fg}/${result.pair.bg}`);
-            }
+        }
+        for (const result of results) {
+          checked += 1;
+          if (!result.pass) {
+            failures.push(`${color} ${result.theme} ${result.pair.fg}/${result.pair.bg}`);
           }
         }
       }
@@ -51,7 +52,8 @@ describe("a theme from any brand colour", () => {
     expect(sunk).toEqual([]);
     expect(flatShades).toEqual([]);
     expect(pairs).toHaveLength(54);
-    expect(checked).toBe(629_856);
+    // 324 colours, 54 pairs, two themes.
+    expect(checked).toBe(34_992);
   });
 
   it.each([
@@ -176,19 +178,19 @@ describe("a theme from any brand colour", () => {
 
   it("heads the CSS file with its link and the count of passing pairs", () => {
     expect(brandTheme({ accent: "#2F5D50", radius: 14, density: "standard" }).css).toMatch(
-      /^\/\* Merino UI theme\. Import it after merino-ui\.css\.\n {3}Change it: https:\/\/merino-ui\.com\/docs\/theme\?accent=2f5d50&radius=14&density=standard\n {3}108 of 108 colour pairs pass WCAG 2\.2 AA, light and dark\. \*\/\n/,
+      /^\/\* Merino UI theme\. Import it after merino-ui\.css\.\n {3}Change it: https:\/\/merino-ui\.com\/brand\?accent=2f5d50&radius=14&density=standard\n {3}108 of 108 colour pairs pass WCAG 2\.2 AA, light and dark\. \*\/\n/,
     );
   });
 
-  it("links to the theme page, leaving out the default corners, spacing and theme", () => {
+  it("links to the brand page, leaving out the default corners, spacing and theme", () => {
     expect(brandTheme({ accent: "#2f5d50", radius: 10, density: "compact" }).link).toBe(
-      "https://merino-ui.com/docs/theme?accent=2f5d50",
+      "https://merino-ui.com/brand?accent=2f5d50",
     );
     expect(brandTheme({ accent: "#abc", radius: 0, theme: "dark" }).link).toBe(
-      "https://merino-ui.com/docs/theme?accent=aabbcc&radius=0&theme=dark",
+      "https://merino-ui.com/brand?accent=aabbcc&radius=0&theme=dark",
     );
     expect(brandTheme({ accent: "jade" }, { site: "http://localhost:3000" }).link).toBe(
-      "http://localhost:3000/docs/theme?accent=jade",
+      "http://localhost:3000/brand?accent=jade",
     );
   });
 

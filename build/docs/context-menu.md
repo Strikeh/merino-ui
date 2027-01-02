@@ -2,7 +2,7 @@
 
 > A menu of commands for one area, opened with a right click, a long press or the keyboard's context-menu key, with the same item parts as the dropdown menu.
 
-Item `context-menu` · component · category `overlays` · free (MIT)
+Item `context-menu`, kind component, category `overlays`, free (MIT).
 
 ## When to use
 
@@ -48,7 +48,7 @@ import {
 export function FileRow() {
   return (
     <ContextMenu>
-      <ContextMenuTrigger className="rounded-control border border-border px-3 py-2">
+      <ContextMenuTrigger className="rounded-control border border-(--merino-control-edge) bg-fill px-3 py-2">
         Quarterly report.pdf
       </ContextMenuTrigger>
       <ContextMenuContent>
@@ -88,7 +88,7 @@ export function Example() {
     <div className="grid w-72 gap-2">
       {files.map((file) => (
         <ContextMenu key={file}>
-          <ContextMenuTrigger className="rounded-control border border-border bg-surface px-3 py-2 text-ui-base text-fg pointer-coarse:py-3">
+          <ContextMenuTrigger className="rounded-control border border-(--merino-control-edge) bg-fill px-3 py-2 text-ui-base text-fg pointer-coarse:py-3">
             {file}
           </ContextMenuTrigger>
           <ContextMenuContent>
@@ -138,7 +138,7 @@ export function Example() {
       <ContextMenu>
         <ContextMenuTrigger
           aria-label="Meeting note, right click to edit"
-          className="rounded-control border border-border bg-surface p-3 text-ui-base leading-ui-body text-fg"
+          className="rounded-control border border-(--merino-control-edge) bg-fill p-3 text-ui-base leading-ui-body text-fg"
         >
           {quote}
         </ContextMenuTrigger>
@@ -218,10 +218,10 @@ export function Example() {
       {cards.map((card) => (
         <li key={card.id}>
           <ContextMenu>
-            <ContextMenuTrigger className="grid gap-1 rounded-control border border-border bg-surface px-3 py-2">
+            <ContextMenuTrigger className="grid gap-1 rounded-control border border-(--merino-control-edge) bg-fill px-3 py-2">
               <span className="text-ui-base text-fg">{card.title}</span>
               <span className="text-ui-sm text-fg-muted">
-                {card.id} · {card.column}
+                {card.id} <span className="ms-2">{card.column}</span>
               </span>
             </ContextMenuTrigger>
             <ContextMenuContent>
@@ -286,10 +286,13 @@ export function Example() {
       <ContextMenu>
         <ContextMenuTrigger
           aria-label="Canvas, right click for view options"
-          className="grid h-40 place-items-center border border-border-strong bg-surface-sunken text-ui-sm text-fg-muted"
+          className="grid h-40 place-items-center border border-(--merino-control-edge) bg-surface-sunken text-ui-sm text-fg-muted"
         >
-          Canvas · {zoom}%{grid ? " · grid" : ""}
-          {rulers ? " · rulers" : ""}
+          <span className="flex gap-3">
+            <span>Canvas {zoom}%</span>
+            {grid ? <span>Grid on</span> : null}
+            {rulers ? <span>Rulers on</span> : null}
+          </span>
         </ContextMenuTrigger>
         <ContextMenuContent>
           <ContextMenuGroup>

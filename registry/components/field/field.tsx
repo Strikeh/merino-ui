@@ -46,7 +46,7 @@ export interface FieldProps extends Omit<
 }
 
 const labelClass =
-  "text-(length:--merino-label-size) font-(--merino-label-weight) text-fg data-disabled:text-fg-disabled";
+  "text-(length:--merino-label-size) font-(--merino-label-weight) text-fg data-disabled:text-fg-disabled font-(family-name:--merino-label-font) [text-transform:var(--merino-label-case)] tracking-(--merino-label-tracking)";
 const hintClass = "text-ui-sm text-fg-muted";
 const groupErrorClass = "text-ui-sm text-danger-text";
 const errorClass = cn(

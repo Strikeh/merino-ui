@@ -73,10 +73,18 @@ const isPreset = (name: string): name is AccentPreset => Object.hasOwn(accentPre
 const cssColor = ({ rgb, alpha }: Srgb): string =>
   alpha === 1 ? formatHex({ rgb, alpha }) : `rgb(${rgb.join(" ")} / ${alpha})`;
 
-/** `site` is the origin the link points at; `link` replaces the Theme page link altogether. */
+/**
+ * `site` is the origin the link points at; `link` replaces the brand page link altogether. DESIGN.md
+ * names `registry` as where parts come from, and the logo files when the brand has them.
+ */
 export function brandTheme(
   input: BrandThemeInput,
-  { site = "https://merino-ui.com", link: given }: { site?: string; link?: string } = {},
+  {
+    site = "https://merino-ui.com",
+    link: given,
+    registry = "@merino-ui",
+    logo = false,
+  }: { site?: string; link?: string; registry?: string; logo?: boolean } = {},
 ): BrandTheme {
   const { radius = DEFAULT_RADIUS, density = DEFAULT_DENSITY, theme = "light" } = input;
   const typeface = input.typeface ?? { text: DEFAULT_FONT, heading: DEFAULT_FONT };
@@ -114,7 +122,7 @@ export function brandTheme(
   if (radius !== DEFAULT_RADIUS) query.push(`radius=${radius}`);
   if (density !== DEFAULT_DENSITY) query.push(`density=${density}`);
   if (theme === "dark") query.push("theme=dark");
-  const link = given ?? `${site}/docs/theme?${query.join("&")}`;
+  const link = given ?? `${site}/brand?${query.join("&")}`;
 
   const prefix = DEFAULT_PREFIX;
   const block = (selector: string, lines: string[]) => `${selector} {\n${lines.join("\n")}\n}`;
@@ -176,6 +184,8 @@ export function brandTheme(
       },
       nearDelete,
       link,
+      registry,
+      logo,
     }),
   };
 }
@@ -191,11 +201,17 @@ interface Design {
   labels: Record<Theme, Brand["label"]>;
   nearDelete: boolean;
   link: string;
+  registry: string;
+  logo: boolean;
 }
 
 /** A DESIGN.md (Google's design.md format) that tells a coding agent how to use the theme file. */
 function designMd(design: Design): string {
   const { title, typeface, accent, radius, density, flat, labels, nearDelete, link } = design;
+  const { registry, logo } = design;
+  const logoText = logo
+    ? "\n\nThe logo is public/brand/logo.svg, and public/brand/logo-dark.svg on dark."
+    : "";
   const hex = (mode: Theme, token: string) => formatHex(flat[mode][token]!);
   const rounded = radiusScale(radius);
   const spacing = densityTokens[density];
@@ -266,7 +282,7 @@ components:
 ## Overview
 
 This app uses Merino UI with one theme file, merino-ui-theme.css. The file
-is the source; the values above are a copy to read, never to paste into code.${ownFiles}
+is the source; the values above are a copy to read, never to paste into code.${ownFiles}${logoText}
 
 ## Colors
 
@@ -290,7 +306,7 @@ Corners are \`rounded-control\`, \`rounded-button\` and \`rounded-card\`.
 ## Do's and Don'ts
 
 - Do use one primary button per view; the others are secondary or ghost.
-- Do add a component with \`npx shadcn@latest add @merino-ui/<id>\` first.
+- Do add a component with \`npx shadcn@latest add ${registry}/<id>\` first.
 - Don't write hex, rgb or Tailwind palette colours such as \`bg-blue-600\`.
 - Don't set your own text colour on \`bg-accent\`; only \`text-accent-fg\` is checked to read there.${deleteRule}
 - Don't edit the theme file by hand. Change it at:

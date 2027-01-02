@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { act, render, screen } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import { axeViolations } from "../../contract/harness";
@@ -11,6 +11,7 @@ import {
   stubGetAnimations,
 } from "../../contract/motion";
 import { Demo } from "./list-enter-leave.demo";
+import { Messages } from "./usage";
 
 const css = readFileSync(path.join(import.meta.dirname, "list-enter-leave.css"), "utf8");
 
@@ -28,11 +29,11 @@ describe("behavior", () => {
     const add = screen.getByRole("button", { name: "Add task" });
     await userEvent.click(add);
     await userEvent.click(add);
-    const tasks = screen.getAllByRole("button", { name: /^Remove / });
-    expect(tasks.map((task) => task.getAttribute("aria-label"))).toEqual([
-      "Remove Task 3",
-      "Remove Task 4",
-    ]);
+    const tasks = () =>
+      screen
+        .getAllByRole("button", { name: /^Remove / })
+        .map((task) => task.getAttribute("aria-label"));
+    await waitFor(() => expect(tasks()).toEqual(["Remove Task 3", "Remove Task 4"]));
   });
 
   const rowsLeft = () => screen.getAllByRole("listitem", { hidden: true }).length;
@@ -82,20 +83,18 @@ describe("behavior", () => {
     try {
       render(<Demo />);
       await remove();
-      await act(() => Promise.resolve());
-      expect(rowsLeft()).toBe(1);
+      await waitFor(() => expect(rowsLeft()).toBe(1));
     } finally {
       restore();
     }
   });
 
-  it("deletes the row at once when no exit runs", async () => {
+  it("deletes the row when no exit runs", async () => {
     const restore = stubGetAnimations([]);
     try {
       render(<Demo />);
       await remove();
-      await act(() => Promise.resolve());
-      expect(rowsLeft()).toBe(1);
+      await waitFor(() => expect(rowsLeft()).toBe(1));
     } finally {
       restore();
     }
@@ -112,7 +111,25 @@ describe("reduced motion", () => {
     expect(reducedBranches(css)).toEqual({ systemSetting: true, attribute: true });
   });
 
-  it("moves only grid-template-rows, opacity", () => {
-    expect(animatedProperties(css)).toEqual(["grid-template-rows", "opacity"]);
+  it("moves only grid-template-rows, opacity and translate", () => {
+    expect(animatedProperties(css)).toEqual(["grid-template-rows", "opacity", "translate"]);
+  });
+});
+
+// Intent (approved plan): nothing moves on the first render, also for a list copied from the Usage code.
+describe("the published Usage", () => {
+  it("marks the rows of the first render still and a row added later not", async () => {
+    // A first message that reads like an added one stays its own row.
+    render(<Messages first={["Hello", "New message 1"]} />);
+    await userEvent.click(screen.getByRole("button", { name: "Add a message" }));
+    const rows = [...screen.getByRole("list").children].map((row) => [
+      row.textContent,
+      row.hasAttribute("data-merino-list-still"),
+    ]);
+    expect(rows).toEqual([
+      ["Hello", true],
+      ["New message 1", true],
+      ["New message 1", false],
+    ]);
   });
 });

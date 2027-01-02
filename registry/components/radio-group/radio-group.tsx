@@ -64,7 +64,7 @@ export function RadioGroup({
           <span
             id={legendId}
             data-slot="radio-group-legend"
-            className="text-(length:--merino-label-size) font-(--merino-label-weight) text-fg"
+            className="text-(length:--merino-label-size) font-(--merino-label-weight) text-fg font-(family-name:--merino-label-font) [text-transform:var(--merino-label-case)] tracking-(--merino-label-tracking)"
           >
             {legend}
           </span>
@@ -132,12 +132,12 @@ export function Radio({
         [describedBy, description ? descriptionId : null].filter(Boolean).join(" ") || undefined
       }
       className={cn(
-        "relative inline-flex size-[18px] shrink-0 cursor-pointer items-center justify-center rounded-full border border-border-control bg-(--merino-field-bg)",
+        "relative inline-flex size-[18px] shrink-0 cursor-pointer select-none items-center justify-center rounded-full border border-border-control bg-fill",
         "transition-[background-color,border-color,box-shadow,scale] duration-(--merino-dur-fast) ease-(--merino-ease-standard)",
-        "hover:border-fg-subtle not-data-disabled:active:scale-(--merino-press-scale) in-data-[state=invalid]:border-danger",
+        "hover:border-fg-subtle not-data-disabled:active:scale-(--merino-press-scale) in-data-[state=invalid]:border-(--merino-danger-mark,var(--merino-danger))",
         "data-checked:border-accent data-checked:bg-accent data-checked:hover:bg-accent-hover",
         "pointer-coarse:before:absolute pointer-coarse:before:-inset-3 pointer-coarse:before:content-['']",
-        "data-disabled:cursor-not-allowed data-disabled:border-border data-disabled:bg-fill",
+        "data-disabled:cursor-not-allowed data-disabled:border-hairline data-disabled:bg-fill",
         "data-disabled:data-checked:bg-surface-active",
         className,
       )}

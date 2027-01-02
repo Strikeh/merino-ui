@@ -12,7 +12,7 @@ import {
 } from "./drawer";
 
 const button =
-  "inline-flex h-(--merino-control-h-md) cursor-pointer items-center rounded-button border border-border-strong bg-surface px-3 text-ui-base text-fg hover:bg-surface-hover pointer-coarse:min-h-(--merino-hit-min)";
+  "inline-flex h-(--merino-control-h-md) cursor-pointer items-center rounded-button border border-(--merino-control-edge) bg-fill px-3 text-ui-base text-fg hover:bg-fill-hover pointer-coarse:min-h-(--merino-hit-min)";
 
 const LINK = "https://example.com/reports/q1";
 

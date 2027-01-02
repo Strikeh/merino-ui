@@ -4,9 +4,14 @@
 - Use the duration and easing tokens (`--merino-dur-*`, `--merino-ease-*`, `--merino-spring-*`) or the utilities
   that map them (`ease-ui-enter`). Do not write millisecond values or `cubic-bezier` by hand.
 - Enter slower than exit. Overlays enter with the enter tokens and leave with the exit tokens.
+- A region a person unfolds in the page never jumps: it takes `--merino-open-fold-time` and
+  `--merino-open-fold-ease`, and `--merino-close-fold-time` and `--merino-close-fold-ease` to close. The other
+  open and close values (`--merino-open-grow`, `-rise`, `-slide`, `-swap`) are not what Merino's overlays move
+  on yet, so an overlay keeps to the line above.
 - Animate `opacity`, `transform` and `filter` only. Do not animate width, height or layout properties. The one exception is opening or closing space with `grid-template-rows` from `0fr` to `1fr`, as `fold-open` and `list-enter-leave` do.
 - Reduced motion removes scale, translate and overshoot and keeps short fades. Items handle this
-  themselves; code you add must honour `prefers-reduced-motion` and `data-motion="reduced"`.
+  themselves; code you add must honour `prefers-reduced-motion` and `data-motion="reduced"`. With less motion
+  an opened region has its height at once and only its content fades in; closing it is immediate.
 - Never autoplay motion on page load that repeats. Motion runs once, on a user action or a state change.
 
 ## Recipes

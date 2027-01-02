@@ -8,5 +8,7 @@
   "<div className=\"max-w-xl\">",
   "await userEvent.keyboard(\"{ArrowLeft}\");",
   "await userEvent.keyboard(\"{ArrowUp}\");",
-  "hook: \"--merino-accent-subtle\","
+  "hook: \"--merino-accent-subtle\",",
+  "await userEvent.keyboard(\"{ArrowRight}{ArrowRight}\");",
+  "<div className=\"grid w-full max-w-md gap-3\">"
 ]

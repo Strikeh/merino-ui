@@ -6,6 +6,7 @@
   "tier": "free",
   "kind": "component",
   "category": "data-display",
+  "buildsFor": ["admin-panel"],
   "tags": ["stat", "metric", "kpi", "number", "dashboard"],
   "keywords": ["statistic", "kpi", "metric", "delta", "trend", "figure", "key number"],
   "dependencies": ["@base-ui/react"],
@@ -101,6 +102,11 @@
       "name": "StatItem: definition",
       "type": "ReactNode",
       "notes": "How the figure is defined, shown in a tooltip behind an info button after the label."
+    },
+    {
+      "name": "StatItem: labels",
+      "type": "{ up?, down?, flat?, definition?: string }",
+      "notes": "The words a screen reader says, for another language: up, down and flat before the change, and definition before the label on the definition's button. Left out, a word is English: \"Up\", \"Down\", \"No change\" and \"Definition of\"."
     },
     {
       "name": "StatItem: loading",

@@ -90,7 +90,7 @@ export function Demo({ open }: { open?: boolean }) {
   return (
     <div className="flex min-h-[28rem] flex-col items-start gap-3">
       <span className="text-ui-sm text-fg-muted" aria-live="polite">
-        Last action: {action} · {pinned ? "pinned" : "not pinned"} · {view} view
+        Last action: {action}. Showing the {view} view, {pinned ? "pinned" : "not pinned"}.
       </span>
       <ContextMenu>
         <ContextMenuTrigger

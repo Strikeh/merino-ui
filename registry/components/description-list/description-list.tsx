@@ -84,7 +84,7 @@ export function DescriptionItem({
       className={cn(
         "flex min-w-0 flex-col gap-1",
         "group-data-[layout=inline]/dl:sm:grid group-data-[layout=inline]/dl:sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] group-data-[layout=inline]/dl:sm:gap-4",
-        "group-data-dividers/dl:border-b group-data-dividers/dl:border-border-subtle group-data-dividers/dl:py-3",
+        "group-data-dividers/dl:border-b group-data-dividers/dl:border-hairline group-data-dividers/dl:py-3",
         className,
       )}
       {...props}

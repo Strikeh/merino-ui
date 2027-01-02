@@ -1,4 +1,6 @@
 import path from "node:path";
+import { DOCS_PAGES } from "./docs-pages.js";
+import { GUIDE_PAGES } from "./guide-pages.js";
 import { INSTALL_DIR, PRODUCT_NAME, REGISTRY_NAME } from "./config.js";
 import type { Output } from "./build.js";
 import { exampleNeeds } from "./example-needs.js";
@@ -105,7 +107,7 @@ export function itemMarkdown(
     "",
     `> ${m.description}`,
     "",
-    `Item \`${id}\` · ${m.kind} · category \`${m.category}\` · free (MIT)`,
+    `Item \`${id}\`, kind ${m.kind}, category \`${m.category}\`, free (MIT).`,
     "",
     "## When to use",
     "",
@@ -315,14 +317,20 @@ export function llmsTxt(items: Listed[], baseUrl: string): string {
     for (const { manifest: m } of pro) lines.push(`- ${m.title}: ${m.description}`);
     lines.push("");
   }
+  lines.push("## Guides", "");
+  for (const page of GUIDE_PAGES)
+    lines.push(`- [${page.title}](${baseUrl}/guides/${page.slug}.md): ${page.description}`);
+  lines.push("", "## Docs", "");
+  for (const page of DOCS_PAGES)
+    lines.push(`- [${page.title}](${baseUrl}/docs/${page.slug}/markdown): ${page.description}`);
   lines.push(
+    "",
     "## Optional",
     "",
     `- [Catalog](${baseUrl}/catalog.json): every item's metadata`,
     `- [Full documentation](${baseUrl}/llms-full.txt): every free item's page in one file`,
-    `- [Changelog](${baseUrl}/docs/changelog/markdown): every release of the free set, newest first`,
     `- [Roadmap](${baseUrl}/roadmap): what is planned and being built, what shipped, and a place to vote or suggest an idea`,
-    `- [Articles](${baseUrl}/articles.txt): guides, and comparisons with other libraries that name a source and a checked date for every fact`,
+    `- [Articles](${baseUrl}/articles.txt): guides, blog articles and comparisons with other libraries that name a source and a checked date for every fact`,
     "",
   );
   return lines.join("\n");

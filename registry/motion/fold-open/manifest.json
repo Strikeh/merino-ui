@@ -43,12 +43,12 @@
     {
       "name": "data-merino-fold",
       "type": "attribute",
-      "notes": "Put it on the wrapper. Its single child with data-merino-fold-content holds the content."
+      "notes": "Put it on the wrapper. Its single child with data-merino-fold-content clips; the content goes in an element inside that one."
     },
     {
       "name": "data-merino-fold-content",
       "type": "attribute",
-      "notes": "Put it on the one child that holds the content."
+      "notes": "Put it on the one child that clips. It stays where it is; what it holds moves, so plain text goes in an element of its own."
     },
     {
       "name": "data-state",
@@ -61,23 +61,46 @@
     "Set inert on the wrapper while it is closed so hidden controls are not focusable.",
     "Connect the trigger with aria-expanded and aria-controls."
   ],
-  "motion": "Animates height (the grid row going from 0fr to 1fr) and opacity over --merino-dur-base with --merino-ease-standard. This is one of two recipes that animate height. With reduced motion (system setting or data-motion=\"reduced\") the height changes at once and only the opacity fades.",
+  "motion": "The region opens over --merino-open-fold-time (the grid row going from 0fr to 1fr) while its content fades in over the first part of that time and moves down into place, and closes faster over --merino-close-fold-time. A press halfway turns back from where it is, and nothing moves on first render. This is one of two recipes that animate height. With reduced motion (system setting or data-motion=\"reduced\") the content fades in with the height already there, and the region closes at once.",
   "timeline": [
     {
       "property": "grid-template-rows",
-      "token": "--merino-dur-base",
-      "phase": "change"
+      "token": "--merino-open-fold-time",
+      "phase": "enter"
     },
     {
       "property": "opacity",
-      "token": "--merino-dur-base",
-      "phase": "change"
+      "token": "--merino-open-fold-time",
+      "phase": "enter",
+      "factor": 0.6,
+      "delayToken": "--merino-fold-delay"
+    },
+    {
+      "property": "translate",
+      "token": "--merino-open-fold-time",
+      "phase": "enter"
+    },
+    {
+      "property": "grid-template-rows",
+      "token": "--merino-close-fold-time",
+      "phase": "exit"
+    },
+    {
+      "property": "opacity",
+      "token": "--merino-close-fold-time",
+      "phase": "exit",
+      "factor": 0.6
+    },
+    {
+      "property": "translate",
+      "token": "--merino-close-fold-time",
+      "phase": "exit"
     }
   ],
   "motionGroup": "layout",
   "responsive": "Natural height follows the content at any width, with no fixed pixel value.",
   "notesForAI": [
-    "Wrap the content in a child with data-merino-fold-content; the wrapper needs no height.",
+    "Wrap the content in a child with data-merino-fold-content and put an element, not bare text, inside it; the wrapper needs no height.",
     "Toggle data-state and add inert when closed. The height animates by design here; do not copy it to other recipes."
   ],
   "postInstall": "Import components/merino-ui/motion/fold-open.css in your global stylesheet, after merino-ui.css."

@@ -1,1 +1,5 @@
-["const field = useRef<HTMLInputElement>(null);", "\"data-disabled\": disabled ? \"\" : undefined,"]
+[
+  "const field = useRef<HTMLInputElement>(null);",
+  "\"data-disabled\": disabled ? \"\" : undefined,",
+  "onValueChange={setAddress}"
+]

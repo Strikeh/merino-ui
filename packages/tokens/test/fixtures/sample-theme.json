@@ -5,7 +5,15 @@
   "density": "standard",
   "fonts": { "sans": "\"Inter\", system-ui, sans-serif" },
   "overrides": {
-    "light": { "bg": "oklch(0.98 0.01 150)", "button-primary-shadow": "none" },
-    "dark": { "bg": "oklch(0.15 0.01 150)", "fg-muted": "oklch(0.8 0.01 150)" }
+    "light": {
+      "bg": "oklch(0.98 0.01 150)",
+      "fg-muted": "oklch(0.45 0.01 150)",
+      "button-primary-shadow": "none"
+    },
+    "dark": {
+      "bg": "oklch(0.15 0.01 150)",
+      "fg-muted": "oklch(0.8 0.01 150)",
+      "button-primary-shadow": "none"
+    }
   }
 }

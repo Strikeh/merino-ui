@@ -6,6 +6,7 @@
   "tier": "free",
   "kind": "component",
   "category": "feedback",
+  "buildsFor": [],
   "tags": ["steps", "progress", "navigation", "wizard"],
   "keywords": ["stepper", "steps", "wizard progress", "checkout steps", "onboarding steps"],
   "dependencies": ["@base-ui/react"],

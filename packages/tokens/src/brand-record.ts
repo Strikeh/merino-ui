@@ -3,6 +3,7 @@
  * address of the install item, the item itself, DESIGN.md and the colour file. Browser-safe.
  */
 import { brandTheme, type BrandTheme } from "./brand.js";
+import { logoFiles, type BrandArt } from "./brand-art.js";
 import { hexColor } from "./brand-rule.js";
 import {
   DEFAULT_FONT,
@@ -21,36 +22,45 @@ import {
   radiusMin,
   type Density,
 } from "./foundation.js";
+import { looks, type LookId } from "./looks.js";
 import { accentPresets } from "./scales.js";
 import type { Theme } from "./semantic.js";
 
-export { fonts, DEFAULT_FONT, type Font, type FontId } from "./fonts.js";
+export {
+  brandArt,
+  logoFiles,
+  logoTypes,
+  LOGO_MAX_SIDE,
+  LOGO_MAX_STORED_BYTES,
+  type BrandArt,
+  type LogoType,
+  type SavedLogo,
+} from "./brand-art.js";
+export {
+  fonts,
+  fontStack,
+  DEFAULT_FONT,
+  ownFontFile,
+  sameFont,
+  type Font,
+  type FontId,
+} from "./fonts.js";
 
 /** A whole look sets corners, spacing and fonts; colour and logo stay the company's. */
-export const wholeLooks = {
-  ledger: {
-    label: "Ledger",
-    radius: 4,
-    density: "compact",
-    font: "ibm-plex-sans",
-    heading: "ibm-plex-sans",
-  },
-  studio: {
-    label: "Studio",
-    radius: 10,
-    density: "standard",
-    font: "manrope",
-    heading: "manrope",
-  },
+const lookSettings: Record<LookId, Pick<BrandRecord, "radius" | "density" | "font" | "heading">> = {
+  ledger: { radius: 4, density: "compact", font: "ibm-plex-sans", heading: "ibm-plex-sans" },
+  studio: { radius: 10, density: "standard", font: "manrope", heading: "manrope" },
   "field-notes": {
-    label: "Field notes",
     radius: 16,
     density: "comfortable",
     font: "figtree",
     heading: "source-serif-4",
   },
-} as const;
-export type WholeLook = keyof typeof wholeLooks;
+};
+export const wholeLooks = Object.fromEntries(
+  looks.map(({ id, name }) => [id, { label: name, ...lookSettings[id] }]),
+) as Record<LookId, { label: string } & (typeof lookSettings)[LookId]>;
+export type WholeLook = LookId;
 
 export interface BrandRecord {
   name: string;
@@ -100,14 +110,42 @@ function checked(record: BrandRecord): BrandRecord {
   };
 }
 
+/**
+ * A record from outside, such as a browser's form: only its own fields, each of the right kind.
+ * Throws what is wrong with it.
+ */
+export function brandRecord(input: unknown): BrandRecord {
+  const { name, color, radius, density, font, heading, look } = (input ?? {}) as Record<
+    keyof BrandRecord,
+    unknown
+  >;
+  const readable = (value: unknown): value is Font =>
+    typeof value === "string"
+      ? isFontId(value)
+      : typeof (value as { own?: unknown } | null)?.own === "string";
+  if (typeof name !== "string" || typeof color !== "string") {
+    throw new Error("A brand has a name and a colour");
+  }
+  if (!readable(font) || !readable(heading)) throw new Error("A brand has two fonts");
+  return checked({
+    name,
+    color,
+    radius: radius as number,
+    density: density as Density,
+    font,
+    heading,
+    ...(typeof look === "string" && Object.hasOwn(wholeLooks, look) && { look: look as WholeLook }),
+  });
+}
+
 const DEFAULT_SITE = "https://merino-ui.com";
 /** The page a brand link opens. */
-const BRAND_PAGE = "/docs/theme";
+const BRAND_PAGE = "/brand";
 const OWN = "own:";
 
 const fontParam = (font: Font): string => (typeof font === "string" ? font : `${OWN}${font.own}`);
 
-/** The readable page link. A default is left out, as the Theme page's links always have. */
+/** The readable page link. A default is left out, as theme links always have. */
 export function brandLink(
   record: BrandRecord,
   { site = DEFAULT_SITE, theme = "light" }: { site?: string; theme?: Theme } = {},
@@ -243,10 +281,24 @@ export function readBrandPath(segment: string): { record: BrandRecord; framework
   };
 }
 
+/** What a saved brand says differently from one made on the free page. */
+export interface SavedAs {
+  /** The company's address, such as `@halden`: where DESIGN.md says parts come from. */
+  registry?: string;
+  /** Where the brand is changed, in place of the page link. */
+  changeAt?: string;
+}
+
 /** The colour file, DESIGN.md and everything a page shows of a brand. */
 export function brandFiles(
   record: BrandRecord,
-  { site = DEFAULT_SITE, theme = "light" }: { site?: string; theme?: Theme } = {},
+  {
+    site = DEFAULT_SITE,
+    theme = "light",
+    registry,
+    changeAt,
+    logo,
+  }: { site?: string; theme?: Theme; logo?: boolean } & SavedAs = {},
 ): BrandTheme {
   const brand = checked(record);
   return brandTheme(
@@ -257,7 +309,7 @@ export function brandFiles(
       name: brand.name,
       typeface: { text: brand.font, heading: brand.heading },
     },
-    { link: brandLink(brand, { site, theme }) },
+    { link: changeAt ?? brandLink(brand, { site, theme }), registry, logo },
   );
 }
 
@@ -273,18 +325,42 @@ export interface BrandItem {
   docs: string;
 }
 
-/** The shadcn registry item `shadcn add` installs from a brand's address. */
+/**
+ * The shadcn registry item `shadcn add` installs from a brand's address.
+ *
+ * With `art` it is a saved brand's: the logo files come with it and it names no dependency, because
+ * `add --overwrite` also overwrites what a dependency brings, and taking a changed brand may change
+ * only the theme, the logo, DESIGN.md and the packages.
+ */
 export function brandItem(
   record: BrandRecord,
-  { site = DEFAULT_SITE, framework = "vite" }: { site?: string; framework?: Framework } = {},
+  {
+    site = DEFAULT_SITE,
+    framework = "vite",
+    art,
+    registry,
+    changeAt,
+  }: { site?: string; framework?: Framework; art?: BrandArt } & SavedAs = {},
 ): BrandItem {
   const brand = checked(record);
-  const { css, designMd, link } = brandFiles(brand, { site });
+  const { css, designMd, link, colors } = brandFiles(brand, {
+    site,
+    registry,
+    changeAt,
+    logo: art !== undefined,
+  });
   const typeface = { text: brand.font, heading: brand.heading };
   const folder = `${framework === "next" ? ".." : "."}/components/merino-ui`;
   const own = ownFonts(typeface)
     .map((name) => ` Add your font file as public/${ownFontFile(name)}.`)
     .join("");
+  const logo = art && logoFiles(art, colors.dark["accent-text"]!);
+  const logoFile = (name: string, content: string) => ({
+    path: `brand/${name}`,
+    type: "registry:file" as const,
+    target: `~/public/brand/${name}`,
+    content,
+  });
   return {
     $schema: "https://ui.shadcn.com/schema/registry-item.json",
     name: "brand",
@@ -292,7 +368,7 @@ export function brandItem(
     title: `${brand.name} brand`,
     // Every package is on major 6, as the foundation's own font is.
     dependencies: fontPackages(typeface).map((name) => `${name}@^6.0.0`),
-    registryDependencies: [`${site}/r/merino-ui-foundation.json`],
+    registryDependencies: art ? [] : [`${site}/r/merino-ui-foundation.json`],
     files: [
       {
         path: "brand/merino-ui-theme.css",
@@ -301,6 +377,7 @@ export function brandItem(
         content: css,
       },
       { path: "brand/DESIGN.md", type: "registry:file", target: "~/DESIGN.md", content: designMd },
+      ...(logo ? [logoFile("logo.svg", logo.light), logoFile("logo-dark.svg", logo.dark)] : []),
     ],
     css: Object.fromEntries(
       ["merino-ui.css", "merino-ui-tailwind.css", "merino-ui-theme.css"].map((file) => [

@@ -2,7 +2,7 @@
 
 > Buttons joined under one frame with hairline dividers, across or down, with an optional text part.
 
-Item `button-group` · component · category `actions` · free (MIT)
+Item `button-group`, kind component, category `actions`, free (MIT).
 
 ## When to use
 

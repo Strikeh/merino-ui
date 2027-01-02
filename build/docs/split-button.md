@@ -2,7 +2,7 @@
 
 > A main action beside a menu of related actions, as two Tab stops, built on the dropdown menu.
 
-Item `split-button` · component · category `actions` · free (MIT)
+Item `split-button`, kind component, category `actions`, free (MIT).
 
 ## When to use
 

@@ -12,7 +12,7 @@ export function Example() {
         type="button"
         aria-expanded={open}
         aria-controls={panelId}
-        className="h-8 rounded-[7px] border border-border-control bg-surface px-3 text-ui-sm pointer-coarse:min-h-(--merino-hit-min)"
+        className="h-8 rounded-button border border-(--merino-control-edge) bg-fill px-3 text-ui-sm pointer-coarse:min-h-(--merino-hit-min)"
         onClick={() => setOpen((value) => !value)}
       >
         Details
@@ -22,7 +22,7 @@ export function Example() {
         data-merino-grow
         data-state={open ? "open" : "closed"}
         inert={!open}
-        className="rounded-card border border-border bg-surface p-3 text-ui-sm"
+        className="rounded-card border border-hairline bg-surface p-3 text-ui-sm"
       >
         Updated two hours ago.
       </div>

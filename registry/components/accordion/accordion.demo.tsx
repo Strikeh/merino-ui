@@ -14,7 +14,7 @@ function SettingsHeading({
     <span className="flex min-w-0 items-center gap-3">
       <span
         aria-hidden="true"
-        className="inline-flex size-8 shrink-0 items-center justify-center rounded-control border border-border bg-surface-sunken text-fg-muted"
+        className="inline-flex size-8 shrink-0 items-center justify-center rounded-control border border-(--merino-control-edge) bg-fill text-fg-muted"
       >
         <svg
           viewBox="0 0 16 16"
@@ -119,8 +119,8 @@ export function Demo({ open }: { open?: boolean }) {
 }
 
 export const themeProbe = {
-  selector: '[data-slot="accordion"][data-variant="divided"]',
-  hook: "--merino-border",
+  selector: '[data-slot="accordion-item"] + [data-slot="accordion-item"]',
+  hook: "--merino-hairline",
   property: "border-top-color",
 };
 

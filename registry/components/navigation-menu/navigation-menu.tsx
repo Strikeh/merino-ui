@@ -3,7 +3,7 @@
 import type { ComponentProps, CSSProperties, ReactNode, Ref } from "react";
 import { DirectionProvider, useDirection } from "@base-ui/react/direction-provider";
 import { NavigationMenu as BaseNav } from "@base-ui/react/navigation-menu";
-import { cn, useElementDirection, useUiComponents } from "@merino-ui/core";
+import { cn, useElementDirection, useUiComponents, takeOpenerSurface } from "@merino-ui/core";
 
 export interface NavigationMenuProps extends Omit<
   BaseNav.Root.Props,
@@ -60,6 +60,7 @@ export function NavigationMenu({
       </DirectionProvider>
       <BaseNav.Portal container={container}>
         <BaseNav.Positioner
+          ref={takeOpenerSurface}
           data-slot="navigation-menu-positioner"
           sideOffset={8}
           collisionPadding={8}
@@ -271,14 +272,15 @@ export function NavigationMenuPanelLink({
         "grid gap-0.5 rounded-menu-item p-2.5 text-start no-underline outline-none",
         "transition-colors duration-(--merino-dur-fast) ease-(--merino-ease-standard)",
         "hover:bg-(--merino-menu-item-hover) focus-visible:bg-fill pointer-coarse:min-h-(--merino-hit-min)",
-        active && "bg-accent-subtle",
+        active &&
+          "forced-colors:outline-2 forced-colors:outline-solid forced-colors:-outline-offset-4 forced-colors:outline-[Highlight] bg-accent-subtle",
         className,
       )}
       {...props}
     >
       <span
         data-slot="navigation-menu-panel-link-title"
-        className="text-fg [font-weight:var(--merino-label-weight)]"
+        className="font-display text-fg [font-weight:var(--merino-label-weight)]"
       >
         {title}
       </span>

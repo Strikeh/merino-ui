@@ -186,6 +186,19 @@ export interface CalendarHost {
   defaultLocale?: string;
 }
 
+export interface CalendarLabels {
+  /** Names the whole when there is no aria-label. */
+  calendar: string;
+  previousMonth: string;
+  nextMonth: string;
+}
+
+const defaultLabels: CalendarLabels = {
+  calendar: "Calendar",
+  previousMonth: "Previous month",
+  nextMonth: "Next month",
+};
+
 export interface CalendarProps {
   /** Controlled date, an ISO string (YYYY-MM-DD), or null for none. Pair with onValueChange. */
   value?: string | null;
@@ -217,6 +230,8 @@ export interface CalendarProps {
   marked?: ReadonlyArray<string | null>;
   /** Called with the date the pointer or focus is on, and with null when the pointer leaves. */
   onDayPreview?: (iso: string | null) => void;
+  /** The words of its own, for another language. Dates follow the locale. */
+  labels?: Partial<CalendarLabels>;
   /** @internal Used by the Pro date range picker; not documented API. */
   host?: CalendarHost;
   className?: string;
@@ -258,6 +273,7 @@ export function Calendar({
   range,
   marked,
   onDayPreview,
+  labels: labelsProp,
   host,
   className,
   style,
@@ -275,6 +291,7 @@ export function Calendar({
   });
   const [clock] = useState(() => calendarTodayIso());
   const today = todayProp ?? clock;
+  const labels = { ...defaultLabels, ...labelsProp };
   const slotNames = host?.slotNames;
   const startOfWeek = calendarLocaleWeekStart(locale ?? host?.defaultLocale, weekStartsOn ?? 0);
   const format = (iso: string, options: Intl.DateTimeFormatOptions) =>
@@ -433,7 +450,7 @@ export function Calendar({
       type="button"
       data-slot={slotNames?.nav ?? "calendar-nav"}
       data-direction={direction === -1 ? "previous" : "next"}
-      aria-label={direction === -1 ? "Previous month" : "Next month"}
+      aria-label={direction === -1 ? labels.previousMonth : labels.nextMonth}
       disabled={!enabled}
       onClick={() => setMonth((current) => calendarShiftMonth(current, direction))}
       className="inline-flex size-(--merino-control-h-sm) cursor-pointer items-center justify-center rounded-button border border-(--merino-control-edge) text-fg-muted transition-colors duration-(--merino-dur-fast) ease-(--merino-ease-standard) hover:bg-fill-hover hover:text-fg disabled:cursor-not-allowed disabled:text-fg-disabled disabled:hover:bg-transparent pointer-coarse:size-(--merino-hit-min)"
@@ -470,7 +487,7 @@ export function Calendar({
             id={titleId}
             aria-live="polite"
             data-slot={slotNames?.title ?? "calendar-title"}
-            className="text-ui-base font-(--merino-weight-title) text-fg"
+            className="font-display text-ui-base font-(--merino-weight-title) text-fg"
           >
             {format(date, { month: "long", year: "numeric" })}
           </div>
@@ -492,7 +509,7 @@ export function Calendar({
                   key={offset}
                   scope="col"
                   abbr={longNames[offset]}
-                  className="h-(--merino-control-h-sm) w-(--merino-control-h-md) px-[1.5px] text-ui-sm font-normal whitespace-nowrap text-fg-muted pointer-coarse:w-(--merino-hit-min)"
+                  className="h-(--merino-control-h-sm) w-(--merino-control-h-md) px-[1.5px] text-ui-sm font-normal whitespace-nowrap text-fg-muted pointer-coarse:w-(--merino-hit-min) font-(family-name:--merino-label-font) [text-transform:var(--merino-label-case)] tracking-(--merino-label-tracking)"
                 >
                   {name}
                 </th>
@@ -574,7 +591,7 @@ export function Calendar({
     props: mergeProps<"div">(
       {
         role: "group",
-        "aria-label": ariaLabel ?? "Calendar",
+        "aria-label": ariaLabel ?? labels.calendar,
         "data-slot": "calendar",
         style,
         // One month gives way to its container alone. As a flex item it would otherwise shrink to its least

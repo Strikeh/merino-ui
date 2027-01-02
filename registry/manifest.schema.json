@@ -39,6 +39,19 @@
       "type": "string",
       "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
     },
+    "buildsFor": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "ai-product",
+          "online-shop",
+          "admin-panel",
+          "team-planner",
+          "marketing-site"
+        ]
+      }
+    },
     "registryType": {
       "type": "string",
       "enum": [
@@ -161,6 +174,13 @@
         "owners"
       ],
       "additionalProperties": false
+    },
+    "sampleData": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[^/\\\\.][^\\\\]*\\.ts$"
+      }
     },
     "usage": {
       "type": "string",
@@ -577,6 +597,34 @@
           "examples": {
             "maxItems": 4
           }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "enum": [
+              "component",
+              "block",
+              "screen"
+            ]
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "required": [
+          "buildsFor"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "buildsFor"
+          ]
         }
       }
     }

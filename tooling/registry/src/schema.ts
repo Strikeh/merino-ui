@@ -27,6 +27,19 @@ export const kindRegistryTypes: Record<Kind, string> = {
   motion: "registry:ui",
 };
 
+/** What a visitor may be building; `/items?for=<value>` lists the items made for it. */
+export const products = [
+  "ai-product",
+  "online-shop",
+  "admin-panel",
+  "team-planner",
+  "marketing-site",
+] as const;
+export type Product = (typeof products)[number];
+
+/** The kinds that name their products. */
+export const PRODUCT_KINDS: readonly Kind[] = ["component", "block", "screen"];
+
 export const fileTypes = [
   "registry:ui",
   "registry:block",
@@ -166,7 +179,7 @@ const settingSchema = z.strictObject({
  * those rules and where they are published; the docs print them.
  */
 const artworkSchema = z.strictObject({
-  /** The item's files that hold the artwork as data. Only these may hold a raw colour. */
+  /** The item's data files exempt from colour checks so they can keep the artwork's colours. */
   files: z.array(z.string().regex(/^[^/\\.][^\\]*\.ts$/, "a .ts data file of the item")).min(1),
   /** One or two sentences above the rules. */
   note: text,
@@ -193,6 +206,11 @@ export const manifestFields = z.strictObject({
   kind: z.enum(kinds),
   category: kebab,
   /**
+   * Components, blocks and screens only, and required there: the products the item is made for, so
+   * that adding an item means deciding. An empty list is a general part, such as Button.
+   */
+  buildsFor: z.array(z.enum(products)).optional(),
+  /**
    * shadcn item type, when the kind's default is wrong. An item of plain files is `registry:item`: as
    * `registry:style` the CLI stops in a project without components.json and asks to create one.
    */
@@ -205,6 +223,13 @@ export const manifestFields = z.strictObject({
   registryDependencies: z.array(text),
   files: z.array(fileSchema).min(1),
   artwork: artworkSchema.optional(),
+  /**
+   * Files of invented places or people for demos and tests: their names are data, not words of the
+   * interface, so the word check does not read them.
+   */
+  sampleData: z
+    .array(z.string().regex(/^[^/\\.][^\\]*\.ts$/, "a .ts data file of the item"))
+    .optional(),
   /** A short example file in the item folder (not shipped); shown under "Usage" in the docs. */
   usage: z
     .string()
@@ -260,6 +285,15 @@ export const manifestSchema = manifestFields.superRefine((manifest, ctx) => {
       path: ["examples"],
       message: `a ${manifest.kind} lists at most ${most} examples`,
     });
+  const names = PRODUCT_KINDS.includes(manifest.kind);
+  if (names !== (manifest.buildsFor !== undefined))
+    ctx.addIssue({
+      code: "custom",
+      path: ["buildsFor"],
+      message: names
+        ? `a ${manifest.kind} names the products it is made for, or [] for a general part`
+        : `a ${manifest.kind} names no products`,
+    });
 });
 
 export type Manifest = z.infer<typeof manifestSchema>;
@@ -285,11 +319,22 @@ export function manifestJsonSchema(): object {
   const byCap = new Map<number, Kind[]>();
   for (const kind of capped)
     byCap.set(MAX_EXAMPLES[kind], [...(byCap.get(MAX_EXAMPLES[kind]) ?? []), kind]);
+  const whenKind = (group: readonly Kind[]) => ({
+    properties: { kind: { enum: group } },
+    required: ["kind"],
+  });
   return {
     ...schema,
-    allOf: [...byCap].map(([most, group]) => ({
-      if: { properties: { kind: { enum: group } }, required: ["kind"] },
-      then: { properties: { examples: { maxItems: most } } },
-    })),
+    allOf: [
+      ...[...byCap].map(([most, group]) => ({
+        if: whenKind(group),
+        then: { properties: { examples: { maxItems: most } } },
+      })),
+      {
+        if: whenKind(PRODUCT_KINDS),
+        then: { required: ["buildsFor"] },
+        else: { not: { required: ["buildsFor"] } },
+      },
+    ],
   };
 }

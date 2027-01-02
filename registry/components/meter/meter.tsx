@@ -50,10 +50,10 @@ const sizeClass: Record<ControlSize, string> = {
 // themes, while the plain accent is made for white labels and falls short on a dark card.
 const toneClass: Record<MeterTone, string> = {
   accent: "bg-track-on",
-  info: "bg-info",
-  success: "bg-success",
-  warning: "bg-warning",
-  danger: "bg-danger",
+  info: "bg-(--merino-info-mark,var(--merino-info))",
+  success: "bg-(--merino-success-mark,var(--merino-success))",
+  warning: "bg-(--merino-warning-mark,var(--merino-warning))",
+  danger: "bg-(--merino-danger-mark,var(--merino-danger))",
 };
 
 /** The order segments take colours in when they name none. */
@@ -109,7 +109,7 @@ export function Meter({
           {label !== undefined ? (
             <BaseMeter.Label
               data-slot="meter-label"
-              className="text-(length:--merino-label-size) font-(--merino-label-weight) text-fg"
+              className="text-(length:--merino-label-size) font-(--merino-label-weight) text-fg font-(family-name:--merino-label-font) [text-transform:var(--merino-label-case)] tracking-(--merino-label-tracking)"
             >
               {label}
             </BaseMeter.Label>
@@ -131,7 +131,7 @@ export function Meter({
       <BaseMeter.Track
         data-slot="meter-track"
         className={cn(
-          "relative flex w-full overflow-hidden rounded-full bg-track",
+          "relative flex w-full overflow-hidden rounded-round bg-track forced-colors:outline-1 forced-colors:outline-solid forced-colors:outline-[CanvasText]",
           sizeClass[size],
         )}
       >
@@ -142,13 +142,19 @@ export function Meter({
               data-slot="meter-segment"
               data-tone={toneOf(segment, index)}
               style={{ width: `${share(segment.value, min, max)}%` }}
-              className={cn("block h-full not-last:me-px", toneClass[toneOf(segment, index)])}
+              className={cn(
+                "block h-full not-last:me-px forced-colors:forced-color-adjust-none forced-colors:bg-[Highlight]",
+                toneClass[toneOf(segment, index)],
+              )}
             />
           ))
         ) : (
           <BaseMeter.Indicator
             data-slot="meter-indicator"
-            className={cn("block h-full rounded-full", toneClass[tone])}
+            className={cn(
+              "block h-full rounded-round forced-colors:forced-color-adjust-none forced-colors:bg-[Highlight]",
+              toneClass[tone],
+            )}
           />
         )}
       </BaseMeter.Track>

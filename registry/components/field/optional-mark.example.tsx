@@ -1,7 +1,7 @@
 import { Field, FieldControl } from "./field";
 
 const input =
-  "h-(--merino-control-h-md) w-full rounded-control border border-(--merino-control-edge) bg-(--merino-field-bg) px-(--merino-control-px-md) text-fg shadow-(--merino-field-shadow) data-invalid:border-danger data-invalid:[--merino-field-shadow:none] pointer-coarse:min-h-(--merino-hit-min)";
+  "h-(--merino-control-h-md) w-full rounded-control border border-(--merino-field-border) bg-(--merino-field-bg) px-(--merino-control-px-md) text-fg shadow-(--merino-field-shadow) data-invalid:border-(--merino-danger-mark,var(--merino-danger)) pointer-coarse:min-h-(--merino-hit-min)";
 
 export function Example() {
   return (

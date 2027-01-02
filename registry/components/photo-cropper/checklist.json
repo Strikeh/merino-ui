@@ -1,0 +1,13 @@
+{
+  "contract": 1,
+  "interactive": true,
+  "checks": {
+    "contract": "photo-cropper.test.tsx",
+    "interaction": "photo-cropper.test.tsx",
+    "keyboard": "photo-cropper.test.tsx",
+    "axe": "photo-cropper.test.tsx",
+    "themeOverride": "photo-cropper.demo.tsx",
+    "keyboardPath": "photo-cropper.demo.tsx",
+    "visual": "photo-cropper.demo.tsx"
+  }
+}

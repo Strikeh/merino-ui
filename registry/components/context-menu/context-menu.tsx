@@ -1,9 +1,16 @@
 "use client";
 
-import type { ComponentProps, CSSProperties, Ref } from "react";
+import {
+  createContext,
+  useContext,
+  useId,
+  type ComponentProps,
+  type CSSProperties,
+  type Ref,
+} from "react";
 import { ContextMenu as BaseContextMenu } from "@base-ui/react/context-menu";
 import { DirectionProvider, useDirection } from "@base-ui/react/direction-provider";
-import { cn, useElementDirection } from "@merino-ui/core";
+import { cn, useElementDirection, takeOpenerSurface } from "@merino-ui/core";
 import * as Dropdown from "../dropdown-menu/dropdown-menu";
 
 export type ContextMenuSide = "top" | "right" | "bottom" | "left";
@@ -12,16 +19,22 @@ export type ContextMenuTone = Dropdown.DropdownMenuTone;
 
 export type ContextMenuProps = Omit<Dropdown.DropdownMenuProps, "modal">;
 
+/** Marks the triggers of one root, so its popup can tell its own from another's. */
+const OwnerContext = createContext("");
+
 /** State holder for a context menu; it renders no element. Compose it with the parts below. */
 export function ContextMenu({ open, defaultOpen, onOpenChange, children }: ContextMenuProps) {
+  const owner = useId();
   return (
-    <BaseContextMenu.Root
-      open={open}
-      defaultOpen={defaultOpen}
-      onOpenChange={onOpenChange ? (next) => onOpenChange(next) : undefined}
-    >
-      {children}
-    </BaseContextMenu.Root>
+    <OwnerContext value={owner}>
+      <BaseContextMenu.Root
+        open={open}
+        defaultOpen={defaultOpen}
+        onOpenChange={onOpenChange ? (next) => onOpenChange(next) : undefined}
+      >
+        {children}
+      </BaseContextMenu.Root>
+    </OwnerContext>
   );
 }
 
@@ -46,6 +59,7 @@ export function ContextMenuTrigger({ className, ref, ...props }: ContextMenuTrig
     <BaseContextMenu.Trigger
       ref={ref}
       data-slot="context-menu-trigger"
+      data-popup-owner={useContext(OwnerContext)}
       tabIndex={0}
       className={cn("rounded-control", className)}
       {...props}
@@ -88,9 +102,17 @@ export function ContextMenuContent({
   ...props
 }: ContextMenuContentProps) {
   const [direction, directionRef] = useElementDirection(useDirection(), ref);
+  const owner = useContext(OwnerContext);
   return (
     <BaseContextMenu.Portal container={container}>
       <BaseContextMenu.Positioner
+        ref={(positioner) =>
+          takeOpenerSurface(positioner, () =>
+            positioner?.ownerDocument.querySelector(
+              `[data-popup-owner="${owner}"][data-popup-open]`,
+            ),
+          )
+        }
         data-slot="context-menu-positioner"
         side={side}
         align={align}
@@ -117,7 +139,12 @@ export function ContextMenuContent({
  */
 export function ContextMenuSubContent({ side, sideOffset = 2, ...props }: ContextMenuContentProps) {
   const inlineEnd = useDirection() === "rtl" ? "left" : "right";
-  return <ContextMenuContent side={side ?? inlineEnd} sideOffset={sideOffset} {...props} />;
+  // No trigger owns a submenu: its own item names it, which the surface helper reads.
+  return (
+    <OwnerContext value="">
+      <ContextMenuContent side={side ?? inlineEnd} sideOffset={sideOffset} {...props} />
+    </OwnerContext>
+  );
 }
 
 export type ContextMenuItemProps = Dropdown.DropdownMenuItemProps;

@@ -2,7 +2,7 @@
 
 > A label for a topic, person or filter, with an optional colour dot and a remove button named for it.
 
-Item `tag` · component · category `data-display` · free (MIT)
+Item `tag`, kind component, category `data-display`, free (MIT).
 
 ## When to use
 
@@ -197,7 +197,7 @@ export function Example() {
           <li key={topic}>
             <Tag
               render={<a href={`#${topic.toLowerCase().replace(" ", "-")}`} />}
-              className="hover:border-border-strong hover:bg-surface-hover pointer-coarse:h-(--merino-hit-min)"
+              className="hover:bg-fill-hover pointer-coarse:h-(--merino-hit-min)"
             >
               {topic}
             </Tag>

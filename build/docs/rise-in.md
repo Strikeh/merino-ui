@@ -2,7 +2,7 @@
 
 > Content fades up into place on the enter spring when it mounts, optionally staggered by an index, and leaves faster.
 
-Item `rise-in` · motion · category `motion` · free (MIT)
+Item `rise-in`, kind motion, category `motion`, free (MIT).
 
 ## When to use
 
@@ -98,7 +98,7 @@ export function Example() {
     <section
       aria-label="Welcome"
       data-merino-rise-in
-      className="rounded-card border border-border bg-surface p-4 text-ui-sm"
+      className="rounded-card border border-hairline bg-surface p-4 text-ui-sm"
     >
       Welcome back. Your workspace is ready.
     </section>

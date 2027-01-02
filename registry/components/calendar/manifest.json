@@ -6,6 +6,7 @@
   "tier": "free",
   "kind": "component",
   "category": "forms",
+  "buildsFor": [],
   "tags": ["calendar", "date", "month", "form"],
   "keywords": [
     "calendar",
@@ -128,6 +129,11 @@
       "name": "onDayPreview",
       "type": "(iso: string | null) => void",
       "notes": "Called with the day the pointer or focus is on, and with null when the pointer leaves."
+    },
+    {
+      "name": "labels",
+      "type": "Partial<CalendarLabels>",
+      "notes": "Its own words, for another language: calendar (names the whole when there is no aria-label), previousMonth and nextMonth. Left out, a word is English. Month and day names follow locale."
     },
     {
       "name": "aria-label",

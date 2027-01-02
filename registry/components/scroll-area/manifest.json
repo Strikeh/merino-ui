@@ -2,17 +2,20 @@
   "$schema": "../../manifest.schema.json",
   "id": "scroll-area",
   "title": "Scroll area",
-  "description": "A region that scrolls natively, with a thin scrollbar that appears on use and faded edges where there is more to see.",
+  "description": "A box that scrolls the browser's own way under a slim scrollbar with a thumb you can drag, and fades softly where there is more to see.",
   "tier": "free",
   "kind": "component",
   "category": "layout",
+  "buildsFor": [],
   "tags": ["scroll", "scrollbar", "overflow", "layout"],
   "keywords": [
     "scrollable region",
     "custom scrollbar",
+    "draggable scrollbar thumb",
     "overflow",
     "fade edges",
-    "scroll container"
+    "scroll container",
+    "horizontal scroll"
   ],
   "dependencies": ["@base-ui/react"],
   "registryDependencies": ["merino-ui-foundation", "merino-ui-core"],
@@ -23,8 +26,9 @@
   ],
   "usage": "usage.tsx",
   "whenToUse": [
-    "A panel, list or table with a fixed height whose content is longer than the room.",
-    "A row of chips or tabs wider than its container.",
+    "A panel, list, log or table with a fixed or maximum height whose content is longer than the room.",
+    "A row of files, days or chips wider than its container.",
+    "A drawing or a wide table that scrolls both ways inside a small box.",
     "Content that should keep native scrolling, touch and keyboard, with a quieter scrollbar."
   ],
   "whenNotToUse": [
@@ -34,24 +38,29 @@
   ],
   "examples": [
     {
-      "title": "Long list",
-      "note": "A fixed-height list of orders that scrolls vertically.",
-      "demo": "long-list.example.tsx"
+      "title": "Go to the newest line",
+      "note": "viewportRef scrolls the log, and data-overflow-y-end hides the button at the end.",
+      "demo": "newest.example.tsx"
+    },
+    {
+      "title": "Sideways, day by day",
+      "note": "A row that stops at a day through the browser's own scroll snap.",
+      "demo": "sideways.example.tsx"
     },
     {
       "title": "Both directions",
-      "note": "A wide table scrolls sideways and down inside a small box.",
+      "note": "A drawing larger than its box, with a fade on every side that has more.",
       "demo": "both-directions.example.tsx"
     },
     {
-      "title": "Without edge fade",
-      "note": "fade={false} keeps the text at full strength up to the edge.",
-      "demo": "no-fade.example.tsx"
+      "title": "Sticky header and column",
+      "note": "scrollbar=\"always\" and fade={false} for a table whose head and first column stay.",
+      "demo": "sticky.example.tsx"
     },
     {
-      "title": "Sideways",
-      "note": "A single row that scrolls left and right and fades at the edges.",
-      "demo": "sideways.example.tsx"
+      "title": "Grows, then scrolls",
+      "note": "A max height: the box follows its rows until it is full.",
+      "demo": "growing.example.tsx"
     }
   ],
   "related": ["table", "tabs", "card"],
@@ -69,6 +78,12 @@
       "notes": "Fades the content at an edge that has more to scroll to."
     },
     {
+      "name": "scrollbar",
+      "type": "\"auto\" | \"always\"",
+      "default": "\"auto\"",
+      "notes": "When the scrollbar shows: auto on hover, while scrolling and on touch, always whenever there is more to scroll to."
+    },
+    {
       "name": "aria-label",
       "type": "string",
       "notes": "Names the scrolling region. Pass it, or aria-labelledby, whenever the content scrolls."
@@ -76,7 +91,12 @@
     {
       "name": "viewportClassName",
       "type": "string",
-      "notes": "Classes for the scrolling viewport, such as padding."
+      "notes": "Classes for the scrolling viewport, such as padding or scroll snap."
+    },
+    {
+      "name": "viewportRef",
+      "type": "Ref<HTMLDivElement>",
+      "notes": "The element that scrolls, for scrollTo, scrollTop or a scroll listener."
     },
     {
       "name": "className",
@@ -98,7 +118,19 @@
     {
       "prop": "orientation",
       "label": "Direction",
-      "names": { "vertical": "Down", "horizontal": "Across", "both": "Both" }
+      "names": {
+        "vertical": "Down",
+        "horizontal": "Across",
+        "both": "Both"
+      }
+    },
+    {
+      "prop": "scrollbar",
+      "label": "Scrollbar",
+      "names": {
+        "auto": "On use",
+        "always": "Always"
+      }
     },
     {
       "prop": "fade",
@@ -118,13 +150,18 @@
   "accessibility": [
     "The viewport is the browser's own scroll container, so wheel, touch, find in page and keyboard scrolling keep working.",
     "A region that scrolls is focusable, so keyboard users can scroll it; name it with aria-label.",
+    "What gets the focus stops clear of the faded edge.",
     "The scrollbar is presentational and hidden from assistive technology."
   ],
-  "motion": "The scrollbar fades in over --merino-dur-fast when the pointer is over the area or it scrolls, and stays visible on touch screens. Content that fits has none. Its thumb thickens under the pointer, also over --merino-dur-fast. With reduced motion both are short cuts. The edge fade follows the scroll position without animation.",
-  "responsive": "Fills the width of its container and takes its height from the className you give it. On coarse pointers the scrollbar stays visible.",
+  "motion": "The scrollbar fades in over --merino-dur-fast when the pointer is over the area or it scrolls, and stays visible on touch screens or with scrollbar=\"always\". Content that fits has none. Its thumb thickens under the pointer, also over --merino-dur-fast. With reduced motion both are short cuts. The edge fade follows the scroll position without animation.",
+  "responsive": "Fills the width of its container and takes its height, or its max height, from the className you give it. On coarse pointers the scrollbar stays visible.",
   "notesForAI": [
-    "Always give the root a height or max-height, such as className=\"h-64\".",
+    "Always give the root a height or a max-height, such as className=\"h-64\" or \"max-h-64\". With a max-height it is as tall as its content until it is full.",
     "Pass an aria-label that says what scrolls, such as \"Recent orders\".",
-    "Use viewportClassName for padding so the scrollbar stays at the edge of the box."
-  ]
+    "Use viewportClassName for padding so the scrollbar stays at the edge of the box. Leave 12px at the end side, or under a row, so nothing lies under the scrollbar.",
+    "The root carries data-overflow-y-start, data-overflow-y-end, data-overflow-x-start and data-overflow-x-end while there is more on that side; style from those instead of listening to scroll.",
+    "Set fade={false} when a header or column inside is sticky, or it fades with the rest.",
+    "In a card with overflow-hidden, set [--merino-focus-ring:inset_0_0_0_2px_var(--merino-ring)] on the card so the focus ring is not cut off."
+  ],
+  "phoneHeight": 440
 }

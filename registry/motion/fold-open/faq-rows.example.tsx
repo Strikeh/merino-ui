@@ -18,9 +18,9 @@ function Row({ question, answer }: { question: string; answer: string }) {
         {question}
       </button>
       <div id={id} data-merino-fold data-state={open ? "open" : "closed"} inert={!open}>
-        <p data-merino-fold-content className="text-ui-sm text-fg-muted">
-          {answer}
-        </p>
+        <div data-merino-fold-content>
+          <p className="text-ui-sm text-fg-muted">{answer}</p>
+        </div>
       </div>
     </div>
   );

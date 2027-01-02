@@ -5,7 +5,7 @@ export function Example() {
     <div className="grid max-w-xs gap-4 text-ui-base text-fg">
       <button
         type="button"
-        className="h-9 rounded-button border border-border px-3 pointer-coarse:min-h-(--merino-hit-min)"
+        className="h-9 rounded-button border border-(--merino-control-edge) bg-fill px-3 pointer-coarse:min-h-(--merino-hit-min)"
       >
         Continue with Google
       </button>
@@ -14,7 +14,7 @@ export function Example() {
         aria-label="Email address"
         type="email"
         placeholder="you@example.com"
-        className="h-9 rounded-button border border-(--merino-control-edge) bg-(--merino-field-bg) shadow-(--merino-field-shadow) px-3 pointer-coarse:min-h-(--merino-hit-min)"
+        className="h-9 rounded-button border border-(--merino-field-border) bg-(--merino-field-bg) shadow-(--merino-field-shadow) px-3 pointer-coarse:min-h-(--merino-hit-min)"
       />
     </div>
   );

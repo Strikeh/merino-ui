@@ -22,7 +22,7 @@ export function Example() {
         </TreeItem>
       </TreeView>
       <p className="text-ui-sm text-fg-muted">
-        Open: {file ? names[file] : "nothing"} · Archive {archiveOpen ? "open" : "closed"}
+        Open: {file ? names[file] : "nothing"}. Archive is {archiveOpen ? "open" : "closed"}.
       </p>
     </div>
   );

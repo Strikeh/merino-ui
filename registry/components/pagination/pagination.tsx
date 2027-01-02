@@ -284,6 +284,7 @@ export function Pagination({
                 className="w-auto flex-row items-center gap-2 [&_[data-slot=select-label]]:whitespace-nowrap [&_[data-slot=select-trigger]]:w-auto [&_[data-slot=select-trigger]]:min-w-20"
                 options={pageSizeOptions.map((n) => ({ value: String(n), label: String(n) }))}
                 value={rows === undefined ? null : String(rows)}
+                placeholder=""
                 onValueChange={(next) => {
                   if (next === null) return;
                   setRows(Number(next));

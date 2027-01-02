@@ -6,6 +6,7 @@
   "tier": "free",
   "kind": "component",
   "category": "feedback",
+  "buildsFor": [],
   "tags": ["skeleton", "loading", "placeholder"],
   "keywords": ["loading state", "shimmer", "placeholder", "content loader", "pulse"],
   "dependencies": [],

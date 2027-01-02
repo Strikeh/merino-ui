@@ -1,11 +1,11 @@
 {
   "$schema": "https://turbo.build/schema.json",
   "tasks": {
-    // The docs pages decide while they are built whether to offer the waitlist.
+    // The docs pages decide while they are built whether to offer the waitlist and the Built with form, ask for suggestions and count visits.
     "build": {
       "dependsOn": ["^build"],
       "outputs": ["dist/**"],
-      "env": ["WAITLIST_OPEN"]
+      "env": ["BUILT_WITH_OPEN", "SUGGESTIONS_OPEN", "VERCEL", "WAITLIST_OPEN"]
     },
     // The docs, MCP, playground, tokens and registry-tools checks read the item sources, the registry
     // build code and the Pro licence from outside their own package. Without these inputs a registry

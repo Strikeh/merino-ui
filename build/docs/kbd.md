@@ -2,7 +2,7 @@
 
 > A key cap for a keyboard shortcut, alone or as a combination: Ctrl K on Windows and ⌘ K on a Mac, picked for the person reading.
 
-Item `kbd` · component · category `data-display` · free (MIT)
+Item `kbd`, kind component, category `data-display`, free (MIT).
 
 ## When to use
 
@@ -113,7 +113,7 @@ export function Example() {
       </thead>
       <tbody>
         {shortcuts.map(({ action, keys }) => (
-          <tr key={action} className="border-t border-border-subtle">
+          <tr key={action} className="border-t border-hairline">
             <th scope="row" className="py-2 pe-3 text-start font-normal">
               {action}
             </th>
@@ -212,6 +212,7 @@ export function Example() {
 | `platform` | `"auto" \| "mac" \| "windows"` | `"auto"` | Whose keys to draw. Auto follows data-platform="mac" or "windows" on <html> when it is set, and the person's device otherwise. |
 | `variant` | `"cap" \| "plain"` | `"cap"` | Plain draws the shortcut as text, ⌘K or Ctrl K, as menus, buttons and tooltips show it. |
 | `children` | `ReactNode` |  | One key, drawn as written on every platform. Used when keys is not given. |
+| `UiProvider: keyNames` | `Record<string, string>` |  | Around your app: the words for keys in another language, by their English name in small letters, such as { ctrl: "Strg", delete: "Entf" }. The names ctrl, alt and shift are drawn, command, control, option and shift are what a screen reader says for ⌘ ⌃ ⌥ ⇧, and any other key goes by the name its shortcut gives. Buttons, menus and tooltips follow it too. |
 | `render` | `ReactElement \| ((props, state) => ReactElement)` |  | Renders the root as another element, keeping its hooks. |
 | `className` | `string` |  | Merged last, so a Tailwind utility here overrides the default. |
 | `style` | `CSSProperties` |  | Applied to the root element. |
@@ -241,6 +242,7 @@ Inline; a combination stays on one line and the caps scale with the root font si
 - Write "Mod" for a shortcut that is Ctrl on Windows and Linux and Command on a Mac; "Ctrl" means the Control key itself, ⌃ on a Mac.
 - On a page a server renders, a Mac sees Ctrl until the page hydrates. Put platformScript from the core folder in an inline script in <head>, or set data-platform on <html> from the request's user agent, and it sees ⌘ from the first frame. React needs suppressHydrationWarning on that <html>.
 - Write key names in their usual case: Ctrl, Shift, Alt, Enter, Esc.
+- A key cap is a drawing of a key and cannot be selected, so copied text leaves its keys out; className="select-text" makes it selectable.
 
 ## Related
 

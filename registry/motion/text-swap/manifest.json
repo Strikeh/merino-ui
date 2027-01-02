@@ -89,5 +89,5 @@
     "Import text-swap.css: without it the outgoing text is removed straight away and nothing animates."
   ],
   "postInstall": "Import components/merino-ui/motion/text-swap.css in your global stylesheet, after merino-ui.css.",
-  "usedBy": ["async-button", "copy-button", "password-field"]
+  "usedBy": ["async-button", "copy-button", "password-field", "latch-button"]
 }

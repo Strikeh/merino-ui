@@ -1,0 +1,272 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "photo-cropper",
+  "title": "Photo cropper",
+  "description": "Move, zoom, turn and straighten a photo inside a round or square frame, or press both eyes and let it level, centre and size itself.",
+  "tier": "free",
+  "kind": "component",
+  "category": "forms",
+  "buildsFor": [],
+  "tags": ["image", "photo", "crop", "avatar", "upload"],
+  "keywords": [
+    "avatar upload",
+    "image crop",
+    "rotate",
+    "straighten",
+    "crop image",
+    "profile photo",
+    "zoom",
+    "photo editor",
+    "cropper"
+  ],
+  "dependencies": ["@base-ui/react"],
+  "registryDependencies": [
+    "merino-ui-foundation",
+    "merino-ui-core",
+    "button",
+    "icon-button",
+    "slider"
+  ],
+  "files": [
+    {
+      "path": "photo-cropper.tsx"
+    },
+    {
+      "path": "photo-cropper-geometry.ts"
+    },
+    {
+      "path": "photo-cropper-glide.ts"
+    },
+    {
+      "path": "photo-cropper-image.ts"
+    },
+    {
+      "path": "photo-cropper-labels.ts"
+    },
+    {
+      "path": "photo-cropper-ruler.tsx"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "Cutting a profile photo to a round or square before it is uploaded.",
+    "Framing a team logo, a cover or any picture with one fixed shape.",
+    "Letting a person straighten a crooked photo without leaving your page."
+  ],
+  "whenNotToUse": [
+    "Looking closer at a picture without changing it; use Loupe.",
+    "A free-form box, filters or mirroring; this keeps one shape.",
+    "Choosing or uploading a file; this only frames one you already have."
+  ],
+  "examples": [
+    {
+      "title": "Profile photo",
+      "note": "In a dialog: frame the photo, save it, and see it on an Avatar. The person is invented and the picture made with AI.",
+      "demo": "profile-photo.example.tsx"
+    },
+    {
+      "title": "Team logo",
+      "note": "A square frame that keeps the see-through parts, so the file stays a PNG.",
+      "demo": "team-logo.example.tsx"
+    },
+    {
+      "title": "Cover",
+      "note": "A frame three times as wide as it is high, without the eyes.",
+      "demo": "cover.example.tsx"
+    },
+    {
+      "title": "On the page",
+      "note": "Without a dialog, with a photo of your own and the dark surround. The wheel zooms once the photo was pressed.",
+      "demo": "on-the-page.example.tsx"
+    },
+    {
+      "title": "Open again",
+      "note": "A saved crop opens where it was left.",
+      "demo": "open-again.example.tsx"
+    }
+  ],
+  "related": ["avatar", "loupe", "slider"],
+  "props": [
+    {
+      "name": "src",
+      "type": "File | Blob | string",
+      "notes": "The photo: a chosen file, a Blob or an address. An address on another site needs CORS for cropPhoto to read it."
+    },
+    {
+      "name": "shape",
+      "type": "\"circle\" | \"square\"",
+      "notes": "The frame's shape. The saved picture is always a rectangle; a circle shows what a round avatar will keep.",
+      "default": "\"circle\""
+    },
+    {
+      "name": "aspect",
+      "type": "number",
+      "notes": "The frame's width for one of height.",
+      "default": "1"
+    },
+    {
+      "name": "surround",
+      "type": "\"fade\" | \"dark\"",
+      "notes": "What lies over the photo outside the frame.",
+      "default": "\"fade\""
+    },
+    {
+      "name": "crop",
+      "type": "PhotoCrop",
+      "notes": "The crop, controlled: { x, y, width, height, turn }, the middle and size in pixels of the upright original and degrees clockwise. Pair with onCropChange."
+    },
+    {
+      "name": "defaultCrop",
+      "type": "PhotoCrop",
+      "notes": "Where the first photo opens when uncontrolled, such as a saved crop."
+    },
+    {
+      "name": "onCropChange",
+      "type": "(crop: PhotoCrop) => void",
+      "notes": "Called once the photo has loaded and then with every change."
+    },
+    {
+      "name": "onCropCommit",
+      "type": "(crop: PhotoCrop) => void",
+      "notes": "Called when a drag, a key or a press is done."
+    },
+    {
+      "name": "maxZoom",
+      "type": "number",
+      "notes": "The closest zoom, 1 being all the frame can show. Without it zoom stops at 256 px of the photo."
+    },
+    {
+      "name": "eyes",
+      "type": "boolean",
+      "notes": "Offers Line up the eyes. Turn it off for logos and covers.",
+      "default": "true"
+    },
+    {
+      "name": "straighten",
+      "type": "boolean",
+      "notes": "Shows the ruler that straightens up to 45 degrees either way.",
+      "default": "true"
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "notes": "Ignores pointer and keyboard.",
+      "default": "false"
+    },
+    {
+      "name": "onError",
+      "type": "(error: Error) => void",
+      "notes": "Called when the photo cannot be opened, such as a HEIC file outside Safari."
+    },
+    {
+      "name": "labels",
+      "type": "Partial<PhotoCropperLabels>",
+      "notes": "Every line it writes or says. photoCropperLabels holds the English ones."
+    },
+    {
+      "name": "container",
+      "type": "HTMLElement | RefObject<HTMLElement>",
+      "notes": "Where the buttons' tooltips mount. Pass an element inside a themed subtree to inherit its theme."
+    },
+    {
+      "name": "render",
+      "type": "ReactElement | (props, state) => ReactElement",
+      "notes": "Renders the root as another element."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "Merged last on the root."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "notes": "Applied to the root element."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLDivElement>",
+      "notes": "React 19 ref prop that points at the root element."
+    }
+  ],
+  "settings": [
+    {
+      "prop": "shape",
+      "label": "Frame",
+      "names": {
+        "circle": "Round",
+        "square": "Square"
+      }
+    },
+    {
+      "prop": "surround",
+      "label": "Surround",
+      "names": {
+        "fade": "Fade",
+        "dark": "Dark"
+      }
+    },
+    {
+      "prop": "eyes",
+      "label": "Line up the eyes"
+    },
+    {
+      "prop": "straighten",
+      "label": "Straighten"
+    },
+    {
+      "prop": "disabled",
+      "label": "Disabled"
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "Tab, Shift+Tab",
+      "action": "Moves from the photo to zoom, the quarter turns, the ruler, Line up the eyes and Undo all."
+    },
+    {
+      "keys": "Arrow keys on the photo",
+      "action": "Move the photo that way by 2% of the frame; with Shift by 10%."
+    },
+    {
+      "keys": "+, -",
+      "action": "Zooms in or out."
+    },
+    {
+      "keys": "R, Shift+R",
+      "action": "Turns a quarter right or left."
+    },
+    {
+      "keys": "0",
+      "action": "Undoes everything."
+    },
+    {
+      "keys": "Arrow keys, Page Up, Page Down, Home, End on the ruler",
+      "action": "Straightens by half a degree, by 5 degrees, or to 45 degrees either way."
+    },
+    {
+      "keys": "Enter on Line up the eyes",
+      "action": "Shows a cross: arrows move it over the photo, Enter sets an eye."
+    },
+    {
+      "keys": "Escape",
+      "action": "Leaves Line up the eyes without closing a dialog around it."
+    }
+  ],
+  "accessibility": [
+    "The stage is a named group. Its position is two sliders, left and right and up and down, so a screen reader passes the arrow keys on and reads where the photo stands.",
+    "The ruler is a slider from -45 to 45, read as 3 degrees to the right.",
+    "Turns, zooms from a key or wheel, and each step of lining up the eyes are said politely.",
+    "Nothing needs a drag: the buttons zoom and turn, a press twice on a spot brings it to the middle, and a press on the ruler goes there.",
+    "Line up the eyes works from the keyboard and from a screen reader's press, with a cross instead of a pointer.",
+    "On touch devices every button is 44 px."
+  ],
+  "motion": "A quarter turn, a button's zoom and Undo all glide with --merino-spring-layout; lining up the eyes takes twice --merino-dur-slow; past its edge the photo resists a drag and slides back. Thirds show while it moves and a finer grid while it is straightened. With reduced motion every change is there at once.",
+  "responsive": "Fills the width of its container. The stage is 312 px high, 296 px on a phone, and takes its own touches, so the page does not scroll under a finger on the photo; two fingers zoom and never turn it.",
+  "notesForAI": [
+    "Keep the crop from onCropChange and call cropPhoto(src, crop) when the person saves; it gives a File of 512 px on its longest side.",
+    "cropPhoto gives a JPG, or a PNG when the part holds see-through pixels. It reads the orientation a camera wrote, as the cropper shows it.",
+    "Put it in a Dialog for a profile photo, and set eyes={false} for logos and covers.",
+    "Store the crop with the original photo to reopen it in the same place through defaultCrop."
+  ]
+}

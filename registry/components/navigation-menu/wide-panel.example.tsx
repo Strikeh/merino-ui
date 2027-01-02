@@ -26,7 +26,7 @@ export function Example() {
               href="#tour"
               title="Take the tour"
               description="Five minutes through a month of bookkeeping, from first quote to closed books."
-              className="content-start border border-border bg-surface-sunken p-4"
+              className="content-start border border-hairline bg-surface-sunken p-4"
             />
             <div className="grid content-start gap-1">
               {links.map(({ title, description }) => (

@@ -23,7 +23,7 @@ export function Demo() {
 
 export const themeProbe = {
   selector: '[data-slot="separator"]:not([data-labelled])',
-  hook: "--merino-border",
+  hook: "--merino-hairline",
   property: "background-color",
 };
 

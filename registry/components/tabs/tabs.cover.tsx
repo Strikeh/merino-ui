@@ -1,6 +1,8 @@
 import { Lines, Panel } from "../../covers/kit";
 import { Tabs, TabsList, TabsPanel, TabsTab } from "./tabs";
 
+export const drawingPart = '[role="tab"][aria-selected="true"]';
+
 export function Cover() {
   return (
     <Panel className="w-[284px]">

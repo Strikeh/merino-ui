@@ -29,7 +29,7 @@ export function Example() {
             <HoverCardContent size="sm" arrow>
               <p className="font-(--merino-weight-medium)">{person.name}</p>
               <p className="text-ui-sm text-fg-muted">
-                {person.role} · {person.city}
+                {person.role} in {person.city}
               </p>
             </HoverCardContent>
           </HoverCard>

@@ -9,11 +9,14 @@ import {
   motionFeels,
   motionFeelValues,
   motionTokens,
+  openCloseTokens,
+  defaultMotionFeel,
   photoTokens,
   radiusMax,
   radiusMin,
   radiusScale,
   reducedMotionTokens,
+  shapeTokens,
   springCss,
   springs,
   typography,
@@ -21,6 +24,8 @@ import {
   type MotionFeel,
   type SpringName,
 } from "./foundation.js";
+import { glassInkTints } from "./glass.js";
+import { glassCss } from "./glass-css.js";
 import {
   hueSteps,
   inkColor,
@@ -81,7 +86,7 @@ export function presetLines(
   kind: AccentKind,
   own?: Record<Theme, Partial<Record<string, string>>>,
 ): string[] {
-  return themes.flatMap((theme) =>
+  const roles = themes.flatMap((theme) =>
     refsFor(kind)
       .filter(([token]) => accentRoleNames.has(token))
       .map(([token, light, dark]) =>
@@ -92,6 +97,15 @@ export function presetLines(
         ),
       ),
   );
+  // What dark glass reads before the preset's own dark tint; only an ink accent has one.
+  const glass = Object.entries(glassInkTints).map(([token, alpha]) =>
+    line(
+      prefix,
+      `preset-glass-${token}`,
+      kind === "ink" ? refCss(`neutral-0/${alpha}`, prefix) : "initial",
+    ),
+  );
+  return [...roles, ...glass];
 }
 
 /** Every theme-dependent token (colours, then depth) for one theme, with its accent flag. */
@@ -170,8 +184,13 @@ function motionLines(prefix: string, mode: "full" | "reduced"): string[] {
       ),
     );
   }
-  return lines;
+  return [...lines, ...openCloseLines(prefix, defaultMotionFeel, mode)];
 }
+
+const openCloseLines = (prefix: string, feel: MotionFeel, mode: "full" | "reduced") =>
+  Object.entries(openCloseTokens(feel, mode)).map(([name, value]) =>
+    line(prefix, name, value.replaceAll("--merino-", `--${prefix}-`)),
+  );
 
 /** The tokens a feel changes, with full motion or the reduced values every feel shares. */
 export function feelLines(prefix: string, feel: MotionFeel, mode: "full" | "reduced"): string[] {
@@ -181,7 +200,7 @@ export function feelLines(prefix: string, feel: MotionFeel, mode: "full" | "redu
     );
     for (const name of Object.keys(springs) as SpringName[])
       lines.push(line(prefix, `spring-${name}`, "0ms linear"));
-    return lines;
+    return [...lines, ...openCloseLines(prefix, feel, mode)];
   }
   const { durations, springs: feelSprings } = motionFeelValues[feel];
   const lines = [
@@ -193,23 +212,53 @@ export function feelLines(prefix: string, feel: MotionFeel, mode: "full" | "redu
     const css = springCss(feelSprings[name]);
     lines.push(line(prefix, `spring-${name}`, `${css.duration} ${css.easing}`));
   }
-  return lines;
+  return [...lines, ...openCloseLines(prefix, feel, mode)];
+}
+
+/** The open and close values a feel sets; the two shorthands only point at them. */
+function feelValues(prefix: string, feel: MotionFeel): [name: string, value: string][] {
+  return Object.entries(openCloseTokens(feel, "full"))
+    .filter(([name]) => name !== "open-fold" && name !== "close-fold")
+    .map(([name, value]) => [name, value.replaceAll("--merino-", `--${prefix}-`)]);
+}
+
+/**
+ * The chosen feel's open and close values, kept apart from the motion in force: a part that only asks
+ * for full motion declares those values again and has to find its ancestor's feel. It holds the curves
+ * themselves: a var() in a custom property resolves where that is declared, which may be under reduced
+ * motion and its linear curves.
+ */
+export function feelMemoryLines(prefix: string, feel: MotionFeel): string[] {
+  const curve = new RegExp(`var\\(--${prefix}-(ease-[a-z]+)\\)`, "g");
+  return feelValues(prefix, feel).map(([name, value]) =>
+    line(
+      prefix,
+      `feel-${name}`,
+      value.replace(curve, (_, ease: keyof typeof motionTokens) => motionTokens[ease]),
+    ),
+  );
 }
 
 /**
  * One block per feel. Custom properties inherit, so a feel on a descendant would redeclare tokens an
- * ancestor had reduced; each rule therefore steps aside under data-motion="reduced", and a later,
- * more specific rule restores the reduced values while the system asks for less motion.
+ * ancestor had reduced; the durations and springs therefore step aside under data-motion="reduced", and
+ * a later, more specific rule restores the reduced values while the system asks for less motion. The
+ * open and close values read the motion switches instead, so the nearest data-motion decides them.
  */
 function feelBlocks(prefix: string): string[] {
   const parts: string[] = [];
+  const legacy = (feel: MotionFeel, mode: "full" | "reduced") => {
+    const openClose = new Set(openCloseLines(prefix, feel, mode));
+    return feelLines(prefix, feel, mode).filter((l) => !openClose.has(l));
+  };
   for (const feel of motionFeels) {
     const sel = `[data-motion-feel="${feel}"]`;
     parts.push(
       block(
         [`${sel}:not([data-motion="reduced"], [data-motion="reduced"] *)`],
-        feelLines(prefix, feel, "full"),
+        legacy(feel, "full"),
       ),
+      block([sel], [...feelMemoryLines(prefix, feel), ...switchedOpenCloseLines(prefix, feel)]),
     );
   }
   const reduced = (feel: MotionFeel) => {
@@ -222,10 +271,24 @@ function feelBlocks(prefix: string): string[] {
   parts.push(
     inMedia(
       "(prefers-reduced-motion: reduce)",
-      motionFeels.map((f) => block(reduced(f), feelLines(prefix, f, "reduced"))).join("\n"),
+      motionFeels.map((f) => block(reduced(f), legacy(f, "reduced"))).join("\n"),
     ),
   );
   return parts;
+}
+
+function switchedOpenCloseLines(prefix: string, feel: MotionFeel): string[] {
+  const own = (value: string) => value.replaceAll("--merino-", `--${prefix}-`);
+  const still = openCloseTokens(feel, "reduced");
+  return Object.entries(openCloseTokens(feel, "full")).map(([name, value]) =>
+    line(
+      prefix,
+      name,
+      value === still[name]
+        ? own(value)
+        : `var(--${prefix}-on-full-motion, ${own(value)}) var(--${prefix}-on-reduced-motion, ${own(still[name]!)})`,
+    ),
+  );
 }
 
 /**
@@ -236,6 +299,26 @@ function feelBlocks(prefix: string): string[] {
  */
 const themeSwitches = (prefix: string, own: Theme): string[] =>
   themes.map((theme) => line(prefix, `on-${theme}`, theme === own ? "initial" : ""));
+
+/** The same two switches for the motion an element is in, so the nearest data-motion decides. */
+const motionSwitches = (prefix: string, own: "full" | "reduced"): string[] =>
+  (["full", "reduced"] as const).map((mode) =>
+    line(prefix, `on-${mode}-motion`, mode === own ? "initial" : ""),
+  );
+
+/**
+ * The switches alone, for a theme file imported over a foundation installed before it had them: in the
+ * foundation's selectors and order.
+ */
+export function motionSwitchBlocks(prefix: string): string[] {
+  const full = motionSwitches(prefix, "full");
+  const reduced = motionSwitches(prefix, "reduced");
+  return [
+    block([":root", '[data-motion="full"]'], full),
+    inMedia("(prefers-reduced-motion: reduce)", block([":root:not([data-motion])"], reduced)),
+    block(['[data-motion="reduced"]'], reduced),
+  ].map((css) => css.trimEnd());
+}
 
 /** The tokens that read the accent, each with its value for the theme the element is in. */
 function accentRoleLines(prefix: string, light: Declaration[], dark: Declaration[]): string[] {
@@ -268,7 +351,8 @@ export function generateTokensCss(options: CssOptions = {}): string {
       ` * Three layers: primitive scales, semantic roles, component hooks. Components read the\n` +
       ` * semantic and hook layers only.\n` +
       ` * Switches: data-theme="light|dark", data-accent="<preset>", data-radius="<0-24>",\n` +
-      ` * data-density="compact|standard|comfortable", data-motion="reduced|full", data-motion-feel="calm|crisp|lively".\n */\n`,
+      ` * data-density="compact|standard|comfortable", data-motion="reduced|full", data-motion-feel="calm|crisp|lively",\n` +
+      ` * data-surface="glass|solid", data-glass="clear|balanced|dense".\n */\n`,
   );
   // CSS takes an @import only before every rule.
   parts.push(`@import "${FONT_PACKAGE}";`);
@@ -284,10 +368,16 @@ export function generateTokensCss(options: CssOptions = {}): string {
   root.push(...presetLines(prefix, fallback.kind));
   root.push(...radiusLines(prefix, DEFAULT_RADIUS));
   root.push(...densityLines(prefix, DEFAULT_DENSITY));
-  root.push(...Object.entries(typography).map(([k, val]) => line(prefix, k, val)));
+  root.push(
+    ...Object.entries(typography).map(([k, val]) =>
+      line(prefix, k, val.replace("var(--merino-", `var(--${prefix}-`)),
+    ),
+  );
+  root.push(...Object.entries(shapeTokens).map(([k, val]) => line(prefix, k, val)));
   root.push(line(prefix, "hit-min", "44px"));
   root.push(...photoTokens(varOf(prefix)).map(([name, value]) => line(prefix, name, value)));
   root.push(...motionLines(prefix, "full"));
+  root.push(...motionSwitches(prefix, "full"));
   parts.push(block([":root"], root));
 
   parts.push(
@@ -350,8 +440,22 @@ export function generateTokensCss(options: CssOptions = {}): string {
   }
   for (const d of densities) parts.push(block([`[data-density="${d}"]`], densityLines(prefix, d)));
 
-  const reduced = motionLines(prefix, "reduced");
-  parts.push(block(['[data-motion="full"]'], motionLines(prefix, "full")));
+  const reduced = [...motionLines(prefix, "reduced"), ...motionSwitches(prefix, "reduced")];
+  const remembered = new Map(
+    feelValues(prefix, defaultMotionFeel).map(([name, value]) => [
+      line(prefix, name, value),
+      line(prefix, name, `var(--${prefix}-feel-${name}, ${value})`),
+    ]),
+  );
+  parts.push(
+    block(
+      ['[data-motion="full"]'],
+      [
+        ...motionLines(prefix, "full").map((l) => remembered.get(l) ?? l),
+        ...motionSwitches(prefix, "full"),
+      ],
+    ),
+  );
   parts.push(
     inMedia("(prefers-reduced-motion: reduce)", block([":root:not([data-motion])"], reduced)),
   );
@@ -362,7 +466,7 @@ export function generateTokensCss(options: CssOptions = {}): string {
     `/* Focus: an interactive slot shows the focus ring on :focus-visible only. The ring replaces the\n` +
       ` * slot's own shadow while focused; fields use the softer field ring plus a ring-coloured border. */\n` +
       `[data-slot]:focus-visible {\n  outline: none;\n  box-shadow: var(--${prefix}-focus-ring);\n}\n` +
-      `[data-slot="field"]:focus-visible {\n  border-color: var(--${prefix}-ring);\n  background-color: transparent;\n  box-shadow: var(--${prefix}-focus-ring-field);\n}\n` +
+      `[data-slot="field"]:focus-visible {\n  border-color: var(--${prefix}-ring);\n  box-shadow: var(--${prefix}-focus-ring-field);\n}\n` +
       `@media (forced-colors: active) {\n  [data-slot]:focus-visible {\n    outline: 2px solid Highlight;\n  }\n}\n`,
   );
   parts.push(
@@ -371,13 +475,15 @@ export function generateTokensCss(options: CssOptions = {}): string {
       `@layer base {\n  :where(\n    :is(button, summary, [role="button"], [role^="menuitem"]):not(\n        :disabled,\n        [data-disabled],\n        [aria-disabled="true"]\n      )\n  ) {\n    cursor: pointer;\n  }\n}\n`,
   );
   parts.push(moreContrast(prefix));
+  parts.push(glassCss(prefix, light, dark));
   parts.push(fineScrollbars(prefix));
   return parts.join("\n");
 }
 
 /**
  * Every control without an outline draws a transparent border, which forced colours paint by
- * themselves. A system that asks for more contrast gets the same border painted here.
+ * themselves. A system that asks for more contrast gets the same border painted here, and a field's
+ * quiet line at full strength.
  */
 function moreContrast(prefix: string): string {
   const v = varOf(prefix);
@@ -388,7 +494,11 @@ function moreContrast(prefix: string): string {
       "(prefers-contrast: more)",
       block(
         [":root", "[data-theme]", ":root:not([data-theme])"],
-        [line(prefix, "control-edge", edge), line(prefix, "hairline", edge)],
+        [
+          line(prefix, "control-edge", edge),
+          line(prefix, "field-border", edge),
+          line(prefix, "hairline", edge),
+        ],
       ),
     )
   );
@@ -437,6 +547,7 @@ export function generateTailwindCss(options: CssOptions = {}): string {
     "toast",
     "checkbox",
     "piece",
+    "round",
   ]) {
     lines.push(map("radius", slot, `radius-${slot}`));
   }

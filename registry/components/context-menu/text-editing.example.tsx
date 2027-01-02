@@ -18,7 +18,7 @@ export function Example() {
       <ContextMenu>
         <ContextMenuTrigger
           aria-label="Meeting note, right click to edit"
-          className="rounded-control border border-border bg-surface p-3 text-ui-base leading-ui-body text-fg"
+          className="rounded-control border border-(--merino-control-edge) bg-fill p-3 text-ui-base leading-ui-body text-fg"
         >
           {quote}
         </ContextMenuTrigger>

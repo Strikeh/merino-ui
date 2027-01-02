@@ -2,7 +2,7 @@
 
 > Agent skill for building with Merino UI: a workflow over the MCP tools or the site's text catalog, a page guide, rules for design, motion, accessibility, composition and look, a review checklist, and a short instruction block for AGENTS.md or CLAUDE.md.
 
-Item `merino-ui-skill` · foundation · category `foundation` · free (MIT)
+Item `merino-ui-skill`, kind foundation, category `foundation`, free (MIT).
 
 ## When to use
 

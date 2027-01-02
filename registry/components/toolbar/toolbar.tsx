@@ -44,6 +44,8 @@ export function Toolbar({
           ref={directionRef}
           data-slot="toolbar"
           data-look={look}
+          data-pane={look === "floating" ? "" : undefined}
+          data-cover={look === "floating" ? "" : undefined}
           orientation={orientation}
           onFocus={(event) => {
             onFocus?.(event);

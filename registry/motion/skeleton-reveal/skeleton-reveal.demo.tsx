@@ -2,7 +2,7 @@ import { useState } from "react";
 import "./skeleton-reveal.css";
 
 const trigger =
-  "inline-flex h-8 items-center rounded-[7px] border border-border-control bg-surface px-3 text-ui-sm text-fg pointer-coarse:min-h-(--merino-hit-min)";
+  "inline-flex h-8 items-center rounded-button border border-(--merino-control-edge) bg-fill px-3 text-ui-sm text-fg pointer-coarse:min-h-(--merino-hit-min)";
 
 export function Demo() {
   const [ready, setReady] = useState(false);
@@ -22,7 +22,7 @@ export function Demo() {
         data-merino-reveal
         data-demo-subject
         data-state={ready ? "ready" : "loading"}
-        className="rounded-card border border-border bg-surface p-4"
+        className="rounded-card border border-hairline bg-surface p-4"
       >
         <div data-part="placeholder" aria-hidden="true" className="flex flex-col gap-2">
           <div className="h-4 w-1/2 rounded-sm bg-surface-active" />

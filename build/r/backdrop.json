@@ -1,0 +1,45 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "backdrop",
+  "type": "registry:ui",
+  "title": "Backdrop",
+  "description": "A picture with a readable glass panel on it: blur, three strengths, and a solid fallback where glass would be hard to read.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "https://merino-ui.com/r/merino-ui-foundation.json",
+    "https://merino-ui.com/r/merino-ui-core.json"
+  ],
+  "files": [
+    {
+      "path": "backdrop/backdrop.tsx",
+      "type": "registry:ui",
+      "target": "components/merino-ui/backdrop.tsx",
+      "content": "\"use client\";\n\nimport type { ComponentProps, CSSProperties, Ref } from \"react\";\nimport { mergeProps } from \"@base-ui/react/merge-props\";\nimport { useRender } from \"@base-ui/react/use-render\";\nimport { cn } from \"./core\";\n\nexport type GlassStrength = \"clear\" | \"balanced\" | \"dense\";\n\nexport interface BackdropProps extends Omit<\n  useRender.ComponentProps<\"div\">,\n  \"className\" | \"style\" | \"ref\"\n> {\n  /** The picture behind the glass. Without one the Backdrop draws a quiet plain ground. */\n  src?: string;\n  /** Says what the picture shows. Leave it out when the picture is only decoration. */\n  alt?: string;\n  /** How much of the picture comes through every panel inside. Without it, the surrounding value. */\n  strength?: GlassStrength;\n  className?: string;\n  style?: CSSProperties;\n  ref?: Ref<HTMLElement>;\n}\n\n/** A picture with glass on it: everything inside takes the glass surface. */\nexport function Backdrop({\n  src,\n  alt = \"\",\n  strength,\n  className,\n  style,\n  render,\n  ref,\n  children,\n  ...props\n}: BackdropProps) {\n  const hooks = {\n    \"data-slot\": \"backdrop\",\n    \"data-surface\": \"glass\",\n    \"data-glass\": strength,\n  } as Record<`data-${string}`, string>;\n  return useRender({\n    defaultTagName: \"div\",\n    render,\n    ref,\n    props: mergeProps<\"div\">(\n      {\n        ...hooks,\n        className: cn(\n          \"relative isolate flex min-h-(--merino-backdrop-height,24rem) w-full items-center justify-center overflow-hidden rounded-card p-4 text-fg sm:p-8\",\n          \"bg-(--merino-backdrop-ground,var(--merino-stage))\",\n          className,\n        ),\n        style,\n        children: (\n          <>\n            {src ? (\n              <img\n                data-slot=\"backdrop-picture\"\n                src={src}\n                alt={alt}\n                className=\"absolute inset-0 -z-10 size-full object-cover\"\n              />\n            ) : null}\n            {children}\n          </>\n        ),\n      },\n      props,\n    ),\n  });\n}\n\nexport interface BackdropPanelProps extends ComponentProps<\"div\"> {\n  ref?: Ref<HTMLDivElement>;\n}\n\n/** The readable pane on the picture. It holds any component. */\nexport function BackdropPanel({ className, ref, ...props }: BackdropPanelProps) {\n  return (\n    <div\n      ref={ref}\n      data-slot=\"backdrop-panel\"\n      // The foundation turns every [data-pane] in a glass surface into one blurred pane.\n      data-pane=\"\"\n      className={cn(\n        \"relative flex w-full max-w-sm flex-col gap-(--merino-gap-stack) rounded-card border border-hairline bg-surface p-[calc(var(--merino-card-pad)*1.25)] text-start text-fg shadow-ui-md\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n"
+    }
+  ],
+  "categories": [
+    "layout"
+  ],
+  "meta": {
+    "tier": "free",
+    "kind": "component",
+    "tags": [
+      "glass",
+      "backdrop",
+      "surface",
+      "picture"
+    ],
+    "keywords": [
+      "glass",
+      "glassmorphism",
+      "frosted glass",
+      "background image",
+      "hero",
+      "blur",
+      "overlay panel",
+      "photo background"
+    ]
+  }
+}

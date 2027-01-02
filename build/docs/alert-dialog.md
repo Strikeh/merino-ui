@@ -2,7 +2,7 @@
 
 > A modal that asks one question before an action goes ahead. Focus starts on Cancel, the confirming button names the action in Button's destructive look, and only a button or Escape closes it.
 
-Item `alert-dialog` · component · category `overlays` · free (MIT)
+Item `alert-dialog`, kind component, category `overlays`, free (MIT).
 
 ## When to use
 
@@ -163,7 +163,7 @@ export function Example() {
         aria-label="Draft title"
         value={draft}
         onChange={(event) => setDraft(event.target.value)}
-        className="h-(--merino-control-h-md) rounded-control border border-(--merino-control-edge) bg-(--merino-field-bg) shadow-(--merino-field-shadow) px-3 text-ui-base text-fg pointer-coarse:min-h-(--merino-hit-min)"
+        className="h-(--merino-control-h-md) rounded-control border border-(--merino-field-border) bg-(--merino-field-bg) shadow-(--merino-field-shadow) px-3 text-ui-base text-fg pointer-coarse:min-h-(--merino-hit-min)"
       />
       <AlertDialog>
         <AlertDialogTrigger render={<Button className="justify-self-start" />}>
@@ -309,7 +309,7 @@ export function Example() {
 | `size` | `"sm" \| "md"` | `"sm"` | AlertDialogContent: maximum width. Defaults to sm. |
 | `initialFocus` | `boolean \| ref \| function` | `the Cancel button` | AlertDialogContent: element to focus on open. Without it, focus goes to AlertDialogCancel. |
 | `container` | `HTMLElement \| ref` |  | AlertDialogContent: mount point. Use it to inherit a themed subtree. |
-| `tone` | `"danger" \| "warning" \| "neutral"` | `"danger"` | AlertDialogIcon: colours the hairline tile that holds an icon above the title. |
+| `tone` | `"danger" \| "warning" \| "neutral"` | `"danger"` | AlertDialogIcon: colours the tile that holds an icon above the title. |
 | `render` | `ReactElement \| (props, state) => ReactElement` |  | AlertDialogTrigger, AlertDialogCancel and AlertDialogAction: render your own button or link. Without it, Cancel is Button's secondary look and the action Button's destructive look. |
 | `onClick` | `(event) => void` |  | AlertDialogAction: runs the confirmed action; the dialog closes after it. |
 | `className` | `string` |  | Every part: merged last, so a Tailwind utility overrides the default. |

@@ -1,1 +1,1 @@
-["aria-describedby={describedBy}"]
+["aria-describedby={describedBy}", "type HTMLAttributes,"]

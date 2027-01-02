@@ -12,6 +12,7 @@ function Roll({ digits }: { digits: readonly [string, string, string] }) {
 }
 
 export const coverWidth = 304;
+export const drawingPart = "[data-mark]";
 
 export function Cover() {
   return (
@@ -24,6 +25,23 @@ export function Cover() {
           visitors
         </span>
       </div>
+    </Panel>
+  );
+}
+
+export function Drawing() {
+  return (
+    <Panel className="flex items-center gap-1.5 px-7 py-4">
+      {["1", "2", "8", "4"].map((digit, n) => (
+        <div
+          key={n}
+          data-mark={n === 3 ? true : undefined}
+          className="grid h-[60px] w-[40px] place-items-center rounded-[8px] border border-hairline bg-surface text-[44px] font-semibold"
+        >
+          {digit}
+        </div>
+      ))}
+      <span className="ms-3 font-medium text-fg-muted">visitors</span>
     </Panel>
   );
 }

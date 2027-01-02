@@ -14,7 +14,7 @@ export function Example() {
             key={name}
             type="button"
             aria-pressed={plan === name}
-            className="h-8 rounded-[7px] border border-border-control bg-surface px-3 pointer-coarse:min-h-(--merino-hit-min)"
+            className="h-8 rounded-button border border-(--merino-control-edge) bg-fill px-3 pointer-coarse:min-h-(--merino-hit-min)"
             onClick={() => setPlan(name)}
           >
             {name}

@@ -2,7 +2,7 @@
 
 > A link to your app in Google Play, the App Store or the Galaxy Store, drawn as that store's own badge: filled or outline, 40 or 48 px high.
 
-Item `mobile-app-store-button` · component · category `actions` · free (MIT)
+Item `mobile-app-store-button`, kind component, category `actions`, free (MIT).
 
 ## When to use
 
@@ -145,7 +145,7 @@ import { MobileAppStoreButton } from "@/components/merino-ui/mobile-app-store-bu
 
 export function Example() {
   return (
-    <section className="grid w-full max-w-sm justify-items-start gap-4 rounded-card border border-border bg-surface p-5">
+    <section className="grid w-full max-w-sm justify-items-start gap-4 rounded-card border border-hairline bg-surface p-5">
       <div className="grid gap-1.5">
         <h3 className="text-ui-lg font-(--merino-weight-title) text-fg">Kiln log for iPhone</h3>
         <p className="text-ui-sm text-fg-muted">
@@ -169,7 +169,7 @@ export function Example() {
   return (
     <section
       data-theme="dark"
-      className="flex w-full max-w-2xl flex-col gap-5 rounded-card border border-border bg-surface p-6 text-fg sm:flex-row sm:items-center sm:justify-between"
+      className="flex w-full max-w-2xl flex-col gap-5 rounded-card border border-hairline bg-surface p-6 text-fg sm:flex-row sm:items-center sm:justify-between"
     >
       <div className="grid gap-1.5">
         <h3 className="text-ui-xl font-(--merino-weight-title)">Tides in your pocket</h3>
@@ -193,7 +193,7 @@ import { MobileAppStoreButton } from "@/components/merino-ui/mobile-app-store-bu
 
 export function Example() {
   return (
-    <div className="flex w-full max-w-xs flex-col items-center gap-5 rounded-card border border-border bg-surface px-5 py-8 text-center">
+    <div className="flex w-full max-w-xs flex-col items-center gap-5 rounded-card border border-hairline bg-surface px-5 py-8 text-center">
       <div className="grid gap-1.5">
         <h3 className="text-ui-xl font-(--merino-weight-title) text-fg">Take the route along</h3>
         <p className="text-ui-sm text-fg-muted">The app opens this walk where you left it.</p>

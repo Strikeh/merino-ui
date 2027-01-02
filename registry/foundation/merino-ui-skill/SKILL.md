@@ -31,6 +31,24 @@ items skip steps 1 and 2. A company's brand or an existing design goes first.
    `references/look.md`, read before you write a page. Then run the review in
    `references/review-checklist.md` before you say the work is done.
 
+## Updating an installed item
+
+When asked to update an installed item, review its changes first from the project directory (replace
+`button` with the item id, or use its registry URL instead of the configured namespace):
+
+```sh
+npx shadcn@latest add @merino-ui/button --diff
+```
+
+Applying the update overwrites existing files, including the user's edits. Save or commit those edits
+first, and only apply the update when the user wants it; reapply the edits they want to keep afterward:
+
+```sh
+npx shadcn@latest add @merino-ui/button --overwrite
+```
+
+For a Pro item, use its configured Pro namespace and token.
+
 ## Without the MCP server
 
 The documentation site serves the same catalog as plain files, and the shadcn CLI installs from it.

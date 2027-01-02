@@ -2,7 +2,7 @@
 
 > Design tokens every Merino UI item reads: OKLCH colour scales, light and dark semantic roles, accent presets, radius, density, type, depth and motion, with the Tailwind v4 mapping.
 
-Item `merino-ui-foundation` · foundation · category `foundation` · free (MIT)
+Item `merino-ui-foundation`, kind foundation, category `foundation`, free (MIT).
 
 ## When to use
 
@@ -53,6 +53,8 @@ Import the two installed CSS files in your global stylesheet, after Tailwind's o
 | `data-radius` | `"0" to "24"` | Base corner radius in px. Default 10. |
 | `data-density` | `"compact" \| "standard" \| "comfortable"` | Control heights, padding and gaps. Default compact. |
 | `data-motion` | `"reduced" \| "full"` | Forces reduced or full motion; without it prefers-reduced-motion decides. |
+| `data-surface` | `"solid" \| "glass"` | On any element. Glass turns the panels, menus, dialogs and tooltips under it to glass. Mark a panel of your own with data-pane. Default solid. |
+| `data-glass` | `"clear" \| "balanced" \| "dense"` | How much of the picture comes through glass. Default balanced. |
 | `data-scrollbars` | `"fine"` | On <html> or any element: all that scrolls inside takes the thin scrollbar the items have. Without it the app's own page and panes keep the browser's. |
 
 ## Keyboard

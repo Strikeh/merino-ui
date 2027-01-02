@@ -42,5 +42,14 @@
   "return new Intl.DateTimeFormat(locale, {",
   "if (typeof ResizeObserver === \"undefined\") return;",
   "const observer = new ResizeObserver(read);",
-  "return () => observer.disconnect();"
+  "return () => observer.disconnect();",
+  "const [value, setValue] = useControllableState<string | null>({",
+  "defaultValue: defaultValue ?? null,",
+  "await userEvent.keyboard(\"{PageUp}\");",
+  "\"type\": \"string | null\",",
+  "if (!match) return null;",
+  "defaultValue?: string | null;",
+  "const rootRef = useRef<HTMLDivElement>(null);",
+  "previousMonth: \"Previous month\",",
+  "nextMonth: \"Next month\","
 ]

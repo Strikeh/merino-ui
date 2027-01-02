@@ -188,7 +188,7 @@ function keepNumbers(list: HTMLOListElement): void {
 
 // The dots are a 20 px pill; the pseudo-element gives it a 44 px area for a finger.
 const gapClass =
-  "relative mx-1 inline-flex h-5 cursor-pointer items-center justify-center gap-[3px] rounded-full border border-border-strong bg-surface-sunken px-[7px] align-middle font-ui text-ui-xs leading-none font-normal text-fg-muted -my-0.5 [-webkit-text-fill-color:currentColor] hover:bg-surface-active focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring after:absolute after:-inset-[13px] print:hidden";
+  "relative mx-1 inline-flex h-5 cursor-pointer items-center justify-center gap-[3px] rounded-full border border-(--merino-control-edge) bg-fill px-[7px] align-middle font-ui text-ui-xs leading-none font-normal text-fg-muted -my-0.5 [-webkit-text-fill-color:currentColor] hover:bg-surface-active focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring after:absolute after:-inset-[13px] print:hidden";
 
 /** The parts each gap button stands for. */
 export const gapParts = new WeakMap<Element, HTMLElement[]>();

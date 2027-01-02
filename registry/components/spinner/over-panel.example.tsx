@@ -15,7 +15,7 @@ export function Example() {
     <div className="grid w-full max-w-sm gap-3">
       <div
         aria-busy={busy}
-        className="relative overflow-hidden rounded-card border border-border bg-surface"
+        className="relative overflow-hidden rounded-card border border-hairline bg-surface"
       >
         <dl
           // The old numbers stay mounted under the cover, so the panel keeps its height.
@@ -30,14 +30,17 @@ export function Example() {
           ))}
         </dl>
         {busy ? (
-          <div className="absolute inset-0 flex items-center justify-center bg-surface">
+          <div
+            data-cover=""
+            className="absolute inset-0 flex items-center justify-center bg-surface"
+          >
             <Spinner label="Updating totals" showLabel />
           </div>
         ) : null}
       </div>
       <button
         type="button"
-        className="inline-flex h-9 w-fit items-center rounded-button border border-border bg-surface px-3 text-ui-base text-fg hover:bg-surface-hover pointer-coarse:min-h-(--merino-hit-min)"
+        className="inline-flex h-9 w-fit items-center rounded-button border border-(--merino-control-edge) bg-fill px-3 text-ui-base text-fg hover:bg-fill-hover pointer-coarse:min-h-(--merino-hit-min)"
         onClick={() => setBusy((value) => !value)}
       >
         {busy ? "Finish updating" : "Update totals"}

@@ -13,6 +13,7 @@ export function SkipLink({ to, children }: SkipLinkProps) {
   return (
     <a
       data-slot="skip-link"
+      data-cover=""
       href={`#${to}`}
       // Unseen by opacity, not by size or place: a screen reader and the Tab key still find it, and
       // showing it moves nothing else on the page.

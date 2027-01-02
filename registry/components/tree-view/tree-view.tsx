@@ -12,7 +12,14 @@ import { Button as BaseButton } from "@base-ui/react/button";
 import { Collapsible as BaseCollapsible } from "@base-ui/react/collapsible";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
-import { cn, useControllableState } from "@merino-ui/core";
+import {
+  cn,
+  foldContent,
+  foldRows,
+  foldTurn,
+  useControllableState,
+  useFold,
+} from "@merino-ui/core";
 
 interface TreeState {
   value: string | null;
@@ -108,7 +115,7 @@ const rowClass = cn(
   // Each level indents by 1.25rem; the start padding of the first level matches the end padding.
   "ps-[calc(var(--merino-tree-depth)*1.25rem+0.5rem)]",
   "transition-colors duration-(--merino-dur-fast) ease-(--merino-ease-standard) hover:bg-surface-hover",
-  "aria-[current]:bg-accent-subtle aria-[current]:text-accent-text aria-[current]:hover:bg-accent-subtle-hover",
+  "aria-[current]:bg-accent-subtle aria-[current]:text-accent-text aria-[current]:hover:bg-accent-subtle-hover forced-colors:aria-[current]:outline-2 forced-colors:aria-[current]:outline-solid forced-colors:aria-[current]:-outline-offset-4 forced-colors:aria-[current]:outline-[Highlight] forced-colors:aria-[current]:focus-visible:outline-4",
   "data-disabled:cursor-not-allowed data-disabled:text-fg-disabled data-disabled:hover:bg-transparent",
   "pointer-coarse:min-h-(--merino-hit-min)",
   // A nested group clips what overflows it while it folds, which would cut the usual outer focus
@@ -123,7 +130,8 @@ function Chevron() {
       data-slot="tree-view-chevron"
       viewBox="0 0 16 16"
       className={cn(
-        "size-4 shrink-0 text-fg-muted [transition:rotate_var(--merino-spring-toggle)] group-data-panel-open/tree-row:[rotate:90deg]",
+        "size-4 shrink-0 text-fg-muted group-data-panel-open/tree-row:[rotate:90deg]",
+        foldTurn,
         // Turned, not mirrored: a mirrored arrow would point up once the branch is open. Not rtl:, which
         // would also turn it in a left-to-right part of a right-to-left page.
         "[[dir=rtl]_&:not([dir=rtl]_[dir=ltr]_*)]:group-not-data-panel-open/tree-row:[rotate:180deg]",
@@ -176,6 +184,7 @@ export function TreeItem({
   const tree = useContext(TreeContext);
   const depthStyle = { "--merino-tree-depth": tree.depth } as CSSProperties;
   const current = value !== undefined && tree.value === value;
+  const fold = useFold<HTMLDivElement>();
   const branch = children !== undefined && children !== null && children !== false;
 
   if (!branch) {
@@ -218,9 +227,9 @@ export function TreeItem({
           <Chevron />
           <RowContent icon={icon} label={label} />
         </BaseCollapsible.Trigger>
-        {/* Follows the fold-open recipe: rows 0fr to 1fr reach the natural height without
-            measuring; closed groups stay mounted and inert, so their rows leave the tab order. */}
+        {/* Closed groups stay mounted and inert, so their rows leave the tab order. */}
         <BaseCollapsible.Panel
+          ref={fold}
           keepMounted
           data-slot="tree-view-group"
           render={(domProps, state) => {
@@ -231,12 +240,7 @@ export function TreeItem({
               </div>
             );
           }}
-          className={cn(
-            "grid grid-rows-[0fr] opacity-0",
-            "[transition:grid-template-rows_var(--merino-dur-base)_var(--merino-ease-standard),opacity_var(--merino-dur-base)_var(--merino-ease-standard)]",
-            "motion-reduce:[transition:opacity_var(--merino-dur-base)_var(--merino-ease-standard)] [[data-motion=reduced]_&]:[transition:opacity_var(--merino-dur-base)_var(--merino-ease-standard)]",
-            "data-[state=open]:grid-rows-[1fr] data-[state=open]:opacity-100",
-          )}
+          className={cn(foldRows, foldContent)}
         >
           <ul
             data-slot="tree-view-children"

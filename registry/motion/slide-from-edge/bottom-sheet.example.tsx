@@ -7,12 +7,12 @@ export function Example() {
   const [open, setOpen] = useState(true);
   const panelId = useId();
   return (
-    <div className="relative h-40 overflow-hidden rounded-card border border-border">
+    <div className="relative h-40 overflow-hidden rounded-card border border-hairline">
       <button
         type="button"
         aria-expanded={open}
         aria-controls={panelId}
-        className="m-2 h-8 rounded-[7px] border border-border-control bg-surface px-3 text-ui-sm pointer-coarse:min-h-(--merino-hit-min)"
+        className="m-2 h-8 rounded-button border border-(--merino-control-edge) bg-fill px-3 text-ui-sm pointer-coarse:min-h-(--merino-hit-min)"
         onClick={() => setOpen((value) => !value)}
       >
         Toggle sheet
@@ -23,7 +23,7 @@ export function Example() {
         data-edge="bottom"
         data-state={open ? "open" : "closed"}
         inert={!open}
-        className="absolute inset-x-0 bottom-0 border-t border-border bg-surface p-3 text-ui-sm"
+        className="absolute inset-x-0 bottom-0 border-t border-hairline bg-surface p-3 text-ui-sm"
       >
         Choose a plan.
       </div>

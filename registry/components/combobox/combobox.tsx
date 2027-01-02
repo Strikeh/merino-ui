@@ -10,7 +10,13 @@ import {
 } from "react";
 import { Combobox as BaseCombobox } from "@base-ui/react/combobox";
 import { Field } from "@base-ui/react/field";
-import { cn, lineDirection, moveCaretToEdge, type ControlSize } from "@merino-ui/core";
+import {
+  cn,
+  lineDirection,
+  moveCaretToEdge,
+  type ControlSize,
+  takeOpenerSurface,
+} from "@merino-ui/core";
 
 export interface ComboboxOption {
   value: string;
@@ -28,6 +34,8 @@ export interface ComboboxProps extends Omit<
   options: ReadonlyArray<ComboboxOption>;
   /** Shown in the list when the typed text matches nothing. */
   emptyMessage?: string;
+  /** Name of the button that opens the list. Defaults to "Show options". */
+  showOptionsLabel?: string;
   description?: ReactNode;
   /** Error message. A message marks the field invalid and is linked through aria-describedby. */
   error?: ReactNode;
@@ -68,6 +76,7 @@ export function Combobox({
   label,
   options,
   emptyMessage = "No results found.",
+  showOptionsLabel = "Show options",
   description,
   error,
   invalid,
@@ -110,7 +119,7 @@ export function Combobox({
     >
       <Field.Label
         data-slot="combobox-label"
-        className="text-(length:--merino-label-size) font-(--merino-label-weight) text-fg data-disabled:text-fg-disabled"
+        className="text-(length:--merino-label-size) font-(--merino-label-weight) text-fg data-disabled:text-fg-disabled font-(family-name:--merino-label-font) [text-transform:var(--merino-label-case)] tracking-(--merino-label-tracking)"
       >
         {label}
       </Field.Label>
@@ -131,10 +140,10 @@ export function Combobox({
           ref={controlRef}
           data-slot="combobox-control"
           className={cn(
-            "relative flex w-full items-center rounded-control border border-(--merino-control-edge) bg-(--merino-field-bg) shadow-(--merino-field-shadow)",
+            "relative flex w-full items-center rounded-control border border-(--merino-field-border) bg-(--merino-field-bg) shadow-(--merino-field-shadow)",
             "transition-[border-color,box-shadow,background-color] duration-(--merino-dur-fast) ease-(--merino-ease-standard)",
-            "hover:bg-fill-hover has-[[data-invalid]]:border-danger has-[[data-invalid]]:[--merino-field-shadow:none] has-[[data-disabled]]:border-(--merino-control-edge) has-[[data-disabled]]:bg-fill has-[[data-disabled]]:shadow-none",
-            "has-[:focus-visible]:border-ring has-[:focus-visible]:bg-transparent has-[:focus-visible]:shadow-(--merino-focus-ring-field)",
+            "hover:[--merino-field-border:var(--merino-border-control)] has-[[data-invalid]]:border-(--merino-danger-mark,var(--merino-danger)) has-[[data-disabled]]:border-(--merino-control-edge) has-[[data-disabled]]:bg-fill has-[[data-disabled]]:shadow-none",
+            "has-[:focus-visible]:border-ring has-[:focus-visible]:shadow-(--merino-focus-ring-field)",
             "pointer-coarse:min-h-(--merino-hit-min)",
             sizeClass[size].control,
           )}
@@ -159,7 +168,7 @@ export function Combobox({
             id={triggerId}
             data-slot="combobox-trigger"
             aria-labelledby={triggerId}
-            aria-label="Show options"
+            aria-label={showOptionsLabel}
             className="me-1 inline-flex size-(--merino-control-h-sm) shrink-0 cursor-pointer items-center justify-center rounded-button border border-(--merino-control-edge) text-fg-muted hover:text-fg data-disabled:cursor-not-allowed data-disabled:text-fg-disabled pointer-coarse:size-(--merino-hit-min)"
           >
             <svg
@@ -177,7 +186,12 @@ export function Combobox({
           </BaseCombobox.Trigger>
         </div>
         <BaseCombobox.Portal container={container}>
-          <BaseCombobox.Positioner sideOffset={6} anchor={controlRef} className="z-50 outline-none">
+          <BaseCombobox.Positioner
+            ref={(popup) => takeOpenerSurface(popup, controlRef)}
+            sideOffset={6}
+            anchor={controlRef}
+            className="z-50 outline-none"
+          >
             <BaseCombobox.Popup
               data-slot="combobox-popup"
               className={cn(
@@ -206,7 +220,7 @@ export function Combobox({
                     data-slot="combobox-item"
                     className={cn(
                       "grid cursor-default grid-cols-[1rem_1fr] items-center gap-2 rounded-menu-item py-2 pe-3 ps-2 text-ui-base text-fg outline-none select-none",
-                      "data-highlighted:bg-fill data-highlighted:hover:bg-(--merino-menu-item-hover) data-disabled:text-fg-disabled",
+                      "data-highlighted:bg-fill data-highlighted:hover:bg-(--merino-menu-item-hover) forced-colors:data-highlighted:outline-2 forced-colors:data-highlighted:outline-solid forced-colors:data-highlighted:-outline-offset-2 forced-colors:data-highlighted:outline-[Highlight] data-disabled:text-fg-disabled",
                       "pointer-coarse:min-h-(--merino-hit-min)",
                     )}
                   >

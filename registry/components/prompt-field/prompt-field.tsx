@@ -22,6 +22,23 @@ export interface PromptFile {
   name: string;
 }
 
+export interface PromptFieldLabels {
+  send: string;
+  /** Name of the button while an answer is running. */
+  stop: string;
+  /** Names the chips as a list. */
+  files: string;
+  /** Name of a chip's remove button. */
+  removeFile: (name: string) => string;
+}
+
+const defaultLabels: PromptFieldLabels = {
+  send: "Send",
+  stop: "Stop",
+  files: "Attached files",
+  removeFile: (name) => `Remove ${name}`,
+};
+
 export interface PromptFieldProps extends Omit<
   TextareaHTMLAttributes<HTMLTextAreaElement>,
   "className" | "style" | "value" | "defaultValue" | "onChange" | "onSubmit" | "ref" | "rows"
@@ -45,8 +62,15 @@ export interface PromptFieldProps extends Omit<
   onRemoveFile?: (id: string) => void;
   /** Controls beside Send, such as an attach button or a Model picker. */
   tools?: ReactNode;
+  /**
+   * Your own control in Send's place, such as a Split button. Enter still calls onSubmit; without
+   * onSubmit it breaks the line, so the text stays for your control to send.
+   */
+  send?: ReactNode;
   /** The text box grows to this many lines, then scrolls. */
   maxRows?: number;
+  /** The other words, for another language. */
+  labels?: Partial<PromptFieldLabels>;
   className?: string;
   style?: CSSProperties;
   ref?: Ref<HTMLDivElement>;
@@ -93,7 +117,9 @@ export function PromptField({
   files = [],
   onRemoveFile,
   tools,
+  send: sendControl,
   maxRows = 8,
+  labels: labelsProp,
   disabled = false,
   onKeyDown,
   className,
@@ -103,6 +129,7 @@ export function PromptField({
   render,
   ...textareaProps
 }: PromptFieldProps) {
+  const labels = { ...defaultLabels, ...labelsProp };
   const [value, setValue] = useControllableState({
     value: valueProp,
     defaultValue,
@@ -139,7 +166,7 @@ export function PromptField({
     onStop?.();
   }
 
-  const action = busy ? "Stop" : "Send";
+  const action = busy ? labels.stop : labels.send;
   const marks: Record<`data-${string}`, string> = {
     "data-slot": "prompt-field",
     "data-state": busy ? "busy" : "idle",
@@ -154,9 +181,9 @@ export function PromptField({
       style,
       onKeyDown: escape,
       className: cn(
-        "flex w-full min-w-0 flex-col gap-2 rounded-card border border-(--merino-control-edge) bg-(--merino-field-bg) p-2 text-fg shadow-(--merino-field-shadow)",
+        "flex w-full min-w-0 flex-col gap-2 rounded-card border border-(--merino-field-border) bg-(--merino-field-bg) p-2 text-fg shadow-(--merino-field-shadow)",
         "transition-[border-color] duration-(--merino-dur-fast) ease-(--merino-ease-standard)",
-        "has-[textarea:focus-visible]:border-ring has-[textarea:focus-visible]:bg-transparent has-[textarea:focus-visible]:outline-2 has-[textarea:focus-visible]:outline-offset-2 has-[textarea:focus-visible]:outline-ring",
+        "hover:[--merino-field-border:var(--merino-border-control)] has-[textarea:focus-visible]:border-ring has-[textarea:focus-visible]:outline-2 has-[textarea:focus-visible]:outline-offset-2 has-[textarea:focus-visible]:outline-ring",
         disabled && "border-(--merino-control-edge) bg-fill shadow-none",
         className,
       ),
@@ -166,7 +193,7 @@ export function PromptField({
             <ul
               ref={chips}
               data-slot="prompt-field-files"
-              aria-label="Attached files"
+              aria-label={labels.files}
               className="flex flex-wrap gap-1.5"
             >
               {files.map((file, index) => (
@@ -174,6 +201,7 @@ export function PromptField({
                   <Tag
                     disabled={disabled}
                     onRemove={onRemoveFile ? () => remove(file.id, index) : undefined}
+                    removeLabel={labels.removeFile(file.name)}
                   >
                     {file.name}
                   </Tag>
@@ -199,6 +227,8 @@ export function PromptField({
                 // An input method confirms a word with Enter. Safari ends the composition before the
                 // key arrives, and only the old key code 229 still says so.
                 if (event.nativeEvent.isComposing || event.nativeEvent.keyCode === 229) return;
+                // With your own control and nobody to hand the text to, sending would only erase it.
+                if (sendControl && !onSubmit) return;
                 event.preventDefault();
                 send();
               }}
@@ -211,25 +241,27 @@ export function PromptField({
             >
               {tools}
             </div>
-            <IconButton
-              data-slot="prompt-field-send"
-              label={action}
-              variant="primary"
-              tooltip={false}
-              disabled={busy ? false : disabled || empty}
-              // A sent or stopped field leaves the button disabled; keyboard focus stays on it.
-              focusableWhenDisabled
-              onClick={busy ? () => onStop?.() : send}
-            >
-              <span data-merino-icon-swap data-state={busy ? "b" : "a"} aria-hidden="true">
-                <span data-icon="a">
-                  <SendIcon />
+            {sendControl ?? (
+              <IconButton
+                data-slot="prompt-field-send"
+                label={action}
+                variant="primary"
+                tooltip={false}
+                disabled={busy ? false : disabled || empty}
+                // A sent or stopped field leaves the button disabled; keyboard focus stays on it.
+                focusableWhenDisabled
+                onClick={busy ? () => onStop?.() : send}
+              >
+                <span data-merino-icon-swap data-state={busy ? "b" : "a"} aria-hidden="true">
+                  <span data-icon="a">
+                    <SendIcon />
+                  </span>
+                  <span data-icon="b">
+                    <StopIcon />
+                  </span>
                 </span>
-                <span data-icon="b">
-                  <StopIcon />
-                </span>
-              </span>
-            </IconButton>
+              </IconButton>
+            )}
           </div>
         </>
       ),

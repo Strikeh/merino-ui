@@ -6,6 +6,7 @@
   "tier": "free",
   "kind": "component",
   "category": "data-display",
+  "buildsFor": [],
   "tags": ["label", "chip", "filter", "remove"],
   "keywords": ["tag", "chip", "removable badge", "filter chip", "label", "pill"],
   "dependencies": ["@base-ui/react"],

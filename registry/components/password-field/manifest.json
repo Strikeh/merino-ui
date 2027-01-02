@@ -6,6 +6,7 @@
   "tier": "free",
   "kind": "component",
   "category": "forms",
+  "buildsFor": [],
   "tags": ["input", "form", "password", "validation", "security"],
   "keywords": [
     "password input",
@@ -139,6 +140,11 @@
       "notes": "The live rule list: true for the default four rules at minLength, or your own { id, label, test } rows."
     },
     {
+      "name": "createPasswordRules: labels",
+      "type": "{ length?, case?, number?, symbol?: string }",
+      "notes": "The words for the four default rules when you build them yourself. For rules={true} give them in messages.rules."
+    },
+    {
       "name": "minLength",
       "type": "number",
       "default": "12",
@@ -176,7 +182,7 @@
     {
       "name": "messages",
       "type": "Partial<PasswordFieldMessages>",
-      "notes": "Every string the field writes: toggle and copy names, level words, hints, the status line."
+      "notes": "Every string the field writes: toggle and copy names, level words, hints, the status line, and rules, the labels of the default rules."
     },
     {
       "name": "autoComplete",
@@ -266,6 +272,6 @@
     "Clear error when the person edits, so the next refused save nudges again.",
     "Rules say what is required; the meter says how hard it is to guess. Length counts most in estimateStrength.",
     "Pass context with the person's name or email name so passwords holding them score lower.",
-    "Translate every built-in string with messages; createPasswordRules takes labels for the rules."
+    "Translate every built-in string with messages; its rules key names the default rules, as the labels of createPasswordRules do."
   ]
 }

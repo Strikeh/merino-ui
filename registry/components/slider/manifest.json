@@ -6,6 +6,7 @@
   "tier": "free",
   "kind": "component",
   "category": "forms",
+  "buildsFor": [],
   "tags": ["slider", "range", "input", "form"],
   "keywords": ["slider", "range slider", "volume", "price range", "scrubber", "thumb"],
   "dependencies": ["@base-ui/react"],

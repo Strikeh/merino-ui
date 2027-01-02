@@ -2,7 +2,7 @@
 
 > The action control: six looks, three sizes, a loading state that keeps the layout, and a render prop to turn it into a link.
 
-Item `button` · component · category `actions` · free (MIT)
+Item `button`, kind component, category `actions`, free (MIT).
 
 ## When to use
 

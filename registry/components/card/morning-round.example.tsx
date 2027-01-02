@@ -3,13 +3,13 @@ import { Button } from "../button/button";
 import { Toggle } from "../toggle/toggle";
 import { Card, CardDescription, CardFacts, CardMedia, CardOverlay, CardTitle } from "./card";
 
-const photo = new URL("./pictures/ewe.webp", import.meta.url).href;
+const photo = new URL("./pictures/horse.webp", import.meta.url).href;
 
 export function Example() {
   return (
     <Card className="w-full max-w-xs">
       <CardMedia ratio="4/5">
-        <img src={photo} alt="A ewe in the morning mist" />
+        <img src={photo} alt="A horse in the morning mist" />
         <CardOverlay side="top">
           <Badge>Fed yesterday</Badge>
           <Toggle iconOnly aria-label="Save">
@@ -31,7 +31,7 @@ export function Example() {
             <CardFacts
               items={[
                 { label: "Time", value: "40 min" },
-                { label: "Ewes", value: "38" },
+                { label: "Horses", value: "12" },
                 { label: "Weather", value: "Dry" },
               ]}
             />

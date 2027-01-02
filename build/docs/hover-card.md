@@ -2,7 +2,7 @@
 
 > A small card that previews what a link points to. It opens when the link is hovered for a moment or focused, and closes when the pointer or focus leaves.
 
-Item `hover-card` · component · category `overlays` · free (MIT)
+Item `hover-card`, kind component, category `overlays`, free (MIT).
 
 ## When to use
 
@@ -50,7 +50,7 @@ export function Mention() {
         </HoverCardTrigger>
         <HoverCardContent>
           <p className="font-(--merino-weight-medium)">Mara Lindqvist</p>
-          <p className="text-ui-sm text-fg-muted">Design lead · Ghent · joined 2021</p>
+          <p className="text-ui-sm text-fg-muted">Design lead in Ghent since 2021</p>
         </HoverCardContent>
       </HoverCard>
       .
@@ -126,11 +126,14 @@ export function Example() {
           #2041
         </HoverCardTrigger>
         <HoverCardContent align="start" size="lg">
-          <p className="font-code text-ui-xs text-fg-muted">harbour/web · #2041</p>
+          <p className="font-code text-ui-xs text-fg-muted">harbour/web #2041</p>
           <p className="font-(--merino-weight-medium)">CSV export drops rows after 10,000</p>
           <p className="flex items-center gap-2 text-ui-sm text-fg-muted">
-            <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-warning" />
-            In progress · assigned to Tomas Brandt · updated 2 hours ago
+            <span
+              aria-hidden="true"
+              className="size-2 shrink-0 rounded-full bg-(--merino-warning-mark,var(--merino-warning))"
+            />
+            In progress, assigned to Tomas Brandt. Updated 2 hours ago.
           </p>
         </HoverCardContent>
       </HoverCard>
@@ -176,7 +179,7 @@ export function Example() {
             <HoverCardContent size="sm" arrow>
               <p className="font-(--merino-weight-medium)">{person.name}</p>
               <p className="text-ui-sm text-fg-muted">
-                {person.role} · {person.city}
+                {person.role} in {person.city}
               </p>
             </HoverCardContent>
           </HoverCard>
@@ -210,7 +213,7 @@ export function Example() {
           release notes
         </HoverCardTrigger>
         <HoverCardContent side="top" size="lg">
-          <p className="font-(--merino-weight-medium)">Release notes · version 2.4</p>
+          <p className="font-(--merino-weight-medium)">Release notes for version 2.4</p>
           <p className="text-ui-sm text-fg-muted">
             Faster exports, a calmer settings page and 14 fixes. The card opens after 200 ms here
             instead of the default 600 ms.

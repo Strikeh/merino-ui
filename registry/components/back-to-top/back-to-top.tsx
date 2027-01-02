@@ -254,6 +254,7 @@ export function BackToTop({
             size={size}
             iconOnly
             aria-label={label}
+            data-cover=""
             inert={!shown}
             onClick={handleClick}
             onTransitionEnd={(event) => {

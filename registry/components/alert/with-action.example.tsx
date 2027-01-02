@@ -20,7 +20,7 @@ export function Example() {
       <AlertActions>
         <a
           href="#billing"
-          className={`${action} border border-border bg-surface text-fg shadow-(--merino-button-shadow) hover:bg-surface-hover`}
+          className={`${action} border border-(--merino-control-edge) bg-fill text-fg shadow-(--merino-button-shadow) hover:bg-fill-hover`}
         >
           Update card
         </a>

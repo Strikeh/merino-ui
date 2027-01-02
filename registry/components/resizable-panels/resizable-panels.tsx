@@ -23,6 +23,9 @@ function equalSizes(count: number): number[] {
   return Array.from({ length: count }, () => round(100 / count));
 }
 
+const defaultHandleLabel = (before: string | undefined, after: string | undefined): string =>
+  before !== undefined && after !== undefined ? `Resize ${before} and ${after}` : "Resize panels";
+
 export interface ResizablePanelsProps extends Omit<
   useRender.ComponentProps<"div">,
   "className" | "style" | "ref" | "children"
@@ -39,6 +42,8 @@ export interface ResizablePanelsProps extends Omit<
   onSizesCommit?: (sizes: number[]) => void;
   /** Percent moved by an arrow key. Defaults to 1; Page Up and Page Down move ten times as much. */
   step?: number;
+  /** Names each handle by the labels of the panels beside it, for another language. */
+  handleLabel?: (before: string | undefined, after: string | undefined) => string;
   /** ResizablePanel elements. A handle appears between each pair. */
   children?: ReactNode;
   className?: string;
@@ -71,6 +76,7 @@ export function ResizablePanels({
   onSizesChange,
   onSizesCommit,
   step = 1,
+  handleLabel = defaultHandleLabel,
   children,
   className,
   style,
@@ -102,14 +108,10 @@ export function ResizablePanels({
   const handles = panels.slice(0, -1).map((panel, handle) => {
     const boundary = sizes.slice(0, handle + 1).reduce((sum, size) => sum + size, 0);
     const next = panels[handle + 1];
-    const label =
-      panel.props.label !== undefined && next?.props.label !== undefined
-        ? `Resize ${panel.props.label} and ${next.props.label}`
-        : "Resize panels";
     return (
       <ResizableHandle
         key={`handle-${handle}`}
-        label={label}
+        label={handleLabel(panel.props.label, next?.props.label)}
         orientation={orientation}
         boundary={round(boundary)}
         step={step}
@@ -197,7 +199,7 @@ export function ResizablePanel({
           // panel something a tap acts on. Without it a swipe beside a handle moves the handle.
           "pointer-coarse:active:[--resizable-panel-pressed:1]",
           index > 0 &&
-            "border-border [[data-orientation=horizontal]>&]:border-s [[data-orientation=vertical]>&]:border-t",
+            "border-hairline [[data-orientation=horizontal]>&]:border-s [[data-orientation=vertical]>&]:border-t",
           className,
         ),
       },

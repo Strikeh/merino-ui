@@ -6,6 +6,7 @@
   "tier": "free",
   "kind": "component",
   "category": "navigation",
+  "buildsFor": [],
   "tags": ["pagination", "paging", "navigation", "pages"],
   "keywords": ["pager", "page numbers", "next page", "previous page", "results", "list pages"],
   "dependencies": ["@base-ui/react"],

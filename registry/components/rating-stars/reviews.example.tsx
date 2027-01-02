@@ -18,7 +18,7 @@ const reviews = [
 
 export function Example() {
   return (
-    <ul className="w-full max-w-lg divide-y divide-border-subtle">
+    <ul className="w-full max-w-lg divide-y divide-hairline">
       {reviews.map((review) => (
         <li key={review.name} className="flex gap-3 py-4 first:pt-0 last:pb-0">
           <Avatar>

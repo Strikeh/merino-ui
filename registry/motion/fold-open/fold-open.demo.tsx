@@ -2,7 +2,7 @@ import { useId, useState } from "react";
 import "./fold-open.css";
 
 const trigger =
-  "inline-flex h-8 items-center rounded-[7px] border border-border-control bg-surface px-3 text-ui-sm text-fg pointer-coarse:min-h-(--merino-hit-min)";
+  "inline-flex h-8 items-center rounded-button border border-(--merino-control-edge) bg-fill px-3 text-ui-sm text-fg pointer-coarse:min-h-(--merino-hit-min)";
 
 export function Demo() {
   const [open, setOpen] = useState(false);
@@ -27,7 +27,7 @@ export function Demo() {
         inert={!open}
       >
         <div data-merino-fold-content>
-          <p className="rounded-card border border-border bg-surface p-3 text-ui-sm text-fg">
+          <p className="rounded-card border border-hairline bg-surface p-3 text-ui-sm text-fg">
             Orders placed before noon ship the same day. Tracking arrives by email.
           </p>
         </div>

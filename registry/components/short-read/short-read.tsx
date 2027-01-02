@@ -153,6 +153,7 @@ function warn(message: string): void {
 // Where the caller's own styles say nothing, plain HTML from a CMS still reads as a text.
 const textClass = [
   "[:where(&_p)]:my-3 [:where(&_li)]:my-1 [:where(&_figure)]:my-3",
+  "[:where(&_h1,&_h2,&_h3,&_h4,&_h5,&_h6)]:font-display",
   "[:where(&_h1)]:mt-2 [:where(&_h1)]:mb-3 [:where(&_h1)]:text-ui-3xl [:where(&_h1)]:font-semibold",
   "[:where(&_h2)]:mt-5 [:where(&_h2)]:mb-2 [:where(&_h2)]:text-ui-xl [:where(&_h2)]:font-semibold",
   "[:where(&_h3)]:mt-4 [:where(&_h3)]:mb-1.5 [:where(&_h3)]:text-ui-lg [:where(&_h3)]:font-semibold",
@@ -160,8 +161,8 @@ const textClass = [
   "[:where(&_ul)]:my-3 [:where(&_ul)]:list-disc [:where(&_ul)]:ps-5",
   "[:where(&_ol)]:my-3 [:where(&_ol)]:list-decimal [:where(&_ol)]:ps-5",
   "[:where(&_a)]:underline [:where(&_a)]:underline-offset-2",
-  "[:where(&_blockquote)]:my-3 [:where(&_blockquote)]:border-s-2 [:where(&_blockquote)]:border-border [:where(&_blockquote)]:ps-3",
-  "[:where(&_pre)]:my-3 [:where(&_pre)]:overflow-x-auto [:where(&_pre)]:rounded-card [:where(&_pre)]:border [:where(&_pre)]:border-border [:where(&_pre)]:bg-surface-sunken [:where(&_pre)]:px-3.5 [:where(&_pre)]:py-3 [:where(&_pre,&_code)]:font-code [:where(&_pre)]:text-ui-sm",
+  "[:where(&_blockquote)]:my-3 [:where(&_blockquote)]:border-s-2 [:where(&_blockquote)]:border-hairline [:where(&_blockquote)]:ps-3",
+  "[:where(&_pre)]:my-3 [:where(&_pre)]:overflow-x-auto [:where(&_pre)]:rounded-card [:where(&_pre)]:border [:where(&_pre)]:border-(--merino-control-edge) [:where(&_pre)]:bg-fill [:where(&_pre)]:px-3.5 [:where(&_pre)]:py-3 [:where(&_pre,&_code)]:font-code [:where(&_pre)]:text-ui-sm",
   "[:where(&_img)]:max-w-full [:where(&_figcaption)]:mt-1.5 [:where(&_figcaption)]:text-ui-sm [:where(&_figcaption)]:text-fg-muted",
   // A hidden part takes no room but stays findable: content-visibility needs a box that is not inline.
   "not-print:[&_[hidden=until-found]]:absolute! not-print:[&_[hidden=until-found]]:block! not-print:[&_[hidden=until-found]]:m-0! not-print:[&_[hidden=until-found]]:border-0! not-print:[&_[hidden=until-found]]:p-0!",
@@ -500,7 +501,12 @@ export function ShortRead({
           ))}
         </div>
       </div>
-      <div data-slot="short-read-body" className={cn("relative", textClass)}>
+      <div
+        data-slot="short-read-body"
+        // A wide table or code block in the text is the caller's, without a slot to draw the fine bar on.
+        data-scrollbars="fine"
+        className={cn("relative", textClass)}
+      >
         <div ref={textRef} data-slot="short-read-text">
           {children}
         </div>
@@ -516,7 +522,7 @@ export function ShortRead({
         ref={endRef}
         data-slot="short-read-end"
         className={cn(
-          "mt-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-border pt-3.5 text-ui-base text-fg-muted print:hidden",
+          "mt-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-hairline pt-3.5 text-ui-base text-fg-muted print:hidden",
           !info && "invisible",
         )}
       >

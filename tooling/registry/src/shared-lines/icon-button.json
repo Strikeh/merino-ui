@@ -1,5 +1,7 @@
 [
   "<path d=\"m10.5 10.5 3 3\" />",
   "renderInDark((container) => (",
-  "<path d=\"M3 4.5h10M6.5 4.5v-2h3v2M4.5 4.5l.5 9h6l.5-9\" />"
+  "<path d=\"M3 4.5h10M6.5 4.5v-2h3v2M4.5 4.5l.5 9h6l.5-9\" />",
+  "const icon = <svg aria-hidden=\"true\" />;",
+  "<circle cx=\"7\" cy=\"7\" r=\"4.5\" />"
 ]

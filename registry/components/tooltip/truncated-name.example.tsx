@@ -8,7 +8,7 @@ const files = [
 export function Example() {
   return (
     <TooltipProvider>
-      <ul className="w-64 max-w-full divide-y divide-border-subtle rounded-card border border-border bg-surface text-ui-base text-fg">
+      <ul className="w-64 max-w-full divide-y divide-hairline rounded-card border border-hairline bg-surface text-ui-base text-fg">
         {files.map((file) => (
           <li key={file} className="flex">
             <Tooltip>

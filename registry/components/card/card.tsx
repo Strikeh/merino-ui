@@ -49,7 +49,7 @@ const paddingClass: Record<CardPadding, string> = {
 // A CardLink's press area is a layer over the whole card. Everything else that takes a press stands
 // above it. An element the caller positioned keeps its position.
 const linkCardClass = cn(
-  "has-[[data-slot=card-link]]:hover:border-border-strong",
+  "has-[[data-slot=card-link]]:hover:shadow-ui-lift",
   // A press on a control is not a press on the card.
   "has-[[data-slot=card-link]]:has-[:is(button,input,select,textarea):active]:scale-none!",
   "has-[[data-slot=card-link]]:[&_:is(a,button,input,select,textarea,summary,label,[role=button],[tabindex]):not([data-slot=card-link])]:z-[3]",
@@ -71,11 +71,13 @@ export function Card({
 }: CardProps) {
   const hooks = {
     "data-slot": "card",
+    // Glass finds panels by this, since a part built on Card takes a slot name of its own.
+    "data-pane": variant === "ghost" ? undefined : "",
     "data-variant": variant,
     "data-padding": padding,
     "data-interactive": interactive ? "true" : "false",
     "data-layout": layout,
-  } as Record<`data-${string}`, string>;
+  } as Record<`data-${string}`, string | undefined>;
   return useRender({
     defaultTagName: "div",
     render,
@@ -93,7 +95,7 @@ export function Card({
           interactive && [
             "cursor-pointer no-underline",
             "transition-[background-color,border-color,box-shadow,scale] duration-(--merino-dur-fast) ease-(--merino-ease-standard)",
-            "hover:border-border-strong hover:bg-surface-hover active:bg-surface-active active:scale-(--merino-press-scale)",
+            "hover:bg-surface-hover hover:shadow-ui-lift active:bg-surface-active active:scale-(--merino-press-scale)",
             "pointer-coarse:min-h-(--merino-hit-min)",
           ],
           // The card is the container its own width is measured on; the body inside takes the padding.
@@ -154,7 +156,7 @@ export function CardTitle({ as: Tag = "h3", className, ref, ...props }: CardTitl
       ref={ref}
       data-slot="card-title"
       className={cn(
-        "text-ui-lg leading-ui-title font-(--merino-weight-title) tracking-ui-title",
+        "font-display text-ui-lg leading-ui-title font-(--merino-weight-title) tracking-ui-title",
         className,
       )}
       {...props}
@@ -251,7 +253,7 @@ const sideFrameClass: Record<CardMediaFrame, string> = {
 const frameClass: Record<CardMediaFrame, string> = {
   edge: "-mx-(--merino-card-p) first:-mt-(--merino-card-p) last:-mb-(--merino-card-p)",
   inset:
-    "mx-[calc(6px-var(--merino-card-p))] rounded-[max(0px,calc(var(--merino-radius-card)-6px))] first:mt-[calc(6px-var(--merino-card-p))] last:mb-[calc(6px-var(--merino-card-p))]",
+    "mx-[calc(6px-var(--merino-card-p))] rounded-[max(2px,calc(var(--merino-radius-card)-6px))] first:mt-[calc(6px-var(--merino-card-p))] last:mb-[calc(6px-var(--merino-card-p))]",
 };
 
 /** A slot for an image or illustration that runs to the card's border or sits in a narrow frame. */

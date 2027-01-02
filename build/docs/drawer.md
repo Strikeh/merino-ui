@@ -2,7 +2,7 @@
 
 > A panel that slides in from the edge of the screen, modal with focus trap, scroll lock, Escape and swipe to dismiss, built from small parts you compose. A bottom sheet can rest at snap points such as part and full height.
 
-Item `drawer` · component · category `overlays` · free (MIT)
+Item `drawer`, kind component, category `overlays`, free (MIT).
 
 ## When to use
 
@@ -85,7 +85,7 @@ import {
 } from "@/components/merino-ui/drawer";
 
 const button =
-  "inline-flex h-(--merino-control-h-md) cursor-pointer items-center rounded-button border border-border-strong bg-surface px-3 text-ui-base text-fg hover:bg-surface-hover pointer-coarse:min-h-(--merino-hit-min)";
+  "inline-flex h-(--merino-control-h-md) cursor-pointer items-center rounded-button border border-(--merino-control-edge) bg-fill px-3 text-ui-base text-fg hover:bg-fill-hover pointer-coarse:min-h-(--merino-hit-min)";
 
 const link = "flex items-center pointer-coarse:min-h-(--merino-hit-min)";
 
@@ -135,7 +135,7 @@ import {
 } from "@/components/merino-ui/drawer";
 
 const button =
-  "inline-flex h-(--merino-control-h-md) cursor-pointer items-center rounded-button border border-border-strong bg-surface px-3 text-ui-base text-fg hover:bg-surface-hover pointer-coarse:min-h-(--merino-hit-min)";
+  "inline-flex h-(--merino-control-h-md) cursor-pointer items-center rounded-button border border-(--merino-control-edge) bg-fill px-3 text-ui-base text-fg hover:bg-fill-hover pointer-coarse:min-h-(--merino-hit-min)";
 
 const LINK = "https://example.com/reports/q1";
 
@@ -206,7 +206,7 @@ import {
 } from "@/components/merino-ui/drawer";
 
 const button =
-  "inline-flex h-(--merino-control-h-md) cursor-pointer items-center rounded-button border border-border-strong bg-surface px-3 text-ui-base text-fg hover:bg-surface-hover pointer-coarse:min-h-(--merino-hit-min)";
+  "inline-flex h-(--merino-control-h-md) cursor-pointer items-center rounded-button border border-(--merino-control-edge) bg-fill px-3 text-ui-base text-fg hover:bg-fill-hover pointer-coarse:min-h-(--merino-hit-min)";
 
 export function Example() {
   const [open, setOpen] = useState(false);
@@ -252,7 +252,7 @@ import {
 } from "@/components/merino-ui/drawer";
 
 const button =
-  "inline-flex h-(--merino-control-h-md) cursor-pointer items-center rounded-button border border-border-strong bg-surface px-3 text-ui-base text-fg hover:bg-surface-hover pointer-coarse:min-h-(--merino-hit-min)";
+  "inline-flex h-(--merino-control-h-md) cursor-pointer items-center rounded-button border border-(--merino-control-edge) bg-fill px-3 text-ui-base text-fg hover:bg-fill-hover pointer-coarse:min-h-(--merino-hit-min)";
 
 const PART = "20rem";
 const SNAP_POINTS: DrawerSnapPoint[] = [PART, 1];
@@ -281,10 +281,10 @@ export function Example() {
           {orders.map((order) => (
             <li
               key={order.id}
-              className="flex justify-between rounded-control border border-border px-3 py-2"
+              className="flex justify-between rounded-control border border-(--merino-control-edge) bg-fill px-3 py-2"
             >
               <span>
-                {order.id} · {order.customer}
+                {order.id} <span className="ms-3">{order.customer}</span>
               </span>
               <span className="tabular-nums">{order.total}</span>
             </li>
@@ -317,6 +317,7 @@ export function Example() {
 | `onSnapPointChange` | `(snapPoint: number \| string \| null) => void` |  | Drawer: called when a drag or your own state moves the sheet to another snap point. |
 | `size` | `"sm" \| "md" \| "lg"` | `"md"` | DrawerContent: width of a side drawer or maximum height of a top or bottom one. Defaults to md. |
 | `showClose` | `boolean` | `true` | DrawerContent: corner close button. Defaults to true. |
+| `closeLabel` | `string` | `"Close"` | Name of the close button in the corner. |
 | `container` | `HTMLElement \| ref` |  | DrawerContent: mount point. Use it to inherit a themed subtree. |
 | `initialFocus` | `boolean \| ref \| function` |  | DrawerContent: element to focus on open. |
 | `render` | `ReactElement \| (props, state) => ReactElement` |  | DrawerTrigger and DrawerClose: render your own button or link. |

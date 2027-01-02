@@ -2,7 +2,7 @@
 
 > A person's picture with an initials fallback, optional presence dot, five sizes and an overlapping group with a +N count.
 
-Item `avatar` · component · category `data-display` · free (MIT)
+Item `avatar`, kind component, category `data-display`, free (MIT).
 
 ## When to use
 
@@ -209,6 +209,7 @@ export function Example() {
 | `delay` | `number` |  | AvatarFallback: milliseconds to wait before showing the fallback, to avoid a flash on fast loads. |
 | `label` | `string` |  | AvatarGroup: required. Names the group for assistive technology. |
 | `max` | `number` | `4` | AvatarGroup: avatars shown before the rest collapse into +N. Defaults to 4. |
+| `moreLabel` | `(hidden: number) => string` | `(hidden) => '${hidden} more'` | AvatarGroup: what a screen reader says for the +N count, for another language. |
 | `className` | `string` |  | Every part: merged last, so a Tailwind utility overrides the default. |
 | `style` | `CSSProperties` |  | Avatar and AvatarGroup: applied to the root. |
 | `ref` | `Ref<HTMLElement>` |  | React 19 ref prop on every part; Avatar's points at the root span. |

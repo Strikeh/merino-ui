@@ -2,7 +2,7 @@
 
 > An on and off control for a setting that applies at once, with optional label and description.
 
-Item `switch` · component · category `forms` · free (MIT)
+Item `switch`, kind component, category `forms`, free (MIT).
 
 ## When to use
 
@@ -144,7 +144,7 @@ const settings = [
 
 export function Example() {
   return (
-    <ul className="w-full max-w-md divide-y divide-border rounded-card border border-border bg-surface">
+    <ul className="w-full max-w-md divide-y divide-hairline rounded-card border border-hairline bg-surface">
       {settings.map(({ id, title, note, on }) => (
         <li key={id} className="flex items-center justify-between gap-4 px-4 py-3">
           <span className="grid gap-0.5">

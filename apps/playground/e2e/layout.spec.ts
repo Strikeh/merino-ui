@@ -89,27 +89,42 @@ const takeTransitions = (target: Locator) =>
     return seen;
   });
 
-test("a collapsible folds its height and opacity, and with reduced motion only the opacity", async ({
+// Intent (approved plan): a fold's height grows while its content fades and comes into place; with less
+// motion the height is there at once, only the content fades in and closing is at once.
+test("a collapsible folds its height, and with reduced motion only its content fades in", async ({
   page,
 }) => {
   await openItem(page, "collapsible");
   const trigger = page.locator('[data-slot="collapsible-trigger"]').first();
   const panel = page.locator('[data-slot="collapsible-panel"]').first();
+  const content = panel.locator('[data-slot="collapsible-content"] > *');
   await expect(panel).toHaveCSS("grid-template-rows", "0fr");
   await recordTransitions(panel);
+  await recordTransitions(content);
+  const moved = async () => ({
+    panel: await takeTransitions(panel),
+    content: await takeTransitions(content),
+  });
   await trigger.click();
   // The panel turns open one frame after the click, once base-ui leaves its starting status; settled()
   // before that finds no fold yet and returns at once.
   await expect(panel).toHaveAttribute("data-state", "open");
   await settled(page);
-  expect(await takeTransitions(panel)).toEqual(["grid-template-rows", "opacity"]);
+  expect(await moved()).toEqual({
+    panel: ["grid-template-rows"],
+    content: ["opacity", "translate"],
+  });
   await expect(panel).not.toHaveCSS("grid-template-rows", "0fr");
 
   await page.emulateMedia({ reducedMotion: "reduce" });
   await trigger.click();
   await expect(panel).toHaveAttribute("data-state", "closed");
   await settled(page);
-  expect(await takeTransitions(panel)).toEqual(["opacity"]);
+  expect(await moved()).toEqual({ panel: [], content: [] });
+  await trigger.click();
+  await expect(panel).toHaveAttribute("data-state", "open");
+  await settled(page);
+  expect(await moved()).toEqual({ panel: [], content: ["opacity"] });
 });
 
 /** Lines of text the panel has room for, read from its height and its own line height. */

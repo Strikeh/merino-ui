@@ -1,0 +1,13 @@
+{
+  "contract": 1,
+  "interactive": true,
+  "checks": {
+    "contract": "code-editor.test.tsx",
+    "interaction": "code-editor.test.tsx",
+    "keyboard": "code-editor.test.tsx",
+    "axe": "code-editor.test.tsx",
+    "themeOverride": "code-editor.demo.tsx",
+    "keyboardPath": "code-editor.demo.tsx",
+    "visual": "code-editor.demo.tsx"
+  }
+}

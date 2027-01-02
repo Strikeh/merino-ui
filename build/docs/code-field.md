@@ -2,7 +2,7 @@
 
 > A one-time code input with one box per character; pasting a whole code fills every box. Built on Base UI OTP Field.
 
-Item `code-field` · component · category `forms` · free (MIT)
+Item `code-field`, kind component, category `forms`, free (MIT).
 
 ## When to use
 
@@ -13,6 +13,7 @@ Item `code-field` · component · category `forms` · free (MIT)
 
 - A password or a long secret; use a password field.
 - A code of unknown length; use the text field.
+- Program code that someone writes or changes; use Code editor.
 
 ## Install
 
@@ -290,5 +291,5 @@ The boxes keep their size and sit in a row; six medium boxes fit a 360 px screen
 Links to read next; none of them is installed with this item.
 
 - [Text field](https://merino-ui.com/text-field/markdown) (`text-field`)
-- [Number field](https://merino-ui.com/number-field/markdown) (`number-field`)
 - [Field](https://merino-ui.com/field/markdown) (`field`)
+- [Code editor](https://merino-ui.com/code-editor/markdown) (`code-editor`)

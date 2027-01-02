@@ -318,8 +318,8 @@ for (const moment of moments)
       const thumb = area.locator('[data-slot="scroll-area-thumb"]');
       const bar = (await area.locator('[data-slot="scroll-area-scrollbar"]').boundingBox())!;
       const start = (await thumb.boundingBox())!;
-      // 2 px is the bar's own padding.
-      expect(start.x + start.width).toBeCloseTo(bar.x + bar.width - 2, 0);
+      // 6 px keeps the thumb clear of the card's round corner.
+      expect(start.x + start.width).toBeCloseTo(bar.x + bar.width - 6, 0);
       await expect(viewport).toHaveCSS("mask-image", /to left/);
 
       const from = await middleOf(thumb);

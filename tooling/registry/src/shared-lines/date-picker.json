@@ -32,5 +32,7 @@
   "container?: ComponentProps<typeof BasePopover.Portal>[\"container\"];",
   "expect(form.checkValidity()).toBe(false);",
   "expect(form.checkValidity()).toBe(true);",
-  "<div className=\"w-full max-w-sm\">"
+  "<div className=\"w-full max-w-sm\">",
+  "// English keeps its full stop last on a right-to-left page; Hebrew and Arabic follow the page.",
+  "/** The words of its own and its calendar's, for another language. Dates follow the locale. */"
 ]

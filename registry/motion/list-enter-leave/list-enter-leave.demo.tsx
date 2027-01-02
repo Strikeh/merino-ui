@@ -3,7 +3,7 @@ import "./list-enter-leave.css";
 import { useLeaving } from "./list-enter-leave";
 
 const trigger =
-  "inline-flex h-8 items-center rounded-[7px] border border-border-control bg-surface px-3 text-ui-sm text-fg pointer-coarse:min-h-(--merino-hit-min)";
+  "inline-flex h-8 items-center rounded-button border border-(--merino-control-edge) bg-fill px-3 text-ui-sm text-fg pointer-coarse:min-h-(--merino-hit-min)";
 
 interface Row {
   id: number;
@@ -19,24 +19,27 @@ function TaskRow({ row, setRows }: { row: Row; setRows: Dispatch<SetStateAction<
     <li
       ref={ref}
       data-merino-list-item
+      data-merino-list-still={row.id <= MOST_TASKS ? "" : undefined}
       data-demo-subject
       data-state={row.leaving ? "leaving" : undefined}
       inert={row.leaving}
     >
-      <div className="flex items-center justify-between gap-2 py-1 text-ui-sm text-fg">
-        {row.label}
-        <button
-          type="button"
-          aria-label={"Remove " + row.label}
-          className={trigger}
-          onClick={() =>
-            setRows((current) =>
-              current.map((r) => (r.id === row.id ? { ...r, leaving: true } : r)),
-            )
-          }
-        >
-          Remove
-        </button>
+      <div>
+        <div className="flex items-center justify-between gap-2 py-1 text-ui-sm text-fg">
+          {row.label}
+          <button
+            type="button"
+            aria-label={"Remove " + row.label}
+            className={trigger}
+            onClick={() =>
+              setRows((current) =>
+                current.map((r) => (r.id === row.id ? { ...r, leaving: true } : r)),
+              )
+            }
+          >
+            Remove
+          </button>
+        </div>
       </div>
     </li>
   );

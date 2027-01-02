@@ -6,6 +6,7 @@
   "tier": "free",
   "kind": "component",
   "category": "forms",
+  "buildsFor": [],
   "tags": ["input", "number", "stepper", "form"],
   "keywords": [
     "number input",

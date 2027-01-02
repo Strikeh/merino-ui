@@ -42,7 +42,7 @@ describe("interaction", () => {
     );
     const dot = container.querySelector('[data-slot="tag-dot"]');
     expect(dot?.getAttribute("aria-hidden")).toBe("true");
-    expect(dot?.className).toContain("bg-success");
+    expect(dot?.className).toContain("bg-(--merino-success-mark,var(--merino-success))");
   });
 
   it("ignores presses on the remove button while disabled", async () => {

@@ -2,7 +2,7 @@
 
 > A text box for asking an AI: grows as you type, holds attached files and tools, and turns Send into Stop.
 
-Item `prompt-field` · component · category `ai` · free (MIT)
+Item `prompt-field`, kind component, category `ai`, free (MIT).
 
 ## When to use
 
@@ -128,7 +128,9 @@ export function Example() {
 | `files` | `Array<{ id, name }>` | `[]` | Attached files, drawn as chips. The caller owns the list. |
 | `onRemoveFile` | `(id: string) => void` |  | Called by a chip's remove button; without it chips cannot be removed. |
 | `tools` | `ReactNode` |  | Controls beside Send, such as an attach button or a model picker. |
+| `send` | `ReactNode` |  | Your own control in Send's place, such as a Split button. Enter still calls onSubmit; without onSubmit it breaks the line. |
 | `maxRows` | `number` | `8` | The text box grows to this many lines, then scrolls. |
+| `labels` | `Partial<PromptFieldLabels>` |  | The other words, for another language: send, stop, files (names the chips) and removeFile(name). Left out, a word is English: "Send", "Stop", "Attached files" and "Remove brief.pdf". |
 | `disabled` | `boolean` | `false` | Blocks typing and sending. |
 | `textareaRef` | `Ref<HTMLTextAreaElement>` |  | Ref to the text box. |
 | `className` | `string` |  | Merged last onto the root element. |

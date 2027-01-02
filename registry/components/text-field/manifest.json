@@ -6,6 +6,7 @@
   "tier": "free",
   "kind": "component",
   "category": "forms",
+  "buildsFor": [],
   "tags": ["input", "form", "text", "validation"],
   "keywords": [
     "text input",

@@ -17,7 +17,9 @@ export function Disclosure() {
         More
       </button>
       <div id={panelId} data-merino-fold data-state={open ? "open" : "closed"} inert={!open}>
-        <div data-merino-fold-content>Extra details.</div>
+        <div data-merino-fold-content>
+          <div>Extra details.</div>
+        </div>
       </div>
     </>
   );

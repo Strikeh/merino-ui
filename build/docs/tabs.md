@@ -2,7 +2,7 @@
 
 > Switches between related panels of content with an underline or pill list, a sliding indicator, arrow key navigation, horizontal or vertical layout and an optional More menu that holds the tabs without room.
 
-Item `tabs` · component · category `navigation` · free (MIT)
+Item `tabs`, kind component, category `navigation`, free (MIT).
 
 ## When to use
 
@@ -117,7 +117,7 @@ export function Example() {
         <textarea
           id="account-notes"
           defaultValue="Prefers invoices in euros."
-          className="mt-1 block w-full rounded-control border border-(--merino-control-edge) bg-(--merino-field-bg) shadow-(--merino-field-shadow) p-2 text-ui-base text-fg"
+          className="mt-1 block w-full rounded-control border border-(--merino-field-border) bg-(--merino-field-bg) shadow-(--merino-field-shadow) p-2 text-ui-base text-fg"
         />
       </TabsPanel>
     </Tabs>
@@ -255,7 +255,7 @@ export function Example() {
 
 ## Motion
 
-The indicator slides to the selected tab with --merino-spring-layout; the pill also resizes to it, and the line look is a short thread under its middle. With reduced motion it jumps to the new tab with no movement.
+The indicator slides to the selected tab with --merino-spring-layout; the pill also resizes to it, and the line look is a short line under its middle. With reduced motion it jumps to the new tab with no movement.
 
 ## Responsive
 

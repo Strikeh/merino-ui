@@ -6,6 +6,7 @@
   "tier": "free",
   "kind": "component",
   "category": "overlays",
+  "buildsFor": [],
   "tags": ["alert-dialog", "confirm", "modal", "overlay", "focus-trap"],
   "keywords": [
     "confirm dialog",
@@ -112,7 +113,7 @@
       "name": "tone",
       "type": "\"danger\" | \"warning\" | \"neutral\"",
       "default": "\"danger\"",
-      "notes": "AlertDialogIcon: colours the hairline tile that holds an icon above the title."
+      "notes": "AlertDialogIcon: colours the tile that holds an icon above the title."
     },
     {
       "name": "render",

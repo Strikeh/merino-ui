@@ -3,5 +3,6 @@
   "const restore = stubGetAnimations([exit.animation]);",
   "return Promise.resolve();",
   "className=\"pointer-coarse:size-(--merino-hit-min)\"",
-  "className=\"pointer-coarse:size-(--merino-hit-min)\""
+  "className=\"pointer-coarse:size-(--merino-hit-min)\"",
+  "await userEvent.click(screen.getByRole(\"button\", { name: \"Add task\" }));"
 ]

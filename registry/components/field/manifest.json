@@ -6,6 +6,7 @@
   "tier": "free",
   "kind": "component",
   "category": "forms",
+  "buildsFor": [],
   "tags": ["form", "label", "validation", "fieldset"],
   "keywords": [
     "form field",

@@ -2,6 +2,7 @@ import { Panel } from "../../covers/kit";
 import { StreamingAnswer } from "./streaming-answer";
 
 export const coverWidth = 352;
+export const drawingPart = '[class*="shadow-ui-lg"]';
 
 export function Cover() {
   return (

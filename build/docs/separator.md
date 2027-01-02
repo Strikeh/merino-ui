@@ -2,7 +2,7 @@
 
 > A hairline that divides content, horizontal or vertical, with an optional label such as "or continue with email".
 
-Item `separator` · component · category `layout` · free (MIT)
+Item `separator`, kind component, category `layout`, free (MIT).
 
 ## When to use
 
@@ -66,7 +66,7 @@ export function Example() {
     <div className="grid max-w-xs gap-4 text-ui-base text-fg">
       <button
         type="button"
-        className="h-9 rounded-button border border-border px-3 pointer-coarse:min-h-(--merino-hit-min)"
+        className="h-9 rounded-button border border-(--merino-control-edge) bg-fill px-3 pointer-coarse:min-h-(--merino-hit-min)"
       >
         Continue with Google
       </button>
@@ -75,7 +75,7 @@ export function Example() {
         aria-label="Email address"
         type="email"
         placeholder="you@example.com"
-        className="h-9 rounded-button border border-(--merino-control-edge) bg-(--merino-field-bg) shadow-(--merino-field-shadow) px-3 pointer-coarse:min-h-(--merino-hit-min)"
+        className="h-9 rounded-button border border-(--merino-field-border) bg-(--merino-field-bg) shadow-(--merino-field-shadow) px-3 pointer-coarse:min-h-(--merino-hit-min)"
       />
     </div>
   );
@@ -94,7 +94,7 @@ export function Example() {
     <div
       role="toolbar"
       aria-label="Text formatting"
-      className="flex h-9 items-center gap-2 rounded-card border border-border px-2 text-ui-sm text-fg"
+      className="flex h-9 items-center gap-2 rounded-card border border-hairline px-2 text-ui-sm text-fg"
     >
       <span>Bold</span>
       <span>Italic</span>

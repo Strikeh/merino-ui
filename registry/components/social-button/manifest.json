@@ -6,6 +6,7 @@
   "tier": "free",
   "kind": "component",
   "category": "actions",
+  "buildsFor": [],
   "tags": ["sign-in", "social", "auth"],
   "keywords": [
     "social login",

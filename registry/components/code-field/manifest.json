@@ -6,6 +6,7 @@
   "tier": "free",
   "kind": "component",
   "category": "forms",
+  "buildsFor": [],
   "tags": ["input", "otp", "code", "verification", "form"],
   "keywords": [
     "otp input",
@@ -30,7 +31,8 @@
   ],
   "whenNotToUse": [
     "A password or a long secret; use a password field.",
-    "A code of unknown length; use the text field."
+    "A code of unknown length; use the text field.",
+    "Program code that someone writes or changes; use Code editor."
   ],
   "examples": [
     {
@@ -64,7 +66,7 @@
       "demo": "expired-and-locked.example.tsx"
     }
   ],
-  "related": ["text-field", "number-field", "field"],
+  "related": ["text-field", "field", "code-editor"],
   "props": [
     {
       "name": "label",

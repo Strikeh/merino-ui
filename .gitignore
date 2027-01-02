@@ -9,3 +9,4 @@ playwright-report
 apps/mcp/src/generated
 .wrangler-shared
 apps/docs/e2e/__results__
+.wrangler/

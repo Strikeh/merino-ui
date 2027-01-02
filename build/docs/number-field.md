@@ -2,7 +2,7 @@
 
 > A number input with minus and plus buttons, an optional unit after the value, min, max and step, built on Base UI Number Field.
 
-Item `number-field` · component · category `forms` · free (MIT)
+Item `number-field`, kind component, category `forms`, free (MIT).
 
 ## When to use
 

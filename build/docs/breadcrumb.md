@@ -2,7 +2,7 @@
 
 > Shows where the current page sits in a hierarchy as a trail of links, and folds the middle of a long trail into a menu.
 
-Item `breadcrumb` · component · category `navigation` · free (MIT)
+Item `breadcrumb`, kind component, category `navigation`, free (MIT).
 
 ## When to use
 

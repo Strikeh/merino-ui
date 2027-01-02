@@ -20,7 +20,7 @@ export function Panel({
     <div
       style={style}
       className={cn(
-        "rounded-[14px] border border-border bg-surface-raised p-4 shadow-ui-lg",
+        "rounded-[14px] border border-hairline bg-surface-raised p-4 shadow-ui-lg",
         className,
       )}
     >
@@ -80,7 +80,7 @@ export function Page({
     <div
       style={style}
       className={cn(
-        "overflow-hidden rounded-[18px] border border-border bg-bg shadow-ui-lg",
+        "overflow-hidden rounded-[18px] border border-hairline bg-bg shadow-ui-lg",
         className,
       )}
     >
@@ -124,7 +124,7 @@ export function TallPage({
     <Tall from={from}>
       <div
         className={cn(
-          "h-full w-full overflow-hidden rounded-t-[18px] border border-b-0 border-border bg-bg p-6",
+          "h-full w-full overflow-hidden rounded-t-[18px] border border-b-0 border-hairline bg-bg p-6",
           className,
         )}
       >

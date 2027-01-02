@@ -124,6 +124,8 @@ export function buildRegistry(items: Item[], options: BuildOptions = {}): BuiltR
       json({
         $schema: SHADCN_SCHEMA,
         name: REGISTRY_NAME,
+        // shadcn refuses to search or list a catalog without it.
+        homepage: baseUrl,
         items: own.map(indexEntry),
       }),
     );

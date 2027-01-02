@@ -18,7 +18,7 @@ function readSizes(): number[] {
 export function Example() {
   const [sizes] = useState(readSizes);
   return (
-    <div className="h-48 max-w-xl overflow-hidden rounded-card border border-border text-ui-sm">
+    <div className="h-48 max-w-xl overflow-hidden rounded-card border border-hairline text-ui-sm">
       <ResizablePanels
         defaultSizes={sizes}
         onSizesCommit={(next) => window.localStorage.setItem(key, JSON.stringify(next))}

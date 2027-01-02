@@ -96,7 +96,7 @@ describe("a brand's page link", () => {
     const record: BrandRecord = { ...halden, heading: "source-serif-4", look: "field-notes" };
     const link = brandLink(record, { site: "https://example.test" });
     expect(link).toBe(
-      "https://example.test/docs/theme?accent=0b5d4e&radius=4&density=standard" +
+      "https://example.test/brand?accent=0b5d4e&radius=4&density=standard" +
         "&name=Halden+Freight&font=ibm-plex-sans&heading=source-serif-4&look=field-notes",
     );
     expect(readBrandLink(new URL(link).search)).toEqual({ ...record, mode: null });

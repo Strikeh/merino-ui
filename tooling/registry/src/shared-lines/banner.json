@@ -1,6 +1,8 @@
 [
+  ": \"border-(--merino-control-edge) bg-fill text-fg\",",
   "const onClick = vi.fn();",
   "const { Link } = useUiComponents();",
   "expect(screen.queryByRole(\"region\")).toBeNull();",
-  "onOpenChange={onOpenChange}"
+  "onOpenChange={onOpenChange}",
+  "{action !== undefined ? ("
 ]

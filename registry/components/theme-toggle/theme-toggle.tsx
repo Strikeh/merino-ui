@@ -17,7 +17,24 @@ export type ThemeChoice = "system" | "light" | "dark";
 export type ThemeToggleLook = "segmented" | "icons" | "cycle";
 
 const choices: ThemeChoice[] = ["system", "light", "dark"];
-const names: Record<ThemeChoice, string> = { system: "System", light: "Light", dark: "Dark" };
+
+export interface ThemeToggleLabels extends Record<ThemeChoice, string> {
+  /** Names the three segments as a group. */
+  group: string;
+  /** Name of the cycle look's one button. */
+  cycle: (current: string, next: string) => string;
+  /** Said after a press on the cycle look's button. */
+  changed: (current: string) => string;
+}
+
+const defaultLabels: ThemeToggleLabels = {
+  system: "System",
+  light: "Light",
+  dark: "Dark",
+  group: "Theme",
+  cycle: (current, next) => `Theme: ${current}. Switch to ${next.toLowerCase()}`,
+  changed: (current) => `Theme: ${current}`,
+};
 
 export interface ThemeToggleProps extends Omit<
   ComponentProps<"div">,
@@ -36,6 +53,8 @@ export interface ThemeToggleProps extends Omit<
   target?: HTMLElement | null;
   /** Where the cycle look's tooltip mounts. Pass an element inside a themed subtree to inherit its theme. */
   container?: IconButtonProps["container"];
+  /** The words of its own, for another language. */
+  labels?: Partial<ThemeToggleLabels>;
   size?: ControlSize;
   className?: string;
   style?: CSSProperties;
@@ -134,12 +153,14 @@ export function ThemeToggle({
   storageKey = "merino-theme",
   target,
   container,
+  labels: labelsProp,
   size = "md",
   className,
   style,
   ref,
   ...props
 }: ThemeToggleProps) {
+  const labels = { ...defaultLabels, ...labelsProp };
   // The first render matches the server's; the stored choice and the DOM write come after hydration.
   const hydrated = useSyncExternalStore(
     subscribeNever,
@@ -187,7 +208,7 @@ export function ThemeToggle({
           style={style}
           size={size}
           container={container}
-          label={`Theme: ${names[current]}. Switch to ${names[next].toLowerCase()}`}
+          label={labels.cycle(labels[current], labels[next])}
           onClick={() => choose(next)}
           // The rest are div attributes by type; the cycle look puts them on its button.
           {...(props as object)}
@@ -204,7 +225,7 @@ export function ThemeToggle({
           </span>
         </IconButton>
         <span role="status" aria-live="polite" className="sr-only">
-          {hydrated ? `Theme: ${names[current]}` : ""}
+          {hydrated ? labels.changed(labels[current]) : ""}
         </span>
       </>
     );
@@ -216,7 +237,7 @@ export function ThemeToggle({
       data-slot="theme-toggle"
       data-look={look}
       data-value={current}
-      aria-label="Theme"
+      aria-label={labels.group}
       size={size}
       className={className}
       style={style}
@@ -231,13 +252,13 @@ export function ThemeToggle({
       {choices.map((choice) => {
         const Icon = icons[choice];
         return look === "icons" ? (
-          <ToggleGroupItem key={choice} value={choice} iconOnly aria-label={names[choice]}>
+          <ToggleGroupItem key={choice} value={choice} iconOnly aria-label={labels[choice]}>
             <Icon />
           </ToggleGroupItem>
         ) : (
           <ToggleGroupItem key={choice} value={choice}>
             <Icon />
-            {names[choice]}
+            {labels[choice]}
           </ToggleGroupItem>
         );
       })}

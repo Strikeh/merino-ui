@@ -20,13 +20,13 @@ export function Example() {
           data-merino-nudge
           data-invalid={wrong ? "true" : undefined}
           aria-invalid={wrong}
-          className="h-8 rounded-[7px] border border-border-control bg-surface px-2 pointer-coarse:min-h-(--merino-hit-min)"
+          className="h-8 rounded-control border border-(--merino-field-border) bg-(--merino-field-bg) shadow-(--merino-field-shadow) px-2 pointer-coarse:min-h-(--merino-hit-min)"
         />
       </label>
       <p role="alert">{wrong ? "Wrong password." : ""}</p>
       <button
         type="submit"
-        className="h-8 rounded-[7px] border border-border-control bg-surface px-3 pointer-coarse:min-h-(--merino-hit-min)"
+        className="h-8 rounded-button border border-(--merino-control-edge) bg-fill px-3 pointer-coarse:min-h-(--merino-hit-min)"
       >
         Sign in
       </button>

@@ -4,6 +4,8 @@
   "<p className=\"text-ui-sm text-fg-muted\">",
   "HTMLAttributes<HTMLDivElement>,",
   "className=\"flex flex-wrap gap-1.5\"",
+  "import { flushSync } from \"react-dom\";",
+  "import { mergeProps } from \"@base-ui/react/merge-props\";",
   "props: mergeProps<\"div\">(",
   "onChange: onValueChange,",
   "\"notes\": \"React 19 ref prop; points at the root element.\"",
@@ -14,5 +16,12 @@
   "render?: useRender.RenderProp;",
   "<span data-part=\"short\" />",
   "<span data-part=\"long\" />",
-  "const marks: Record<`data-${string}`, string> = {"
+  "const marks: Record<`data-${string}`, string> = {",
+  "onValueChange={(next) =>",
+  "\"notes\": \"Renders the root as another element.\"",
+  "/** The other words, for another language. */",
+  "const labels = { ...defaultLabels, ...labelsProp };",
+  "reasons: \"What was wrong\",",
+  "const fold = useFold<HTMLDivElement>();",
+  "<div className=\"flex flex-wrap items-center gap-2\">"
 ]

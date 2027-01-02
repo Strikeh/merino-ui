@@ -8,10 +8,10 @@
   "<path d=\"m12 3 2.7 5.7 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3 1.2-6.2L3 9.5l6.3-.8z\" />",
   "<span className=\"sr-only\">Rated </span>4.8",
   "<CardLink href=\"#gate-cottage\">Gate cottage</CardLink>",
-  "<CardDescription>12 to 16 May · Two guests</CardDescription>",
+  "<CardDescription>12 to 16 May, two guests</CardDescription>",
   "<Badge>Last one left</Badge>",
   "<CardContent className=\"text-fg-muted\">",
-  "Stone walls, a wood stove and forty sheep next door.",
+  "Stone walls, a wood stove and four horses next door.",
   "<CardFooter className=\"justify-between\">",
   "<p className=\"text-ui-lg font-(--merino-weight-title) tabular-nums\">",
   "€84 <span className=\"text-ui-sm font-normal text-fg-muted\">a night</span>",
@@ -20,5 +20,7 @@
   "\"forced-colors:before:bg-[Canvas]\",",
   "<Card variant=\"raised\" className=\"w-[240px] shadow-ui-lg\">",
   "<CardMedia frame=\"inset\" ratio=\"1\">",
-  "export const coverWidth = 448;"
+  "export const coverWidth = 448;",
+  "<dt className=\"text-ui-xs text-fg-muted\">",
+  "ref?: Ref<HTMLAnchorElement>;"
 ]

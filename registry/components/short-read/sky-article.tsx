@@ -8,7 +8,7 @@ function AirPaths() {
       viewBox="0 0 320 112"
       role="img"
       aria-label="Light from a low sun crosses far more air than light from overhead"
-      className="block w-full rounded-card border border-border bg-surface-sunken text-fg"
+      className="block w-full rounded-card border border-(--merino-control-edge) bg-fill text-fg"
     >
       <path d="M8 108Q160 36 312 108" fill="none" stroke="currentColor" strokeWidth="1.5" />
       <path

@@ -27,7 +27,7 @@ export function Play({ values }: { values: Values }) {
 const frames: Record<string, string> = {
   plain: "border-transparent",
   outline: "border-border-strong",
-  raised: "border-border bg-surface shadow-ui-md",
+  raised: "border-hairline bg-surface shadow-ui-md",
 };
 
 export function Sample({ value }: { value: string | number }) {

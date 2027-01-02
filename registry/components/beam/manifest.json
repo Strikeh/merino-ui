@@ -1,0 +1,248 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "beam",
+  "title": "Beam",
+  "description": "Lines between any elements you place yourself, with a light that runs along them, round every element it reaches and on along the next line.",
+  "tier": "free",
+  "kind": "component",
+  "category": "signature",
+  "buildsFor": [],
+  "tags": ["diagram", "connector", "motion", "integrations"],
+  "keywords": [
+    "animated beam",
+    "beam",
+    "lines between elements",
+    "connector lines",
+    "animated lines",
+    "integration diagram",
+    "flow lines",
+    "node links"
+  ],
+  "dependencies": ["@base-ui/react"],
+  "registryDependencies": ["merino-ui-foundation", "merino-ui-core", "button"],
+  "files": [
+    {
+      "path": "beam.tsx"
+    },
+    {
+      "path": "beam-drawing.ts"
+    },
+    {
+      "path": "beam-model.ts"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "Showing what is joined to what on a product page, such as the tools an assistant reads.",
+    "Explaining in documentation or a set-up screen how a request, an order or a sign-up gets from one part to the next.",
+    "Showing that something really happened between two parts: send one light on the event."
+  ],
+  "whenNotToUse": [
+    "Records with a count or readable rows that change on the way need Data flow, not bare lines.",
+    "One parcel or order on its way through known stops; show it as steps or a timeline.",
+    "Diagrams people edit by dragging and joining; use a diagram editor."
+  ],
+  "examples": [
+    {
+      "title": "Tools around an assistant",
+      "note": "Lines from both sides meet in the middle, at the brisk pace.",
+      "demo": "tools-around-an-assistant.example.tsx"
+    },
+    {
+      "title": "A request and its answer",
+      "note": "Links both ways stand side by side, squared, and the light turns round at the last element.",
+      "demo": "request-and-answer.example.tsx"
+    },
+    {
+      "title": "Split and join",
+      "note": "One light splits in two and the halves meet again.",
+      "demo": "split-and-join.example.tsx"
+    },
+    {
+      "title": "A light on a real event",
+      "note": "Nothing loops: a button sends one light, and its arrival raises the count.",
+      "demo": "on-a-real-event.example.tsx"
+    },
+    {
+      "title": "People who hand work on",
+      "note": "Round portraits, so the light goes round a circle.",
+      "demo": "hand-over.example.tsx"
+    }
+  ],
+  "related": ["data-flow", "steps", "timeline"],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "notes": "Required. Names the whole for a screen reader."
+    },
+    {
+      "name": "links",
+      "type": "{ from: string, to: string }[]",
+      "notes": "Required. The ids of two points. A link to a point that is not there draws nothing and warns in development."
+    },
+    {
+      "name": "every",
+      "type": "number | false",
+      "default": "2600",
+      "notes": "Milliseconds between two lights. false moves light only on send."
+    },
+    {
+      "name": "shape",
+      "type": "\"curved\" | \"square\"",
+      "default": "\"curved\"",
+      "notes": "Curves, or straight runs with rounded corners."
+    },
+    {
+      "name": "pace",
+      "type": "\"calm\" | \"brisk\"",
+      "default": "\"calm\"",
+      "notes": "About 300 or 520 px a second. A long line takes longer than a short one."
+    },
+    {
+      "name": "actionsRef",
+      "type": "Ref<{ send(from?: string): void }>",
+      "notes": "send() sends one light from a point, or without one from each start in turn. While paused or with less motion its whole route lights for a moment."
+    },
+    {
+      "name": "onArrive",
+      "type": "(id: string) => void",
+      "notes": "Called with a point's id each time a line brings a light to it. Where two lines join it is called for each."
+    },
+    {
+      "name": "paused",
+      "type": "boolean",
+      "notes": "Holds every light where it is, controlled."
+    },
+    {
+      "name": "defaultPaused",
+      "type": "boolean",
+      "default": "false",
+      "notes": "Starts paused, uncontrolled."
+    },
+    {
+      "name": "onPausedChange",
+      "type": "(paused: boolean) => void",
+      "notes": "Called when the Pause button is pressed."
+    },
+    {
+      "name": "pausable",
+      "type": "boolean",
+      "default": "true",
+      "notes": "Shows the Pause button under the drawing while lights loop."
+    },
+    {
+      "name": "words",
+      "type": "{ pause, play, link(from, to) }",
+      "notes": "Replaces the button's names and the sentence a screen reader gets for each line."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "notes": "Your own layout, with a BeamPoint around each element that has a line."
+    },
+    {
+      "name": "BeamPoint id",
+      "type": "string",
+      "notes": "Required. The name the links use. It is not put on the element as a DOM id."
+    },
+    {
+      "name": "BeamPoint label",
+      "type": "string",
+      "notes": "Required. The name in each line's sentence."
+    },
+    {
+      "name": "BeamPoint render",
+      "type": "ReactElement",
+      "notes": "Makes your element the point itself, such as a Card, so the light follows its corners."
+    },
+    {
+      "name": "render",
+      "type": "ReactElement | (props, state) => ReactElement",
+      "notes": "Renders the root as another element."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "Merged last on the root and on BeamPoint, so a Tailwind utility overrides the default."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "notes": "Applied to the root element. Takes --merino-beam-line and --merino-beam-light."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLDivElement>",
+      "notes": "React 19 ref prop that points at the root element."
+    }
+  ],
+  "settings": [
+    {
+      "prop": "shape",
+      "label": "Line shape"
+    },
+    {
+      "prop": "pace",
+      "label": "Pace"
+    },
+    {
+      "prop": "rhythm",
+      "label": "Time between lights",
+      "madeOf": ["every"],
+      "start": "2600",
+      "options": [
+        {
+          "value": "1500",
+          "label": "1.5 s",
+          "name": "1.5 seconds"
+        },
+        {
+          "value": "2600",
+          "label": "2.6 s",
+          "name": "2.6 seconds"
+        },
+        {
+          "value": "4000",
+          "label": "4 s",
+          "name": "4 seconds"
+        },
+        {
+          "value": "false",
+          "label": "Off",
+          "name": "Only on send"
+        }
+      ]
+    },
+    {
+      "prop": "pausable",
+      "label": "Pause button"
+    }
+  ],
+  "phoneHeight": 460,
+  "keyboard": [
+    {
+      "keys": "Tab, Shift+Tab",
+      "action": "Moves through your elements as usual, then to the Pause button."
+    },
+    {
+      "keys": "Enter, Space",
+      "action": "On the Pause button, pauses or plays."
+    }
+  ],
+  "accessibility": [
+    "The drawing is hidden from assistive technology; one sentence for each line says what is joined to what.",
+    "A Pause button stops the looping lights. It is at least 44 px on touch screens.",
+    "When no light can move, small arrows show which way each line runs, so direction never depends on motion or colour.",
+    "With more contrast the lines take the control border colour; in forced colours they are drawn in the system's text colour and the light in its highlight."
+  ],
+  "motion": "A light travels at one speed on every line, taken from --merino-spring-layout, goes round each element it reaches and goes on. Nothing runs while the drawing is out of view, the tab is hidden or it is paused. With reduced motion nothing travels: arrows show the way, and send() lights its whole route for a moment.",
+  "responsive": "Lines are measured again whenever an element changes size or place, so your own layout decides how it looks. Stack the elements in a narrow column and lines and light run upright. Right to left follows your layout.",
+  "notesForAI": [
+    "Place the elements with your own layout and wrap each one that has a line in BeamPoint, or pass it as render.",
+    "Never write delays: the order of the light follows from links. Points with no line in are where lights start.",
+    "A link drawn both ways, such as a to b and b to a, is two lines side by side.",
+    "Use every={false} with actionsRef for real events, and count them in onArrive.",
+    "Keep at least 8 px between two linked elements, or no line is drawn."
+  ]
+}

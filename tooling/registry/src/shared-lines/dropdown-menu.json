@@ -2,8 +2,14 @@
   "</DropdownMenuCheckboxItem>",
   "</DropdownMenuRadioGroup>",
   "</DropdownMenuRadioItem>",
+  "<DropdownMenu modal={false}>",
   "<DropdownMenuCheckboxItem",
+  "<DropdownMenuContent align=\"end\">",
+  "<DropdownMenuSeparator />",
   "DropdownMenuCheckboxItem,",
-  "{ press: \"Tab\", expectFocus: '[data-slot=\"dropdown-menu-trigger\"]' },",
-  "{ press: \"Enter\", expectVisible: '[data-slot=\"dropdown-menu\"]' },"
+  "expectHidden: '[data-slot=\"dropdown-menu\"]',",
+  "onOpenChange={(next, details) => {",
+  "{ press: \"ArrowDown\", expectFocus: '[data-slot=\"dropdown-menu-item\"]:focus' },",
+  "{ press: \"Enter\", expectVisible: '[data-slot=\"dropdown-menu\"]' },",
+  "{ press: \"Tab\", expectFocus: '[data-slot=\"dropdown-menu-trigger\"]' },"
 ]

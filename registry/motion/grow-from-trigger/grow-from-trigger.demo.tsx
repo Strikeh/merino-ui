@@ -2,7 +2,7 @@ import { type CSSProperties, useId, useState } from "react";
 import "./grow-from-trigger.css";
 
 const trigger =
-  "inline-flex h-8 items-center rounded-[7px] border border-border-control bg-surface px-3 text-ui-sm text-fg pointer-coarse:min-h-(--merino-hit-min)";
+  "inline-flex h-8 items-center rounded-button border border-(--merino-control-edge) bg-fill px-3 text-ui-sm text-fg pointer-coarse:min-h-(--merino-hit-min)";
 
 export function Demo() {
   const [open, setOpen] = useState(false);
@@ -26,7 +26,7 @@ export function Demo() {
         data-state={open ? "open" : "closed"}
         inert={!open}
         style={{ "--merino-grow-origin": "top left" } as CSSProperties}
-        className="absolute left-0 top-full z-10 mt-2 w-48 rounded-card border border-border bg-surface p-3 text-ui-sm text-fg shadow-lg"
+        className="absolute left-0 top-full z-10 mt-2 w-48 rounded-card border border-hairline bg-surface p-3 text-ui-sm text-fg shadow-lg"
       >
         Rename, duplicate or archive this project.
       </div>

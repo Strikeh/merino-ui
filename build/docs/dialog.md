@@ -2,7 +2,7 @@
 
 > A modal dialog with focus trap, scroll lock, Escape to close and focus return, built from small parts you compose.
 
-Item `dialog` · component · category `overlays` · free (MIT)
+Item `dialog`, kind component, category `overlays`, free (MIT).
 
 ## When to use
 
@@ -87,7 +87,7 @@ import {
 } from "@/components/merino-ui/dialog";
 
 const button =
-  "inline-flex h-(--merino-control-h-md) cursor-pointer items-center rounded-button border border-border-strong bg-surface px-3 text-ui-base text-fg hover:bg-surface-hover pointer-coarse:min-h-(--merino-hit-min)";
+  "inline-flex h-(--merino-control-h-md) cursor-pointer items-center rounded-button border border-(--merino-control-edge) bg-fill px-3 text-ui-base text-fg hover:bg-fill-hover pointer-coarse:min-h-(--merino-hit-min)";
 
 export function Example() {
   const [open, setOpen] = useState(false);
@@ -132,7 +132,7 @@ import {
 } from "@/components/merino-ui/dialog";
 
 const button =
-  "inline-flex h-(--merino-control-h-md) cursor-pointer items-center rounded-button border border-border-strong bg-surface px-3 text-ui-base text-fg hover:bg-surface-hover pointer-coarse:min-h-(--merino-hit-min)";
+  "inline-flex h-(--merino-control-h-md) cursor-pointer items-center rounded-button border border-(--merino-control-edge) bg-fill px-3 text-ui-base text-fg hover:bg-fill-hover pointer-coarse:min-h-(--merino-hit-min)";
 
 export function Example() {
   const [open, setOpen] = useState(false);
@@ -173,7 +173,7 @@ export function Example() {
               defaultValue="amira.khoury@example.com"
               aria-invalid={error ? true : undefined}
               aria-describedby={error ? "invite-error" : undefined}
-              className="h-(--merino-control-h-md) rounded-control border border-(--merino-control-edge) bg-(--merino-field-bg) shadow-(--merino-field-shadow) px-3 text-ui-base text-fg pointer-coarse:min-h-(--merino-hit-min)"
+              className="h-(--merino-control-h-md) rounded-control border border-(--merino-field-border) bg-(--merino-field-bg) shadow-(--merino-field-shadow) px-3 text-ui-base text-fg pointer-coarse:min-h-(--merino-hit-min)"
             />
             {error ? (
               <p id="invite-error" className="text-ui-sm text-danger-text">
@@ -218,7 +218,7 @@ import {
 } from "@/components/merino-ui/dialog";
 
 const button =
-  "inline-flex h-(--merino-control-h-md) cursor-pointer items-center rounded-button border border-border-strong bg-surface px-3 text-ui-base text-fg hover:bg-surface-hover pointer-coarse:min-h-(--merino-hit-min)";
+  "inline-flex h-(--merino-control-h-md) cursor-pointer items-center rounded-button border border-(--merino-control-edge) bg-fill px-3 text-ui-base text-fg hover:bg-fill-hover pointer-coarse:min-h-(--merino-hit-min)";
 
 export function Example() {
   const [choice, setChoice] = useState<string | null>(null);
@@ -262,6 +262,7 @@ export function Example() {
 | `modal` | `boolean` | `true` | Dialog: defaults to true. False leaves the page interactive. |
 | `size` | `"sm" \| "md" \| "lg"` | `"md"` | DialogContent: maximum width. Defaults to md. |
 | `showClose` | `boolean` | `true` | DialogContent: corner close button. Defaults to true. |
+| `closeLabel` | `string` | `"Close"` | Name of the close button in the corner. |
 | `container` | `HTMLElement \| ref` |  | DialogContent: mount point. Use it to inherit a themed subtree. |
 | `initialFocus` | `boolean \| ref \| function` |  | DialogContent: element to focus on open. |
 | `render` | `ReactElement \| (props, state) => ReactElement` |  | DialogTrigger and DialogClose: render your own button or link. |

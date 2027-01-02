@@ -2,7 +2,7 @@
 
 > A submit control swaps its label for three pulsing dots while work runs, without changing its width.
 
-Item `busy-button` · motion · category `motion` · free (MIT)
+Item `busy-button`, kind motion, category `motion`, free (MIT).
 
 ## When to use
 
@@ -96,7 +96,7 @@ export function Example() {
           // aria-disabled alone does not stop a click, so a repeat press would submit twice.
           if (busy) event.preventDefault();
         }}
-        className="h-8 rounded-[7px] border border-border-control bg-surface px-3 text-ui-sm pointer-coarse:min-h-(--merino-hit-min)"
+        className="h-8 rounded-button border border-(--merino-control-edge) bg-fill px-3 text-ui-sm pointer-coarse:min-h-(--merino-hit-min)"
       >
         <span data-part="label">Send invite</span>
         <span data-part="dots" aria-hidden="true">
@@ -122,7 +122,7 @@ export function Example() {
     <button
       type="button"
       data-merino-busy
-      className="h-8 rounded-[7px] border border-border-control bg-surface px-3 text-ui-sm pointer-coarse:min-h-(--merino-hit-min)"
+      className="h-8 rounded-button border border-(--merino-control-edge) bg-fill px-3 text-ui-sm pointer-coarse:min-h-(--merino-hit-min)"
     >
       <span data-part="label">Publish</span>
       <span data-part="dots" aria-hidden="true">
@@ -180,3 +180,4 @@ Items whose own motion follows this recipe. A link only: the recipe is not part 
 - [Async button](https://merino-ui.com/async-button/markdown) (`async-button`)
 - `confirm-button`
 - `agent-steps`
+- `logbook`

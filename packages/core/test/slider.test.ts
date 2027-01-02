@@ -1,7 +1,7 @@
 import { cleanup, render } from "@testing-library/react";
 import { createElement } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { findableSliderInput } from "../src/index.js";
+import { findableScrollingSliderInput, findableSliderInput } from "../src/index.js";
 
 function rangeInput(): HTMLInputElement {
   const input = document.createElement("input");
@@ -35,6 +35,21 @@ describe("findableSliderInput", () => {
 
   it("accepts the null React passes when the input goes away", () => {
     expect(() => findableSliderInput(null)).not.toThrow();
+  });
+});
+
+// Intent: a round chart is its own slider over the whole drawing, so a swipe that starts on it must
+// still scroll the page.
+describe("findableScrollingSliderInput", () => {
+  it("leaves a touch to the page and still keeps a mouse press from the range input", () => {
+    const input = document.createElement("input");
+    input.type = "range";
+    findableScrollingSliderInput(input);
+    expect(canceled(input, "touchstart")).toBe(false);
+    expect(canceled(input, "mousedown")).toBe(true);
+    expect(input.style.touchAction).toBe("pan-y");
+    // Unclipped, so a screen reader that points at the drawing finds it.
+    expect(input.style.clipPath).toBe("none");
   });
 });
 

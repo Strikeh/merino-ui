@@ -9,5 +9,12 @@
   "md: \"h-(--merino-control-h-md)\",",
   "onValueChange={(next, details) => {",
   "sm: \"h-(--merino-control-h-sm)\",",
-  "onValueChange?: (value: number | null) => void;"
+  "onValueChange?: (value: number | null) => void;",
+  "await userEvent.keyboard(\"{Shift>}{ArrowDown}{/Shift}\");",
+  "decrementLabel?: string;",
+  "incrementLabel?: string;",
+  "decrementLabel = \"Decrease\",",
+  "incrementLabel = \"Increase\",",
+  "aria-label={decrementLabel}",
+  "aria-label={incrementLabel}"
 ]

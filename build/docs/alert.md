@@ -2,7 +2,7 @@
 
 > An inline message with a tone, an icon, a title, a description and optional actions, shown in the flow of the page.
 
-Item `alert` · component · category `feedback` · free (MIT)
+Item `alert`, kind component, category `feedback`, free (MIT).
 
 ## When to use
 
@@ -89,7 +89,7 @@ export function Example() {
       <AlertActions>
         <a
           href="#billing"
-          className={`${action} border border-border bg-surface text-fg shadow-(--merino-button-shadow) hover:bg-surface-hover`}
+          className={`${action} border border-(--merino-control-edge) bg-fill text-fg shadow-(--merino-button-shadow) hover:bg-fill-hover`}
         >
           Update card
         </a>
@@ -186,7 +186,7 @@ export function Example() {
               id={field.id}
               defaultValue={field.value}
               aria-invalid="true"
-              className="h-(--merino-control-h-md) w-full rounded-control border border-danger bg-(--merino-field-bg) px-3 text-ui-base font-normal text-fg outline-none focus-visible:shadow-(--merino-focus-ring) pointer-coarse:min-h-(--merino-hit-min)"
+              className="h-(--merino-control-h-md) w-full rounded-control border border-(--merino-danger-mark,var(--merino-danger)) bg-(--merino-field-bg) px-3 text-ui-base font-normal text-fg outline-none focus-visible:shadow-(--merino-focus-ring) pointer-coarse:min-h-(--merino-hit-min)"
             />
           </label>
         ))}
@@ -221,7 +221,7 @@ export function Example() {
       <button
         type="button"
         onClick={() => setFailed(true)}
-        className="inline-flex h-(--merino-control-h-md) w-fit cursor-pointer items-center rounded-button border border-border bg-surface px-(--merino-control-px-md) text-ui-base font-medium text-fg shadow-(--merino-button-shadow) outline-none hover:bg-surface-hover focus-visible:shadow-(--merino-focus-ring) pointer-coarse:min-h-(--merino-hit-min)"
+        className="inline-flex h-(--merino-control-h-md) w-fit cursor-pointer items-center rounded-button border border-(--merino-control-edge) bg-fill px-(--merino-control-px-md) text-ui-base font-medium text-fg shadow-(--merino-button-shadow) outline-none hover:bg-fill-hover focus-visible:shadow-(--merino-focus-ring) pointer-coarse:min-h-(--merino-hit-min)"
       >
         Save draft
       </button>

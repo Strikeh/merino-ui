@@ -1,0 +1,242 @@
+{
+  "$schema": "../../manifest.schema.json",
+  "id": "code-editor",
+  "title": "Code editor",
+  "description": "A text box that colours code as people type, with places to fill in, Tab that indents without trapping the keyboard, line numbers and Copy.",
+  "tier": "free",
+  "kind": "component",
+  "category": "forms",
+  "buildsFor": [],
+  "tags": ["code", "input", "syntax", "editor", "copy"],
+  "keywords": [
+    "code editor",
+    "code input",
+    "syntax highlighting",
+    "editable code",
+    "config editor",
+    "snippet"
+  ],
+  "dependencies": ["@base-ui/react"],
+  "registryDependencies": [
+    "merino-ui-foundation",
+    "merino-ui-core",
+    "button",
+    "copy-button",
+    "field",
+    "kbd",
+    "scroll-area"
+  ],
+  "files": [
+    {
+      "path": "code-editor.tsx"
+    },
+    {
+      "path": "code-typing.ts"
+    },
+    {
+      "path": "code-reader.ts"
+    }
+  ],
+  "usage": "usage.tsx",
+  "whenToUse": [
+    "Code a person changes: a snippet to adjust before copying, a settings file, a template to fill in.",
+    "A sample with values of the reader's own, such as an API key, named in places."
+  ],
+  "whenNotToUse": [
+    "Code that people only read; use Code block.",
+    "Prose or a short message; use Textarea.",
+    "A short code someone receives, such as a sign-in code; use Code field.",
+    "A file of more than 5,000 lines, or suggestions, search and folding; use an editor library."
+  ],
+  "examples": [
+    {
+      "title": "A request to fill in",
+      "note": "Two places, each on two lines: filled in once, written on both.",
+      "demo": "request-places.example.tsx"
+    },
+    {
+      "title": "Settings with your own check",
+      "note": "The app checks the text and the editor shows what is wrong.",
+      "demo": "checked-settings.example.tsx"
+    },
+    {
+      "title": "A release note in a form",
+      "note": "Wrapped Markdown that the form sends under its name.",
+      "demo": "release-note.example.tsx"
+    },
+    {
+      "title": "A read-only file",
+      "note": "Selectable, eight lines high, and Tab passes it by.",
+      "demo": "read-only-file.example.tsx"
+    },
+    {
+      "title": "Colours for Code block",
+      "note": "The reader colours lines that nobody types in.",
+      "demo": "code-block-colors.example.tsx"
+    }
+  ],
+  "related": ["code-block", "textarea", "code-field"],
+  "props": [
+    {
+      "name": "label",
+      "type": "ReactNode",
+      "notes": "Required. Names the text box. It shows above the box; with fileName the box shows that instead and the name holds both."
+    },
+    { "name": "value", "type": "string", "notes": "Controlled code, with onValueChange." },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "notes": "Code an uncontrolled editor starts with."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: string) => void",
+      "notes": "Called with the code after each change."
+    },
+    {
+      "name": "language",
+      "type": "string",
+      "notes": "typescript, javascript, json, css, html, yaml, shell, python, sql or markdown, or a short name such as ts or sh. Anything else is plain text."
+    },
+    { "name": "fileName", "type": "string", "notes": "Shown in the header." },
+    { "name": "name", "type": "string", "notes": "The name a form sends the code under." },
+    { "name": "form", "type": "string", "notes": "Id of a form the editor is not inside." },
+    { "name": "placeholder", "type": "string", "notes": "Shown while there is no code." },
+    {
+      "name": "required",
+      "type": "boolean",
+      "default": "false",
+      "notes": "A form does not send without code."
+    },
+    {
+      "name": "readOnly",
+      "type": "boolean",
+      "default": "false",
+      "notes": "The code can be selected and copied, not changed, and Tab passes."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "notes": "Turns the text box off."
+    },
+    {
+      "name": "lineNumbers",
+      "type": "boolean",
+      "default": "true",
+      "notes": "Shows a number before each line; numbers are never copied or read out."
+    },
+    {
+      "name": "wrap",
+      "type": "boolean",
+      "default": "false",
+      "notes": "Breaks long lines; each keeps one number."
+    },
+    {
+      "name": "tabSize",
+      "type": "number",
+      "default": "2",
+      "notes": "Spaces one level of indent takes."
+    },
+    { "name": "copyable", "type": "boolean", "default": "true", "notes": "Shows the Copy button." },
+    {
+      "name": "maxRows",
+      "type": "number",
+      "notes": "Lines shown before the box scrolls. Without it the box grows with the code."
+    },
+    {
+      "name": "colors",
+      "type": "\"full\" | \"accent\" | \"ink\"",
+      "default": "\"full\"",
+      "notes": "Every kind in its colour, the accent alone, or ink alone. The --merino-code-* variables set the colours."
+    },
+    {
+      "name": "error",
+      "type": "string | { message: ReactNode; line?: number }",
+      "notes": "What your app found wrong. A line marks that line and adds a button that jumps to it."
+    },
+    {
+      "name": "places",
+      "type": "{ name: string; text: string }[]",
+      "notes": "Values to fill in. text is what stands in the code until then; every occurrence belongs to the place."
+    },
+    {
+      "name": "labels",
+      "type": "Partial<CodeEditorLabels>",
+      "notes": "The words the editor writes, for another language."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "notes": "Merged last, so a Tailwind utility here overrides the default."
+    },
+    { "name": "style", "type": "CSSProperties", "notes": "Applied to the root element." },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLDivElement>",
+      "notes": "React 19 ref prop; points at the root element."
+    },
+    {
+      "name": "textareaRef",
+      "type": "Ref<HTMLTextAreaElement>",
+      "notes": "The text box. Other attributes go to it too."
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "Tab",
+      "action": "Goes on until you type or click; then indents the line or the selected lines."
+    },
+    { "keys": "Shift Tab", "action": "Takes one indent away, or goes back a place." },
+    { "keys": "Escape, then Tab", "action": "Leaves the editor." },
+    {
+      "keys": "Tab, with places",
+      "action": "Goes to the first empty place, then the next, and leaves after the last."
+    },
+    { "keys": "Enter", "action": "Keeps the indent, and adds a level after an open bracket." },
+    { "keys": "Mod /", "action": "Turns the selected lines into comments and back." },
+    { "keys": "Mod Z", "action": "Undoes, the browser's own way; a filled-in place is one step." }
+  ],
+  "accessibility": [
+    "A real textarea holds the code, so selection, undo, spelling off and screen readers work as in any text box; the coloured copy is hidden from them.",
+    "The label describes how Tab behaves, and Escape says in a status region that Tab now leaves.",
+    "Places have buttons that say whether each is filled in; a filled place is announced with the lines it went to.",
+    "An error marks the field invalid and is linked to it as a description.",
+    "In forced colours the textarea shows its own text."
+  ],
+  "motion": "A filled line's tint fades and a check draws, on the motion tokens; with reduced motion both appear at once.",
+  "responsive": "Fills its container; long lines scroll sideways unless wrap is set. On touch screens text is 16 px, targets are 44 px and a row of keys stands under the code while typing.",
+  "notesForAI": [
+    "No highlighter package is needed: the editor reads the code itself.",
+    "The editor does not check code. Run your own check on value and pass what it finds as error.",
+    "Give places for values the reader must supply, with placeholder text that cannot occur by chance, such as YOUR_API_KEY.",
+    "To colour a Code block the same way, map colorLines(code, language) to spans with codeClass."
+  ],
+  "settings": [
+    {
+      "prop": "sample",
+      "label": "Language",
+      "madeOf": ["language"],
+      "options": [
+        { "value": "ts", "label": "TypeScript" },
+        { "value": "json", "label": "JSON" },
+        { "value": "py", "label": "Python" }
+      ]
+    },
+    { "prop": "lineNumbers", "label": "Line numbers" },
+    { "prop": "wrap", "label": "Wrap" },
+    { "prop": "colors", "label": "Colours" },
+    { "prop": "readOnly", "label": "Read only" },
+    { "prop": "maxRows", "label": "Height in lines", "range": [0, 16], "step": 4 },
+    {
+      "prop": "content",
+      "label": "Content",
+      "madeOf": ["defaultValue", "error"],
+      "options": [
+        { "value": "filled", "label": "Filled" },
+        { "value": "empty", "label": "Empty" },
+        { "value": "error", "label": "Error" }
+      ]
+    }
+  ]
+}

@@ -31,7 +31,7 @@ export function Demo() {
           {glazes.map((name) => (
             <li
               key={name}
-              className="flex h-24 w-26 items-end rounded-card border border-border bg-surface-sunken p-3 text-ui-sm text-fg"
+              className="flex h-24 w-26 items-end rounded-card border border-hairline bg-surface-sunken p-3 text-ui-sm text-fg"
             >
               {name}
             </li>
@@ -42,7 +42,7 @@ export function Demo() {
         type="button"
         data-demo-trigger
         onClick={next}
-        className="rounded-button border border-border-strong bg-surface px-3 py-1.5 text-ui-sm text-fg pointer-coarse:min-h-(--merino-hit-min)"
+        className="rounded-button border border-(--merino-control-edge) bg-fill px-3 py-1.5 text-ui-sm text-fg pointer-coarse:min-h-(--merino-hit-min)"
       >
         Next colour
       </button>

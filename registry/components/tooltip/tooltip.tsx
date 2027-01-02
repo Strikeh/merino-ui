@@ -11,7 +11,7 @@ import {
   type Ref,
 } from "react";
 import { Tooltip as BaseTooltip } from "@base-ui/react/tooltip";
-import { cn } from "@merino-ui/core";
+import { cn, takeOpenerSurface } from "@merino-ui/core";
 import { Kbd, type KbdProps } from "../kbd/kbd";
 
 export type TooltipSide = "top" | "right" | "bottom" | "left";
@@ -53,19 +53,23 @@ export interface TooltipProps {
 }
 
 /** Base UI sets neither role nor aria-describedby, so the parts share the open state and an id here. */
-const TooltipContext = createContext<{ id: string; open: boolean } | null>(null);
+const TooltipContext = createContext<{ id: string; open: boolean; opener?: Element } | null>(null);
 
 /** State holder for one tooltip; it renders no element. */
 export function Tooltip({ open, defaultOpen, onOpenChange, disabled, children }: TooltipProps) {
   const id = useId();
   const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen ?? false);
+  // Controls that share the root hand the popup over while it stays open, and only this says which
+  // one has it now. Kept through the close, so a leaving popup keeps its surface.
+  const [opener, setOpener] = useState<Element>();
   return (
-    <TooltipContext value={{ id, open: open ?? uncontrolledOpen }}>
+    <TooltipContext value={{ id, open: open ?? uncontrolledOpen, opener }}>
       <BaseTooltip.Root
         open={open}
         defaultOpen={defaultOpen}
         disabled={disabled}
-        onOpenChange={(next) => {
+        onOpenChange={(next, details) => {
+          if (next) setOpener(details.trigger);
           setUncontrolledOpen(next);
           onOpenChange?.(next);
         }}
@@ -93,6 +97,9 @@ export function TooltipTrigger({ className, ref, ...props }: TooltipTriggerProps
       ref={ref}
       data-slot="tooltip-trigger"
       aria-describedby={tooltip?.open ? tooltip.id : undefined}
+      // The popup finds its opener by this where a caller leaves the description off, so the
+      // popup still takes that control's surface without the name being announced twice.
+      data-tooltip-owner={tooltip?.open ? tooltip.id : undefined}
       className={className}
       {...props}
     />
@@ -134,6 +141,20 @@ export function TooltipContent({
   return (
     <BaseTooltip.Portal container={container}>
       <BaseTooltip.Positioner
+        ref={(positioner) =>
+          takeOpenerSurface(
+            positioner,
+            anchor ??
+              tooltip?.opener ??
+              (() => {
+                const own = `[data-tooltip-owner="${tooltip?.id}"]`;
+                const page = positioner?.ownerDocument;
+                // Controls that share a tooltip all carry the mark; only the one that opened it
+                // says its popup is open.
+                return page?.querySelector(`${own}[data-popup-open]`) ?? page?.querySelector(own);
+              }),
+          )
+        }
         data-slot="tooltip-positioner"
         side={side}
         align={align}
@@ -145,6 +166,7 @@ export function TooltipContent({
         <BaseTooltip.Popup
           ref={ref}
           data-slot="tooltip"
+          data-pane="float"
           role="tooltip"
           id={tooltip?.id}
           className={cn(
@@ -187,7 +209,7 @@ export function TooltipShortcut({ className, ...props }: TooltipShortcutProps) {
       variant="plain"
       data-slot="tooltip-shortcut"
       className={cn(
-        "rounded-xs border border-fg-inverse/30 px-1 leading-ui-body text-fg-inverse/80",
+        "rounded-xs border border-(--merino-control-edge) bg-fg-inverse/15 px-1 leading-ui-body text-fg-inverse/80",
         className,
       )}
       {...props}

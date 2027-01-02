@@ -11,6 +11,7 @@ import {
 } from "./context-menu";
 
 export const coverWidth = 384;
+export const drawingPart = '[data-slot="context-menu-item"]';
 
 export function Cover() {
   const area = useRef<HTMLDivElement>(null);
@@ -30,7 +31,7 @@ export function Cover() {
     <ContextMenu>
       <ContextMenuTrigger
         ref={area}
-        className="h-[160px] w-[300px] rounded-[14px] border border-border bg-surface p-5"
+        className="h-[160px] w-[300px] rounded-[14px] border border-hairline bg-surface p-5"
       >
         <Lines widths={["100%", "90%", "96%", "72%", "88%"]} />
       </ContextMenuTrigger>

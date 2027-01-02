@@ -18,7 +18,7 @@ export function Example() {
           >
             <a
               href={`#${queue.name.toLowerCase().replace(" ", "-")}`}
-              className="inline-flex h-9 items-center rounded-button border border-border bg-surface px-3 text-ui-sm text-fg pointer-coarse:min-h-(--merino-hit-min)"
+              className="inline-flex h-9 items-center rounded-button border border-(--merino-control-edge) bg-fill px-3 text-ui-sm text-fg pointer-coarse:min-h-(--merino-hit-min)"
             >
               {queue.name}
             </a>

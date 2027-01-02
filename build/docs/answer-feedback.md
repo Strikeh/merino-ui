@@ -2,7 +2,7 @@
 
 > Thumbs up or down for an answer; thumbs down asks what was wrong.
 
-Item `answer-feedback` · component · category `ai` · free (MIT)
+Item `answer-feedback`, kind component, category `ai`, free (MIT).
 
 ## When to use
 
@@ -32,7 +32,7 @@ Without the namespace, install from the item's URL:
 npx shadcn@latest add https://merino-ui.com/r/answer-feedback.json
 ```
 
-Files land in `components/merino-ui/` (under `src/` when the project has one) and import each other by relative paths, so no tsconfig change is needed. Also installed once, if missing: `merino-ui-foundation`, `merino-ui-core`, `button`, `textarea`, `check-draw`, `fold-open`. npm packages: `@base-ui/react`.
+Files land in `components/merino-ui/` (under `src/` when the project has one) and import each other by relative paths, so no tsconfig change is needed. Also installed once, if missing: `merino-ui-foundation`, `merino-ui-core`, `button`, `textarea`, `check-draw`. npm packages: `@base-ui/react`.
 
 ## Usage
 
@@ -111,6 +111,7 @@ export function Example() {
 | `reasons` | `string[]` | `["Wrong facts", "Missed the question", "Too long", "Too vague"]` | Chips offered after thumbs down. |
 | `label` | `string` | `"Rate this answer"` | Names the two thumbs. |
 | `thanks` | `string` | `"Thanks for the feedback"` | Shown after sending. |
+| `labels` | `Partial<AnswerFeedbackLabels>` |  | The other words, for another language: good and bad (names of the thumbs), reasons (name of the chips as a group), note and send. Left out, a word is English: "Good answer", "Bad answer", "What was wrong", "Note (optional)" and "Send". |
 | `className` | `string` |  | Merged last onto the root element. |
 | `style` | `CSSProperties` |  | Applied to the root element. |
 | `ref` | `Ref<HTMLDivElement>` |  | React 19 ref prop; points at the root element. |
@@ -132,7 +133,7 @@ export function Example() {
 
 ## Motion
 
-The reasons fold open and closed with the fold-open recipe, and the check draws with check-draw. With reduced motion both only fade.
+The reasons fold open over the opening time while their content fades and moves into place, and close faster; a press halfway turns back from there. The check draws with check-draw. With reduced motion both only fade in, and the reasons close at once.
 
 ## Responsive
 

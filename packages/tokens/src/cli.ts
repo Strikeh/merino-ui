@@ -4,6 +4,7 @@ import path from "node:path";
 import { parseArgs } from "node:util";
 import { contrastReport, sweep } from "./contrast.js";
 import { generateTailwindCss, generateTokensCss } from "./css.js";
+import { glassReport, glassSweep } from "./glass-contrast.js";
 import { buildThemeCss, themeJsonSchema } from "./theme.js";
 
 const usage = `merino-ui-tokens <command>
@@ -11,7 +12,7 @@ const usage = `merino-ui-tokens <command>
   build --out <dir> [--check]       write merino-ui.css and merino-ui-tailwind.css (or verify they are current)
   theme <theme.json> [-o out.css] [--strict]   turn a theme file into CSS; --strict fails on warnings
   schema --out <file> [--check]     write the theme file's JSON Schema (or verify it is current)
-  contrast [--report file]          sweep every text/surface pair over every accent and both themes
+  contrast [--report file]          sweep every text/surface pair over every accent and both themes, solid and glass
 `;
 
 function fail(message: string): never {
@@ -83,10 +84,10 @@ function main(argv: string[]): void {
   if (command === "contrast") {
     const { values } = parseArgs({ args: rest, options: { report: { type: "string" } } });
     const results = sweep();
-    const report = contrastReport(results);
+    const glass = glassSweep();
     if (values.report) {
       mkdirSync(path.dirname(values.report), { recursive: true });
-      writeFileSync(values.report, report);
+      writeFileSync(values.report, `${contrastReport(results)}\n${glassReport(glass)}`);
     }
     const failures = results.filter((r) => !r.pass);
     process.stdout.write(
@@ -97,7 +98,16 @@ function main(argv: string[]): void {
         `  ${f.theme} ${f.accent.kind} hue ${f.accent.hue ?? "neutral"}: ${f.pair.fg} on ${f.pair.bg} ${f.ratio.toFixed(2)}:1 (needs ${f.pair.min}:1)\n`,
       );
     }
-    if (failures.length > 0) process.exit(1);
+    const hazy = glass.filter((r) => !r.pass);
+    process.stdout.write(
+      `${glass.length} glass pairs checked over every picture colour, ${hazy.length} below their minimum\n`,
+    );
+    for (const f of hazy.slice(0, 20)) {
+      process.stdout.write(
+        `  ${f.strength} ${f.theme} ${f.accent.kind} hue ${f.accent.hue ?? "neutral"}: ${f.pair.fg} on ${f.pair.bg} ${f.ratio.toFixed(2)}:1 (needs ${f.pair.min}:1)\n`,
+      );
+    }
+    if (failures.length + hazy.length > 0) process.exit(1);
     return;
   }
   process.stdout.write(usage);

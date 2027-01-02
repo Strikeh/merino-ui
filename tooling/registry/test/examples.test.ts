@@ -112,13 +112,15 @@ function editorCap(kind: Manifest["kind"]): number {
     properties: { examples: { maxItems: number } };
     allOf?: {
       if: { properties: { kind: { enum: string[] } } };
-      then: { properties: { examples: { maxItems: number } } };
+      then: { properties?: { examples: { maxItems: number } } };
     }[];
   };
-  const rule = (schema.allOf ?? []).find((r) => r.if.properties.kind.enum.includes(kind));
+  const rule = (schema.allOf ?? []).find(
+    (r) => r.then.properties?.examples && r.if.properties.kind.enum.includes(kind),
+  );
   return Math.min(
     schema.properties.examples.maxItems,
-    rule?.then.properties.examples.maxItems ?? Infinity,
+    rule?.then.properties?.examples.maxItems ?? Infinity,
   );
 }
 
@@ -132,7 +134,7 @@ describe("example cap per kind (intent: the captain's choice of 22 Dec 2026: a c
 
   it("lets the build accept each kind's cap and reject one more", () => {
     for (const [kind, most] of caps) {
-      const base = { ...manifest(), kind };
+      const base = manifest({ kind });
       expect(manifestSchema.safeParse({ ...base, examples: examples(most) }).success, kind).toBe(
         true,
       );
@@ -613,7 +615,9 @@ describe("the real registry (intent: every item carries 2-6 examples for a compo
   it("writes literal defaults into llms.txt and the page, each owned by its component", () => {
     const out = buildRegistry(items, { baseUrl: BASE }).public;
     const llms = out.get("llms.txt")!;
-    expect(llms).toContain('  - Defaults: variant="divided"; multiple=false; keepMounted=false;');
+    expect(llms).toContain(
+      '  - Defaults: variant="divided"; multiple=false; defaultValue=[]; keepMounted=false;',
+    );
     expect(llms).toContain(
       '; sideOffset=4; DropdownMenuSubContent: side="right"; DropdownMenuSubContent: sideOffset=2;',
     );
@@ -651,8 +655,18 @@ describe("the real registry (intent: every item carries 2-6 examples for a compo
       ["planner-screen", "timeZone", "the visitor's"],
       ["sign-screen", "status", "from the signers"],
       ["sign-screen", "today", "the visitor's date"],
+      ["report-screen", "defaultPeriod", "the last period that is in"],
       ["order-screen", "now", "the visitor's date and time"],
       ["order-screen", "timeZone", "the visitor's"],
+      ["cut-in", "defaultPosition", "the end of the call, or halfway along the answer"],
+      ["split-payment", "total", "the sum of lines"],
+      ["second-knock", "defaultValue", "now"],
+      ["second-knock", "now", "the clock, by the minute"],
+      ["second-knock", "timeZone", "the reader's own"],
+      ["second-knock", "grouped", "true above 40 messages"],
+      ["second-knock", "renderBody", "its body as code"],
+      ["split-payment", "defaultValue", "even shares within the limits"],
+      ["split-payment", "step", "a round amount of at most a hundredth of the total"],
     ];
     for (const [id, prop, expected] of computed) {
       const item = items.find((i) => i.manifest.id === id);

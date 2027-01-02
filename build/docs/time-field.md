@@ -2,7 +2,7 @@
 
 > A time of day you can type or pick: 930 becomes 09:30, the list steps by 15 minutes unless you set step, and the clock is 12-hour or 24-hour by locale.
 
-Item `time-field` · component · category `forms` · free (MIT)
+Item `time-field`, kind component, category `forms`, free (MIT).
 
 ## When to use
 
@@ -200,6 +200,8 @@ export function Example() {
 | `step` | `number` | `15` | Minutes between the times in the list. Typed times need not sit on a step. |
 | `locale` | `string` | `the runtime's locale` | BCP 47 tag that decides 12-hour or 24-hour writing and the digits. |
 | `hourCycle` | `12 \| 24` | `the locale's clock` | Forces a 12-hour or 24-hour clock instead of following the locale. |
+| `placeholder` | `string` | `"9:30 AM" or "09:30"` | Text shown while the field is empty. The default follows the clock. |
+| `labels` | `Partial<TimeFieldLabels>` |  | The words of its own, for another language: showTimes (name of the button), noMatch (in the empty list) and notATime(example) (the error for typed text). Left out, a word is English, such as "No matching time." Times follow locale. |
 | `open` | `boolean` |  | Controlled state of the list. Pair with onOpenChange. |
 | `defaultOpen` | `boolean` | `false` | Initial state of the list when uncontrolled. |
 | `onOpenChange` | `(open: boolean) => void` |  | Called when the list opens or closes. |

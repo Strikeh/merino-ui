@@ -54,20 +54,22 @@ describe("interaction", () => {
       expect(container.querySelector(`[data-slot="list-item-${part}"]`)).toBeNull();
   });
 
-  it("draws a card edge for outline and none for plain", () => {
+  // Intent: the soft style draws no line around a list; the outline one keeps an edge that a system
+  // asking for more contrast or its own colours can paint.
+  it("keeps an unseen edge for outline and none for plain", () => {
     const { container, rerender } = render(
       <List>
         <ListItem title="Ana Verbeke" />
       </List>,
     );
     const root = () => container.querySelector<HTMLElement>('[data-slot="list"]');
-    expect(root()?.className).toContain("border-border");
+    expect(root()?.className).toContain("border-(--merino-control-edge)");
     rerender(
       <List variant="plain">
         <ListItem title="Ana Verbeke" />
       </List>,
     );
-    expect(root()?.className).not.toContain("border-border");
+    expect(root()?.className).not.toContain("border-(--merino-control-edge)");
     expect(root()?.dataset["variant"]).toBe("plain");
   });
 });

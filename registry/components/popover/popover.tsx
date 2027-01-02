@@ -1,8 +1,17 @@
 "use client";
 
-import type { ComponentProps, CSSProperties, ReactNode, Ref } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useState,
+  type ComponentProps,
+  type CSSProperties,
+  type ReactNode,
+  type Ref,
+} from "react";
 import { Popover as BasePopover } from "@base-ui/react/popover";
-import { cn } from "@merino-ui/core";
+import { cn, takeOpenerSurface } from "@merino-ui/core";
 
 export type PopoverSize = "sm" | "md" | "lg";
 export type PopoverSide = "top" | "right" | "bottom" | "left";
@@ -19,6 +28,12 @@ export interface PopoverProps {
   children?: ReactNode;
 }
 
+/**
+ * Controls that share the root hand the popup over while it stays open, and only this says which
+ * one has it now. Kept through the close, so a leaving popup keeps its surface.
+ */
+const OpenerContext = createContext<Element | undefined>(undefined);
+
 /** State holder for a popover; it renders no element. Compose it with the parts below. */
 export function Popover({
   open,
@@ -27,15 +42,21 @@ export function Popover({
   modal = false,
   children,
 }: PopoverProps) {
+  const [opener, setOpener] = useState<Element>();
   return (
-    <BasePopover.Root
-      open={open}
-      defaultOpen={defaultOpen}
-      modal={modal}
-      onOpenChange={onOpenChange ? (next) => onOpenChange(next) : undefined}
-    >
-      {children}
-    </BasePopover.Root>
+    <OpenerContext value={opener}>
+      <BasePopover.Root
+        open={open}
+        defaultOpen={defaultOpen}
+        modal={modal}
+        onOpenChange={(next, details) => {
+          if (next) setOpener(details.trigger);
+          onOpenChange?.(next);
+        }}
+      >
+        {children}
+      </BasePopover.Root>
+    </OpenerContext>
   );
 }
 
@@ -93,9 +114,16 @@ export function PopoverContent({
   ref,
   ...props
 }: PopoverContentProps) {
+  const opener = useContext(OpenerContext);
+  // Stable until the opener changes: a new ref makes Base UI attach its positioner again.
+  const surface = useCallback(
+    (positioner: HTMLDivElement | null) => takeOpenerSurface(positioner, opener),
+    [opener],
+  );
   return (
     <BasePopover.Portal container={container}>
       <BasePopover.Positioner
+        ref={surface}
         data-slot="popover-positioner"
         side={side}
         align={align}
@@ -106,6 +134,7 @@ export function PopoverContent({
         <BasePopover.Popup
           ref={ref}
           data-slot="popover"
+          data-pane="float"
           data-size={size}
           className={cn(
             "relative flex max-w-[calc(100vw-1rem)] origin-(--transform-origin) flex-col gap-(--merino-gap-inline) rounded-overlay border border-(--merino-overlay-border) bg-surface-overlay p-4 text-ui-base text-fg shadow-(--merino-dialog-shadow)",
@@ -128,7 +157,7 @@ export function PopoverContent({
             >
               <span
                 aria-hidden="true"
-                className="block size-2.5 [rotate:45deg] rounded-tl-[2px] border-t border-l border-(--merino-overlay-border) bg-surface-overlay in-data-[side=top]:[rotate:225deg] in-data-[side=left]:[rotate:135deg] in-data-[side=right]:[rotate:-45deg]"
+                className="block size-2.5 [rotate:45deg] rounded-tl-[2px] border-t border-l border-(--merino-overlay-border) bg-surface-overlay shadow-[-1px_-1px_1px_0_var(--merino-hairline)] in-data-[side=top]:[rotate:225deg] in-data-[side=left]:[rotate:135deg] in-data-[side=right]:[rotate:-45deg]"
               />
             </BasePopover.Arrow>
           ) : null}
@@ -155,7 +184,7 @@ export function PopoverTitle({ className, ref, ...props }: PopoverTitleProps) {
       ref={ref}
       data-slot="popover-title"
       className={cn(
-        "text-ui-base leading-ui-title font-(--merino-weight-title) tracking-ui-title",
+        "font-display text-ui-base leading-ui-title font-(--merino-weight-title) tracking-ui-title",
         className,
       )}
       {...props}

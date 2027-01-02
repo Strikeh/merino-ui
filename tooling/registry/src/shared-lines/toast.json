@@ -1,1 +1,6 @@
-["{ press: \"Tab\", expectFocus: \"button\" },", "const toast = useToast();"]
+[
+  "{ press: \"Tab\", expectFocus: \"button\" },",
+  "const toast = useToast();",
+  "onChange: (prop: string, value: string) => void;",
+  "new Promise<void>((resolve, reject) => {"
+]

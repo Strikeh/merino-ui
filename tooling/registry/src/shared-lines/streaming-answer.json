@@ -3,5 +3,8 @@
   "aria-relevant=\"additions\"",
   "onRetry={() => undefined}",
   ".filter((part) => part.trim() !== \"\")",
-  "<p key={index} className=\"whitespace-pre-wrap\">"
+  "<p key={index} className=\"whitespace-pre-wrap\">",
+  "copyFailed: \"Could not copy\",",
+  "copiedLabel={labels.copied}",
+  "failedLabel={labels.copyFailed}"
 ]

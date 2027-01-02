@@ -6,6 +6,7 @@
   "tier": "free",
   "kind": "component",
   "category": "navigation",
+  "buildsFor": [],
   "tags": ["scroll", "navigation", "progress"],
   "keywords": [
     "back to top",

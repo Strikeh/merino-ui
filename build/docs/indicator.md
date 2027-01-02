@@ -2,7 +2,7 @@
 
 > A count or dot pinned to a corner of an avatar, icon or button, with text for screen readers.
 
-Item `indicator` · component · category `data-display` · free (MIT)
+Item `indicator`, kind component, category `data-display`, free (MIT).
 
 ## When to use
 
@@ -63,7 +63,7 @@ export function Example() {
       <Indicator label="New replies">
         <button
           type="button"
-          className="inline-flex h-9 items-center rounded-button border border-border bg-surface px-3 text-ui-sm text-fg pointer-coarse:min-h-(--merino-hit-min)"
+          className="inline-flex h-9 items-center rounded-button border border-(--merino-control-edge) bg-fill px-3 text-ui-sm text-fg pointer-coarse:min-h-(--merino-hit-min)"
         >
           Comments
         </button>
@@ -103,7 +103,7 @@ export function Example() {
           >
             <a
               href={`#${queue.name.toLowerCase().replace(" ", "-")}`}
-              className="inline-flex h-9 items-center rounded-button border border-border bg-surface px-3 text-ui-sm text-fg pointer-coarse:min-h-(--merino-hit-min)"
+              className="inline-flex h-9 items-center rounded-button border border-(--merino-control-edge) bg-fill px-3 text-ui-sm text-fg pointer-coarse:min-h-(--merino-hit-min)"
             >
               {queue.name}
             </a>
@@ -183,7 +183,7 @@ export function Example() {
       </Indicator>
       <button
         type="button"
-        className="inline-flex h-9 items-center rounded-button border border-border bg-surface px-3 text-ui-sm text-fg hover:bg-surface-hover pointer-coarse:min-h-(--merino-hit-min)"
+        className="inline-flex h-9 items-center rounded-button border border-(--merino-control-edge) bg-fill px-3 text-ui-sm text-fg hover:bg-fill-hover pointer-coarse:min-h-(--merino-hit-min)"
         onClick={() => setUnread((count) => count + 1)}
       >
         Receive a notification

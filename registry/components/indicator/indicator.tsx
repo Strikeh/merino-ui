@@ -130,11 +130,11 @@ export function Indicator({
                     data-slot="indicator-badge"
                     data-kind={text === null ? "dot" : "count"}
                     className={cn(
-                      "inline-flex shrink-0 items-center justify-center rounded-full ring-2 ring-bg tabular-nums",
+                      "inline-flex shrink-0 items-center justify-center ring-2 ring-(--merino-glass-stuck,var(--merino-bg)) tabular-nums",
                       text === null
-                        ? cn("size-2.5", dotToneClass[tone])
+                        ? cn("size-2.5 rounded-full", dotToneClass[tone])
                         : cn(
-                            "h-5 min-w-5 px-1.5 text-ui-xs leading-none font-(--merino-weight-medium)",
+                            "h-5 min-w-5 rounded-round px-1.5 text-ui-xs leading-none font-(--merino-weight-medium)",
                             toneClass[tone],
                           ),
                     )}

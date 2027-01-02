@@ -1,0 +1,1 @@
+["aria-label=\"Drawing tools\"", "await userEvent.tab({ shift: true });"]

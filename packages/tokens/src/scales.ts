@@ -197,7 +197,7 @@ export interface Accent {
   kind: AccentKind;
 }
 
-/** Named accents, in the order pickers show them. `neutral` is shown as Default. */
+/** Named accents, in the order pickers show them. `neutral` is the library's default. */
 export const accentPresets = {
   neutral: { hue: null, kind: "ink" },
   azure: { hue: 214, kind: "deep" },

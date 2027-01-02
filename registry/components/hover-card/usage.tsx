@@ -10,7 +10,7 @@ export function Mention() {
         </HoverCardTrigger>
         <HoverCardContent>
           <p className="font-(--merino-weight-medium)">Mara Lindqvist</p>
-          <p className="text-ui-sm text-fg-muted">Design lead · Ghent · joined 2021</p>
+          <p className="text-ui-sm text-fg-muted">Design lead in Ghent since 2021</p>
         </HoverCardContent>
       </HoverCard>
       .

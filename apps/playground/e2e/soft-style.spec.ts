@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
-import { openItem, settled, themes } from "./helpers";
+import { controlLine, openItem, settled, themes } from "./helpers";
 
 // Intent: "Every control without an outline draws a transparent border" for Windows high contrast mode,
 // and "full outlines return when a system asks for more contrast" (docs/tokens.md, The soft style).
@@ -61,6 +61,13 @@ const controls = [
     name: "a page number",
     selector: '[data-slot="pagination"] a:not([aria-current])',
   },
+  // Intent: "menus and dialogs lose their outline", "tables lose the outer box line" and code sits on the
+  // soft fill (the approved soft style).
+  { item: "table", name: "a table's box", selector: '[data-slot="table"]' },
+  { item: "code-block", name: "a code block", selector: '[data-slot="code-block"]' },
+  { item: "dropdown-menu", name: "a menu", selector: '[data-slot="dropdown-menu"]', open: true },
+  { item: "dialog", name: "a dialog", selector: '[data-slot="dialog"]', open: true },
+  { item: "popover", name: "a popover", selector: '[data-slot="popover"]', open: true },
 ];
 
 interface Chosen {
@@ -209,10 +216,22 @@ const edge = (control: Locator, pseudo?: string) =>
 
 const unseen = "rgba(0, 0, 0, 0)";
 
-for (const { item, name, selector, pseudo } of controls) {
+const openers: Record<string, string> = {
+  "dropdown-menu": "dropdown-menu-trigger",
+  dialog: "dialog-trigger",
+  popover: "popover-trigger",
+};
+
+async function openControl(page: Page, item: string, open: boolean | undefined, theme?: string) {
+  await openItem(page, item, { theme });
+  await settled(page);
+  if (open) await slot(page, openers[item]!).click();
+  await settled(page);
+}
+
+for (const { item, name, selector, pseudo, open } of controls) {
   test(`${name} has no outline, and forced colours give it one`, async ({ page }) => {
-    await openItem(page, item);
-    await settled(page);
+    await openControl(page, item, open);
     const control = page.locator(selector).first();
     // A field may show its own edge at rest; the others must not.
     if (item !== "text-field") expect((await edge(control, pseudo)).color).toBe(unseen);
@@ -223,17 +242,13 @@ for (const { item, name, selector, pseudo } of controls) {
   });
 }
 
-// neutral-550 on light and neutral-500 on dark, the colour of --merino-border-control.
-const controlLine = { light: "oklch(0.59 0.012 255)", dark: "oklch(0.64 0.011 255)" };
-
 for (const theme of themes) {
-  for (const { item, name, selector, pseudo } of controls.filter(
+  for (const { item, name, selector, pseudo, open } of controls.filter(
     (control) => control.name !== "a switch's dot",
   )) {
     test(`${name} gets a full outline for more contrast, ${theme}`, async ({ page }) => {
       await page.emulateMedia({ contrast: "more" });
-      await openItem(page, item, { theme });
-      await settled(page);
+      await openControl(page, item, open, theme);
       expect((await edge(page.locator(selector).first(), pseudo)).color).toBe(controlLine[theme]);
     });
   }

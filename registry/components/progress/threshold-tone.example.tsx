@@ -16,7 +16,7 @@ export function Example() {
       <Progress label="API quota" value={percent} tone={toneFor(percent)} showValue />
       <button
         type="button"
-        className="inline-flex h-9 w-fit items-center rounded-button border border-border bg-surface px-3 text-ui-base text-fg hover:bg-surface-hover pointer-coarse:min-h-(--merino-hit-min)"
+        className="inline-flex h-9 w-fit items-center rounded-button border border-(--merino-control-edge) bg-fill px-3 text-ui-base text-fg hover:bg-fill-hover pointer-coarse:min-h-(--merino-hit-min)"
         onClick={() => setPercent((p) => (p >= 100 ? 55 : Math.min(100, p + 15)))}
       >
         Simulate 15% more usage

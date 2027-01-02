@@ -10,3 +10,17 @@ afterEach(cleanup);
 // before any test, as fake timers replace the global one and would never let it run.
 const turn = globalThis.setImmediate;
 beforeEach(() => new Promise<void>((resolve) => void turn(resolve)));
+
+// jsdom refuses a whole stylesheet over an empty custom property such as "--a: ;", which browsers accept
+// and CodeMirror's own styles hold. Only those are taken out, so any other unreadable style still says so.
+if (typeof HTMLStyleElement !== "undefined") {
+  Object.defineProperty(HTMLStyleElement.prototype, "textContent", {
+    configurable: true,
+    get(this: HTMLStyleElement) {
+      return Reflect.get(Node.prototype, "textContent", this) as string;
+    },
+    set(this: HTMLStyleElement, value: string) {
+      Reflect.set(Node.prototype, "textContent", value.replace(/--[\w-]+:\s*;/g, ""), this);
+    },
+  });
+}

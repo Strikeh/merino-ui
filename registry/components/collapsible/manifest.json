@@ -6,6 +6,7 @@
   "tier": "free",
   "kind": "component",
   "category": "disclosure",
+  "buildsFor": [],
   "tags": ["collapsible", "disclosure", "expand", "fold"],
   "keywords": [
     "collapse",
@@ -52,6 +53,11 @@
       "title": "Found by page search",
       "note": "hiddenUntilFound lets the browser's find-in-page open the closed panel.",
       "demo": "find-in-page.example.tsx"
+    },
+    {
+      "title": "Swap",
+      "note": "swapGroup and data-handover let one part close as the other opens, so what is below stays where it is.",
+      "demo": "swap.example.tsx"
     }
   ],
   "related": ["accordion", "tabs", "card"],
@@ -101,6 +107,11 @@
       "notes": "CollapsiblePanel: lines of text that stay in view while closed; the last one ends in an ellipsis. Without it a closed panel folds away whole."
     },
     {
+      "name": "swapGroup",
+      "type": "string",
+      "notes": "CollapsiblePanel: a selector for an element above panels that open in each other's place. Give the one that closes for another data-handover, and it goes on the time and height of the one that opens. The Swap example shows two."
+    },
+    {
       "name": "render",
       "type": "ReactElement | (props, state) => ReactElement",
       "notes": "CollapsibleTrigger: your own control, such as <Button variant=\"link\" />. It brings its own look, so the chevron is left out."
@@ -137,7 +148,7 @@
     "With clampLines only the picture is cut: a screen reader reads the whole text while the panel is closed.",
     "Trigger text is the accessible name; keep it short and specific."
   ],
-  "motion": "The panel follows the fold-open recipe: its height (a grid row from 0fr to 1fr) and opacity animate over --merino-dur-base, and the chevron turns with --merino-spring-toggle. With reduced motion (system setting or data-motion=\"reduced\") the height changes at once and only the opacity fades. With clampLines the height folds from the last visible line and nothing fades; reduced motion jumps.",
+  "motion": "The panel opens over the opening time, longer for a tall one, while its content fades in and moves down into place, and the chevron turns with it; it closes faster, and a press halfway turns back from there. With reduced motion (system setting or data-motion=\"reduced\") the content fades in with the height already there, and the panel closes at once. With clampLines the height folds from the last visible line and nothing fades; reduced motion jumps.",
   "responsive": "Fills the width of its container; the panel's height follows its content at any width.",
   "notesForAI": [
     "Compose Collapsible, CollapsibleTrigger and CollapsiblePanel; one panel per Collapsible.",

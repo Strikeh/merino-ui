@@ -6,6 +6,7 @@
   "tier": "free",
   "kind": "component",
   "category": "actions",
+  "buildsFor": [],
   "tags": ["async", "loading", "feedback"],
   "keywords": [
     "async button",
@@ -52,7 +53,7 @@
       "demo": "progress.example.tsx"
     }
   ],
-  "related": ["button", "copy-button", "toast"],
+  "related": ["button", "copy-button", "latch-button"],
   "settings": [
     {
       "prop": "variant",

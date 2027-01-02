@@ -6,6 +6,7 @@
   "tier": "free",
   "kind": "component",
   "category": "feedback",
+  "buildsFor": [],
   "tags": ["empty", "placeholder", "zero-state"],
   "keywords": ["no results", "no data", "blank slate", "zero state", "nothing here yet"],
   "dependencies": ["@base-ui/react"],

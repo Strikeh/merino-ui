@@ -2,7 +2,7 @@
 
 > A field shakes sideways once when its entry is rejected, so a failure is noticed without a pop-up.
 
-Item `error-nudge` · motion · category `motion` · free (MIT)
+Item `error-nudge`, kind motion, category `motion`, free (MIT).
 
 ## When to use
 
@@ -83,13 +83,13 @@ export function Example() {
           data-merino-nudge
           data-invalid={wrong ? "true" : undefined}
           aria-invalid={wrong}
-          className="h-8 rounded-[7px] border border-border-control bg-surface px-2 pointer-coarse:min-h-(--merino-hit-min)"
+          className="h-8 rounded-control border border-(--merino-field-border) bg-(--merino-field-bg) shadow-(--merino-field-shadow) px-2 pointer-coarse:min-h-(--merino-hit-min)"
         />
       </label>
       <p role="alert">{wrong ? "Wrong password." : ""}</p>
       <button
         type="submit"
-        className="h-8 rounded-[7px] border border-border-control bg-surface px-3 pointer-coarse:min-h-(--merino-hit-min)"
+        className="h-8 rounded-button border border-(--merino-control-edge) bg-fill px-3 pointer-coarse:min-h-(--merino-hit-min)"
       >
         Sign in
       </button>
@@ -114,7 +114,7 @@ export function Example() {
         data-invalid="true"
         aria-invalid="true"
         defaultValue="not-an-email"
-        className="h-8 rounded-[7px] border border-border-control bg-surface px-2 pointer-coarse:min-h-(--merino-hit-min)"
+        className="h-8 rounded-control border border-(--merino-field-border) bg-(--merino-field-bg) shadow-(--merino-field-shadow) px-2 pointer-coarse:min-h-(--merino-hit-min)"
       />
     </label>
   );
@@ -170,3 +170,4 @@ Items whose own motion follows this recipe. A link only: the recipe is not part 
 - [Number field](https://merino-ui.com/number-field/markdown) (`number-field`)
 - [Code field](https://merino-ui.com/code-field/markdown) (`code-field`)
 - `agent-steps`
+- `data-grid`

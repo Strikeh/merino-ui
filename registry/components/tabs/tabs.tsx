@@ -414,7 +414,7 @@ export function TabsList({
             <span
               data-slot="tabs-more-count"
               className={cn(
-                "rounded-full px-1.5 text-ui-xs tabular-nums",
+                "rounded-round px-1.5 text-ui-xs tabular-nums",
                 variant === "pill" ? "bg-fill-hover" : "bg-fill",
               )}
             >

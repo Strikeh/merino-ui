@@ -19,7 +19,7 @@ export function Example() {
   const [sort, setSort] = useState("newest");
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger className="inline-flex h-9 items-center rounded-button border border-border bg-surface px-3 text-ui-base text-fg hover:bg-surface-hover pointer-coarse:min-h-(--merino-hit-min)">
+      <DropdownMenuTrigger className="inline-flex h-9 items-center rounded-button border border-(--merino-control-edge) bg-fill px-3 text-ui-base text-fg hover:bg-fill-hover pointer-coarse:min-h-(--merino-hit-min)">
         Sort: {labels[sort]}
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">

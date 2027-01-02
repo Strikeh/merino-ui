@@ -2,7 +2,7 @@
 
 > An answer that arrives piece by piece, with its status, a calm caret, and Copy and Try again.
 
-Item `streaming-answer` · component · category `ai` · free (MIT)
+Item `streaming-answer`, kind component, category `ai`, free (MIT).
 
 ## When to use
 
@@ -200,6 +200,7 @@ export function Example() {
 | `onRetry` | `() => void` |  | Shows Try again once the answer is done, stopped or failed. |
 | `actions` | `ReactNode` |  | More controls after Copy and Try again. |
 | `statusLabels` | `Partial<Record<AnswerStatus, string>>` |  | The words for each status, for another language. |
+| `labels` | `Partial<StreamingAnswerLabels>` |  | The words of the two buttons, for another language: retry, copy, copied and copyFailed. Left out, a word is English: "Try again", "Copy", "Copied" and "Could not copy". |
 | `className` | `string` |  | Merged last onto the root element. |
 | `style` | `CSSProperties` |  | Applied to the root element. |
 | `ref` | `Ref<HTMLDivElement>` |  | React 19 ref prop; points at the root element. |

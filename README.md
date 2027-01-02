@@ -23,7 +23,7 @@
   <a href="#install"><img alt="shadcn registry @merino-ui" src="https://img.shields.io/badge/shadcn-%40merino--ui-017f93?style=flat-square" /></a>
   <img alt="React 19" src="https://img.shields.io/badge/React-19-017f93?style=flat-square" />
   <img alt="Tailwind CSS v4" src="https://img.shields.io/badge/Tailwind_CSS-v4-017f93?style=flat-square" />
-  <a href="#components"><img alt="80 free components" src="https://img.shields.io/badge/free_components-80-017f93?style=flat-square" /></a>
+  <a href="#components"><img alt="83 free components" src="https://img.shields.io/badge/free_components-83-017f93?style=flat-square" /></a>
   <a href="https://github.com/Strikeh/merino-ui/actions/workflows/ci.yml"><img alt="Checks on main" src="https://img.shields.io/github/actions/workflow/status/Strikeh/merino-ui/ci.yml?branch=main&style=flat-square&label=checks" /></a>
 </p>
 
@@ -42,7 +42,7 @@
 </p>
 
 **Merino UI is a library of React components for people who build with an AI agent and for people who
-type every line themselves.** 80 components and 17 motion recipes are free
+type every line themselves.** 83 components and 17 motion recipes are free
 under the MIT licence. They are built on [Base UI](https://base-ui.com) and Tailwind CSS v4, come in
 light and dark, and share one set of spacing, states and motion, so a page made from ten of them
 looks like one design. The shadcn CLI copies the source into your project.
@@ -287,7 +287,7 @@ CLI and OpenCode look for skills. Any other agent can read the same facts from p
 
 ## Components
 
-80 free components and 17 motion recipes. Install one by its name:
+83 free components and 17 motion recipes. Install one by its name:
 `npx shadcn@latest add @merino-ui/<name>`.
 
 <details>
@@ -374,13 +374,14 @@ CLI and OpenCode look for skills. Any other agent can read the same facts from p
 </details>
 
 <details>
-<summary><b>Forms</b> (18)</summary>
+<summary><b>Forms</b> (19)</summary>
 <br>
 <table>
 <tr><th align="left">Name</th><th align="left">What it is</th><th align="left">Install name</th></tr>
 <tr><td><a href="https://merino-ui.com/calendar"><b>Calendar</b></a></td><td>A month grid for picking one date, with arrow, Page Up, Page Down, Home and End keys, min, max and disabled days, and month names, digits and week start from the locale</td><td><code>@merino-ui/calendar</code></td></tr>
 <tr><td><a href="https://merino-ui.com/checkbox"><b>Checkbox</b></a></td><td>A box that is checked, unchecked or mixed, with optional label and description, plus a group that collects a list of values</td><td><code>@merino-ui/checkbox</code></td></tr>
 <tr><td><a href="https://merino-ui.com/choice-cards"><b>Choice cards</b></a></td><td>A radio or checkbox group drawn as cards, each with a title, a hint and an optional price</td><td><code>@merino-ui/choice-cards</code></td></tr>
+<tr><td><a href="https://merino-ui.com/code-editor"><b>Code editor</b></a></td><td>A text box that colours code as people type, with places to fill in, Tab that indents without trapping the keyboard, line numbers and Copy</td><td><code>@merino-ui/code-editor</code></td></tr>
 <tr><td><a href="https://merino-ui.com/code-field"><b>Code field</b></a></td><td>A one-time code input with one box per character; pasting a whole code fills every box</td><td><code>@merino-ui/code-field</code></td></tr>
 <tr><td><a href="https://merino-ui.com/combobox"><b>Combobox</b></a></td><td>A text input that filters a list of options as you type and lets you pick one, with label, empty state, help text and error message</td><td><code>@merino-ui/combobox</code></td></tr>
 <tr><td><a href="https://merino-ui.com/date-picker"><b>Date picker</b></a></td><td>A text field that reads a date typed in the locale's order, with a calendar button that opens Calendar in a popover and optional quick chips such as Today and Next Monday</td><td><code>@merino-ui/date-picker</code></td></tr>
@@ -400,13 +401,14 @@ CLI and OpenCode look for skills. Any other agent can read the same facts from p
 </details>
 
 <details>
-<summary><b>Layout</b> (4)</summary>
+<summary><b>Layout</b> (5)</summary>
 <br>
 <table>
 <tr><th align="left">Name</th><th align="left">What it is</th><th align="left">Install name</th></tr>
+<tr><td><a href="https://merino-ui.com/backdrop"><b>Backdrop</b></a></td><td>A picture with a readable glass panel on it: blur, three strengths, and a solid fallback where glass would be hard to read</td><td><code>@merino-ui/backdrop</code></td></tr>
 <tr><td><a href="https://merino-ui.com/card"><b>Card</b></a></td><td>A surface that groups related content: header, photo, content and footer parts, words and chips on a photo, facts, progress, three looks, link or button behaviour and a link that the whole card follows</td><td><code>@merino-ui/card</code></td></tr>
 <tr><td><a href="https://merino-ui.com/resizable-panels"><b>Resizable panels</b></a></td><td>Two or more panels side by side or stacked, with handles you drag or move with the arrow keys</td><td><code>@merino-ui/resizable-panels</code></td></tr>
-<tr><td><a href="https://merino-ui.com/scroll-area"><b>Scroll area</b></a></td><td>A region that scrolls natively, with a thin scrollbar that appears on use and faded edges where there is more to see</td><td><code>@merino-ui/scroll-area</code></td></tr>
+<tr><td><a href="https://merino-ui.com/scroll-area"><b>Scroll area</b></a></td><td>A box that scrolls the browser's own way under a slim scrollbar with a thumb you can drag, and fades softly where there is more to see</td><td><code>@merino-ui/scroll-area</code></td></tr>
 <tr><td><a href="https://merino-ui.com/separator"><b>Separator</b></a></td><td>A hairline that divides content, horizontal or vertical, with an optional label such as &quot;or continue with email&quot;</td><td><code>@merino-ui/separator</code></td></tr>
 </table>
 </details>
@@ -419,7 +421,7 @@ CLI and OpenCode look for skills. Any other agent can read the same facts from p
 <tr><td><a href="https://merino-ui.com/back-to-top"><b>Back to top</b></a></td><td>A round button that returns a page or a scroll container to its top; its edge is a ring that fills as you scroll and closes at the end</td><td><code>@merino-ui/back-to-top</code></td></tr>
 <tr><td><a href="https://merino-ui.com/breadcrumb"><b>Breadcrumb</b></a></td><td>Shows where the current page sits in a hierarchy as a trail of links, and folds the middle of a long trail into a menu</td><td><code>@merino-ui/breadcrumb</code></td></tr>
 <tr><td><a href="https://merino-ui.com/navigation-menu"><b>Navigation menu</b></a></td><td>A row of links and buttons for a site's main navigation, where a button opens a panel of links that each carry a short description</td><td><code>@merino-ui/navigation-menu</code></td></tr>
-<tr><td><a href="https://merino-ui.com/on-this-page"><b>On this page</b></a></td><td>A list of a page's headings that marks the section in view and glides a 2 px bar to it as the page scrolls</td><td><code>@merino-ui/on-this-page</code></td></tr>
+<tr><td><a href="https://merino-ui.com/on-this-page"><b>On this page</b></a></td><td>A list of a page's headings that marks the section in view and glides a 2 px line to it as the page scrolls, bending in beside sub-headings</td><td><code>@merino-ui/on-this-page</code></td></tr>
 <tr><td><a href="https://merino-ui.com/pagination"><b>Pagination</b></a></td><td>Page navigation with previous and next, numbered pages and ellipses that keep the same width while you page</td><td><code>@merino-ui/pagination</code></td></tr>
 <tr><td><a href="https://merino-ui.com/tabs"><b>Tabs</b></a></td><td>Switches between related panels of content with an underline or pill list, a sliding indicator, arrow key navigation, horizontal or vertical layout and an optional More menu that holds the tabs without room</td><td><code>@merino-ui/tabs</code></td></tr>
 </table>
@@ -442,10 +444,11 @@ CLI and OpenCode look for skills. Any other agent can read the same facts from p
 </details>
 
 <details>
-<summary><b>Signature</b> (1)</summary>
+<summary><b>Signature</b> (2)</summary>
 <br>
 <table>
 <tr><th align="left">Name</th><th align="left">What it is</th><th align="left">Install name</th></tr>
+<tr><td><a href="https://merino-ui.com/beam"><b>Beam</b></a></td><td>Lines between any elements you place yourself, with a light that runs along them, round every element it reaches and on along the next line</td><td><code>@merino-ui/beam</code></td></tr>
 <tr><td><a href="https://merino-ui.com/short-read"><b>Short read</b></a></td><td>Text as long as the reader's time: a slider shows the marked sentences that fit, and the words that stay glide to their new place</td><td><code>@merino-ui/short-read</code></td></tr>
 </table>
 </details>
@@ -477,14 +480,14 @@ CLI and OpenCode look for skills. Any other agent can read the same facts from p
 
 ## Merino UI Pro
 
-59 more components, 27 blocks, 16 whole screens and 8 motion
+68 more components, 31 blocks, 18 whole screens and 8 motion
 recipes, among them the pieces marked Pro above. Each has a page with a
 [live preview](https://merino-ui.com/items?tier=pro). Pro has its [own licence](https://merino-ui.com/licence), and its source
 is not in this repository.
 
 ## What is in this repository
 
-The free set as of release **0.9.0**: its source, tests and the built registry. The
+The free set as of release **0.10.0**: its source, tests and the built registry. The
 [changelog](CHANGELOG.md) says what changed.
 
 | Path               | What it holds                                                     |

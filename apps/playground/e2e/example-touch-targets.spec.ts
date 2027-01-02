@@ -49,6 +49,9 @@ for (const { id, example } of drawnViews) {
     await openItem(page, id, { example });
     const low = new Set(tooLow(await drawnHeights(page)));
     const buttons = await page.locator(pressable).count();
+    // Each press loads the view anew, so a demo with 40 buttons takes half the usual limit on a quiet
+    // computer and all of it on a busy one. The limit grows with the presses instead.
+    test.setTimeout(test.info().timeout + buttons * 1_500);
     for (let at = 0; at < buttons; at += 1) {
       // A view that remembers a press, such as a closed banner, has to come back as it first was.
       await page.evaluate(() => localStorage.clear());

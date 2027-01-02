@@ -2,7 +2,7 @@
 
 > Each digit of a number rolls to its new value, so a changing count reads as a change and not a flicker.
 
-Item `number-tick` · motion · category `motion` · free (MIT)
+Item `number-tick`, kind motion, category `motion`, free (MIT).
 
 ## When to use
 
@@ -70,7 +70,7 @@ export function Example() {
     <div className="flex items-center gap-3 text-ui-sm">
       <button
         type="button"
-        className="h-8 rounded-[7px] border border-border-control bg-surface px-3 pointer-coarse:min-h-(--merino-hit-min)"
+        className="h-8 rounded-button border border-(--merino-control-edge) bg-fill px-3 pointer-coarse:min-h-(--merino-hit-min)"
         onClick={() => setSeats((n) => n + 1)}
       >
         Add seat
@@ -152,3 +152,5 @@ Items whose own motion follows this recipe. A link only: the recipe is not part 
 - `trend-card`
 - [Stat](https://merino-ui.com/stat/markdown) (`stat`)
 - `pricing-table`
+- `logbook`
+- `data-grid`

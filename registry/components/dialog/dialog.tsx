@@ -3,7 +3,7 @@
 import { createContext, useContext } from "react";
 import type { ComponentProps, CSSProperties, ReactNode, Ref } from "react";
 import { Dialog as BaseDialog } from "@base-ui/react/dialog";
-import { cn } from "@merino-ui/core";
+import { cn, takeOpenerSurface } from "@merino-ui/core";
 
 export type DialogSize = "sm" | "md" | "lg";
 
@@ -59,6 +59,8 @@ export interface DialogContentProps extends Omit<
   size?: DialogSize;
   /** Shows the close button in the corner. Defaults to true. */
   showClose?: boolean;
+  /** Name of the close button in the corner. Defaults to "Close". */
+  closeLabel?: string;
   /** Where the dialog mounts. Pass an element inside a themed subtree to inherit its theme. */
   container?: ComponentProps<typeof BaseDialog.Portal>["container"];
   className?: string;
@@ -75,6 +77,7 @@ const sizeClass: Record<DialogSize, string> = {
 export function DialogContent({
   size = "md",
   showClose = true,
+  closeLabel = "Close",
   container,
   className,
   children,
@@ -95,6 +98,7 @@ export function DialogContent({
         />
       ) : null}
       <BaseDialog.Viewport
+        ref={takeOpenerSurface}
         data-slot="dialog-viewport"
         // Without a backdrop the viewport still spans the window, so it lets presses through.
         className={cn(
@@ -105,6 +109,7 @@ export function DialogContent({
         <BaseDialog.Popup
           ref={ref}
           data-slot="dialog"
+          data-pane="float"
           data-size={size}
           className={cn(
             "relative flex w-full flex-col gap-(--merino-gap-stack) rounded-overlay border border-(--merino-overlay-border) bg-surface-overlay p-(--merino-dialog-pad) text-fg shadow-(--merino-dialog-shadow)",
@@ -123,7 +128,7 @@ export function DialogContent({
           {showClose ? (
             <BaseDialog.Close
               data-slot="dialog-close-icon"
-              aria-label="Close"
+              aria-label={closeLabel}
               className={cn(
                 "absolute end-3 top-3 inline-flex size-(--merino-control-h-sm) cursor-pointer items-center justify-center rounded-button text-fg-muted",
                 "transition-colors duration-(--merino-dur-fast) ease-(--merino-ease-standard) hover:bg-surface-hover hover:text-fg active:bg-surface-active",
@@ -165,7 +170,7 @@ export function DialogTitle({ className, ref, ...props }: DialogTitleProps) {
       ref={ref}
       data-slot="dialog-title"
       className={cn(
-        "pe-8 text-ui-lg leading-ui-title font-(--merino-weight-title) tracking-ui-title",
+        "font-display pe-8 text-ui-lg leading-ui-title font-(--merino-weight-title) tracking-ui-title",
         className,
       )}
       {...props}

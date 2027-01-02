@@ -86,7 +86,7 @@ export function Demo() {
 
 export const themeProbe = {
   selector: '[data-slot="table-header"]',
-  hook: "--merino-surface-sunken",
+  hook: "--merino-surface",
   property: "background-color",
 };
 

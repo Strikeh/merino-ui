@@ -1,5 +1,11 @@
 [
+  "\"stroke-(--merino-danger-mark,var(--merino-danger))\",",
+  "\"stroke-(--merino-success-mark,var(--merino-success))\",",
+  "\"stroke-(--merino-warning-mark,var(--merino-warning))\",",
   "\"transition-[width] duration-(--merino-dur-base) ease-(--merino-ease-standard)\",",
   "/** Visible name. Without one, pass aria-label or aria-labelledby. */",
+  ": \"bg-(--merino-warning-mark,var(--merino-warning))\",",
+  "<div className=\"grid w-full max-w-md gap-6\">",
+  "className=\"stroke-track\"",
   "if (Number.isNaN(amount)) return 0;"
 ]

@@ -6,6 +6,7 @@
   "tier": "free",
   "kind": "component",
   "category": "forms",
+  "buildsFor": [],
   "tags": ["radio", "checkbox", "cards", "selection", "form"],
   "keywords": [
     "selectable cards",

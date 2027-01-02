@@ -2,7 +2,7 @@
 
 > One trigger that folds a single region open and closed, using the fold-open motion recipe.
 
-Item `collapsible` · component · category `disclosure` · free (MIT)
+Item `collapsible`, kind component, category `disclosure`, free (MIT).
 
 ## When to use
 
@@ -162,6 +162,50 @@ export function Example() {
 }
 ```
 
+### Swap
+
+swapGroup and data-handover let one part close as the other opens, so what is below stays where it is.
+
+```tsx
+"use client";
+
+import { useState } from "react";
+import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "@/components/merino-ui/collapsible";
+
+const parts = [
+  { id: "delivery", title: "Delivery", text: "Orders placed before noon leave the same day." },
+  { id: "returns", title: "Returns", text: "Send anything back within thirty days, unused." },
+];
+
+export function Example() {
+  const [open, setOpen] = useState<string | null>("delivery");
+  // Read while rendering, so the part that closes is marked in the change that opens the other one.
+  const [turn, setTurn] = useState({ now: open, before: open });
+  if (turn.now !== open) setTurn({ now: open, before: turn.now });
+  return (
+    <div data-swap-group="" className="flex w-full max-w-md flex-col [--merino-fold-handover:1]">
+      {parts.map((part) => (
+        <Collapsible
+          key={part.id}
+          open={open === part.id}
+          onOpenChange={(next) => setOpen(next ? part.id : null)}
+        >
+          <CollapsibleTrigger>{part.title}</CollapsibleTrigger>
+          <CollapsiblePanel
+            swapGroup="[data-swap-group]"
+            data-handover={
+              open !== null && open !== part.id && turn.before === part.id ? "" : undefined
+            }
+          >
+            <p className="pb-3">{part.text}</p>
+          </CollapsiblePanel>
+        </Collapsible>
+      ))}
+    </div>
+  );
+}
+```
+
 ## API
 
 | Name | Type | Default | Notes |
@@ -172,6 +216,7 @@ export function Example() {
 | `disabled` | `boolean` | `false` | Collapsible: ignores interaction. |
 | `hiddenUntilFound` | `boolean` | `false` | CollapsiblePanel: let the browser's page search open a closed panel. Has no effect with clampLines, whose text is already in the page. |
 | `clampLines` | `number` |  | CollapsiblePanel: lines of text that stay in view while closed; the last one ends in an ellipsis. Without it a closed panel folds away whole. |
+| `swapGroup` | `string` |  | CollapsiblePanel: a selector for an element above panels that open in each other's place. Give the one that closes for another data-handover, and it goes on the time and height of the one that opens. The Swap example shows two. |
 | `render` | `ReactElement \| (props, state) => ReactElement` |  | CollapsibleTrigger: your own control, such as <Button variant="link" />. It brings its own look, so the chevron is left out. |
 | `className` | `string` |  | Every part: merged last, so a Tailwind utility overrides the default. |
 | `style` | `CSSProperties` |  | Every part: applied to its element. |
@@ -193,7 +238,7 @@ export function Example() {
 
 ## Motion
 
-The panel follows the fold-open recipe: its height (a grid row from 0fr to 1fr) and opacity animate over --merino-dur-base, and the chevron turns with --merino-spring-toggle. With reduced motion (system setting or data-motion="reduced") the height changes at once and only the opacity fades. With clampLines the height folds from the last visible line and nothing fades; reduced motion jumps.
+The panel opens over the opening time, longer for a tall one, while its content fades in and moves down into place, and the chevron turns with it; it closes faster, and a press halfway turns back from there. With reduced motion (system setting or data-motion="reduced") the content fades in with the height already there, and the panel closes at once. With clampLines the height folds from the last visible line and nothing fades; reduced motion jumps.
 
 ## Responsive
 

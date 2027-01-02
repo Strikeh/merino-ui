@@ -2,7 +2,7 @@
 
 > A notice across the full width of the top of a page, with a tone, an optional action and a close button whose memory the caller decides.
 
-Item `banner` · component · category `feedback` · free (MIT)
+Item `banner`, kind component, category `feedback`, free (MIT).
 
 ## When to use
 
@@ -82,7 +82,7 @@ export function Example() {
       </Banner>
       <button
         type="button"
-        className="inline-flex h-9 w-fit items-center rounded-button border border-border bg-surface px-3 text-ui-base text-fg hover:bg-surface-hover pointer-coarse:min-h-(--merino-hit-min)"
+        className="inline-flex h-9 w-fit items-center rounded-button border border-(--merino-control-edge) bg-fill px-3 text-ui-base text-fg hover:bg-fill-hover pointer-coarse:min-h-(--merino-hit-min)"
         onClick={() => {
           window.localStorage.removeItem(STORAGE_KEY);
           setOpen(true);
@@ -124,14 +124,14 @@ import { Banner, BannerAction } from "@/components/merino-ui/banner";
 
 export function Example() {
   return (
-    <div className="w-full overflow-hidden rounded-card border border-border bg-surface">
+    <div className="w-full overflow-hidden rounded-card border border-hairline bg-surface">
       <Banner
         tone="neutral"
         action={<BannerAction href="#changelog">See what changed</BannerAction>}
       >
         Invoices can now be sent in French and Dutch.
       </Banner>
-      <header className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-b border-border px-4 py-3 text-ui-base">
+      <header className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-b border-hairline px-4 py-3 text-ui-base">
         <span className="font-(--merino-weight-title) text-fg">Northwind</span>
         <nav aria-label="Northwind" className="flex gap-4 text-ui-sm text-fg-muted">
           <a
@@ -187,7 +187,7 @@ export function Example() {
       </Banner>
       <button
         type="button"
-        className="inline-flex h-9 w-fit items-center rounded-button border border-border bg-surface px-3 text-ui-base text-fg hover:bg-surface-hover pointer-coarse:min-h-(--merino-hit-min)"
+        className="inline-flex h-9 w-fit items-center rounded-button border border-(--merino-control-edge) bg-fill px-3 text-ui-base text-fg hover:bg-fill-hover pointer-coarse:min-h-(--merino-hit-min)"
         onClick={() => setOnline((value) => !value)}
       >
         {online ? "Drop the connection" : "Restore the connection"}

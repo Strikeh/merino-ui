@@ -1,1 +1,5 @@
-["function subscribe(): () => void {"]
+[
+  "function subscribe(): () => void {",
+  "const set = document.documentElement.dataset[\"platform\"];",
+  "<span aria-hidden=\"true\">"
+]

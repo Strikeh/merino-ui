@@ -45,7 +45,10 @@ export function Play({
         <DrawerDescription>Narrow the project list by status and owner.</DrawerDescription>
         <ul className="grid gap-2 text-ui-base text-fg">
           {filters.map((filter) => (
-            <li key={filter} className="rounded-control border border-border px-3 py-2">
+            <li
+              key={filter}
+              className="rounded-control border border-(--merino-control-edge) bg-fill px-3 py-2"
+            >
               {filter}
             </li>
           ))}

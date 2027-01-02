@@ -53,9 +53,9 @@ export interface TimelineItemProps extends Omit<HTMLAttributes<HTMLLIElement>, "
 const dotClass: Record<TimelineTone, string> = {
   neutral: "bg-border-strong",
   accent: "bg-track-on",
-  success: "bg-success",
-  warning: "bg-warning",
-  danger: "bg-danger",
+  success: "bg-(--merino-success-mark,var(--merino-success))",
+  warning: "bg-(--merino-warning-mark,var(--merino-warning))",
+  danger: "bg-(--merino-danger-mark,var(--merino-danger))",
 };
 
 export function TimelineItem({
@@ -84,14 +84,17 @@ export function TimelineItem({
         {/* The rail runs from this dot down to the next event; the last event has none. */}
         <span
           data-slot="timeline-rail"
-          className="mt-1.5 w-px flex-1 bg-border group-last/timeline:hidden"
+          className="mt-1.5 w-px flex-1 bg-hairline group-last/timeline:hidden"
         />
       </span>
       <div
         data-slot="timeline-content"
         className="flex min-w-0 flex-col gap-0.5 pb-5 group-last/timeline:pb-0"
       >
-        <span data-slot="timeline-title" className="font-(--merino-weight-medium) text-fg">
+        <span
+          data-slot="timeline-title"
+          className="font-display font-(--merino-weight-medium) text-fg"
+        >
           {title}
         </span>
         {time ? (

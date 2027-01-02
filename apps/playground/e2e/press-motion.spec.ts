@@ -20,6 +20,11 @@ const presses: Record<string, { target: string; down: string; up: string }> = {
     down: "rest to 0.97, 120 ms",
     up: "0.97 to rest, 100 ms",
   },
+  "latch-button": {
+    target: '[data-slot="latch-button"]',
+    down: "rest to 0.97, 120 ms",
+    up: "0.97 to rest, 100 ms",
+  },
   toggle: {
     target: '[data-slot="toggle"]',
     down: "rest to 0.97, 120 ms",

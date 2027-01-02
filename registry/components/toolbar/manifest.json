@@ -6,6 +6,7 @@
   "tier": "free",
   "kind": "component",
   "category": "actions",
+  "buildsFor": [],
   "tags": ["toolbar", "button", "toggle", "group"],
   "keywords": ["toolbar", "formatting toolbar", "floating toolbar", "action bar", "editor toolbar"],
   "dependencies": ["@base-ui/react"],

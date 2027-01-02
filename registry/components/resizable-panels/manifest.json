@@ -6,6 +6,7 @@
   "tier": "free",
   "kind": "component",
   "category": "layout",
+  "buildsFor": [],
   "tags": ["resizable", "panels", "split", "layout", "slider"],
   "keywords": ["split pane", "resize", "splitter", "drag handle", "panel layout", "master detail"],
   "dependencies": ["@base-ui/react"],
@@ -81,6 +82,12 @@
       "type": "number",
       "default": "1",
       "notes": "ResizablePanels: percent moved by an arrow key. Page Up and Page Down move ten times as much."
+    },
+    {
+      "name": "handleLabel",
+      "type": "(before?: string, after?: string) => string",
+      "default": "\"Resize Files and Preview\", or \"Resize panels\" without labels",
+      "notes": "ResizablePanels: names each handle by the labels of the panels beside it, for another language."
     },
     {
       "name": "minSize",

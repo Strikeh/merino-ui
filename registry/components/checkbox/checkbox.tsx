@@ -57,13 +57,13 @@ export function Checkbox({
       }
       onCheckedChange={onCheckedChange ? (next) => onCheckedChange(next) : undefined}
       className={cn(
-        "relative inline-flex size-[18px] shrink-0 cursor-pointer items-center justify-center rounded-checkbox border border-border-control bg-(--merino-field-bg) text-accent-fg",
+        "relative inline-flex size-[18px] shrink-0 cursor-pointer items-center justify-center rounded-checkbox border border-border-control bg-fill text-accent-fg",
         "transition-[background-color,border-color,box-shadow,scale] duration-(--merino-dur-fast) ease-(--merino-ease-standard)",
         "hover:border-fg-subtle not-data-disabled:active:scale-(--merino-press-scale)",
         "data-checked:border-accent data-checked:bg-accent data-checked:hover:bg-accent-hover data-indeterminate:border-accent data-indeterminate:bg-accent data-indeterminate:hover:bg-accent-hover",
-        "data-[state=invalid]:border-danger",
+        "data-[state=invalid]:border-(--merino-danger-mark,var(--merino-danger))",
         "pointer-coarse:before:absolute pointer-coarse:before:-inset-3 pointer-coarse:before:content-['']",
-        "data-disabled:cursor-not-allowed data-disabled:border-border data-disabled:bg-fill data-disabled:text-fg-disabled",
+        "data-disabled:cursor-not-allowed data-disabled:border-hairline data-disabled:bg-fill data-disabled:text-fg-disabled",
         "data-disabled:data-checked:bg-surface-active data-disabled:data-indeterminate:bg-surface-active",
         className,
       )}
@@ -157,7 +157,7 @@ export function CheckboxGroup({
         <span
           id={legendId}
           data-slot="checkbox-group-legend"
-          className="text-(length:--merino-label-size) font-(--merino-label-weight) text-fg"
+          className="text-(length:--merino-label-size) font-(--merino-label-weight) text-fg font-(family-name:--merino-label-font) [text-transform:var(--merino-label-case)] tracking-(--merino-label-tracking)"
         >
           {legend}
         </span>

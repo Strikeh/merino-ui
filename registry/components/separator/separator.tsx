@@ -36,8 +36,8 @@ export function Separator({
         : { "aria-label": ariaLabel })}
       className={cn(
         "shrink-0",
-        vertical && "self-stretch w-px bg-border",
-        !vertical && !labelled && "h-px w-full bg-border",
+        vertical && "self-stretch w-px bg-hairline",
+        !vertical && !labelled && "h-px w-full bg-hairline",
         labelled && "flex w-full items-center gap-(--merino-gap-inline)",
         className,
       )}
@@ -45,7 +45,7 @@ export function Separator({
     >
       {labelled ? (
         <>
-          <span aria-hidden="true" data-slot="separator-line" className="h-px flex-1 bg-border" />
+          <span aria-hidden="true" data-slot="separator-line" className="h-px flex-1 bg-hairline" />
           <span
             aria-hidden="true"
             data-slot="separator-label"
@@ -53,7 +53,7 @@ export function Separator({
           >
             {label}
           </span>
-          <span aria-hidden="true" data-slot="separator-line" className="h-px flex-1 bg-border" />
+          <span aria-hidden="true" data-slot="separator-line" className="h-px flex-1 bg-hairline" />
         </>
       ) : null}
     </BaseSeparator>

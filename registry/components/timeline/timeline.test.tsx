@@ -48,7 +48,7 @@ describe("interaction", () => {
       </Timeline>,
     );
     const dot = container.querySelector('[data-slot="timeline-dot"]');
-    expect(dot?.className).toContain("bg-danger");
+    expect(dot?.className).toContain("bg-(--merino-danger-mark,var(--merino-danger))");
     expect(dot?.closest('[aria-hidden="true"]')).not.toBeNull();
     expect(container.querySelector('[data-slot="timeline-item"]')?.getAttribute("data-tone")).toBe(
       "danger",

@@ -24,7 +24,7 @@ export function Example() {
         value={query}
         onChange={(event) => setQuery(event.target.value)}
         placeholder="Try a customer name"
-        className="h-9 rounded-button border border-(--merino-control-edge) bg-(--merino-field-bg) shadow-(--merino-field-shadow) px-3 text-ui-base text-fg pointer-coarse:min-h-(--merino-hit-min)"
+        className="h-9 rounded-button border border-(--merino-field-border) bg-(--merino-field-bg) shadow-(--merino-field-shadow) px-3 text-ui-base text-fg pointer-coarse:min-h-(--merino-hit-min)"
       />
       {matches.length > 0 ? (
         <ul className="grid gap-1 text-ui-base text-fg">

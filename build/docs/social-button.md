@@ -2,7 +2,7 @@
 
 > Sign-in buttons for Google, Apple, Facebook, Microsoft, GitHub, X and Dribbble, in the words, colours and marks each of them publishes.
 
-Item `social-button` · component · category `actions` · free (MIT)
+Item `social-button`, kind component, category `actions`, free (MIT).
 
 ## When to use
 

@@ -4,7 +4,7 @@ const row = "flex items-center gap-3 px-4 font-medium";
 
 export function Cover() {
   return (
-    <Panel className="w-[272px] divide-y divide-border p-0">
+    <Panel className="w-[272px] divide-y divide-hairline p-0">
       <div className={`${row} h-11`}>
         <Icon name="file" className="text-fg-muted" />
         Offer.pdf

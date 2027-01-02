@@ -31,6 +31,7 @@ import {
   type HueStep,
 } from "./scales.js";
 import { primitivesFor, refsFor, resolveRef, themes, toSrgb, type Theme } from "./semantic.js";
+import type { Greys } from "./tint.js";
 
 /** A dark fill is lifted until it stands this far from the dark card. */
 const DARK_FILL_FLOOR = 2;
@@ -219,8 +220,8 @@ export function brandRule(input: string): Brand {
 }
 
 /** Every role on its kind's scale step, before the brand's own colours. */
-function stepColors(brand: Brand, theme: Theme): Record<string, Srgb> {
-  const primitives = { ...primitivesFor(null), accent: brand.scale };
+function stepColors(brand: Brand, theme: Theme, greys?: Greys): Record<string, Srgb> {
+  const primitives = { ...primitivesFor(null, greys), accent: brand.scale };
   return Object.fromEntries(
     refsFor(brand.kind).map(([token, light, dark]) => [
       token,
@@ -230,12 +231,15 @@ function stepColors(brand: Brand, theme: Theme): Record<string, Srgb> {
 }
 
 /** Every semantic colour of one theme as the browser draws it. */
-export function brandColors(brand: Brand, theme: Theme): Record<string, Srgb> {
+export function brandColors(brand: Brand, theme: Theme, greys?: Greys): Record<string, Srgb> {
   const own = Object.entries(brand.own[theme]).map(([token, value]) => [
     token,
     parseColor(value!)!.srgb,
   ]);
-  return { ...stepColors(brand, theme), ...(Object.fromEntries(own) as Record<string, Srgb>) };
+  return {
+    ...stepColors(brand, theme, greys),
+    ...(Object.fromEntries(own) as Record<string, Srgb>),
+  };
 }
 
 export const brandAccent = ({ hue, kind }: Brand): Accent => ({

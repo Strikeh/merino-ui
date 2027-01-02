@@ -9,7 +9,7 @@ const orders: { name: string; status: BadgeStatus; label: string }[] = [
 
 export function Cover() {
   return (
-    <Panel className="w-[288px] divide-y divide-border-subtle p-0">
+    <Panel className="w-[288px] divide-y divide-hairline p-0">
       {orders.map((order) => (
         <div key={order.name} className="flex h-12 items-center justify-between px-4 font-medium">
           {order.name}

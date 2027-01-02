@@ -2,7 +2,7 @@
 
 > A text field that reads a date typed in the locale's order, with a calendar button that opens Calendar in a popover and optional quick chips such as Today and Next Monday.
 
-Item `date-picker` · component · category `forms` · free (MIT)
+Item `date-picker`, kind component, category `forms`, free (MIT).
 
 ## When to use
 
@@ -249,6 +249,7 @@ export function Example() {
 | `quickPicks` | `Array<{ label, date }>` | `none` | Chips above the calendar. date is an ISO date or a function of today. A chip outside min and max is disabled. |
 | `today` | `string` | `the machine's date` | Today as an ISO date. Pass it for server rendering and tests. |
 | `placeholder` | `string` | `the locale's pattern, such as dd/mm/yyyy` | Shown while the field is empty. |
+| `labels` | `Partial<DatePickerLabels>` |  | The words of its own, for another language: openCalendar (name of the button), chooseDate (name of the open panel), quickPicks (name of the chips), notADate(example) and unavailable (the errors for typed text), and calendar, previousMonth and nextMonth of its Calendar. Left out, a word is English, such as "Choose date". Dates follow locale. |
 | `name` | `string` |  | Submits the ISO date in a hidden input of this name. |
 | `required` | `boolean` |  | Marks the text input required. |
 | `description` | `ReactNode` |  | Help text, linked with aria-describedby. |

@@ -2,7 +2,7 @@
 
 > A placeholder for a list, table or page with nothing to show: an icon, a title, a short explanation and the next step.
 
-Item `empty-state` · component · category `feedback` · free (MIT)
+Item `empty-state`, kind component, category `feedback`, free (MIT).
 
 ## When to use
 
@@ -90,7 +90,7 @@ export function Example() {
       <EmptyStateActions>
         <button
           type="button"
-          className="inline-flex h-9 items-center rounded-button border border-border bg-surface px-3 text-ui-base text-fg hover:bg-surface-hover pointer-coarse:min-h-(--merino-hit-min)"
+          className="inline-flex h-9 items-center rounded-button border border-(--merino-control-edge) bg-fill px-3 text-ui-base text-fg hover:bg-fill-hover pointer-coarse:min-h-(--merino-hit-min)"
           onClick={() => setAttempts((n) => n + 1)}
         >
           Try again
@@ -137,7 +137,7 @@ export function Example() {
         value={query}
         onChange={(event) => setQuery(event.target.value)}
         placeholder="Try a customer name"
-        className="h-9 rounded-button border border-(--merino-control-edge) bg-(--merino-field-bg) shadow-(--merino-field-shadow) px-3 text-ui-base text-fg pointer-coarse:min-h-(--merino-hit-min)"
+        className="h-9 rounded-button border border-(--merino-field-border) bg-(--merino-field-bg) shadow-(--merino-field-shadow) px-3 text-ui-base text-fg pointer-coarse:min-h-(--merino-hit-min)"
       />
       {matches.length > 0 ? (
         <ul className="grid gap-1 text-ui-base text-fg">

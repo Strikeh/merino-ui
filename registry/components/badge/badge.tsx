@@ -76,32 +76,32 @@ const toneClass: Record<BadgeTone, Record<BadgeVariant, string>> = {
   neutral: {
     subtle: "bg-surface-hover text-fg-muted border-transparent",
     solid: "bg-fg text-fg-inverse border-transparent",
-    outline: "bg-transparent text-fg-muted border-border-strong",
+    outline: "bg-piece text-fg-muted border-(--merino-control-edge) shadow-ui-lift",
   },
   accent: {
     subtle: "bg-accent-subtle text-accent-text border-transparent",
     solid: "bg-accent text-accent-fg border-transparent",
-    outline: "bg-transparent text-accent-text border-accent-border",
+    outline: "bg-piece text-accent-text border-(--merino-control-edge) shadow-ui-lift",
   },
   success: {
     subtle: "bg-success-subtle text-success-text border-transparent",
     solid: "bg-success text-success-fg border-transparent",
-    outline: "bg-transparent text-success-text border-success-border",
+    outline: "bg-piece text-success-text border-(--merino-control-edge) shadow-ui-lift",
   },
   warning: {
     subtle: "bg-warning-subtle text-warning-text border-transparent",
     solid: "bg-warning text-warning-fg border-transparent",
-    outline: "bg-transparent text-warning-text border-warning-border",
+    outline: "bg-piece text-warning-text border-(--merino-control-edge) shadow-ui-lift",
   },
   danger: {
     subtle: "bg-danger-subtle text-danger-text border-transparent",
     solid: "bg-danger text-danger-fg border-transparent",
-    outline: "bg-transparent text-danger-text border-danger-border",
+    outline: "bg-piece text-danger-text border-(--merino-control-edge) shadow-ui-lift",
   },
   info: {
     subtle: "bg-info-subtle text-info-text border-transparent",
     solid: "bg-info text-info-fg border-transparent",
-    outline: "bg-transparent text-info-text border-info-border",
+    outline: "bg-piece text-info-text border-(--merino-control-edge) shadow-ui-lift",
   },
 };
 
@@ -159,7 +159,7 @@ export function Badge({
         ...hooks,
         style,
         className: cn(
-          "inline-flex w-fit shrink-0 items-center justify-center rounded-full border font-(--merino-label-weight) leading-none whitespace-nowrap tabular-nums",
+          "inline-flex w-fit shrink-0 items-center justify-center rounded-round border font-(--merino-label-weight) leading-none whitespace-nowrap tabular-nums",
           "transition-colors duration-(--merino-dur-fast) ease-(--merino-ease-standard)",
           // Only on a link: around a plain badge the wider target would take the presses meant for what stands beside it.
           "[a&]:pointer-coarse:relative [a&]:pointer-coarse:after:absolute [a&]:pointer-coarse:after:-inset-x-3 [a&]:pointer-coarse:after:inset-y-[min(0px,(100%_-_var(--merino-hit-min))/2)]",

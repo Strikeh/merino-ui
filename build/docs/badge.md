@@ -2,7 +2,7 @@
 
 > A small label for a status, category or count, with eight statuses that carry their own icon, nine label colours and three weights, that can render as a link.
 
-Item `badge` · component · category `feedback` · free (MIT)
+Item `badge`, kind component, category `feedback`, free (MIT).
 
 ## When to use
 

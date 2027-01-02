@@ -8,5 +8,10 @@
   "container?: TooltipContentProps[\"container\"];",
   "expect(themeOf(await screen.findByRole(\"tooltip\"))).toBe(\"dark\");",
   "const scroller = useRef<HTMLDivElement>(null);",
-  "const schedule = () => {"
+  "const schedule = () => {",
+  "aria-describedby={undefined}",
+  "typeof ResizeObserver === \"undefined\"",
+  "const list = useRef<HTMLDivElement>(null);",
+  "{entries.map((entry) => (",
+  "afterEach(() => vi.unstubAllGlobals());"
 ]

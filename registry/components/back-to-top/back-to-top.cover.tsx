@@ -4,6 +4,8 @@ import { useEffect, useRef } from "react";
 import { Fade, Lines, Panel } from "../../covers/kit";
 import { BackToTop } from "./back-to-top";
 
+export const drawingPart = '[data-slot="back-to-top"]';
+
 export function Cover() {
   const page = useRef<HTMLDivElement>(null);
   useEffect(() => {

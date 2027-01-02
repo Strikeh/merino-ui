@@ -1,6 +1,8 @@
 import { Panel, Tall } from "../../covers/kit";
 import { Read, ShortRead } from "./short-read";
 
+export const drawingPart = '[data-slot="short-read-slider"]';
+
 export function Cover() {
   return (
     <Tall from={70}>

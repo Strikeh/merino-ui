@@ -5,5 +5,13 @@
   "expect(screen.getByRole(\"link\", { name: \"Pricing\" }).getAttribute(\"aria-current\")).toBe(\"page\");",
   "<span className=\"flex items-center gap-2\">",
   "const [direction, directionRef] = useElementDirection(useDirection());",
-  "type NavigationMenuProps,"
+  "type NavigationMenuProps,",
+  "const [open, setOpen] = useState<string | null>(null);",
+  "\"className\" | \"style\" | \"ref\" | \"children\" | \"value\" | \"defaultValue\" | \"onValueChange\"",
+  "/** The item open at the start when uncontrolled. */",
+  "/** The root nav element. */",
+  "\"className\" | \"style\" | \"ref\" | \"href\" | \"active\" | \"render\"",
+  "/** Where the link goes, through the UiProvider link component. */",
+  "/** Marks the link of the current page with aria-current=\"page\". */",
+  "render={<Link href={href} />}"
 ]

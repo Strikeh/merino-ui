@@ -6,6 +6,7 @@
   "tier": "free",
   "kind": "component",
   "category": "actions",
+  "buildsFor": [],
   "tags": ["toggle", "pressed", "group"],
   "keywords": [
     "toggle button",
@@ -23,18 +24,19 @@
   ],
   "usage": "usage.tsx",
   "whenToUse": [
-    "A control that applies or removes something and shows that it is applied, such as Bold or Follow.",
+    "A control that applies or removes something and shows that it is applied, such as Bold or Mute.",
     "A small set of related options where one or several stay on, through ToggleGroup."
   ],
   "whenNotToUse": [
     "A setting in a form; use the switch or a checkbox.",
-    "Choosing among many values; use a select or radio group."
+    "Choosing among many values; use a select or radio group.",
+    "A change that is saved elsewhere, such as Follow or Invite; use Latch button."
   ],
   "examples": [
     {
-      "title": "Follow",
+      "title": "Mute",
       "note": "A toggle that changes its label while pressed.",
-      "demo": "follow.example.tsx"
+      "demo": "mute.example.tsx"
     },
     {
       "title": "View",

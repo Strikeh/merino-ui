@@ -2,7 +2,7 @@ import { ResizablePanel, ResizablePanels } from "./resizable-panels";
 
 export function Example() {
   return (
-    <div className="h-64 max-w-md overflow-hidden rounded-card border border-border text-ui-sm">
+    <div className="h-64 max-w-md overflow-hidden rounded-card border border-hairline text-ui-sm">
       <ResizablePanels orientation="vertical" defaultSizes={[55, 25, 20]}>
         <ResizablePanel label="Query" minSize={15} className="p-3">
           select * from orders

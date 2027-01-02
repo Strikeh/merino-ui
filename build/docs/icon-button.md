@@ -2,7 +2,7 @@
 
 > A square button for one icon: the label names it and fills a tooltip, with an optional key hint.
 
-Item `icon-button` · component · category `actions` · free (MIT)
+Item `icon-button`, kind component, category `actions`, free (MIT).
 
 ## When to use
 
@@ -134,7 +134,7 @@ import { IconButton } from "@/components/merino-ui/icon-button";
 export function Example() {
   const [favourite, setFavourite] = useState(true);
   return (
-    <div className="w-full flex max-w-xs items-center justify-between gap-3 rounded-card border border-border bg-surface py-2 ps-4 pe-2 text-ui-base text-fg">
+    <div className="w-full flex max-w-xs items-center justify-between gap-3 rounded-card border border-hairline bg-surface py-2 ps-4 pe-2 text-ui-base text-fg">
       <span>Atlas redesign</span>
       <IconButton
         label="Favourite"

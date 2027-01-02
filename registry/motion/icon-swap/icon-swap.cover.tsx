@@ -1,7 +1,7 @@
 import { Icon } from "../../covers/kit";
 
 const tile =
-  "grid size-14 place-items-center rounded-[14px] border border-border bg-surface-raised";
+  "grid size-14 place-items-center rounded-[14px] border border-hairline bg-surface-raised";
 
 export const coverWidth = 256;
 

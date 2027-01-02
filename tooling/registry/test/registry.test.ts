@@ -2,7 +2,7 @@ import { writeFileSync, mkdirSync, cpSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { buildRegistry } from "../src/build.js";
-import { PRO_NOTICE_HEADER } from "../src/check.js";
+import { PRO_NOTICE_HEADER, proSourceLines } from "../src/check.js";
 import { loadRegistry } from "../src/load.js";
 import { manifestSchema } from "../src/schema.js";
 import {
@@ -42,6 +42,36 @@ describe("manifest schema", () => {
 
   it("rejects an id that is not kebab-case", () => {
     expect(manifestSchema.safeParse({ ...manifest(), id: "StatusDot" }).success).toBe(false);
+  });
+});
+
+// Intent: the approved piece "What are you building?": the product groups are data beside
+// each item, so a new item must name its own.
+describe("an item's products", () => {
+  const unnamed = () => {
+    const { buildsFor: _omitted, ...rest } = manifest();
+    return rest;
+  };
+
+  it.each(["component", "block", "screen"] as const)("must be named by a new %s", (kind) => {
+    expect(manifestSchema.safeParse({ ...unnamed(), kind }).success).toBe(false);
+    expect(manifestSchema.safeParse({ ...unnamed(), kind, buildsFor: [] }).success).toBe(true);
+  });
+
+  it("are refused on a motion recipe, which the groups do not list", () => {
+    expect(manifestSchema.safeParse({ ...unnamed(), kind: "motion" }).success).toBe(true);
+    expect(manifestSchema.safeParse({ ...unnamed(), kind: "motion", buildsFor: [] }).success).toBe(
+      false,
+    );
+  });
+
+  it("are only the ones the page offers", () => {
+    expect(manifestSchema.safeParse({ ...manifest(), buildsFor: ["online-shop"] }).success).toBe(
+      true,
+    );
+    expect(manifestSchema.safeParse({ ...manifest(), buildsFor: ["web-shop"] }).success).toBe(
+      false,
+    );
   });
 });
 
@@ -95,6 +125,17 @@ describe("buildRegistry", () => {
     expect(
       [...built.public.get("registry.json")!, ...built.public.get("r/status-dot.json")!].join(""),
     ).not.toContain("pro-thing");
+  });
+
+  // Intent: shadcn searches and lists a catalog only when it names a homepage ("homepage: Invalid
+  // input" on the live registry).
+  it("names the address it is served from as each catalog's homepage", () => {
+    const built = buildRegistry([item()], { baseUrl: "https://ui.example.test/" });
+    for (const catalog of [built.public, built.private]) {
+      expect(JSON.parse(catalog.get("registry.json")!)).toMatchObject({
+        homepage: "https://ui.example.test",
+      });
+    }
   });
 
   it("writes shadcn item JSON with the source file inline", () => {
@@ -168,6 +209,23 @@ describe("registry check", () => {
       files: { content: string }[];
     };
     expect(json.files[0]?.content).toContain('from "./status-dot"');
+  });
+
+  // Intent: a cover file opens its drawing settings with fixed lines, which a free and a Pro
+  // cover may both carry without the Pro one counting as copied.
+  it("counts no drawing setting's opening line as Pro source, and every other line of the scene", () => {
+    const pro = item({ id: "pro-thing", tier: "pro", files: [{ path: "pro-thing.tsx" }] });
+    const cover = [
+      "export const drawingPart = '[data-slot=\"status-dot\"]';",
+      "export function Drawing() {",
+      '  return <ProThing label="a scene of its own" />;',
+    ].join("\n");
+    const lines = proSourceLines([
+      { ...pro, extra: [{ path: "pro-thing.cover.tsx", content: cover }] },
+    ])
+      .filter((found) => found.label.endsWith(".cover.tsx"))
+      .map((found) => found.line);
+    expect(lines).toEqual(['return <ProThing label="a scene of its own" />;']);
   });
 
   it("fails when a sibling import names an item the manifest does not depend on or a file it lacks", async () => {
